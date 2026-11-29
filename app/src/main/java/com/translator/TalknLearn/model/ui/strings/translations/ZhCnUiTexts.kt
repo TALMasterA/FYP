@@ -1005,6 +1005,13 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.TranslateAlreadyFavorite to "已在收藏中",
     UiTextKey.TranslateAddedToWords to "已加入我的词汇",
     UiTextKey.TranslateFavoritesFull to "收藏已满，请先删除一项再保存。",
+    UiTextKey.TranslateAutoTranslate to "说完后自动翻译",
+    UiTextKey.FavoritesAddNote to "添加备注",
+    UiTextKey.FavoritesEditNote to "编辑备注",
+    UiTextKey.FavoritesNoteLabel to "备注",
+    UiTextKey.FavoritesNoteSaved to "备注已保存",
+    UiTextKey.FavoritesNoteSaveFailed to "无法保存备注，请重试。",
+    UiTextKey.FavoritesFilterAll to "全部",
 
     // Extended Error Messages
 )

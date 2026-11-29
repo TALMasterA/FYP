@@ -4,8 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.translator.TalknLearn.core.security.sanitizeInput
 import com.translator.TalknLearn.data.history.SharedHistoryDataSource
-import com.translator.TalknLearn.data.settings.TranslateLanguageStore
 import com.translator.TalknLearn.data.settings.TranslateLanguages
+import com.translator.TalknLearn.data.settings.TranslatePreferencesStore
 import com.translator.TalknLearn.data.user.FirebaseAuthRepository
 import com.translator.TalknLearn.data.user.FirestoreFavoritesRepository
 import com.translator.TalknLearn.data.wordbank.FirestoreCustomWordsRepository
@@ -35,8 +35,9 @@ data class TranslationToSave(
 )
 
 /**
- * The Translate screen's extra tools: the saved language pair, the recent
- * list, and the Save / Add to my words actions.
+ * The Translate screen's extra tools: the saved language pair, the
+ * "Translate after speaking" switch, the recent list, and the Save / Add to
+ * my words actions.
  *
  * It is separate from [SpeechViewModel] so the speech and translation flow
  * stays as it is. Recent translations come from the shared history listener
@@ -49,7 +50,7 @@ class TranslateToolsViewModel @Inject constructor(
     sharedHistoryDataSource: SharedHistoryDataSource,
     private val favoritesRepo: FirestoreFavoritesRepository,
     private val customWordsRepo: FirestoreCustomWordsRepository,
-    private val languageStore: TranslateLanguageStore,
+    private val preferencesStore: TranslatePreferencesStore,
 ) : ViewModel() {
 
     /** Newest translations for the signed-in user; empty for guests. */
@@ -68,6 +69,11 @@ class TranslateToolsViewModel @Inject constructor(
     /** True once [savedLanguages] has been read, even if nothing was saved. */
     val isLanguagesLoaded: StateFlow<Boolean> = _isLanguagesLoaded.asStateFlow()
 
+    private val _autoTranslate = MutableStateFlow(true)
+
+    /** "Translate after speaking": on by default, so a mic result is translated without a second tap. */
+    val autoTranslate: StateFlow<Boolean> = _autoTranslate.asStateFlow()
+
     private val _message = MutableStateFlow<StatusText?>(null)
 
     /** A short result message for the app snackbar. */
@@ -80,15 +86,22 @@ class TranslateToolsViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            _savedLanguages.value = languageStore.load()
+            _savedLanguages.value = preferencesStore.load()
             _isLanguagesLoaded.value = true
+            preferencesStore.loadAutoTranslate()?.let { _autoTranslate.value = it }
         }
     }
 
     fun saveLanguages(languages: TranslateLanguages) {
         if (languages == _savedLanguages.value) return
         _savedLanguages.value = languages
-        viewModelScope.launch { languageStore.save(languages) }
+        viewModelScope.launch { preferencesStore.save(languages) }
+    }
+
+    fun setAutoTranslate(enabled: Boolean) {
+        if (enabled == _autoTranslate.value) return
+        _autoTranslate.value = enabled
+        viewModelScope.launch { preferencesStore.saveAutoTranslate(enabled) }
     }
 
     fun clearMessage() {

@@ -1013,6 +1013,13 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.TranslateAlreadyFavorite to "Sudah ada dalam kegemaran anda",
     UiTextKey.TranslateAddedToWords to "Ditambah ke perkataan saya",
     UiTextKey.TranslateFavoritesFull to "Kegemaran penuh. Buang satu untuk menyimpan yang lain.",
+    UiTextKey.TranslateAutoTranslate to "Terjemah selepas bercakap",
+    UiTextKey.FavoritesAddNote to "Tambah nota",
+    UiTextKey.FavoritesEditNote to "Sunting nota",
+    UiTextKey.FavoritesNoteLabel to "Nota",
+    UiTextKey.FavoritesNoteSaved to "Nota disimpan",
+    UiTextKey.FavoritesNoteSaveFailed to "Tidak dapat menyimpan nota. Sila cuba lagi.",
+    UiTextKey.FavoritesFilterAll to "Semua",
 
     // Extended Error Messages
 )

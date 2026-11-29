@@ -1010,6 +1010,13 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.TranslateAlreadyFavorite to "Уже в избранном",
     UiTextKey.TranslateAddedToWords to "Добавлено в мои слова",
     UiTextKey.TranslateFavoritesFull to "Избранное заполнено. Удалите одну запись, чтобы сохранить новую.",
+    UiTextKey.TranslateAutoTranslate to "Переводить после речи",
+    UiTextKey.FavoritesAddNote to "Добавить заметку",
+    UiTextKey.FavoritesEditNote to "Изменить заметку",
+    UiTextKey.FavoritesNoteLabel to "Заметка",
+    UiTextKey.FavoritesNoteSaved to "Заметка сохранена",
+    UiTextKey.FavoritesNoteSaveFailed to "Не удалось сохранить заметку. Попробуйте ещё раз.",
+    UiTextKey.FavoritesFilterAll to "Все",
 
     // Extended Error Messages
 )

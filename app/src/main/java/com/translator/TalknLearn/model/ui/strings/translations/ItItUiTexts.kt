@@ -1013,6 +1013,13 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.TranslateAlreadyFavorite to "Già nei tuoi preferiti",
     UiTextKey.TranslateAddedToWords to "Aggiunto alle mie parole",
     UiTextKey.TranslateFavoritesFull to "I preferiti sono pieni. Rimuovine uno per salvarne un altro.",
+    UiTextKey.TranslateAutoTranslate to "Traduci dopo aver parlato",
+    UiTextKey.FavoritesAddNote to "Aggiungi nota",
+    UiTextKey.FavoritesEditNote to "Modifica nota",
+    UiTextKey.FavoritesNoteLabel to "Nota",
+    UiTextKey.FavoritesNoteSaved to "Nota salvata",
+    UiTextKey.FavoritesNoteSaveFailed to "Impossibile salvare la nota. Riprova.",
+    UiTextKey.FavoritesFilterAll to "Tutti",
 
     // Extended Error Messages
 )

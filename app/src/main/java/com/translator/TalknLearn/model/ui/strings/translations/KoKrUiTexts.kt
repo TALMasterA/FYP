@@ -1005,6 +1005,13 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.TranslateAlreadyFavorite to "이미 즐겨찾기에 있습니다",
     UiTextKey.TranslateAddedToWords to "내 단어에 추가됨",
     UiTextKey.TranslateFavoritesFull to "즐겨찾기가 가득 찼습니다. 하나를 삭제한 후 저장하세요.",
+    UiTextKey.TranslateAutoTranslate to "말한 후 번역",
+    UiTextKey.FavoritesAddNote to "메모 추가",
+    UiTextKey.FavoritesEditNote to "메모 편집",
+    UiTextKey.FavoritesNoteLabel to "메모",
+    UiTextKey.FavoritesNoteSaved to "메모를 저장했습니다",
+    UiTextKey.FavoritesNoteSaveFailed to "메모를 저장하지 못했습니다. 다시 시도해 주세요.",
+    UiTextKey.FavoritesFilterAll to "전체",
 
     // Extended Error Messages
 )

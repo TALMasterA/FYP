@@ -1019,6 +1019,13 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.TranslateAlreadyFavorite to "Déjà dans vos favoris",
     UiTextKey.TranslateAddedToWords to "Ajouté à mes mots",
     UiTextKey.TranslateFavoritesFull to "Les favoris sont pleins. Supprimez-en un pour en ajouter un autre.",
+    UiTextKey.TranslateAutoTranslate to "Traduire après avoir parlé",
+    UiTextKey.FavoritesAddNote to "Ajouter une note",
+    UiTextKey.FavoritesEditNote to "Modifier la note",
+    UiTextKey.FavoritesNoteLabel to "Note",
+    UiTextKey.FavoritesNoteSaved to "Note enregistrée",
+    UiTextKey.FavoritesNoteSaveFailed to "Impossible d'enregistrer la note. Veuillez réessayer.",
+    UiTextKey.FavoritesFilterAll to "Tout",
 
     // Extended Error Messages
 )

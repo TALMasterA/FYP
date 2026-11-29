@@ -2,8 +2,8 @@ package com.translator.TalknLearn.screens.speech
 
 import com.google.firebase.Timestamp
 import com.translator.TalknLearn.data.history.SharedHistoryDataSource
-import com.translator.TalknLearn.data.settings.TranslateLanguageStore
 import com.translator.TalknLearn.data.settings.TranslateLanguages
+import com.translator.TalknLearn.data.settings.TranslatePreferencesStore
 import com.translator.TalknLearn.data.user.FirebaseAuthRepository
 import com.translator.TalknLearn.data.user.FirestoreFavoritesRepository
 import com.translator.TalknLearn.data.wordbank.FirestoreCustomWordsRepository
@@ -52,7 +52,7 @@ class TranslateToolsViewModelTest {
     private lateinit var historySource: SharedHistoryDataSource
     private lateinit var favoritesRepo: FirestoreFavoritesRepository
     private lateinit var customWordsRepo: FirestoreCustomWordsRepository
-    private lateinit var languageStore: TranslateLanguageStore
+    private lateinit var preferencesStore: TranslatePreferencesStore
 
     private val item = TranslationToSave(
         sourceText = "  Thank   you ",
@@ -71,7 +71,7 @@ class TranslateToolsViewModelTest {
         historySource = mock { on { historyRecords } doReturn history }
         favoritesRepo = mock()
         customWordsRepo = mock()
-        languageStore = mock()
+        preferencesStore = mock()
     }
 
     @After
@@ -80,7 +80,7 @@ class TranslateToolsViewModelTest {
     }
 
     private fun viewModel() =
-        TranslateToolsViewModel(authRepo, historySource, favoritesRepo, customWordsRepo, languageStore)
+        TranslateToolsViewModel(authRepo, historySource, favoritesRepo, customWordsRepo, preferencesStore)
 
     private fun record(id: String, seconds: Long) = TranslationRecord(
         id = id,
@@ -120,7 +120,7 @@ class TranslateToolsViewModelTest {
     @Test
     fun `saved languages are loaded on start`() = runTest {
         val saved = TranslateLanguages("ja-JP", "en-US")
-        whenever(languageStore.load()).thenReturn(saved)
+        whenever(preferencesStore.load()).thenReturn(saved)
 
         val vm = viewModel()
 
@@ -136,8 +136,32 @@ class TranslateToolsViewModelTest {
         vm.saveLanguages(pair)
         vm.saveLanguages(pair)
 
-        verify(languageStore, times(1)).save(pair)
+        verify(preferencesStore, times(1)).save(pair)
         assertEquals(pair, vm.savedLanguages.value)
+    }
+
+    @Test
+    fun `auto-translate is on when nothing was saved`() = runTest {
+        assertTrue(viewModel().autoTranslate.value)
+    }
+
+    @Test
+    fun `a saved auto-translate choice is loaded on start`() = runTest {
+        whenever(preferencesStore.loadAutoTranslate()).thenReturn(false)
+
+        assertFalse(viewModel().autoTranslate.value)
+    }
+
+    @Test
+    fun `setAutoTranslate saves only a change`() = runTest {
+        val vm = viewModel()
+
+        vm.setAutoTranslate(true)
+        vm.setAutoTranslate(false)
+
+        verify(preferencesStore, never()).saveAutoTranslate(true)
+        verify(preferencesStore, times(1)).saveAutoTranslate(false)
+        assertFalse(vm.autoTranslate.value)
     }
 
     // --- Save to favorites ---

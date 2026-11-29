@@ -928,6 +928,13 @@ enum class UiTextKey {
     TranslateAlreadyFavorite,
     TranslateAddedToWords,
     TranslateFavoritesFull,
+    TranslateAutoTranslate,
+    FavoritesAddNote,
+    FavoritesEditNote,
+    FavoritesNoteLabel,
+    FavoritesNoteSaved,
+    FavoritesNoteSaveFailed,
+    FavoritesFilterAll,
 
     // --- Extended Error Messages (localized) ---
 }

@@ -1015,6 +1015,13 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.TranslateAlreadyFavorite to "Ya está en tus favoritos",
     UiTextKey.TranslateAddedToWords to "Añadido a mis palabras",
     UiTextKey.TranslateFavoritesFull to "Favoritos está lleno. Quita uno para guardar otro.",
+    UiTextKey.TranslateAutoTranslate to "Traducir al terminar de hablar",
+    UiTextKey.FavoritesAddNote to "Añadir nota",
+    UiTextKey.FavoritesEditNote to "Editar nota",
+    UiTextKey.FavoritesNoteLabel to "Nota",
+    UiTextKey.FavoritesNoteSaved to "Nota guardada",
+    UiTextKey.FavoritesNoteSaveFailed to "No se pudo guardar la nota. Inténtalo de nuevo.",
+    UiTextKey.FavoritesFilterAll to "Todo",
 
     // Extended Error Messages
 )

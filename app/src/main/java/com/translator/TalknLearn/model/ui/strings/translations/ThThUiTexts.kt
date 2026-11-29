@@ -1010,6 +1010,13 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.TranslateAlreadyFavorite to "อยู่ในรายการโปรดแล้ว",
     UiTextKey.TranslateAddedToWords to "เพิ่มในคำศัพท์ของฉันแล้ว",
     UiTextKey.TranslateFavoritesFull to "รายการโปรดเต็มแล้ว ลบหนึ่งรายการเพื่อบันทึกรายการใหม่",
+    UiTextKey.TranslateAutoTranslate to "แปลหลังพูดจบ",
+    UiTextKey.FavoritesAddNote to "เพิ่มโน้ต",
+    UiTextKey.FavoritesEditNote to "แก้ไขโน้ต",
+    UiTextKey.FavoritesNoteLabel to "โน้ต",
+    UiTextKey.FavoritesNoteSaved to "บันทึกโน้ตแล้ว",
+    UiTextKey.FavoritesNoteSaveFailed to "บันทึกโน้ตไม่ได้ โปรดลองอีกครั้ง",
+    UiTextKey.FavoritesFilterAll to "ทั้งหมด",
 
     // Extended Error Messages
 )

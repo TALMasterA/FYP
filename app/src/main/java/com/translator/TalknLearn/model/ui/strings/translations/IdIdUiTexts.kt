@@ -1011,6 +1011,13 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.TranslateAlreadyFavorite to "Sudah ada di favorit Anda",
     UiTextKey.TranslateAddedToWords to "Ditambahkan ke kata saya",
     UiTextKey.TranslateFavoritesFull to "Favorit penuh. Hapus satu untuk menyimpan yang lain.",
+    UiTextKey.TranslateAutoTranslate to "Terjemahkan setelah berbicara",
+    UiTextKey.FavoritesAddNote to "Tambah catatan",
+    UiTextKey.FavoritesEditNote to "Edit catatan",
+    UiTextKey.FavoritesNoteLabel to "Catatan",
+    UiTextKey.FavoritesNoteSaved to "Catatan disimpan",
+    UiTextKey.FavoritesNoteSaveFailed to "Tidak dapat menyimpan catatan. Silakan coba lagi.",
+    UiTextKey.FavoritesFilterAll to "Semua",
 
     // Extended Error Messages
 )

@@ -198,7 +198,7 @@ FYP/
 │       │       │   ├── settings/
 │       │       │   │   ├── FirestoreUserSettingsRepository.kt
 │       │       │   │   ├── SharedSettingsDataSource.kt
-│       │       │   │   ├── TranslateLanguageStore.kt          ← Translate screen's last language pair (DataStore, device only)
+│       │       │   │   ├── TranslatePreferencesStore.kt       ← Translate screen's language pair and auto-translate switch (DataStore, device only)
 │       │       │   │   └── UserSettingsRepository.kt
 │       │       │   ├── ui/
 │       │       │   │   ├── DeviceLocaleMatcher.kt                ← First-launch UI language from the device locale
@@ -333,7 +333,9 @@ FYP/
 │       │       │
 │       │       ├── screens/
 │       │       │   ├── favorites/
-│       │       │   │   ├── FavoritesScreen.kt
+│       │       │   │   ├── FavoritesComponents.kt               ← Phrasebook card, pair filter chips, note dialog, saved-session card
+│       │       │   │   ├── FavoritesPhrasebook.kt               ← Pure rules: note cleaning (200 chars), language pairs, pair filter
+│       │       │   │   ├── FavoritesScreen.kt                   ← Phrasebook screen: tabs, one list, dialogs, snackbar
 │       │       │   │   └── FavoritesViewModel.kt
 │       │       │   ├── feedback/
 │       │       │   │   ├── FeedbackScreen.kt
@@ -641,6 +643,7 @@ FYP/
 │       │   ├── screens/
 │       │   │   ├── LazyListKeyStabilityTest.kt           ← §4.7 static guard for stable LazyColumn keys
 │       │   │   ├── favorites/
+│       │   │   │   ├── FavoritesPhrasebookTest.kt
 │       │   │   │   └── FavoritesViewModelTest.kt
 │       │   │   ├── feedback/
 │       │   │   │   └── FeedbackViewModelTest.kt
@@ -694,6 +697,7 @@ FYP/
 │       │   ├── screenshots/
 │       │   │   ├── BaselineScreenshotTest.kt              ← Roborazzi screenshots: Onboarding, Quiz taking/results (light + dark)
 │       │   │   ├── ComponentKitScreenshotTest.kt          ← Roborazzi screenshots: tab-root and detail scaffolds, ChoiceCard, ErrorStateView, error snackbar, settings list
+│       │   │   ├── FavoritesScreenshotTest.kt             ← Roborazzi screenshots: Favorites phrasebook (light + dark)
 │       │   │   ├── HomeScreenshotTest.kt                  ← Roborazzi screenshots: Home dashboard, signed in (light + dark) and guest
 │       │   │   ├── NavigationShellScreenshotTest.kt       ← Roborazzi screenshots: bottom bar, signed in and guest (light + dark)
 │       │   │   ├── ScreenshotSupport.kt                   ← ScreenshotTheme, English language state, fixed SampleData
@@ -711,7 +715,7 @@ FYP/
 │       │       ├── ErrorMessageMapperKeyTest.kt
 │       │       └── ErrorMessageMapperTest.kt
 │       ├── test/resources/robolectric.properties     ← Robolectric SDK 35, plain Application, Pixel 7 screen
-│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (20 images)
+│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (22 images)
 │       │
 │       └── androidTest/java/com/translator/TalknLearn/        ← Instrumented (on-device) UI tests
 │           ├── HiltTestRunner.kt                    ← Custom test runner wiring Hilt into instrumented tests

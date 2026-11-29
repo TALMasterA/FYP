@@ -1013,6 +1013,13 @@ val PtBrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.TranslateAlreadyFavorite to "Já está nos seus favoritos",
     UiTextKey.TranslateAddedToWords to "Adicionado às minhas palavras",
     UiTextKey.TranslateFavoritesFull to "Os favoritos estão cheios. Remova um para salvar outro.",
+    UiTextKey.TranslateAutoTranslate to "Traduzir depois de falar",
+    UiTextKey.FavoritesAddNote to "Adicionar nota",
+    UiTextKey.FavoritesEditNote to "Editar nota",
+    UiTextKey.FavoritesNoteLabel to "Nota",
+    UiTextKey.FavoritesNoteSaved to "Nota salva",
+    UiTextKey.FavoritesNoteSaveFailed to "Não foi possível salvar a nota. Tente novamente.",
+    UiTextKey.FavoritesFilterAll to "Todos",
 
     // Extended Error Messages
 )

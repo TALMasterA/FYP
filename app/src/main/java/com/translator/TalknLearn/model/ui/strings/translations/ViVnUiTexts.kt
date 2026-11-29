@@ -1011,6 +1011,13 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.TranslateAlreadyFavorite to "Đã có trong yêu thích",
     UiTextKey.TranslateAddedToWords to "Đã thêm vào từ của tôi",
     UiTextKey.TranslateFavoritesFull to "Mục yêu thích đã đầy. Hãy xóa một mục để lưu mục khác.",
+    UiTextKey.TranslateAutoTranslate to "Dịch sau khi nói",
+    UiTextKey.FavoritesAddNote to "Thêm ghi chú",
+    UiTextKey.FavoritesEditNote to "Sửa ghi chú",
+    UiTextKey.FavoritesNoteLabel to "Ghi chú",
+    UiTextKey.FavoritesNoteSaved to "Đã lưu ghi chú",
+    UiTextKey.FavoritesNoteSaveFailed to "Không thể lưu ghi chú. Vui lòng thử lại.",
+    UiTextKey.FavoritesFilterAll to "Tất cả",
 
     // Extended Error Messages
 )

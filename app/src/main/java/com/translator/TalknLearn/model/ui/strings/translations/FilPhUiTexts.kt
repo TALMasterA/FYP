@@ -1018,6 +1018,13 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.TranslateAlreadyFavorite to "Nasa mga paborito mo na",
     UiTextKey.TranslateAddedToWords to "Naidagdag sa aking mga salita",
     UiTextKey.TranslateFavoritesFull to "Puno na ang mga paborito. Mag-alis ng isa para makapag-save ng bago.",
+    UiTextKey.TranslateAutoTranslate to "Isalin pagkatapos magsalita",
+    UiTextKey.FavoritesAddNote to "Magdagdag ng tala",
+    UiTextKey.FavoritesEditNote to "I-edit ang tala",
+    UiTextKey.FavoritesNoteLabel to "Tala",
+    UiTextKey.FavoritesNoteSaved to "Na-save ang tala",
+    UiTextKey.FavoritesNoteSaveFailed to "Hindi ma-save ang tala. Pakisubukang muli.",
+    UiTextKey.FavoritesFilterAll to "Lahat",
 
     // Extended Error Messages
 )

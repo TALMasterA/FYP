@@ -186,7 +186,11 @@ class SpeechViewModel @Inject constructor(
 
     // ---- Discrete mode ----
 
-    fun recognize(languageCode: String) {
+    /**
+     * One-shot speech recognition. [onRecognized] runs after a non-blank
+     * result, so the screen can translate it at once ("Translate after speaking").
+     */
+    fun recognize(languageCode: String, onRecognized: (() -> Unit)? = null) {
         viewModelScope.launch {
             speechState = speechState.copy(
                 statusMessage = null,
@@ -202,6 +206,7 @@ class SpeechViewModel @Inject constructor(
                         recognizePhase = RecognizePhase.Idle,
                         statusMessage = null,
                     )
+                    if (result.text.isNotBlank()) onRecognized?.invoke()
                 }
 
                 is SpeechResult.Error -> {
@@ -219,10 +224,12 @@ class SpeechViewModel @Inject constructor(
      * Uses Azure's auto-detect feature with a list of candidate languages.
      * @param candidateLanguages List of possible languages (max 4 for Azure)
      * @param onDetectedLanguage Callback with the detected language code
+     * @param onRecognized Runs after a non-blank result, once the language is known
      */
     fun recognizeWithAutoDetect(
         candidateLanguages: List<String>,
-        onDetectedLanguage: (String) -> Unit
+        onDetectedLanguage: (String) -> Unit,
+        onRecognized: (() -> Unit)? = null,
     ) {
         viewModelScope.launch {
             speechState = speechState.copy(
@@ -241,6 +248,7 @@ class SpeechViewModel @Inject constructor(
                     )
                     scheduleDetectedStatusAutoClear()
                     onDetectedLanguage(result.detectedLanguage)
+                    if (result.text.isNotBlank()) onRecognized?.invoke()
                 }
                 .onFailure { error ->
                     speechState = speechState.copy(

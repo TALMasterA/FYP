@@ -16,6 +16,7 @@ import com.translator.TalknLearn.core.UiConstants
 import com.translator.TalknLearn.data.settings.TranslateLanguages
 import com.translator.TalknLearn.model.TranslationRecord
 import com.translator.TalknLearn.model.ui.UiTextKey
+import com.translator.TalknLearn.model.user.AuthState
 import kotlinx.coroutines.delay
 
 /** Maximum number of candidate languages for auto-detection (Azure SDK limit). */
@@ -216,13 +217,20 @@ internal fun translateBodyActions(
         onSwap = { if (languages.swap()) viewModel.swapTexts() },
         onMic = {
             platform.click()
-            if (languages.source == AUTO_DETECT_LANGUAGE) {
-                viewModel.recognizeWithAutoDetect(languages.autoDetectCandidates, onDetected)
+            // "Translate after speaking": the same call as the Translate button, so Azure use does not grow.
+            val translateAfter = if (tools.autoTranslate.value && viewModel.authState.value is AuthState.LoggedIn) {
+                { viewModel.translate(languages.source, languages.target, onDetected) }
             } else {
-                viewModel.recognize(languages.source)
+                null
+            }
+            if (languages.source == AUTO_DETECT_LANGUAGE) {
+                viewModel.recognizeWithAutoDetect(languages.autoDetectCandidates, onDetected, translateAfter)
+            } else {
+                viewModel.recognize(languages.source, translateAfter)
             }
         },
         onCamera = { capture.showSourceDialog = true },
+        onAutoTranslateChange = tools::setAutoTranslate,
         onSourceTextChange = { newText ->
             languages.onSourceTextEdited()
             viewModel.updateSourceText(newText)

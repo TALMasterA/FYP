@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
@@ -28,11 +30,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.translator.TalknLearn.core.LanguageDropdownField
 import com.translator.TalknLearn.model.TranslationRecord
@@ -41,6 +45,7 @@ import com.translator.TalknLearn.screens.home.homePreview
 import com.translator.TalknLearn.ui.components.ListGroup
 import com.translator.TalknLearn.ui.components.ListRow
 import com.translator.TalknLearn.ui.components.SectionHeader
+import com.translator.TalknLearn.ui.theme.AppSizes
 import com.translator.TalknLearn.ui.theme.AppSpacing
 
 /** Size of the small spinner shown in place of the Speak icon while audio plays. */
@@ -85,6 +90,30 @@ fun LanguageBar(
                 onSelected = actions.onTargetLanguage,
             )
         }
+    }
+}
+
+/** "Translate after speaking": a full-width row, so the label is also the touch target. */
+@Composable
+fun AutoTranslateSwitch(
+    checked: Boolean,
+    label: String,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = AppSizes.minTouchTarget)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f),
+        )
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 

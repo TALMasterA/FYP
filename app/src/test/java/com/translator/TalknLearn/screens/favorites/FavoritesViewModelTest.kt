@@ -555,5 +555,57 @@ class FavoritesViewModelTest {
         assertEquals(StatusText(UiTextKey.FavoritesMsgDeleteSelectedFailed), viewModel.uiState.value.error)
         assertFalse(viewModel.uiState.value.isDeleting)
     }
-}
 
+    // ── Notes ──
+
+    private fun signInWithOneFavorite(note: String = "") {
+        val userId = "user123"
+        favoritesRepo.stub {
+            onBlocking { getAllFavoritesOnce(userId) } doReturn listOf(
+                FavoriteRecord(id = "fav1", userId = userId, sourceText = "Hi", targetText = "Hola", note = note)
+            )
+        }
+        authStateFlow.value = AuthState.LoggedIn(User(uid = userId, email = "test@test.com"))
+    }
+
+    @Test
+    fun `saveNote writes the cleaned note and shows a message`() = runTest {
+        signInWithOneFavorite()
+        favoritesRepo.stub {
+            onBlocking { updateFavoriteNote(any(), any(), any()) } doReturn Result.success(Unit)
+        }
+
+        viewModel.saveNote("fav1", "  Say   this at the hotel  ")
+
+        verify(favoritesRepo).updateFavoriteNote("user123", "fav1", "Say this at the hotel")
+        assertEquals("Say this at the hotel", viewModel.uiState.value.favorites.single().note)
+        assertEquals(StatusText(UiTextKey.FavoritesNoteSaved), viewModel.uiState.value.message)
+
+        viewModel.clearMessage()
+        assertNull(viewModel.uiState.value.message)
+    }
+
+    @Test
+    fun `saveNote skips an unchanged note or an unknown favorite`() = runTest {
+        signInWithOneFavorite(note = "Polite")
+
+        viewModel.saveNote("fav1", " Polite ")
+        viewModel.saveNote("missing", "Anything")
+
+        verify(favoritesRepo, never()).updateFavoriteNote(any(), any(), any())
+    }
+
+    @Test
+    fun `saveNote keeps the old note and sets an error on failure`() = runTest {
+        signInWithOneFavorite(note = "Old")
+        favoritesRepo.stub {
+            onBlocking { updateFavoriteNote(any(), any(), any()) } doReturn Result.failure(RuntimeException("offline"))
+        }
+
+        viewModel.saveNote("fav1", "New")
+
+        assertEquals("Old", viewModel.uiState.value.favorites.single().note)
+        assertEquals(StatusText(UiTextKey.FavoritesNoteSaveFailed), viewModel.uiState.value.error)
+        assertNull(viewModel.uiState.value.message)
+    }
+}

@@ -1005,6 +1005,13 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.TranslateAlreadyFavorite to "すでにお気に入りにあります",
     UiTextKey.TranslateAddedToWords to "マイ単語に追加しました",
     UiTextKey.TranslateFavoritesFull to "お気に入りがいっぱいです。1つ削除してから保存してください。",
+    UiTextKey.TranslateAutoTranslate to "話した後に翻訳",
+    UiTextKey.FavoritesAddNote to "メモを追加",
+    UiTextKey.FavoritesEditNote to "メモを編集",
+    UiTextKey.FavoritesNoteLabel to "メモ",
+    UiTextKey.FavoritesNoteSaved to "メモを保存しました",
+    UiTextKey.FavoritesNoteSaveFailed to "メモを保存できませんでした。もう一度お試しください。",
+    UiTextKey.FavoritesFilterAll to "すべて",
 
     // Extended Error Messages
 )

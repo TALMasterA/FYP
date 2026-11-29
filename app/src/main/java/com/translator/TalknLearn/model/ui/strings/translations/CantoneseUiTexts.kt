@@ -1005,6 +1005,13 @@ val CantoneseUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.TranslateAlreadyFavorite to "已經喺收藏入面",
     UiTextKey.TranslateAddedToWords to "已加入我的詞彙",
     UiTextKey.TranslateFavoritesFull to "收藏已滿，請先刪除一項再儲存。",
+    UiTextKey.TranslateAutoTranslate to "講完自動翻譯",
+    UiTextKey.FavoritesAddNote to "加備註",
+    UiTextKey.FavoritesEditNote to "改備註",
+    UiTextKey.FavoritesNoteLabel to "備註",
+    UiTextKey.FavoritesNoteSaved to "備註已儲存",
+    UiTextKey.FavoritesNoteSaveFailed to "儲存唔到備註，請再試一次。",
+    UiTextKey.FavoritesFilterAll to "全部",
 
     // Extended Error Messages
 )

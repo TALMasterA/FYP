@@ -137,6 +137,50 @@ class SpeechViewModelTest {
         assertEquals("Mic not available", vm.statusMessage?.args?.get("detail"))
     }
 
+    // ── translate after speaking ────────────────────────────────────
+
+    @Test
+    fun `recognize runs onRecognized after a result`() = runTest {
+        whenever(recognizeFromMic.invoke(any())).thenReturn(SpeechResult.Success("Hello"))
+        var calls = 0
+
+        buildViewModel().recognize("en-US") { calls++ }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(1, calls)
+    }
+
+    @Test
+    fun `recognize skips onRecognized for blank text or an error`() = runTest {
+        var calls = 0
+        val vm = buildViewModel()
+
+        whenever(recognizeFromMic.invoke(any())).thenReturn(SpeechResult.Success("  "))
+        vm.recognize("en-US") { calls++ }
+        testDispatcher.scheduler.advanceUntilIdle()
+        whenever(recognizeFromMic.invoke(any())).thenReturn(SpeechResult.Error("No mic"))
+        vm.recognize("en-US") { calls++ }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(0, calls)
+    }
+
+    @Test
+    fun `auto-detect runs onRecognized after the language is reported`() = runTest {
+        whenever(autoDetectRecognizeUseCase.invoke(any()))
+            .thenReturn(Result.success(AutoDetectRecognitionResult("Bonjour", "fr-FR")))
+        val events = mutableListOf<String>()
+
+        buildViewModel().recognizeWithAutoDetect(
+            candidateLanguages = listOf("en-US", "fr-FR"),
+            onDetectedLanguage = { events += "detected $it" },
+            onRecognized = { events += "recognized" },
+        )
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(listOf("detected fr-FR", "recognized"), events)
+    }
+
     // ── translate requires text ─────────────────────────────────────
 
     @Test
@@ -332,7 +376,7 @@ class SpeechViewModelTest {
 
         var callbackLang: String? = null
         val vm = buildViewModel()
-        vm.recognizeWithAutoDetect(listOf("en-US", "ja-JP")) { callbackLang = it }
+        vm.recognizeWithAutoDetect(listOf("en-US", "ja-JP"), onDetectedLanguage = { callbackLang = it })
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertEquals("Detected speech", vm.recognizedText)
@@ -366,7 +410,7 @@ class SpeechViewModelTest {
             .thenReturn(Result.failure(RuntimeException("Recognition failed")))
 
         val vm = buildViewModel()
-        vm.recognizeWithAutoDetect(listOf("en-US")) {}
+        vm.recognizeWithAutoDetect(listOf("en-US"), onDetectedLanguage = {})
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertEquals(UiTextKey.SpeechStatusRecognitionError, vm.statusMessage?.key)

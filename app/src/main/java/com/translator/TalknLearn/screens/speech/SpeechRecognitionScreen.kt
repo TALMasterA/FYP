@@ -94,6 +94,7 @@ fun SpeechRecognitionScreen(
     val recent by tools.recentTranslations.collectAsStateWithLifecycle()
     val isSaving by tools.isSaving.collectAsStateWithLifecycle()
     val toolsMessage by tools.message.collectAsStateWithLifecycle()
+    val autoTranslate by tools.autoTranslate.collectAsStateWithLifecycle()
     AppSnackbarEffect(message = toolsMessage?.resolve(t), onShown = tools::clearMessage)
 
     val capture = remember { ImageCaptureState() }
@@ -116,6 +117,7 @@ fun SpeechRecognitionScreen(
         isTtsRunning = viewModel.isTtsRunning,
         isLoggedIn = authState is AuthState.LoggedIn,
         canSave = languages.knownSource != null && !isSaving,
+        autoTranslate = autoTranslate,
         recent = recent,
     )
     val platform = TranslatePlatform(
@@ -207,6 +209,7 @@ data class TranslateBodyState(
     val isTtsRunning: Boolean = false,
     val isLoggedIn: Boolean = false,
     val canSave: Boolean = false,
+    val autoTranslate: Boolean = true,
     val recent: List<TranslationRecord> = emptyList(),
 )
 
@@ -217,6 +220,7 @@ data class TranslateBodyActions(
     val onSwap: () -> Unit = {},
     val onMic: () -> Unit = {},
     val onCamera: () -> Unit = {},
+    val onAutoTranslateChange: (Boolean) -> Unit = {},
     val onSourceTextChange: (String) -> Unit = {},
     val onCopySource: () -> Unit = {},
     val onSpeakSource: () -> Unit = {},
@@ -265,6 +269,11 @@ internal fun TranslateBody(
             t = t,
             onMic = actions.onMic,
             onCamera = actions.onCamera,
+        )
+        AutoTranslateSwitch(
+            checked = state.autoTranslate,
+            label = t(UiTextKey.TranslateAutoTranslate),
+            onCheckedChange = actions.onAutoTranslateChange,
         )
 
         SourceTextEditor(

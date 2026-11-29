@@ -199,7 +199,7 @@ One PR for the phase; each part is a commit.
 
 **Part 2 — translation tools (in review):**
 - **Language bar** (`LanguageBar`): "From" and "To" pickers with an icon-only swap button between them. Swap is off while the source is "Detect language", because a detected language has no fixed code to move.
-- **The pair is remembered on this device** (`data/settings/TranslateLanguageStore.kt`, DataStore). On open, `resolveTranslateLanguages` keeps each saved side only if it is still supported and the target is not the same as the source.
+- **The pair is remembered on this device** (`data/settings/TranslatePreferencesStore.kt`, DataStore; it was `TranslateLanguageStore` until part 3). On open, `resolveTranslateLanguages` keeps each saved side only if it is still supported and the target is not the same as the source.
 - **Typed input is first-class** (`SourceTextEditor`): a clear button, and Copy and Speak icons. Translation runs only on the Translate button, never while typing, so the number of Azure calls does not grow.
 - **Result card** (`TranslationResultCard`): selectable text; Copy (snackbar "Copied"), Speak and Share (the Android share sheet) as icons; "Save to favorites" and "Add to my words" as chips. The chips are off while the source language is still unknown or a save runs.
 - **Recent translations** (`RecentTranslationsSection`): the 5 newest, shown while there is no result. A tap shows the pair again with its languages.
@@ -220,9 +220,25 @@ One PR for the phase; each part is a commit.
 
 **Deferred:**
 - "Send to friend" moves to Phase 5, which already plans it with `ShareWordUseCase` and `FriendSelectorDialog`.
-- Auto-translate after speech (a setting) and the Favorites phrasebook (note editing, a `LazyColumn`) are part 3.
+- Auto-translate after speech (a setting) and the Favorites phrasebook (note editing, a `LazyColumn`) are part 3 (done below).
 
 **Decision — stale Detekt baseline entries were removed.** The baseline was regenerated; the diff only deletes entries (288 lines) for code that no longer exists, and adds none.
+
+**Part 3 — auto-translate and the Favorites phrasebook (in review):**
+- **"Translate after speaking"** switch on the Translate screen (`AutoTranslateSwitch`), on by default. When on, a signed-in user's mic result is translated at once; guests still need the Translate button, as before. The switch is saved on the device in `TranslatePreferencesStore` (renamed from `TranslateLanguageStore`, DataStore file `translate_preferences`).
+- `SpeechViewModel.recognize` and `recognizeWithAutoDetect` take an optional `onRecognized` callback. It runs only for a non-blank result, and for auto-detect only after the detected language is reported, so the translation uses the right source language.
+- **Favorites is a phrasebook.** One scrolling list (the 10-per-page paging and `PaginationRow` are gone from this screen; "Load more" is the last list item). Chips filter by language pair ("All" plus each pair) when there is more than one pair. Each card shows the note as a tappable block, or an "Add note" button.
+- **Note editing:** a dialog with a 200-character counter. `FavoritesViewModel.saveNote` cleans the text with `sanitizeInput`, skips an unchanged note, and writes only the `note` field (`FirestoreFavoritesRepository.updateFavoriteNote`). An empty note removes it. Success and failure show in the app snackbar; the old error card is gone.
+- **Screen code split:** `FavoritesScreen.kt` (state, dialogs, lists), `FavoritesComponents.kt` (cards, filter, note dialog) and `FavoritesPhrasebook.kt` (pure rules). The 22 Detekt baseline entries for the old screen were removed and none were added.
+- 7 new keys in all 17 languages. Tests: `FavoritesPhrasebookTest` (4), 3 `saveNote` tests, 3 `TranslateToolsViewModelTest` tests for the switch, 3 `SpeechViewModelTest` tests for `onRecognized`, and 2 screenshots (`favorites_light`, `favorites_dark`). The 3 Translate baselines were re-recorded for the switch.
+
+**Decision — auto-translate costs no extra calls.** It runs the same `translate` call, with the same arguments and cache, that the user would start by tapping Translate. It never runs for blank text or an error, and never for guests.
+
+**Decision — the switch lives in DataStore,** like the language pair: a device preference, not account data (ADR 0003). It defaults to on because translating is the reason to speak on this screen.
+
+**Decision — no Firestore rules change for notes.** The generic owner-write rule already covers `users/{uid}/favorites`, so writing the `note` field needs no backend deploy.
+
+**Decision — the pair filter works on the loaded favorites.** The ViewModel loads up to 20 at first and more with "Load more"; filtering locally adds no Firestore query or index.
 
 ## Later (needs a backend deploy or paid calls)
 

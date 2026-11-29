@@ -1025,6 +1025,13 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.TranslateAlreadyFavorite to "Bereits in deinen Favoriten",
     UiTextKey.TranslateAddedToWords to "Zu meinen Wörtern hinzugefügt",
     UiTextKey.TranslateFavoritesFull to "Favoriten sind voll. Entferne einen, um einen neuen zu speichern.",
+    UiTextKey.TranslateAutoTranslate to "Nach dem Sprechen übersetzen",
+    UiTextKey.FavoritesAddNote to "Notiz hinzufügen",
+    UiTextKey.FavoritesEditNote to "Notiz bearbeiten",
+    UiTextKey.FavoritesNoteLabel to "Notiz",
+    UiTextKey.FavoritesNoteSaved to "Notiz gespeichert",
+    UiTextKey.FavoritesNoteSaveFailed to "Die Notiz konnte nicht gespeichert werden. Bitte versuche es erneut.",
+    UiTextKey.FavoritesFilterAll to "Alle",
 
     // Extended Error Messages
 )

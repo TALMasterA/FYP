@@ -1005,6 +1005,13 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.TranslateAlreadyFavorite to "已在收藏中",
     UiTextKey.TranslateAddedToWords to "已加入我的詞彙",
     UiTextKey.TranslateFavoritesFull to "收藏已滿，請先刪除一項再儲存。",
+    UiTextKey.TranslateAutoTranslate to "說完後自動翻譯",
+    UiTextKey.FavoritesAddNote to "新增備註",
+    UiTextKey.FavoritesEditNote to "編輯備註",
+    UiTextKey.FavoritesNoteLabel to "備註",
+    UiTextKey.FavoritesNoteSaved to "備註已儲存",
+    UiTextKey.FavoritesNoteSaveFailed to "無法儲存備註，請再試一次。",
+    UiTextKey.FavoritesFilterAll to "全部",
 
     // Extended Error Messages
 )

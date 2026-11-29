@@ -635,6 +635,20 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "Added to my words",
     // TranslateFavoritesFull
     "Favorites are full. Remove one to save another.",
+    // TranslateAutoTranslate
+    "Translate after speaking",
+    // FavoritesAddNote
+    "Add note",
+    // FavoritesEditNote
+    "Edit note",
+    // FavoritesNoteLabel
+    "Note",
+    // FavoritesNoteSaved
+    "Note saved",
+    // FavoritesNoteSaveFailed
+    "Could not save the note. Please try again.",
+    // FavoritesFilterAll
+    "All",
 
     // --- Extended Error Messages (localized) ---
 )
