@@ -47,7 +47,7 @@ The paths below are inside `app/src/main/java/com/translator/TalknLearn/`.
 | `screens/<feature>/` | One folder per feature, holding its Screen composables and ViewModels |
 | `domain/` | Use cases and pure business rules, unit-tested with no Android dependencies |
 | `data/` | Repositories, Cloud Function clients, caches and Firestore wrappers |
-| `core/` | Shared utilities. `core/ui/CommonUi.kt` holds `StandardScreenScaffold`, `StandardScreenBody` and `ConfirmationDialog` |
+| `core/` | Shared utilities. `core/ui/CommonUi.kt` holds `StandardScreenScaffold` (top bar, insets; large collapsing title on tab roots), `StandardScreenBody` and `ConfirmationDialog` |
 | `ui/theme/` | Theme (`FYPTheme`), palettes, the seed colour scheme (`SeedColorScheme.kt`, `ExtendedColors.kt`), `Shape.kt`, typography and `Dimens.kt` (spacing, corner, elevation, size and motion tokens) |
 | `model/ui/strings/` | `UiTextKey` (in `UiTextCore.kt`), the English base texts and `translations/` (16 locale maps) |
 
@@ -63,6 +63,12 @@ Other locations:
 - **Layering:** UI never calls repositories or Firebase directly. ViewModels expose `StateFlow` UI state, and screens collect it with `collectAsStateWithLifecycle()`.
 - **Firestore writes:** use `update()` with dot-notation for nested fields ([ARCHITECTURE_NOTES §2](docs/ARCHITECTURE_NOTES.md)).
 - **Screens:** build them with `StandardScreenScaffold` and the tokens in `ui/theme/Dimens.kt` (`AppSpacing`, `AppCorners`, `AppSizes`, `AppMotion`) and `MaterialTheme.shapes`. Do not hardcode colors; use `MaterialTheme.colorScheme`, or `MaterialTheme.extendedColors` for the brand hero card and success (right answer) colours.
+- **Component kit (`ui/components/`):** use the shared pieces before writing your own.
+  - **Messages after an action** (shared, saved, failed) go to the one app-wide snackbar host: `AppSnackbarEffect(message, isError) { clear() }`, or `LocalAppSnackbarHostState.current.showAppSnackbar(...)`. Never place a `Snackbar` or a `SnackbarHost` inside a screen. Clear the ViewModel message in the callback, after the snackbar closes.
+  - **Tab roots** (Home, Translate, Learn, Friends, Settings) pass `hasBottomNav = true` to `StandardScreenScaffold`. They get a large title that collapses on scroll and no back arrow.
+  - **A whole screen failed to load:** `ErrorStateView` with Retry. **Loaded but empty:** `EmptyStateView`.
+  - **Single choice** (quiz options): `ChoiceCard` inside a `Modifier.selectableGroup()` parent.
+  - **Touch targets** are at least `AppSizes.minTouchTarget` (48 dp).
 - **Colour pairs:** put text on a colour with its matching "on" role (`onPrimaryContainer` on `primaryContainer`, `onSurfaceVariant` on `surfaceContainer*`). Do not tint a container with `.copy(alpha = …)` behind text; use a `surfaceContainer*` role instead. `SeedColorSchemeTest` guards the pairs.
 - **User-facing text:** always use `t(UiTextKey.X)`. No English literals in UI or ViewModels, and that includes `contentDescription`. ViewModels have no translator: emit a `UiTextKey` (for example an `errorKey` field) or a `StatusText(key, args)` (`model/ui/StatusText.kt`) when the text contains data, and let the screen resolve it. Args hold data only, never English UI text. Map exceptions with `ErrorMessages.statusFromException(e, fallbackKey)`; use `StatusText.raw(text)` only to pass through text from the data layer.
 - **Formatting:** Detekt and ktlint. New code must not add Detekt issues; the baseline only covers old code. Keep imports sorted (lexicographic, with `java`, `javax` and `kotlin` last). `@Composable` functions use PascalCase names; Detekt allows this (`FunctionNaming.ignoreAnnotated` in `config/detekt/detekt.yml`).

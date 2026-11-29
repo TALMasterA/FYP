@@ -8,29 +8,31 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.translator.TalknLearn.data.azure.LanguageDisplayNames
 import com.translator.TalknLearn.data.ui.UiLanguageCacheStore
 import com.translator.TalknLearn.model.ui.AppLanguageState
 import com.translator.TalknLearn.model.ui.BaseUiTexts
-import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.model.ui.CantoneseUiTexts
-import com.translator.TalknLearn.model.ui.ZhTwUiTexts
-import com.translator.TalknLearn.model.ui.ZhCnUiTexts
-import com.translator.TalknLearn.model.ui.JaJpUiTexts
-import com.translator.TalknLearn.model.ui.KoKrUiTexts
-import com.translator.TalknLearn.model.ui.FrFrUiTexts
 import com.translator.TalknLearn.model.ui.DeDeUiTexts
 import com.translator.TalknLearn.model.ui.EsEsUiTexts
-import com.translator.TalknLearn.model.ui.IdIdUiTexts
-import com.translator.TalknLearn.model.ui.ViVnUiTexts
-import com.translator.TalknLearn.model.ui.ThThUiTexts
 import com.translator.TalknLearn.model.ui.FilPhUiTexts
+import com.translator.TalknLearn.model.ui.FrFrUiTexts
+import com.translator.TalknLearn.model.ui.IdIdUiTexts
+import com.translator.TalknLearn.model.ui.ItItUiTexts
+import com.translator.TalknLearn.model.ui.JaJpUiTexts
+import com.translator.TalknLearn.model.ui.KoKrUiTexts
 import com.translator.TalknLearn.model.ui.MsMyUiTexts
 import com.translator.TalknLearn.model.ui.PtBrUiTexts
-import com.translator.TalknLearn.model.ui.ItItUiTexts
 import com.translator.TalknLearn.model.ui.RuRuUiTexts
+import com.translator.TalknLearn.model.ui.ThThUiTexts
+import com.translator.TalknLearn.model.ui.UiTextKey
+import com.translator.TalknLearn.model.ui.ViVnUiTexts
+import com.translator.TalknLearn.model.ui.ZhCnUiTexts
+import com.translator.TalknLearn.model.ui.ZhTwUiTexts
 import kotlinx.coroutines.launch
 
 @Immutable
@@ -210,30 +212,59 @@ fun LanguageDropdownField(
     }
 }
 
+/**
+ * The app's top bar.
+ *
+ * - **Tab roots** ([isTabRoot], the five bottom-nav screens) get a large title
+ *   that shrinks into a normal bar as the content scrolls, and no back arrow:
+ *   the bottom nav is how you leave a tab.
+ * - **Other screens** get a normal bar with a back arrow when [onBack] is set.
+ *   With a [scrollBehavior] the bar takes a tinted colour once content
+ *   scrolls under it.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StandardTopAppBar(
     title: String,
     onBack: (() -> Unit)?,
     backContentDescription: String = "Back",
-    actions: @Composable RowScope.() -> Unit = {}
+    actions: @Composable RowScope.() -> Unit = {},
+    isTabRoot: Boolean = false,
+    scrollBehavior: TopAppBarScrollBehavior? = null,
 ) {
-    TopAppBar(
-        title = { Text(title) },
-        navigationIcon = {
-            if (onBack != null) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = backContentDescription
-                    )
+    if (isTabRoot) {
+        LargeTopAppBar(
+            title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            actions = actions,
+            scrollBehavior = scrollBehavior,
+        )
+    } else {
+        TopAppBar(
+            title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            navigationIcon = {
+                if (onBack != null) {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = backContentDescription
+                        )
+                    }
                 }
-            }
-        },
-        actions = actions
-    )
+            },
+            actions = actions,
+            scrollBehavior = scrollBehavior,
+        )
+    }
 }
 
+/**
+ * The shared screen frame: top bar, insets and background.
+ *
+ * Set [hasBottomNav] on the five tab roots (Home, Translate, Learn, Friends,
+ * Settings). They get the large, collapsing title and no back arrow, so
+ * [onBack] is ignored there. Messages go to the app-wide snackbar host
+ * (`ui/components/AppSnackbar.kt`), not a host per screen.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StandardScreenScaffold(
@@ -241,11 +272,17 @@ fun StandardScreenScaffold(
     onBack: (() -> Unit)? = null,
     backContentDescription: String = "Back",
     actions: @Composable RowScope.() -> Unit = {},
-    snackbarHost: @Composable () -> Unit = {},
     hasBottomNav: Boolean = false,
     content: @Composable (PaddingValues) -> Unit
 ) {
+    val scrollBehavior = if (hasBottomNav) {
+        TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    } else {
+        TopAppBarDefaults.pinnedScrollBehavior()
+    }
     Scaffold(
+        // The bar reacts to scrolling anywhere in the content.
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         containerColor = MaterialTheme.colorScheme.background,
         // IMPORTANT: Screens WITH bottom nav should NOT add navigation bar insets here
         // (to avoid black gap between content and bottom nav). The outer AppNavigation Scaffold
@@ -266,12 +303,13 @@ fun StandardScreenScaffold(
         topBar = {
             StandardTopAppBar(
                 title = title,
-                onBack = onBack,
+                onBack = onBack.takeUnless { hasBottomNav },
                 backContentDescription = backContentDescription,
-                actions = actions
+                actions = actions,
+                isTabRoot = hasBottomNav,
+                scrollBehavior = scrollBehavior,
             )
         },
-        snackbarHost = snackbarHost,
         content = content
     )
 }

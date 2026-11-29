@@ -17,7 +17,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Snackbar
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -26,7 +25,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -39,6 +37,7 @@ import com.translator.TalknLearn.model.ui.AppLanguageState
 import com.translator.TalknLearn.model.ui.BaseUiTexts
 import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.ui.components.AiModelAttribution
+import com.translator.TalknLearn.ui.components.AppSnackbarEffect
 import com.translator.TalknLearn.ui.components.FriendSelectorDialog
 import com.translator.TalknLearn.ui.theme.AppSpacing
 
@@ -141,6 +140,10 @@ fun LearningSheetScreen(
             }
         }
     ) { padding ->
+
+        // Share feedback goes to the app-wide snackbar host.
+        AppSnackbarEffect(uiState.shareSuccessKey?.let(t)) { viewModel.clearShareMessages() }
+        AppSnackbarEffect(uiState.shareError?.resolve(t), isError = true) { viewModel.clearShareMessages() }
 
         // Friend selector dialog for sharing
         if (uiState.showShareDialog) {
@@ -303,32 +306,6 @@ fun LearningSheetScreen(
                 )
             }
         } // end Column
-
-        // Share feedback snackbar
-        uiState.shareSuccessKey?.let { key ->
-            LaunchedEffect(key) {
-                kotlinx.coroutines.delay(3000)
-                viewModel.clearShareMessages()
-            }
-            Snackbar(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(16.dp)
-            ) { Text(t(key)) }
-        }
-        uiState.shareError?.let { err ->
-            LaunchedEffect(err) {
-                kotlinx.coroutines.delay(3000)
-                viewModel.clearShareMessages()
-            }
-            Snackbar(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(16.dp),
-                containerColor = MaterialTheme.colorScheme.errorContainer,
-                contentColor = MaterialTheme.colorScheme.onErrorContainer
-            ) { Text(err.resolve(t)) }
-        }
     } // end Box
     }
 }
