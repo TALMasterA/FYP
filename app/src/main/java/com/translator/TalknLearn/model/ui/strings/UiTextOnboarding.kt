@@ -604,5 +604,51 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     // NavSignInAction
     "Sign in",
 
+    // --- Phase 3: Home dashboard ---
+    // HomeRecentTitle
+    "Recent translations",
+    // HomeRecentEmpty
+    "Your latest translations will show here.",
+    // HomeSeeAll
+    "See all",
+    // HomeQuickActionsTitle
+    "Start translating",
+    // HomeGuestTitle
+    "Sign in to get more",
+
+    // --- Phase 3: Translate tools ---
+    // TranslateSwapLanguages
+    "Swap languages",
+    // TranslateShare
+    "Share",
+    // TranslateSaveFavorite
+    "Save to favorites",
+    // TranslateAddToWords
+    "Add to my words",
+    // TranslateCopied
+    "Copied",
+    // TranslateSavedFavorite
+    "Saved to favorites",
+    // TranslateAlreadyFavorite
+    "Already in your favorites",
+    // TranslateAddedToWords
+    "Added to my words",
+    // TranslateFavoritesFull
+    "Favorites are full. Remove one to save another.",
+    // TranslateAutoTranslate
+    "Translate after speaking",
+    // FavoritesAddNote
+    "Add note",
+    // FavoritesEditNote
+    "Edit note",
+    // FavoritesNoteLabel
+    "Note",
+    // FavoritesNoteSaved
+    "Note saved",
+    // FavoritesNoteSaveFailed
+    "Could not save the note. Please try again.",
+    // FavoritesFilterAll
+    "All",
+
     // --- Extended Error Messages (localized) ---
 )

@@ -3,282 +3,272 @@ package com.translator.TalknLearn.screens.speech
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.LibraryAdd
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.StarBorder
+import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.translator.TalknLearn.core.LanguageDropdownField
-import com.translator.TalknLearn.core.LocalAppLanguageState
-import com.translator.TalknLearn.core.rememberTranslator
+import com.translator.TalknLearn.model.TranslationRecord
 import com.translator.TalknLearn.model.ui.UiTextKey
+import com.translator.TalknLearn.screens.home.homePreview
+import com.translator.TalknLearn.ui.components.ListGroup
+import com.translator.TalknLearn.ui.components.ListRow
+import com.translator.TalknLearn.ui.components.SectionHeader
+import com.translator.TalknLearn.ui.theme.AppSizes
+import com.translator.TalknLearn.ui.theme.AppSpacing
 
+/** Size of the small spinner shown in place of the Speak icon while audio plays. */
+private val SpeakProgressSize = 20.dp
+
+/**
+ * Source and target pickers with an icon-only swap button between them.
+ * Swap is off while the source is "auto", because a detected language has
+ * no fixed code to move to the target side.
+ */
 @Composable
-fun SpeechLanguagePickers(
-    detectLabel: String,
-    translateToLabel: String,
-    selectedLanguage: String,
-    selectedTargetLanguage: String,
-    sourceLanguageOptions: List<String>,
-    targetLanguageOptions: List<String>,
-    sourceLanguageNameFor: (String) -> String,
-    targetLanguageNameFor: (String) -> String,
-    onSelectedLanguage: (String) -> Unit,
-    onSelectedTargetLanguage: (String) -> Unit,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            LanguageDropdownField(
-                label = detectLabel,
-                selectedCode = selectedLanguage,
-                options = sourceLanguageOptions,
-                nameFor = sourceLanguageNameFor,
-                onSelected = onSelectedLanguage,
-            )
-        }
-
-        Column(modifier = Modifier.weight(1f)) {
-            LanguageDropdownField(
-                label = translateToLabel,
-                selectedCode = selectedTargetLanguage,
-                options = targetLanguageOptions,
-                nameFor = targetLanguageNameFor,
-                onSelected = onSelectedTargetLanguage,
-            )
-        }
-    }
-}
-
-@Composable
-fun TextActionsRow(
-    leftText: String,
-    leftEnabled: Boolean,
-    onLeft: () -> Unit,
-    rightText: String,
-    rightEnabled: Boolean,
-    onRight: () -> Unit,
-) {
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Button(onClick = onLeft, enabled = leftEnabled) { Text(leftText) }
-        Button(onClick = onRight, enabled = rightEnabled) { Text(rightText) }
-    }
-}
-
-@Composable
-fun TranslatedResultBox(
-    text: String,
-    placeholder: String,
+fun LanguageBar(
+    state: TranslateBodyState,
+    sourceNameFor: (String) -> String,
+    targetNameFor: (String) -> String,
+    t: (UiTextKey) -> String,
+    actions: TranslateBodyActions,
     modifier: Modifier = Modifier,
 ) {
-    Spacer(modifier = Modifier.height(8.dp))
-
-    val showPlaceholder = text.isBlank()
-    val displayText = if (showPlaceholder) placeholder else text
-
-    OutlinedCard(
+    Row(
         modifier = modifier.fillMaxWidth(),
-        colors = CardDefaults.outlinedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
-        ),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = displayText,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(12.dp),
-            style = MaterialTheme.typography.titleMedium,
-            color = if (showPlaceholder)
-                MaterialTheme.colorScheme.onSurfaceVariant
-            else
-                MaterialTheme.colorScheme.onSurface,
-            minLines = 3
-        )
-    }
-}
-
-@Composable
-fun RecognizeButton(
-    recognizePhase: RecognizePhase,
-    idleLabel: String,
-    preparingLabel: String,
-    listeningLabel: String,
-    onClick: () -> Unit,
-    enabled: Boolean,
-    modifier: Modifier = Modifier,
-) {
-    val colors = when (recognizePhase) {
-        RecognizePhase.Preparing ->
-            ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-
-        RecognizePhase.Listening,
-        RecognizePhase.Idle,
-            -> ButtonDefaults.buttonColors()
-    }
-
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier,
-        colors = colors,
-    ) {
-        val label = when (recognizePhase) {
-            RecognizePhase.Preparing -> preparingLabel
-            RecognizePhase.Listening -> listeningLabel
-            RecognizePhase.Idle -> idleLabel
+        Box(modifier = Modifier.weight(1f)) {
+            LanguageDropdownField(
+                label = t(UiTextKey.DetectLanguageLabel),
+                selectedCode = state.sourceLanguage,
+                options = state.sourceOptions,
+                nameFor = sourceNameFor,
+                onSelected = actions.onSourceLanguage,
+            )
         }
-        Text(label)
+        IconButton(onClick = actions.onSwap, enabled = state.sourceLanguage != AUTO_DETECT_LANGUAGE) {
+            Icon(Icons.Filled.SwapHoriz, contentDescription = t(UiTextKey.TranslateSwapLanguages))
+        }
+        Box(modifier = Modifier.weight(1f)) {
+            LanguageDropdownField(
+                label = t(UiTextKey.TranslateToLabel),
+                selectedCode = state.targetLanguage,
+                options = state.targetOptions,
+                nameFor = targetNameFor,
+                onSelected = actions.onTargetLanguage,
+            )
+        }
     }
 }
 
+/** "Translate after speaking": a full-width row, so the label is also the touch target. */
 @Composable
-fun BottomStatusText(
-    statusMessage: String,
-    ttsStatus: String,
-    modifier: Modifier = Modifier,
-) {
-    val bottomStatus = when {
-        statusMessage.isNotBlank() && ttsStatus.isNotBlank() -> statusMessage + "" + ttsStatus
-        statusMessage.isNotBlank() -> statusMessage
-        ttsStatus.isNotBlank() -> ttsStatus
-        else -> ""
-    }
-
-    if (bottomStatus.isNotBlank()) {
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = bottomStatus,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = modifier,
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-    }
-}
-
-@Composable
-fun TranslateButton(
+fun AutoTranslateSwitch(
+    checked: Boolean,
     label: String,
-    enabled: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier,
-    ) {
-        Text(label)
-    }
-}
-
-@Composable
-fun TranslationActionsRow(
-    copyLabel: String,
-    speakLabel: String,
-    isTtsRunning: Boolean,
-    enableCopy: Boolean,
-    enableSpeak: Boolean,
-    onCopy: () -> Unit,
-    onSpeak: () -> Unit,
+    onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = AppSizes.minTouchTarget)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Button(
-            onClick = onCopy,
-            enabled = enableCopy,
-        ) {
-            Text(copyLabel)
-        }
-
-        Button(
-            onClick = onSpeak,
-            enabled = enableSpeak,
-        ) {
-            Text(if (isTtsRunning) "..." else speakLabel)
-        }
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f),
+        )
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 
+/** The typed or recognised text, with Clear, Copy and Speak. */
 @Composable
 fun SourceTextEditor(
     value: String,
     onValueChange: (String) -> Unit,
-    placeholder: String,
-    copyLabel: String,
-    speakLabel: String,
+    t: (UiTextKey) -> String,
     isTtsRunning: Boolean,
-    enableCopy: Boolean,
-    enableSpeak: Boolean,
     onCopy: () -> Unit,
     onSpeak: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val t = rememberTranslator(LocalAppLanguageState.current)
     Column(modifier = modifier) {
-        // Use Box to overlay the clear button on top-right corner
-        Box(modifier = Modifier.fillMaxWidth()) {
-            OutlinedTextField(
-                value = value,
-                onValueChange = onValueChange,
-                modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text(placeholder) },
-                minLines = 3,
-                // Add padding to the right to prevent text from going under the clear button
-                textStyle = MaterialTheme.typography.bodyLarge.copy(
-                    lineHeight = MaterialTheme.typography.bodyLarge.lineHeight
-                )
-            )
-
-            // Clear button positioned at top-right corner, always visible when there's content
-            if (value.isNotEmpty()) {
-                IconButton(
-                    onClick = { onValueChange("") },
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(top = 4.dp, end = 4.dp)
-                        .size(32.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Clear,
-                        contentDescription = t(UiTextKey.A11yClearText),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(20.dp)
-                    )
+        OutlinedTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text(t(UiTextKey.SpeechInputPlaceholder)) },
+            minLines = 3,
+            textStyle = MaterialTheme.typography.bodyLarge,
+            trailingIcon = if (value.isNotEmpty()) {
+                {
+                    IconButton(onClick = { onValueChange("") }) {
+                        Icon(Icons.Filled.Clear, contentDescription = t(UiTextKey.A11yClearText))
+                    }
                 }
+            } else {
+                null
+            },
+        )
+        if (value.isNotBlank()) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                ActionIcon(Icons.Filled.ContentCopy, t(UiTextKey.CopyButton), onClick = onCopy)
+                SpeakIcon(t(UiTextKey.SpeakScriptButton), isTtsRunning, onClick = onSpeak)
             }
         }
+    }
+}
 
-        if (value.isNotBlank()) {
-            TextActionsRow(
-                leftText = copyLabel,
-                leftEnabled = enableCopy,
-                onLeft = onCopy,
-                rightText = if (isTtsRunning) "..." else speakLabel,
-                rightEnabled = enableSpeak,
-                onRight = onSpeak,
-            )
+/** What the result card can do; each lambda is one button. */
+data class TranslationResultActions(
+    val onCopy: () -> Unit = {},
+    val onSpeak: () -> Unit = {},
+    val onShare: () -> Unit = {},
+    val onSaveFavorite: () -> Unit = {},
+    val onAddToWords: () -> Unit = {},
+)
+
+/**
+ * The translation, with Copy, Speak and Share as icons and the two "keep it"
+ * actions as labelled chips. [canSave] is false while the source language is
+ * still unknown or a save is running.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun TranslationResultCard(
+    text: String,
+    t: (UiTextKey) -> String,
+    isTtsRunning: Boolean,
+    canSave: Boolean,
+    actions: TranslationResultActions,
+    modifier: Modifier = Modifier,
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+    ) {
+        Column(modifier = Modifier.padding(AppSpacing.large)) {
+            SelectionContainer {
+                Text(
+                    text = text,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            Spacer(modifier = Modifier.height(AppSpacing.small))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ActionIcon(Icons.Filled.ContentCopy, t(UiTextKey.CopyTranslationButton), onClick = actions.onCopy)
+                SpeakIcon(t(UiTextKey.SpeakTranslationButton), isTtsRunning, onClick = actions.onSpeak)
+                ActionIcon(Icons.Filled.Share, t(UiTextKey.TranslateShare), onClick = actions.onShare)
+            }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(AppSpacing.small)) {
+                AssistChip(
+                    onClick = actions.onSaveFavorite,
+                    enabled = canSave,
+                    label = { Text(t(UiTextKey.TranslateSaveFavorite)) },
+                    leadingIcon = { Icon(Icons.Filled.StarBorder, contentDescription = null) },
+                )
+                AssistChip(
+                    onClick = actions.onAddToWords,
+                    enabled = canSave,
+                    label = { Text(t(UiTextKey.TranslateAddToWords)) },
+                    leadingIcon = { Icon(Icons.Filled.LibraryAdd, contentDescription = null) },
+                )
+            }
         }
+    }
+}
+
+/** The newest translations; a tap shows one again without a new Azure call. */
+@Composable
+fun RecentTranslationsSection(
+    records: List<TranslationRecord>,
+    t: (UiTextKey) -> String,
+    onOpen: (TranslationRecord) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(AppSpacing.small)) {
+        SectionHeader(title = t(UiTextKey.HomeRecentTitle))
+        ListGroup {
+            records.forEach { record ->
+                ListRow(
+                    headline = homePreview(record.sourceText),
+                    supporting = homePreview(record.targetText),
+                    onClick = { onOpen(record) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ActionIcon(icon: ImageVector, description: String, onClick: () -> Unit) {
+    IconButton(onClick = onClick) {
+        Icon(icon, contentDescription = description)
+    }
+}
+
+@Composable
+private fun SpeakIcon(description: String, isTtsRunning: Boolean, onClick: () -> Unit) {
+    IconButton(onClick = onClick, enabled = !isTtsRunning) {
+        if (isTtsRunning) {
+            CircularProgressIndicator(modifier = Modifier.size(SpeakProgressSize), strokeWidth = 2.dp)
+        } else {
+            Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = description)
+        }
+    }
+}
+
+/** Short status lines (detected language, errors, audio state) under the Translate body; blank lines are skipped. */
+@Composable
+fun BottomStatusText(
+    statusLines: List<String>,
+    modifier: Modifier = Modifier,
+) {
+    val bottomStatus = statusLines.filter { it.isNotBlank() }.joinToString("\n")
+    if (bottomStatus.isNotBlank()) {
+        Text(
+            text = bottomStatus,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = modifier.padding(vertical = AppSpacing.extraSmall),
+        )
     }
 }

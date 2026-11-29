@@ -186,7 +186,11 @@ class SpeechViewModel @Inject constructor(
 
     // ---- Discrete mode ----
 
-    fun recognize(languageCode: String) {
+    /**
+     * One-shot speech recognition. [onRecognized] runs after a non-blank
+     * result, so the screen can translate it at once ("Translate after speaking").
+     */
+    fun recognize(languageCode: String, onRecognized: (() -> Unit)? = null) {
         viewModelScope.launch {
             speechState = speechState.copy(
                 statusMessage = null,
@@ -202,6 +206,7 @@ class SpeechViewModel @Inject constructor(
                         recognizePhase = RecognizePhase.Idle,
                         statusMessage = null,
                     )
+                    if (result.text.isNotBlank()) onRecognized?.invoke()
                 }
 
                 is SpeechResult.Error -> {
@@ -219,10 +224,12 @@ class SpeechViewModel @Inject constructor(
      * Uses Azure's auto-detect feature with a list of candidate languages.
      * @param candidateLanguages List of possible languages (max 4 for Azure)
      * @param onDetectedLanguage Callback with the detected language code
+     * @param onRecognized Runs after a non-blank result, once the language is known
      */
     fun recognizeWithAutoDetect(
         candidateLanguages: List<String>,
-        onDetectedLanguage: (String) -> Unit
+        onDetectedLanguage: (String) -> Unit,
+        onRecognized: (() -> Unit)? = null,
     ) {
         viewModelScope.launch {
             speechState = speechState.copy(
@@ -241,6 +248,7 @@ class SpeechViewModel @Inject constructor(
                     )
                     scheduleDetectedStatusAutoClear()
                     onDetectedLanguage(result.detectedLanguage)
+                    if (result.text.isNotBlank()) onRecognized?.invoke()
                 }
                 .onFailure { error ->
                     speechState = speechState.copy(
@@ -460,6 +468,18 @@ class SpeechViewModel @Inject constructor(
         speechState = speechState.copy(recognizedText = text)
     }
 
+    /**
+     * Shows a saved translation again (a tap on a recent item). No Azure call
+     * and no new history record: the pair is already in history.
+     */
+    fun showTranslation(sourceText: String, translatedText: String) {
+        speechState = speechState.copy(
+            recognizedText = sourceText,
+            translatedText = translatedText,
+            statusMessage = null,
+        )
+    }
+
     fun swapTexts() {
         val recognized = speechState.recognizedText
         val translated = speechState.translatedText
@@ -544,9 +564,6 @@ class SpeechViewModel @Inject constructor(
         }
     }
 
-    private fun StatusText.isDetectedStatus(): Boolean =
-        key == UiTextKey.SpeechStatusDetected || key == UiTextKey.SpeechStatusDetectedConfidence
-
     private fun speakOriginalWithResolvedLanguage(languageCode: String) {
         val voiceName = sharedSettings.settings.value.voiceSettings[languageCode]
         ttsController.speak(text = recognizedText, languageCode = languageCode, isTranslation = false, voiceName = voiceName)
@@ -572,3 +589,7 @@ class SpeechViewModel @Inject constructor(
         private const val OCR_STATUS_CLEAR_MS = 2000L
     }
 }
+
+/** True for the "Detected: …" status labels, which clear on their own timer. */
+private fun StatusText.isDetectedStatus(): Boolean =
+    key == UiTextKey.SpeechStatusDetected || key == UiTextKey.SpeechStatusDetectedConfidence

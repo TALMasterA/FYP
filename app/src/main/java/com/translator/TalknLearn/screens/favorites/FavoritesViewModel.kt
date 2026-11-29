@@ -29,6 +29,8 @@ data class FavoritesUiState(
     val favorites: List<FavoriteRecord> = emptyList(),
     val sessions: List<FavoriteSession> = emptyList(),
     val error: StatusText? = null,
+    /** A short success message for the app snackbar, such as "Note saved". */
+    val message: StatusText? = null,
     val speakingId: String? = null,
     val visibleCount: Int = 20, // Initial visible count for lazy loading
     val hasMore: Boolean = false, // Whether there are more favorites to load
@@ -208,6 +210,36 @@ class FavoritesViewModel @Inject constructor(
 
     fun clearError() {
         _uiState.value = _uiState.value.copy(error = null)
+    }
+
+    fun clearMessage() {
+        _uiState.value = _uiState.value.copy(message = null)
+    }
+
+    /**
+     * Saves the note on one favorite (an empty note removes it). The text is
+     * cleaned and cut to [MAX_FAVORITE_NOTE_LENGTH]; an unchanged note is not written.
+     */
+    fun saveNote(favoriteId: String, note: String) {
+        val userId = currentUserId ?: return
+        val clean = cleanFavoriteNote(note)
+        val current = _uiState.value.favorites.firstOrNull { it.id == favoriteId } ?: return
+        if (current.note == clean) return
+        viewModelScope.launch {
+            favoritesRepo.updateFavoriteNote(userId, favoriteId, clean).fold(
+                onSuccess = {
+                    _uiState.value = _uiState.value.copy(
+                        favorites = _uiState.value.favorites.map {
+                            if (it.id == favoriteId) it.copy(note = clean) else it
+                        },
+                        message = StatusText(UiTextKey.FavoritesNoteSaved),
+                    )
+                },
+                onFailure = {
+                    _uiState.value = _uiState.value.copy(error = StatusText(UiTextKey.FavoritesNoteSaveFailed))
+                },
+            )
+        }
     }
 
     fun toggleDeleteMode() {

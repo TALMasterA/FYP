@@ -198,6 +198,7 @@ FYP/
 │       │       │   ├── settings/
 │       │       │   │   ├── FirestoreUserSettingsRepository.kt
 │       │       │   │   ├── SharedSettingsDataSource.kt
+│       │       │   │   ├── TranslatePreferencesStore.kt       ← Translate screen's language pair and auto-translate switch (DataStore, device only)
 │       │       │   │   └── UserSettingsRepository.kt
 │       │       │   ├── ui/
 │       │       │   │   ├── DeviceLocaleMatcher.kt                ← First-launch UI language from the device locale
@@ -332,7 +333,9 @@ FYP/
 │       │       │
 │       │       ├── screens/
 │       │       │   ├── favorites/
-│       │       │   │   ├── FavoritesScreen.kt
+│       │       │   │   ├── FavoritesComponents.kt               ← Phrasebook card, pair filter chips, note dialog, saved-session card
+│       │       │   │   ├── FavoritesPhrasebook.kt               ← Pure rules: note cleaning (200 chars), language pairs, pair filter
+│       │       │   │   ├── FavoritesScreen.kt                   ← Phrasebook screen: tabs, one list, dialogs, snackbar
 │       │       │   │   └── FavoritesViewModel.kt
 │       │       │   ├── feedback/
 │       │       │   │   ├── FeedbackScreen.kt
@@ -368,7 +371,9 @@ FYP/
 │       │       │   │   ├── HistorySessionGrouping.kt
 │       │       │   │   └── HistoryViewModel.kt
 │       │       │   ├── home/
-│       │       │   │   └── HomeScreen.kt
+│       │       │   │   ├── HomeDashboard.kt                ← HomeUiState and pure Home rules (recent records, display name, preview)
+│       │       │   │   ├── HomeScreen.kt                   ← Home dashboard: greeting / guest card, quick actions, recent translations
+│       │       │   │   └── HomeViewModel.kt                ← Combines auth state + shared history; no Firestore reads of its own
 │       │       │   ├── onboarding/
 │       │       │   │   └── OnboardingScreen.kt
 │       │       │   ├── learning/
@@ -403,9 +408,12 @@ FYP/
 │       │       │   │   ├── ContinuousConversationScreen.kt
 │       │       │   │   ├── ImageCaptureComponents.kt
 │       │       │   │   ├── SpeechModels.kt
-│       │       │   │   ├── SpeechRecognitionComponents.kt
-│       │       │   │   ├── SpeechRecognitionScreen.kt
+│       │       │   │   ├── SpeechRecognitionComponents.kt     ← Language bar, source editor, result card, recent list
+│       │       │   │   ├── SpeechRecognitionScreen.kt         ← Translate screen and TranslateBody
 │       │       │   │   ├── SpeechViewModel.kt
+│       │       │   │   ├── TranslateScreenState.kt            ← Language selection rules, image-capture steps, button wiring
+│       │       │   │   ├── TranslateTools.kt                  ← Pure rules: saved pair, known source, share text
+│       │       │   │   ├── TranslateToolsViewModel.kt         ← Saved pair, recent list, Save to favorites, Add to my words
 │       │       │   │   └── TtsController.kt
 │       │       │   └── wordbank/
 │       │       │       ├── CustomWordBankView.kt
@@ -635,6 +643,7 @@ FYP/
 │       │   ├── screens/
 │       │   │   ├── LazyListKeyStabilityTest.kt           ← §4.7 static guard for stable LazyColumn keys
 │       │   │   ├── favorites/
+│       │   │   │   ├── FavoritesPhrasebookTest.kt
 │       │   │   │   └── FavoritesViewModelTest.kt
 │       │   │   ├── feedback/
 │       │   │   │   └── FeedbackViewModelTest.kt
@@ -651,7 +660,7 @@ FYP/
 │       │   │   │   ├── HistoryUiStateTest.kt
 │       │   │   │   └── HistoryViewModelTest.kt
 │       │   │   ├── home/
-│       │   │   │   └── HomeScreenLogicTest.kt
+│       │   │   │   └── HomeScreenLogicTest.kt             ← Home dashboard rules
 │       │   │   ├── learning/
 │       │   │   │   ├── LearningModelsTest.kt              ← Learning data model tests
 │       │   │   │   ├── LearningSheetViewModelTest.kt      ← Learning sheet ViewModel tests
@@ -674,9 +683,11 @@ FYP/
 │       │   │   ├── speech/
 │       │   │   │   ├── ContinuousConversationControllerTest.kt ← Continuous conversation controller tests
 │       │   │   │   ├── ImageSourceDialogKeysTest.kt       ← Image source dialog UI key tests
-│       │   │   │   ├── QuickTranslateLogicTest.kt
 │       │   │   │   ├── SpeechModelsTest.kt                ← Speech data model tests
 │       │   │   │   ├── SpeechViewModelTest.kt
+│       │   │   │   ├── TranslateLanguageSelectionTest.kt  ← Swap, auto mode, detected language, recent items
+│       │   │   │   ├── TranslateToolsTest.kt              ← Saved-pair rules, known source, share text
+│       │   │   │   ├── TranslateToolsViewModelTest.kt     ← Recent list, saved pair, Save to favorites, Add to my words
 │       │   │   │   └── TtsControllerTest.kt               ← TTS controller tests
 │       │   │   └── wordbank/
 │       │   │       ├── CustomWordValidationTest.kt        ← Custom word field validation keys
@@ -686,8 +697,11 @@ FYP/
 │       │   ├── screenshots/
 │       │   │   ├── BaselineScreenshotTest.kt              ← Roborazzi screenshots: Onboarding, Quiz taking/results (light + dark)
 │       │   │   ├── ComponentKitScreenshotTest.kt          ← Roborazzi screenshots: tab-root and detail scaffolds, ChoiceCard, ErrorStateView, error snackbar, settings list
+│       │   │   ├── FavoritesScreenshotTest.kt             ← Roborazzi screenshots: Favorites phrasebook (light + dark)
+│       │   │   ├── HomeScreenshotTest.kt                  ← Roborazzi screenshots: Home dashboard, signed in (light + dark) and guest
 │       │   │   ├── NavigationShellScreenshotTest.kt       ← Roborazzi screenshots: bottom bar, signed in and guest (light + dark)
-│       │   │   └── ScreenshotSupport.kt                   ← ScreenshotTheme, English language state, fixed SampleData
+│       │   │   ├── ScreenshotSupport.kt                   ← ScreenshotTheme, English language state, fixed SampleData
+│       │   │   └── TranslateScreenshotTest.kt             ← Roborazzi screenshots: Translate result (light + dark) and recent list
 │       │   ├── ui/
 │       │   │   ├── components/
 │       │   │   │   └── ComponentKitTest.kt                ← ChoiceCard, SettingsRow, ListRow and SectionHeader semantics; AppSnackbarEffect timing
@@ -701,7 +715,7 @@ FYP/
 │       │       ├── ErrorMessageMapperKeyTest.kt
 │       │       └── ErrorMessageMapperTest.kt
 │       ├── test/resources/robolectric.properties     ← Robolectric SDK 35, plain Application, Pixel 7 screen
-│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (14 images)
+│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (22 images)
 │       │
 │       └── androidTest/java/com/translator/TalknLearn/        ← Instrumented (on-device) UI tests
 │           ├── HiltTestRunner.kt                    ← Custom test runner wiring Hilt into instrumented tests

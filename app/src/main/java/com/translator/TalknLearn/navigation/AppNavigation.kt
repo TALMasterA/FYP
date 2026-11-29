@@ -140,6 +140,7 @@ fun AppNavigation(onStartDestinationReady: () -> Unit = {}) {
     val hasUnseenSharedItems by appViewModel.hasUnseenSharedItems.collectAsStateWithLifecycle()
     val unreadMessageCount by appViewModel.unreadMessageCount.collectAsStateWithLifecycle()
     val unseenSharedItemsCount by appViewModel.unseenSharedItemsCount.collectAsStateWithLifecycle()
+    val currentUsername by appViewModel.currentUsername.collectAsStateWithLifecycle()
 
     // One SettingsViewModel shared across app
     val settingsViewModel: SettingsViewModel = hiltViewModel()
@@ -356,9 +357,7 @@ fun AppNavigation(onStartDestinationReady: () -> Unit = {}) {
                                 appLanguageState = appLanguageState,
                                 updateAppLanguage = updateAppLanguage,
                                 uiLanguages = uiLanguages,
-                                pendingFriendRequestCount = pendingFriendRequestCount,
-                                unreadMessageCount = unreadMessageCount,
-                                unseenSharedItemsCount = unseenSharedItemsCount,
+                                currentUsername = currentUsername,
                             )
                             learningWordBankGraph(
                                 navController = navController,

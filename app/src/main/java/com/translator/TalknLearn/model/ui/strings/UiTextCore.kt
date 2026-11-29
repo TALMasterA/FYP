@@ -911,6 +911,31 @@ enum class UiTextKey {
     NavSignInToUse,
     NavSignInAction,
 
+    // --- Phase 3: Home dashboard ---
+    HomeRecentTitle,
+    HomeRecentEmpty,
+    HomeSeeAll,
+    HomeQuickActionsTitle,
+    HomeGuestTitle,
+
+    // --- Phase 3: Translate tools ---
+    TranslateSwapLanguages,
+    TranslateShare,
+    TranslateSaveFavorite,
+    TranslateAddToWords,
+    TranslateCopied,
+    TranslateSavedFavorite,
+    TranslateAlreadyFavorite,
+    TranslateAddedToWords,
+    TranslateFavoritesFull,
+    TranslateAutoTranslate,
+    FavoritesAddNote,
+    FavoritesEditNote,
+    FavoritesNoteLabel,
+    FavoritesNoteSaved,
+    FavoritesNoteSaveFailed,
+    FavoritesFilterAll,
+
     // --- Extended Error Messages (localized) ---
 }
 

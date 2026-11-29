@@ -65,6 +65,17 @@ class FirestoreFavoritesRepository @Inject constructor(
     }
 
     /**
+     * Change the note on one favorite. Only the `note` field is written; the
+     * owner-write rule for `users/{uid}/favorites` already allows this.
+     */
+    suspend fun updateFavoriteNote(userId: String, favoriteId: String, note: String): Result<Unit> = try {
+        colRef(userId).document(favoriteId).update("note", note).await()
+        Result.success(Unit)
+    } catch (e: Exception) {
+        Result.failure(e)
+    }
+
+    /**
      * Find a favorite by source and target text.
      * Single method reduces Firestore reads.
      *

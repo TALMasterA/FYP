@@ -17,8 +17,8 @@ the FYP was graded. Keep the status table up to date in every PR.
 | --- | --- | --- |
 | 0 | Agent docs (AGENTS.md), roadmap, screenshot tests, baseline screenshots | Done |
 | 1 | Correctness fixes, no new look | Done |
-| 2 | Design system: mockup approval, theme, component kit, navigation shell | 2a, 2b, 2c part 1 done; 2c part 2 and 2d in review |
-| 3 | Home dashboard and translation tools | Not started |
+| 2 | Design system: mockup approval, theme, component kit, navigation shell | Done |
+| 3 | Home dashboard and translation tools | Part 1 (Home dashboard) in review |
 | 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | Not started |
 | 5 | Social: chat, friends, sharing | Not started |
 | 6 | Settings, account, onboarding, accessibility pass, docs | Not started |
@@ -56,7 +56,7 @@ Phase 1 is split into five PRs so each one stays small enough to review.
 - **Keyboard:** `adjustResize` plus the IME inset in `StandardScreenScaffold`, so the keyboard no longer covers Chat, Login or word inputs.
 - **First launch** uses the device language when the app has texts for it (`data/ui/DeviceLocaleMatcher.kt`). The choice is not saved, so it follows the device until the user picks a language.
 
-**Decision — the mic has no real Stop.** Azure's `recognizeOnceAsync()` stops by itself at the end of speech and has no safe cancel call. Closing the native recognizer mid-call cannot be tested without a device. So instead of a disabled Stop icon, the button now shows a clear "Listening… speak now" state. A real start/stop toggle comes with continuous recognition in Phase 3.
+**Decision — the mic has no real Stop.** Azure's `recognizeOnceAsync()` stops by itself at the end of speech and has no safe cancel call. Closing the native recognizer mid-call cannot be tested without a device. So instead of a disabled Stop icon, the button now shows a clear "Listening… speak now" state. A real start/stop toggle was planned for Phase 3; it was dropped there (see the Phase 3 part 2 decision).
 
 **Decision — Detekt allows PascalCase `@Composable` names** (`FunctionNaming.ignoreAnnotated: ['Composable']` in `config/detekt/detekt.yml`). This is the Compose naming rule. Without it, every new composable is a Detekt issue.
 
@@ -151,9 +151,9 @@ Phase 2 is split into four parts.
 
 **Decision — tab roots ignore `onBack`.** On the five tab screens the bottom nav is how you leave, as in the approved mockup. System back still works.
 
-**Deferred so no component is unused:** `StatTile` and `ProgressRing` come with the Home dashboard (Phase 3). `LoadingButton` comes with Login (Phase 6). Right and wrong states for `ChoiceCard` come with quiz feedback (Phase 4).
+**Deferred so no component is unused:** `StatTile` and `ProgressRing` come with the streak, daily goal and stats (Phase 4; see the Phase 3 decision below). `LoadingButton` comes with Login (Phase 6). Right and wrong states for `ChoiceCard` come with quiz feedback (Phase 4).
 
-**2c part 2 (in review):**
+**2c part 2 (done):**
 - **List rows** (`ui/components/ListRows.kt`): `SectionHeader` (title and optional description, a TalkBack heading), `ListGroup` (a rounded `surfaceContainerLow` block), `ListRow` (icon, headline, optional supporting text, chevron; the whole row is a button) and `SettingsRow` (the whole row toggles a switch; TalkBack reads one "switch, on/off" node).
 - **Settings:** each section uses `SectionHeader`. The quick-link buttons are now one list of rows with icons: Profile, My profile, Shop, Reset password (or "managed by Google"), Feedback, and Tester feedback in debug builds. The theme modes are `ChoiceCard`s in a selectable group, so TalkBack reads them as radio buttons. Errors go to the app-wide snackbar instead of an inline card. The sections and what guests see are unchanged; the full regroup is Phase 6.
 - **Notification settings:** two `ListGroup`s of `SettingsRow`s replace the hand-made label + switch rows.
@@ -164,7 +164,7 @@ Phase 2 is split into four parts.
 
 **Decision — Settings errors use the snackbar.** They are the result of an action (saving a setting), so they follow the AGENTS.md rule. The old inline card and its timer are gone.
 
-**2d — navigation shell (in review):**
+**2d — navigation shell (done):**
 - **One splash.** The in-app `StartupScreen` (a fixed 1.8 s wait after the OS splash) is gone, with its route, screenshot, test and the `StartupTagline` key. `MainActivity` now uses `Theme.FYP.Splash` with `installSplashScreen()` and keeps the OS splash on screen only until `AppNavigation` knows the start destination; the NavHost then starts straight on Home or Onboarding. The splash background has a dark-mode colour (`values-night/colors.xml`).
 - **Onboarding once per major version.** `isOnboardingCurrent(completed, savedVersion, currentVersion)` is a pure, tested rule: onboarding shows again only when the major number changes (2.x to 3.0), not after every update.
 - **Screen transitions** (`navigation/NavTransitions.kt`): moving between tabs is a "fade through"; opening a screen and going back is a short "shared axis X" slide plus fade. The slide follows the layout direction, so right-to-left languages mirror it. Durations come from `AppMotion`.
@@ -176,6 +176,69 @@ Phase 2 is split into four parts.
 **Decision — locked tabs stay tappable.** A disabled tab gave no reason and no way forward. The lock badge says "needs an account", and the tap explains and offers sign-in. Home and Settings stay open to guests, as before.
 
 **Decision — the Detekt baseline keys for `AppNavigation` were renamed** to its new signature (`onStartDestinationReady`). These are the same old `LongMethod`, `CyclomaticComplexMethod` and `FunctionNaming` entries, not new issues; the function is shorter than before because the bottom bar moved out. Baseline entries for the deleted Startup files were removed.
+
+## Phase 3 — Home dashboard and translation tools
+
+One PR for the phase; each part is a commit.
+
+**Part 1 — Home dashboard (in review):**
+- **`HomeViewModel`** (new) combines two flows the app already has: the auth state and the shared history listener that `AppViewModel` starts on login. Home adds **no Firestore reads or listeners**. The rules (newest 3 records, guests never see history, display-name fallback, one-line previews) are pure functions in `screens/home/HomeDashboard.kt`.
+- **Layout:** a greeting (signed in) or a sign-in card (guest); "Start translating" with three tonal action tiles (Quick Translate, Live Conversation, Learning) of equal height; "Recent translations" with the 3 newest records and "See all" (opens History), or a short empty message.
+- **The app-language dropdown left Home.** It is still in Settings, Login, Reset password and Help.
+- **One `AppViewModel`.** `HomeScreen` used to call `hiltViewModel<AppViewModel>()` inside its nav destination, which made a second `AppViewModel` (and a second username read). The username now comes from the activity-wide `AppViewModel` through `mainFeatureGraph`.
+- The help icon's TalkBack label is now "Help" (it said "Home").
+- 5 new keys in all 17 languages. `HomeScreenLogicTest` was rewritten: its 8 old tests only checked local variables; the 10 new ones test the real rules. 3 new screenshots (`home_light`, `home_dark`, `home_guest_light`).
+
+**Decision — no streak ring on Home yet.** The streak and daily goal are computed in Phase 4. A ring with no data behind it would be fake, so `StatTile` and `ProgressRing` come with Phase 4 and Home gets the ring then.
+
+**Decision — no word of the day yet.** The word bank cache on the device keeps only metadata, so a word of the day would need a new Firestore read. It comes with the Phase 4 review data, which already loads the words.
+
+**Decision — action tiles stay tappable for guests,** like the locked bottom-bar tabs. The login-only routes send a guest to sign in.
+
+**Decision — logout stays in Home's top bar until Phase 6,** which moves it into the Settings regroup. `AuthViewModel` is still used on Home only for that.
+
+**Part 2 — translation tools (in review):**
+- **Language bar** (`LanguageBar`): "From" and "To" pickers with an icon-only swap button between them. Swap is off while the source is "Detect language", because a detected language has no fixed code to move.
+- **The pair is remembered on this device** (`data/settings/TranslatePreferencesStore.kt`, DataStore; it was `TranslateLanguageStore` until part 3). On open, `resolveTranslateLanguages` keeps each saved side only if it is still supported and the target is not the same as the source.
+- **Typed input is first-class** (`SourceTextEditor`): a clear button, and Copy and Speak icons. Translation runs only on the Translate button, never while typing, so the number of Azure calls does not grow.
+- **Result card** (`TranslationResultCard`): selectable text; Copy (snackbar "Copied"), Speak and Share (the Android share sheet) as icons; "Save to favorites" and "Add to my words" as chips. The chips are off while the source language is still unknown or a save runs.
+- **Recent translations** (`RecentTranslationsSection`): the 5 newest, shown while there is no result. A tap shows the pair again with its languages.
+- **`TranslateToolsViewModel`** (new) holds the saved pair, the recent list and the two save actions. It reuses the shared history listener, so it adds no Firestore listener; saving reads Firestore only when a chip is tapped.
+- **Screen code split:** `TranslateScreenState.kt` holds the language rules (`TranslateLanguageSelection`), the image-capture steps (`ImageCaptureHost`) and the button wiring (`translateBodyActions`), so `SpeechRecognitionScreen` is short and the rules are unit-tested.
+- The unused `uiLanguages` and `onUpdateAppLanguage` parameters of `SpeechRecognitionScreen` and 7 old components (pickers, result box, button rows) were removed. `QuickTranslateLogicTest` was deleted: its 9 tests only checked local variables.
+- 9 new keys in all 17 languages. Tests: `TranslateToolsTest` (9), `TranslateLanguageSelectionTest` (7), `TranslateToolsViewModelTest` (14), and 3 screenshots (`translate_result_light`, `translate_result_dark`, `translate_recent_light`).
+
+**Decision — the language pair lives in DataStore, not Firestore.** It is a device preference, not account data; ADR 0003 names "last selected language pair" as allowed DataStore state. It costs no Firestore reads or writes.
+
+**Decision — a recent item is shown again without a new call.** The pair is already in history, so a tap fills the input and result from the record: no Azure call and no new history record.
+
+**Decision — "Add to my words" uses the Custom words rules.** The same `sanitizeInput`, `validateCustomWordInput` (100 characters) and `wordExists` check as the Custom words screen, so both paths store the same shape of word. "Save to favorites" checks for a duplicate and the 20-item limit (`UserSettings.MAX_FAVORITE_RECORDS`) before it writes.
+
+**Decision — a separate `TranslateToolsViewModel`.** `SpeechViewModel` already has the speech, translate, OCR and continuous flows. The new tools only need auth, history, Favorites, custom words and DataStore, so they are a separate ViewModel and the tested speech flow stays as it was. `SpeechViewModel` gains only `showTranslation`.
+
+**Decision — the mic stays one-shot.** Azure's `recognizeOnceAsync()` still has no safe cancel call (see the Phase 1 decision). Long speech already has a home in Live Conversation, which uses continuous recognition. The mic start/stop toggle is dropped from this phase.
+
+**Deferred:**
+- "Send to friend" moves to Phase 5, which already plans it with `ShareWordUseCase` and `FriendSelectorDialog`.
+- Auto-translate after speech (a setting) and the Favorites phrasebook (note editing, a `LazyColumn`) are part 3 (done below).
+
+**Decision — stale Detekt baseline entries were removed.** The baseline was regenerated; the diff only deletes entries (288 lines) for code that no longer exists, and adds none.
+
+**Part 3 — auto-translate and the Favorites phrasebook (in review):**
+- **"Translate after speaking"** switch on the Translate screen (`AutoTranslateSwitch`), on by default. When on, a signed-in user's mic result is translated at once; guests still need the Translate button, as before. The switch is saved on the device in `TranslatePreferencesStore` (renamed from `TranslateLanguageStore`, DataStore file `translate_preferences`).
+- `SpeechViewModel.recognize` and `recognizeWithAutoDetect` take an optional `onRecognized` callback. It runs only for a non-blank result, and for auto-detect only after the detected language is reported, so the translation uses the right source language.
+- **Favorites is a phrasebook.** One scrolling list (the 10-per-page paging and `PaginationRow` are gone from this screen; "Load more" is the last list item). Chips filter by language pair ("All" plus each pair) when there is more than one pair. Each card shows the note as a tappable block, or an "Add note" button.
+- **Note editing:** a dialog with a 200-character counter. `FavoritesViewModel.saveNote` cleans the text with `sanitizeInput`, skips an unchanged note, and writes only the `note` field (`FirestoreFavoritesRepository.updateFavoriteNote`). An empty note removes it. Success and failure show in the app snackbar; the old error card is gone.
+- **Screen code split:** `FavoritesScreen.kt` (state, dialogs, lists), `FavoritesComponents.kt` (cards, filter, note dialog) and `FavoritesPhrasebook.kt` (pure rules). The 22 Detekt baseline entries for the old screen were removed and none were added.
+- 7 new keys in all 17 languages. Tests: `FavoritesPhrasebookTest` (4), 3 `saveNote` tests, 3 `TranslateToolsViewModelTest` tests for the switch, 3 `SpeechViewModelTest` tests for `onRecognized`, and 2 screenshots (`favorites_light`, `favorites_dark`). The 3 Translate baselines were re-recorded for the switch.
+
+**Decision — auto-translate costs no extra calls.** It runs the same `translate` call, with the same arguments and cache, that the user would start by tapping Translate. It never runs for blank text or an error, and never for guests.
+
+**Decision — the switch lives in DataStore,** like the language pair: a device preference, not account data (ADR 0003). It defaults to on because translating is the reason to speak on this screen.
+
+**Decision — no Firestore rules change for notes.** The generic owner-write rule already covers `users/{uid}/favorites`, so writing the `note` field needs no backend deploy.
+
+**Decision — the pair filter works on the loaded favorites.** The ViewModel loads up to 20 at first and more with "Load more"; filtering locally adds no Firestore query or index.
 
 ## Later (needs a backend deploy or paid calls)
 
