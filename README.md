@@ -33,8 +33,9 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
   - Phase 4 part 2: Learn hub cards, one per language, with the count, one main action and the reason Generate is off ("3 more translations needed" with a progress bar).
   - Phase 4 part 3: spaced-repetition review. "Review words" on each Learn hub card opens flip flashcards from the word bank and custom words, with Again / Hard / Good / Easy (SM-2), text-to-speech and a session summary. Review state is saved per language pair in `user_stats` (no backend change).
   - Phase 4 part 4: streak and daily goal. Home shows today's goal as a ring with the day streak; tapping it opens the new Stats screen (streak tiles, daily goal picker, last 7 days, a 12-week calendar, quiz scores and translations by language, all drawn with Canvas). Each translation, review card and real quiz answer counts as 1. Saved in `user_stats/learning_progress` (no backend change).
+  - Phase 4 part 5: word bank search and filter chips (level and category) pinned above one scrolling list (no pages), and one Generate button that says how many more translations Refresh needs.
 - **Next:**
-  - Phase 4 part 5: word bank filters and one list.
+  - Phase 5: social (chat date separators and grouped bubbles, friends and inbox redesign, "Send to friend").
 - **Known problems** (each one is tracked in the roadmap):
   - Some English text still bypasses the 17-language system: the speech, translation and OCR error mappers, and error details that come straight from a service (for example the AI server's message).
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
@@ -285,7 +286,7 @@ gh pr checkout "PR number"
 ## 🧪 Testing
 
 **Coverage:**
-- **Android:** 225 test suites, 2,713 unit tests (from the latest `testDebugUnitTest` report, including 35 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
+- **Android:** 227 test suites, 2,727 unit tests (from the latest `testDebugUnitTest` report, including 38 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
 - **Backend:** 18 Jest suites, 213 tests plus 5 Firestore emulator cases
 
 See `docs/TEST_COVERAGE.md` for detailed breakdown, including Kover tasks (`koverHtmlReportDebug`, `koverXmlReportDebug`, `koverVerifyDebug`) and the `:macrobenchmark` startup benchmark module (run locally with `:macrobenchmark:connectedBenchmarkAndroidTest`; CI assembles only).

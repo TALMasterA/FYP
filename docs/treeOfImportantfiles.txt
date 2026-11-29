@@ -440,7 +440,8 @@ FYP/
 │       │       │   └── wordbank/
 │       │       │       ├── CustomWordBankView.kt
 │       │       │       ├── CustomWordsViewModel.kt
-│       │       │       ├── WordBankDetailView.kt
+│       │       │       ├── WordBankDetailView.kt          ← Stateless detail: header, one Generate button, pinned search + chips, one list
+│       │       │       ├── WordBankFilter.kt              ← Pure filter, level/category lists, level labels, Generate state
 │       │       │       ├── WordBankItemCard.kt
 │       │       │       ├── WordBankLanguageSelection.kt
 │       │       │       ├── WordBankModels.kt
@@ -732,6 +733,7 @@ FYP/
 │       │   │   └── wordbank/
 │       │   │       ├── CustomWordValidationTest.kt        ← Custom word field validation keys
 │       │   │       ├── CustomWordsViewModelTest.kt        ← Custom words ViewModel tests
+│       │   │       ├── WordBankFilterTest.kt              ← Filter matching, level/category lists, labels, Generate state
 │       │   │       ├── WordBankLogicTest.kt
 │       │   │       └── WordBankViewModelTest.kt
 │       │   ├── screenshots/
@@ -744,7 +746,8 @@ FYP/
 │       │   │   ├── ReviewScreenshotTest.kt                ← Roborazzi screenshots: Review card front, back (light + dark), summary
 │       │   │   ├── ScreenshotSupport.kt                   ← ScreenshotTheme, English language state, fixed SampleData
 │       │   │   ├── StatsScreenshotTest.kt                 ← Roborazzi screenshots: Stats screen (light + dark) and no quiz yet
-│       │   │   └── TranslateScreenshotTest.kt             ← Roborazzi screenshots: Translate result (light + dark) and recent list
+│       │   │   ├── TranslateScreenshotTest.kt             ← Roborazzi screenshots: Translate result (light + dark) and recent list
+│       │   │   └── WordBankScreenshotTest.kt              ← Roborazzi screenshots: Word bank list (light + dark) and filtered with Refresh off
 │       │   ├── ui/
 │       │   │   ├── components/
 │       │   │   │   ├── ComponentKitTest.kt                ← ChoiceCard, SettingsRow, ListRow and SectionHeader semantics; AppSnackbarEffect timing
@@ -759,7 +762,7 @@ FYP/
 │       │       ├── ErrorMessageMapperKeyTest.kt
 │       │       └── ErrorMessageMapperTest.kt
 │       ├── test/resources/robolectric.properties     ← Robolectric SDK 35, plain Application, Pixel 7 screen
-│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (35 images)
+│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (38 images)
 │       │
 │       └── androidTest/java/com/translator/TalknLearn/        ← Instrumented (on-device) UI tests
 │           ├── HiltTestRunner.kt                    ← Custom test runner wiring Hilt into instrumented tests

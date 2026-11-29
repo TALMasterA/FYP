@@ -341,9 +341,6 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankEmptyHint to "กดด้านบนเพื่อสร้างจากประวัติ",
     UiTextKey.WordBankExample to "ตัวอย่าง:",
     UiTextKey.WordBankDifficulty to "ระดับ:",
-    UiTextKey.WordBankFilterCategory to "หมวดหมู่",
-    UiTextKey.WordBankFilterCategoryAll to "ทุกหมวดหมู่",
-    UiTextKey.WordBankFilterDifficultyLabel to "ระดับ:",
     UiTextKey.WordBankFilterNoResults to "ไม่มีคำที่ตรงกับตัวกรอง",
     UiTextKey.WordBankRegenInfoTitle to "กฎการอัพเดท",
     UiTextKey.WordBankRegenInfoMessage to "อัพเดทคลังคำ:\n\n• ครั้งแรก: เมื่อไหร่ก็ได้\n• อัพเดท: ต้องมี 20 รายการเพิ่ม\n\nปุ่มจะเขียวเมื่อพร้อม ถ้าเทา แปลเพิ่ม!\n\n💡 เคล็ดลับ: หากจำนวนไม่อัพเดท เปิดแอปใหม่",
@@ -1083,6 +1080,14 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeGoalReached to "ทำได้ตามเป้าหมายแล้ว เยี่ยมมาก!",
     UiTextKey.HomeStreakTemplate to "ต่อเนื่อง: {days} วัน",
     UiTextKey.HomeSeeProgress to "ดูความคืบหน้า",
+    UiTextKey.WordBankSearchHint to "ค้นหาคำ",
+    UiTextKey.WordBankClearSearch to "ล้างการค้นหา",
+    UiTextKey.WordBankFilterAll to "ทั้งหมด",
+    UiTextKey.WordBankLevelBeginner to "เริ่มต้น",
+    UiTextKey.WordBankLevelIntermediate to "ระดับกลาง",
+    UiTextKey.WordBankLevelAdvanced to "ขั้นสูง",
+    UiTextKey.WordBankShowingTemplate to "{shown} จาก {total} คำ",
+    UiTextKey.WordBankClearFilters to "ล้างตัวกรอง",
 
     // Extended Error Messages
 )

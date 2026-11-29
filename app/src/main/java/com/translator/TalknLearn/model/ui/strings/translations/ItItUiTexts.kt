@@ -341,9 +341,6 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankEmptyHint to "Tocca sopra per generare dalla cronologia",
     UiTextKey.WordBankExample to "Esempio:",
     UiTextKey.WordBankDifficulty to "Livello:",
-    UiTextKey.WordBankFilterCategory to "Categoria",
-    UiTextKey.WordBankFilterCategoryAll to "Tutte le categorie",
-    UiTextKey.WordBankFilterDifficultyLabel to "Livello:",
     UiTextKey.WordBankFilterNoResults to "Nessuna parola corrisponde al filtro",
     UiTextKey.WordBankRegenInfoTitle to "Regole di aggiornamento",
     UiTextKey.WordBankRegenInfoMessage to "Aggiornare la banca parole:\n\n• Prima volta: in qualsiasi momento\n• Aggiornare: servono 20 voci in più\n\nIl pulsante diventerà verde quando pronto. Se grigio, fai più traduzioni!\n\n💡 Suggerimento: Se il conteggio non si aggiorna, riavvia l'app",
@@ -1086,6 +1083,14 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeGoalReached to "Obiettivo raggiunto. Ottimo lavoro!",
     UiTextKey.HomeStreakTemplate to "Giorni di fila: {days}",
     UiTextKey.HomeSeeProgress to "Vedi i tuoi progressi",
+    UiTextKey.WordBankSearchHint to "Cerca parole",
+    UiTextKey.WordBankClearSearch to "Cancella ricerca",
+    UiTextKey.WordBankFilterAll to "Tutte",
+    UiTextKey.WordBankLevelBeginner to "Principiante",
+    UiTextKey.WordBankLevelIntermediate to "Intermedio",
+    UiTextKey.WordBankLevelAdvanced to "Avanzato",
+    UiTextKey.WordBankShowingTemplate to "{shown} di {total} parole",
+    UiTextKey.WordBankClearFilters to "Rimuovi filtri",
 
     // Extended Error Messages
 )

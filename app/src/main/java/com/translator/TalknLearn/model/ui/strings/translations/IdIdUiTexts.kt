@@ -341,9 +341,6 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankEmptyHint to "Ketuk di atas untuk membuat dari riwayat Anda.",
     UiTextKey.WordBankExample to "Contoh:",
     UiTextKey.WordBankDifficulty to "Kesulitan:",
-    UiTextKey.WordBankFilterCategory to "Kategori",
-    UiTextKey.WordBankFilterCategoryAll to "Semua kategori",
-    UiTextKey.WordBankFilterDifficultyLabel to "Kesulitan:",
     UiTextKey.WordBankFilterNoResults to "Tidak ada kata yang cocok dengan filter",
     UiTextKey.WordBankRegenInfoTitle to "Aturan pembaruan",
     UiTextKey.WordBankRegenInfoMessage to "Memperbarui bank kata:\n\n• Pembuatan pertama: kapan saja\n• Pembaruan: minimal 20 catatan tambahan\n\nTombol menjadi biru saat cukup. Jika abu-abu, terus terjemahkan!\n\n💡 Tips: Jika jumlah tidak diperbarui, mulai ulang aplikasi.",
@@ -1084,6 +1081,14 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeGoalReached to "Target tercapai. Bagus sekali!",
     UiTextKey.HomeStreakTemplate to "Hari berturut-turut: {days}",
     UiTextKey.HomeSeeProgress to "Lihat kemajuanmu",
+    UiTextKey.WordBankSearchHint to "Cari kata",
+    UiTextKey.WordBankClearSearch to "Hapus pencarian",
+    UiTextKey.WordBankFilterAll to "Semua",
+    UiTextKey.WordBankLevelBeginner to "Pemula",
+    UiTextKey.WordBankLevelIntermediate to "Menengah",
+    UiTextKey.WordBankLevelAdvanced to "Lanjutan",
+    UiTextKey.WordBankShowingTemplate to "{shown} dari {total} kata",
+    UiTextKey.WordBankClearFilters to "Hapus filter",
 
     // Extended Error Messages
 )

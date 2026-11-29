@@ -19,7 +19,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | 1 | Correctness fixes, no new look | Done |
 | 2 | Design system: mockup approval, theme, component kit, navigation shell | Done |
 | 3 | Home dashboard and translation tools | Done |
-| 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | Parts 1–2 (learning sheet, quiz feedback, Learn hub cards) in review |
+| 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | All 5 parts in review (one PR) |
 | 5 | Social: chat, friends, sharing | Not started |
 | 6 | Settings, account, onboarding, accessibility pass, docs | Not started |
 
@@ -307,7 +307,22 @@ One PR for the phase; each part is a commit.
 
 **Decision — day labels are the day of the month.** Numbers need no translation, so the chart is right in all 17 languages without date-format code.
 
-**Next part:** 5 — word bank filters and one list.
+**Part 5 — word bank filters and one list (in review):**
+- **Search and filter chips on the screen**, not in a dialog. A search field (word, translation or example, ignoring case; 300 ms debounce) and one chip row: "All", the levels (Beginner, Intermediate, Advanced, then any other level the AI wrote) and the categories. Tapping a selected chip clears it.
+- **The search and chips stay pinned** at the top while the words scroll (`stickyHeader`). With a filter on, a line says "2 of 4 words" (a live region) with "Clear filters"; with no match it says so.
+- **One list, no pages.** The word bank and the custom words are each one `LazyColumn`; the 10-per-page `PaginationRow` was removed from both. Cards animate when the filter changes (`animateItem`).
+- **One Generate button.** The header had a big button and a second small icon for the same action, inside an expand/collapse section. Now there is one button (Generate the first time, Refresh after), Cancel while generating, and "12 more translations needed" with a progress bar when Refresh is off.
+- **The rules are pure** (`screens/wordbank/WordBankFilter.kt`): `WordBankFilter.matches`, `wordCategories`, `wordDifficulties`, `difficultyLabel` and `wordBankGenerateState`. `WordBankDetailView` is stateless (state in, actions out), so screenshot tests can show it.
+- **The filter is kept per language** across rotation and process death (`rememberSaveable` with a `Saver`).
+- 8 new keys in all 17 languages; the 3 keys only the old filter dialog used (`WordBankFilterCategory`, `WordBankFilterCategoryAll`, `WordBankFilterDifficultyLabel`) were removed from all 17. Tests: `WordBankFilterTest` (11) and 3 new screenshots (`word_bank_light`, `word_bank_dark`, `word_bank_filtered_light`). 29 stale Detekt baseline entries were removed and none were added.
+
+**Decision — chips on the screen, not a filter dialog.** The user sees what is filtered and changes it with one tap. The dialog hid the active filter behind an icon.
+
+**Decision — the first word bank shows no "needed" line.** The first generation is always allowed (`GenerationEligibility`), so a count would be wrong. The count shows only for Refresh.
+
+**Decision — known levels are translated, categories are not.** The prompt asks for the three levels in English, so they map to keys. Categories are free text from the AI and are shown as written.
+
+**Phase 4 is complete** once this PR is merged. **Next:** Phase 5 — social (chat, friends, sharing).
 
 ## Later (needs a backend deploy or paid calls)
 

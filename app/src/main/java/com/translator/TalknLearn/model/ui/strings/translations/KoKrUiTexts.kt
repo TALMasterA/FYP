@@ -341,9 +341,6 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankEmptyHint to "위의 버튼을 탭하여 번역 기록에서 단어장을 생성하세요.",
     UiTextKey.WordBankExample to "예문:",
     UiTextKey.WordBankDifficulty to "난이도:",
-    UiTextKey.WordBankFilterCategory to "카테고리",
-    UiTextKey.WordBankFilterCategoryAll to "모든 카테고리",
-    UiTextKey.WordBankFilterDifficultyLabel to "난이도:",
     UiTextKey.WordBankFilterNoResults to "필터 조건에 맞는 단어가 없습니다",
     UiTextKey.WordBankRegenInfoTitle to "업데이트 규칙",
     UiTextKey.WordBankRegenInfoMessage to "단어장을 업데이트하려면:\n\n• 첫 생성: 언제든 가능\n• 업데이트: 이전보다 최소 20건 이상의 번역 기록 필요\n\n충분한 새 기록이 있으면 버튼이 활성화(파란색)됩니다. 회색이면 번역을 계속하세요!\n\n💡 힌트: 번역 후 건수가 업데이트되지 않으면 앱을 재시작하세요.",
@@ -1078,6 +1075,14 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeGoalReached to "목표 달성! 잘했어요!",
     UiTextKey.HomeStreakTemplate to "연속 일수: {days}",
     UiTextKey.HomeSeeProgress to "학습 현황 보기",
+    UiTextKey.WordBankSearchHint to "단어 검색",
+    UiTextKey.WordBankClearSearch to "검색 지우기",
+    UiTextKey.WordBankFilterAll to "전체",
+    UiTextKey.WordBankLevelBeginner to "초급",
+    UiTextKey.WordBankLevelIntermediate to "중급",
+    UiTextKey.WordBankLevelAdvanced to "고급",
+    UiTextKey.WordBankShowingTemplate to "{total}개 중 {shown}개 단어",
+    UiTextKey.WordBankClearFilters to "필터 지우기",
 
     // Extended Error Messages
 )

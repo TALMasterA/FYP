@@ -341,9 +341,6 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankEmptyHint to "Appuyez sur le bouton ci-dessus pour générer à partir de votre historique.",
     UiTextKey.WordBankExample to "Exemple :",
     UiTextKey.WordBankDifficulty to "Difficulté :",
-    UiTextKey.WordBankFilterCategory to "Catégorie",
-    UiTextKey.WordBankFilterCategoryAll to "Toutes les catégories",
-    UiTextKey.WordBankFilterDifficultyLabel to "Difficulté :",
     UiTextKey.WordBankFilterNoResults to "Aucun mot ne correspond aux filtres",
     UiTextKey.WordBankRegenInfoTitle to "Règles de mise à jour",
     UiTextKey.WordBankRegenInfoMessage to "Pour mettre à jour la banque de mots :\n\n• Première génération : à tout moment\n• Mise à jour : au moins 20 enregistrements de plus\n\nLe bouton devient bleu quand il y en a assez. S'il est gris, continuez à traduire !\n\n💡 Astuce : si le nombre ne se met pas à jour, redémarrez l'app.",
@@ -1092,6 +1089,14 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeGoalReached to "Objectif atteint. Bravo !",
     UiTextKey.HomeStreakTemplate to "Jours d'affilée : {days}",
     UiTextKey.HomeSeeProgress to "Voir vos progrès",
+    UiTextKey.WordBankSearchHint to "Rechercher des mots",
+    UiTextKey.WordBankClearSearch to "Effacer la recherche",
+    UiTextKey.WordBankFilterAll to "Tous",
+    UiTextKey.WordBankLevelBeginner to "Débutant",
+    UiTextKey.WordBankLevelIntermediate to "Intermédiaire",
+    UiTextKey.WordBankLevelAdvanced to "Avancé",
+    UiTextKey.WordBankShowingTemplate to "{shown} mots sur {total}",
+    UiTextKey.WordBankClearFilters to "Effacer les filtres",
 
     // Extended Error Messages
 )

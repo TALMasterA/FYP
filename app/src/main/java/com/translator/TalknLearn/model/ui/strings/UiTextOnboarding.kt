@@ -781,6 +781,22 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "Day streak: {days}",
     // HomeSeeProgress
     "See your progress",
+    // WordBankSearchHint
+    "Search words",
+    // WordBankClearSearch
+    "Clear search",
+    // WordBankFilterAll
+    "All",
+    // WordBankLevelBeginner
+    "Beginner",
+    // WordBankLevelIntermediate
+    "Intermediate",
+    // WordBankLevelAdvanced
+    "Advanced",
+    // WordBankShowingTemplate
+    "{shown} of {total} words",
+    // WordBankClearFilters
+    "Clear filters",
 
     // --- Extended Error Messages (localized) ---
 )

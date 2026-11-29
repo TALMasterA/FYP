@@ -341,9 +341,6 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankEmptyHint to "点击上方按钮，从翻译历史生成词库。",
     UiTextKey.WordBankExample to "例句：",
     UiTextKey.WordBankDifficulty to "难度：",
-    UiTextKey.WordBankFilterCategory to "类别",
-    UiTextKey.WordBankFilterCategoryAll to "所有类别",
-    UiTextKey.WordBankFilterDifficultyLabel to "难度等级：",
     UiTextKey.WordBankFilterNoResults to "没有符合筛选条件的单词",
     UiTextKey.WordBankRegenInfoTitle to "刷新规则",
     UiTextKey.WordBankRegenInfoMessage to "要刷新您的词库：\n\n• 首次生成：随时可以\n• 刷新：需比上次生成多至少 20 条翻译记录\n\n当您有足够的新记录时，刷新按钮会启用（蓝色）。若按钮为灰色，请继续翻译以解锁刷新！\n\n💡 提示：翻译后如果数量未更新，请重启应用刷新。",
@@ -1078,6 +1075,14 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeGoalReached to "目标达成，做得好！",
     UiTextKey.HomeStreakTemplate to "连续天数：{days}",
     UiTextKey.HomeSeeProgress to "查看你的进度",
+    UiTextKey.WordBankSearchHint to "搜索单词",
+    UiTextKey.WordBankClearSearch to "清除搜索",
+    UiTextKey.WordBankFilterAll to "全部",
+    UiTextKey.WordBankLevelBeginner to "初级",
+    UiTextKey.WordBankLevelIntermediate to "中级",
+    UiTextKey.WordBankLevelAdvanced to "高级",
+    UiTextKey.WordBankShowingTemplate to "{total} 个单词中的 {shown} 个",
+    UiTextKey.WordBankClearFilters to "清除筛选",
 
     // Extended Error Messages
 )

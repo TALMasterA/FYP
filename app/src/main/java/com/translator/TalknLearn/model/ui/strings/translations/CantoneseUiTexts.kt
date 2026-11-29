@@ -341,9 +341,6 @@ val CantoneseUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankEmptyHint to "撳上面嘅掣，從翻譯歷史生成生字庫。",
     UiTextKey.WordBankExample to "例句：",
     UiTextKey.WordBankDifficulty to "難度：",
-    UiTextKey.WordBankFilterCategory to "類別",
-    UiTextKey.WordBankFilterCategoryAll to "所有類別",
-    UiTextKey.WordBankFilterDifficultyLabel to "難度等級：",
     UiTextKey.WordBankFilterNoResults to "冇符合篩選條件嘅生字",
     UiTextKey.WordBankRegenInfoTitle to "重新整理規則",
     UiTextKey.WordBankRegenInfoMessage to "要重新整理你嘅生字庫：\n\n• 首次生成：隨時都可以生成\n• 重新整理：需比上次生成多最少 20 條翻譯紀錄\n\n當你有足夠新紀錄，重新整理掣就會啟用（藍色）。若掣係停用（灰色），請繼續翻譯以解鎖重新整理！\n\n💡 提示：若翻譯後數目未更新，請重啟應用程式以重新整理。",
@@ -1078,6 +1075,14 @@ val CantoneseUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeGoalReached to "達成目標，做得好！",
     UiTextKey.HomeStreakTemplate to "連續日數：{days}",
     UiTextKey.HomeSeeProgress to "睇吓你嘅進度",
+    UiTextKey.WordBankSearchHint to "搜尋生字",
+    UiTextKey.WordBankClearSearch to "清除搜尋",
+    UiTextKey.WordBankFilterAll to "全部",
+    UiTextKey.WordBankLevelBeginner to "初級",
+    UiTextKey.WordBankLevelIntermediate to "中級",
+    UiTextKey.WordBankLevelAdvanced to "高級",
+    UiTextKey.WordBankShowingTemplate to "{total} 個生字入面顯示緊 {shown} 個",
+    UiTextKey.WordBankClearFilters to "清除篩選",
 
     // Extended Error Messages
 )

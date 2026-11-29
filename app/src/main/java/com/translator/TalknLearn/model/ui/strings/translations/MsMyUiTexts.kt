@@ -341,9 +341,6 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankEmptyHint to "Tekan di atas untuk jana dari sejarah",
     UiTextKey.WordBankExample to "Contoh:",
     UiTextKey.WordBankDifficulty to "Tahap:",
-    UiTextKey.WordBankFilterCategory to "Kategori",
-    UiTextKey.WordBankFilterCategoryAll to "Semua kategori",
-    UiTextKey.WordBankFilterDifficultyLabel to "Tahap:",
     UiTextKey.WordBankFilterNoResults to "Tiada perkataan sepadan dengan tapis",
     UiTextKey.WordBankRegenInfoTitle to "Peraturan kemas kini",
     UiTextKey.WordBankRegenInfoMessage to "Kemas kini bank perkataan:\n\n• Kali pertama: bila-bila masa\n• Kemas kini: perlu 20 rekod tambahan\n\nButang akan menjadi hijau apabila sedia. Jika kelabu, buat lebih banyak terjemahan!\n\n💡 Petua: Jika kiraan tidak dikemas kini, mulakan semula aplikasi",
@@ -1086,6 +1083,14 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeGoalReached to "Matlamat dicapai. Syabas!",
     UiTextKey.HomeStreakTemplate to "Hari berturut-turut: {days}",
     UiTextKey.HomeSeeProgress to "Lihat kemajuan anda",
+    UiTextKey.WordBankSearchHint to "Cari perkataan",
+    UiTextKey.WordBankClearSearch to "Kosongkan carian",
+    UiTextKey.WordBankFilterAll to "Semua",
+    UiTextKey.WordBankLevelBeginner to "Permulaan",
+    UiTextKey.WordBankLevelIntermediate to "Pertengahan",
+    UiTextKey.WordBankLevelAdvanced to "Lanjutan",
+    UiTextKey.WordBankShowingTemplate to "{shown} daripada {total} perkataan",
+    UiTextKey.WordBankClearFilters to "Kosongkan penapis",
 
     // Extended Error Messages
 )

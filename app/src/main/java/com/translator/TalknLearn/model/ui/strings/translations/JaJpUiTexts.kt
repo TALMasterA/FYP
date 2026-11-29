@@ -341,9 +341,6 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankEmptyHint to "上のボタンをタップして翻訳履歴から単語帳を生成。",
     UiTextKey.WordBankExample to "例文：",
     UiTextKey.WordBankDifficulty to "難易度：",
-    UiTextKey.WordBankFilterCategory to "カテゴリー",
-    UiTextKey.WordBankFilterCategoryAll to "すべてのカテゴリー",
-    UiTextKey.WordBankFilterDifficultyLabel to "難易度レベル：",
     UiTextKey.WordBankFilterNoResults to "フィルター条件に一致する単語がありません",
     UiTextKey.WordBankRegenInfoTitle to "更新ルール",
     UiTextKey.WordBankRegenInfoMessage to "単語帳を更新するには：\n\n• 初回生成：いつでも可能\n• 更新：前回より少なくとも20件多い翻訳記録が必要\n\n十分な新しい記録があるとボタンが有効（青色）になります。グレーの場合は翻訳を続けてください！\n\n💡 ヒント：翻訳後に件数が更新されない場合はアプリを再起動してください。",
@@ -1078,6 +1075,14 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeGoalReached to "目標達成。よくできました！",
     UiTextKey.HomeStreakTemplate to "連続日数：{days}",
     UiTextKey.HomeSeeProgress to "進み具合を見る",
+    UiTextKey.WordBankSearchHint to "単語を検索",
+    UiTextKey.WordBankClearSearch to "検索をクリア",
+    UiTextKey.WordBankFilterAll to "すべて",
+    UiTextKey.WordBankLevelBeginner to "初級",
+    UiTextKey.WordBankLevelIntermediate to "中級",
+    UiTextKey.WordBankLevelAdvanced to "上級",
+    UiTextKey.WordBankShowingTemplate to "{total} 語中 {shown} 語",
+    UiTextKey.WordBankClearFilters to "絞り込みを解除",
 
     // Extended Error Messages
 )

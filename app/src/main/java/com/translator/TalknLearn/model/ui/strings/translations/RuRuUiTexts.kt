@@ -341,9 +341,6 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankEmptyHint to "Нажмите выше для создания из истории",
     UiTextKey.WordBankExample to "Пример:",
     UiTextKey.WordBankDifficulty to "Уровень:",
-    UiTextKey.WordBankFilterCategory to "Категория",
-    UiTextKey.WordBankFilterCategoryAll to "Все категории",
-    UiTextKey.WordBankFilterDifficultyLabel to "Уровень:",
     UiTextKey.WordBankFilterNoResults to "Нет слов по фильтру",
     UiTextKey.WordBankRegenInfoTitle to "Правила обновления",
     UiTextKey.WordBankRegenInfoMessage to "Обновление словаря:\n\n• Первый раз: в любой момент\n• Обновление: нужно 20 дополнительных записей\n\nКнопка станет зелёной, когда будет готово. Если серая, делайте больше переводов!\n\n💡 Совет: Если счётчик не обновляется, перезапустите приложение",
@@ -1083,6 +1080,14 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeGoalReached to "Цель достигнута. Отлично!",
     UiTextKey.HomeStreakTemplate to "Дней подряд: {days}",
     UiTextKey.HomeSeeProgress to "Посмотреть прогресс",
+    UiTextKey.WordBankSearchHint to "Поиск слов",
+    UiTextKey.WordBankClearSearch to "Очистить поиск",
+    UiTextKey.WordBankFilterAll to "Все",
+    UiTextKey.WordBankLevelBeginner to "Начальный",
+    UiTextKey.WordBankLevelIntermediate to "Средний",
+    UiTextKey.WordBankLevelAdvanced to "Продвинутый",
+    UiTextKey.WordBankShowingTemplate to "Слов: {shown} из {total}",
+    UiTextKey.WordBankClearFilters to "Сбросить фильтры",
 
     // Extended Error Messages
 )

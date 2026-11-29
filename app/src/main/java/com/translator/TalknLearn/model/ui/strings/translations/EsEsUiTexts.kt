@@ -341,9 +341,6 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankEmptyHint to "Toque arriba para generar de su historial.",
     UiTextKey.WordBankExample to "Ejemplo:",
     UiTextKey.WordBankDifficulty to "Dificultad:",
-    UiTextKey.WordBankFilterCategory to "Categoría",
-    UiTextKey.WordBankFilterCategoryAll to "Todas las categorías",
-    UiTextKey.WordBankFilterDifficultyLabel to "Dificultad:",
     UiTextKey.WordBankFilterNoResults to "Ninguna palabra coincide con los filtros",
     UiTextKey.WordBankRegenInfoTitle to "Reglas de actualización",
     UiTextKey.WordBankRegenInfoMessage to "Actualizar banco de palabras:\n\n• Primera generación: en cualquier momento\n• Actualización: al menos 20 registros adicionales\n\nEl botón se vuelve azul cuando hay suficientes. Si está gris, ¡siga traduciendo!\n\n💡 Consejo: Si el conteo no se actualiza, reinicie la app.",
@@ -1088,6 +1085,14 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeGoalReached to "Meta cumplida. ¡Bien hecho!",
     UiTextKey.HomeStreakTemplate to "Días seguidos: {days}",
     UiTextKey.HomeSeeProgress to "Ver tu progreso",
+    UiTextKey.WordBankSearchHint to "Buscar palabras",
+    UiTextKey.WordBankClearSearch to "Borrar búsqueda",
+    UiTextKey.WordBankFilterAll to "Todas",
+    UiTextKey.WordBankLevelBeginner to "Principiante",
+    UiTextKey.WordBankLevelIntermediate to "Intermedio",
+    UiTextKey.WordBankLevelAdvanced to "Avanzado",
+    UiTextKey.WordBankShowingTemplate to "{shown} de {total} palabras",
+    UiTextKey.WordBankClearFilters to "Quitar filtros",
 
     // Extended Error Messages
 )

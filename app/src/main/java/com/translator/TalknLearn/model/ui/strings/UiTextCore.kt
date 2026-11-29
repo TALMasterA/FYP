@@ -308,9 +308,6 @@ enum class UiTextKey {
     WordBankEmptyHint,
     WordBankExample,
     WordBankDifficulty,
-    WordBankFilterCategory,
-    WordBankFilterCategoryAll,
-    WordBankFilterDifficultyLabel,
     WordBankFilterNoResults,
     WordBankRegenInfoTitle,
     WordBankRegenInfoMessage,
@@ -1001,6 +998,14 @@ enum class UiTextKey {
     HomeGoalReached,
     HomeStreakTemplate,
     HomeSeeProgress,
+    WordBankSearchHint,
+    WordBankClearSearch,
+    WordBankFilterAll,
+    WordBankLevelBeginner,
+    WordBankLevelIntermediate,
+    WordBankLevelAdvanced,
+    WordBankShowingTemplate,
+    WordBankClearFilters,
 
     // --- Extended Error Messages (localized) ---
 }

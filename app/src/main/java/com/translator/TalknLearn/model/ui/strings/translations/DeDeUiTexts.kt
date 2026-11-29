@@ -341,9 +341,6 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankEmptyHint to "Tippen Sie oben, um aus Ihrem Verlauf zu generieren.",
     UiTextKey.WordBankExample to "Beispiel:",
     UiTextKey.WordBankDifficulty to "Schwierigkeit:",
-    UiTextKey.WordBankFilterCategory to "Kategorie",
-    UiTextKey.WordBankFilterCategoryAll to "Alle Kategorien",
-    UiTextKey.WordBankFilterDifficultyLabel to "Schwierigkeit:",
     UiTextKey.WordBankFilterNoResults to "Keine Wörter entsprechen den Filtern",
     UiTextKey.WordBankRegenInfoTitle to "Aktualisierungsregeln",
     UiTextKey.WordBankRegenInfoMessage to "Wortbank aktualisieren:\n\n• Erste Generierung: jederzeit\n• Aktualisierung: mindestens 20 zusätzliche Einträge\n\nDer Button wird blau, wenn genug vorhanden. Wenn grau, übersetzen Sie weiter!\n\n💡 Tipp: Falls die Zählung nicht aktualisiert, starten Sie die App neu.",
@@ -1098,6 +1095,14 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeGoalReached to "Ziel erreicht. Gut gemacht!",
     UiTextKey.HomeStreakTemplate to "Tage in Folge: {days}",
     UiTextKey.HomeSeeProgress to "Fortschritt ansehen",
+    UiTextKey.WordBankSearchHint to "Wörter suchen",
+    UiTextKey.WordBankClearSearch to "Suche löschen",
+    UiTextKey.WordBankFilterAll to "Alle",
+    UiTextKey.WordBankLevelBeginner to "Anfänger",
+    UiTextKey.WordBankLevelIntermediate to "Mittelstufe",
+    UiTextKey.WordBankLevelAdvanced to "Fortgeschritten",
+    UiTextKey.WordBankShowingTemplate to "{shown} von {total} Wörtern",
+    UiTextKey.WordBankClearFilters to "Filter löschen",
 
     // Extended Error Messages
 )

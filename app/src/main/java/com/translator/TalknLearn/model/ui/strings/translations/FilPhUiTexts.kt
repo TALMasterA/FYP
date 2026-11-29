@@ -341,9 +341,6 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankEmptyHint to "Pindutin sa itaas para lumikha mula sa kasaysayan",
     UiTextKey.WordBankExample to "Halimbawa:",
     UiTextKey.WordBankDifficulty to "Antas:",
-    UiTextKey.WordBankFilterCategory to "Kategorya",
-    UiTextKey.WordBankFilterCategoryAll to "Lahat ng kategorya",
-    UiTextKey.WordBankFilterDifficultyLabel to "Antas:",
     UiTextKey.WordBankFilterNoResults to "Walang salitang tumutugma sa filter",
     UiTextKey.WordBankRegenInfoTitle to "Mga patakaran sa pag-update",
     UiTextKey.WordBankRegenInfoMessage to "I-update ang bangko ng salita:\n\n• Unang beses: kahit kailan\n• Update: kailangan ng 20 karagdagang talaan\n\nMagiging berde ang button kapag handa na. Kung kulay abo, magsalin pa!\n\n💡 Tip: Kung hindi nag-update ang bilang, i-restart ang app",
@@ -1091,6 +1088,14 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeGoalReached to "Naabot ang layunin. Magaling!",
     UiTextKey.HomeStreakTemplate to "Sunod-sunod na araw: {days}",
     UiTextKey.HomeSeeProgress to "Tingnan ang iyong progreso",
+    UiTextKey.WordBankSearchHint to "Maghanap ng salita",
+    UiTextKey.WordBankClearSearch to "I-clear ang paghahanap",
+    UiTextKey.WordBankFilterAll to "Lahat",
+    UiTextKey.WordBankLevelBeginner to "Baguhan",
+    UiTextKey.WordBankLevelIntermediate to "Katamtaman",
+    UiTextKey.WordBankLevelAdvanced to "Mataas",
+    UiTextKey.WordBankShowingTemplate to "{shown} sa {total} na salita",
+    UiTextKey.WordBankClearFilters to "I-clear ang mga filter",
 
     // Extended Error Messages
 )

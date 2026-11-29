@@ -341,9 +341,6 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankEmptyHint to "Nhấn ở trên để tạo từ lịch sử.",
     UiTextKey.WordBankExample to "Ví dụ:",
     UiTextKey.WordBankDifficulty to "Độ khó:",
-    UiTextKey.WordBankFilterCategory to "Danh mục",
-    UiTextKey.WordBankFilterCategoryAll to "Tất cả danh mục",
-    UiTextKey.WordBankFilterDifficultyLabel to "Độ khó:",
     UiTextKey.WordBankFilterNoResults to "Không có từ phù hợp với bộ lọc",
     UiTextKey.WordBankRegenInfoTitle to "Quy tắc cập nhật",
     UiTextKey.WordBankRegenInfoMessage to "Cập nhật ngân hàng từ:\n\n• Lần đầu: bất kỳ lúc nào\n• Cập nhật: tối thiểu 20 bản ghi thêm\n\nNút chuyển xanh khi đủ. Nếu xám, hãy dịch thêm!\n\n💡 Mẹo: Nếu số lượng không cập nhật, khởi động lại ứng dụng.",
@@ -1084,6 +1081,14 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeGoalReached to "Đã đạt mục tiêu. Làm tốt lắm!",
     UiTextKey.HomeStreakTemplate to "Chuỗi ngày: {days}",
     UiTextKey.HomeSeeProgress to "Xem tiến độ",
+    UiTextKey.WordBankSearchHint to "Tìm từ",
+    UiTextKey.WordBankClearSearch to "Xóa tìm kiếm",
+    UiTextKey.WordBankFilterAll to "Tất cả",
+    UiTextKey.WordBankLevelBeginner to "Sơ cấp",
+    UiTextKey.WordBankLevelIntermediate to "Trung cấp",
+    UiTextKey.WordBankLevelAdvanced to "Nâng cao",
+    UiTextKey.WordBankShowingTemplate to "{shown}/{total} từ",
+    UiTextKey.WordBankClearFilters to "Xóa bộ lọc",
 
     // Extended Error Messages
 )
