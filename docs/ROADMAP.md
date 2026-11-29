@@ -151,7 +151,7 @@ Phase 2 is split into four parts.
 
 **Decision — tab roots ignore `onBack`.** On the five tab screens the bottom nav is how you leave, as in the approved mockup. System back still works.
 
-**Deferred so no component is unused:** `StatTile` and `ProgressRing` come with the streak, daily goal and stats (Phase 4; see the Phase 3 decision below). `LoadingButton` comes with Login (Phase 6). Right and wrong states for `ChoiceCard` come with quiz feedback (Phase 4).
+**Deferred so no component is unused:** `StatTile` and `ProgressRing` came with the streak, daily goal and stats (Phase 4 part 4, done). `LoadingButton` comes with Login (Phase 6). Right and wrong states for `ChoiceCard` come with quiz feedback (Phase 4).
 
 **2c part 2 (done):**
 - **List rows** (`ui/components/ListRows.kt`): `SectionHeader` (title and optional description, a TalkBack heading), `ListGroup` (a rounded `surfaceContainerLow` block), `ListRow` (icon, headline, optional supporting text, chevron; the whole row is a button) and `SettingsRow` (the whole row toggles a switch; TalkBack reads one "switch, on/off" node).
@@ -189,7 +189,7 @@ One PR for the phase; each part is a commit.
 - The help icon's TalkBack label is now "Help" (it said "Home").
 - 5 new keys in all 17 languages. `HomeScreenLogicTest` was rewritten: its 8 old tests only checked local variables; the 10 new ones test the real rules. 3 new screenshots (`home_light`, `home_dark`, `home_guest_light`).
 
-**Decision — no streak ring on Home yet.** The streak and daily goal are computed in Phase 4. A ring with no data behind it would be fake, so `StatTile` and `ProgressRing` come with Phase 4 and Home gets the ring then.
+**Decision — no streak ring on Home yet.** The streak and daily goal are computed in Phase 4. A ring with no data behind it would be fake, so `StatTile` and `ProgressRing` come with Phase 4 and Home gets the ring then. (Done in Phase 4 part 4.)
 
 **Decision — no word of the day yet.** The word bank cache on the device keeps only metadata, so a word of the day would need a new Firestore read. It comes with the Phase 4 review data, which already loads the words.
 
@@ -259,7 +259,7 @@ One PR for the phase; each part is a commit.
 
 **Decision — practice rounds are scored on the device only.** A practice round has only the missed questions. It is never saved to Firestore, earns no coins, and adds no stats or events, so it cannot be used to farm coins.
 
-**Deferred:** `StatTile` and `ProgressRing` come with the streak and stats (part 4), so no component is unused.
+**Deferred:** `StatTile` and `ProgressRing` come with the streak and stats (part 4, done), so no component is unused.
 
 **Part 2 — Learn hub cards (in review):**
 - **One card per language** (`screens/learning/LearnHubCard.kt`): the language name, its translation count, a status line and one main action. With a sheet, the main action is "Open sheet" and Regenerate is the second button; without one, it is Generate. While generating, the second button is Cancel.
@@ -290,7 +290,24 @@ One PR for the phase; each part is a commit.
 
 **Decision — cleanup never runs on a failed read.** Saved cards for deleted words are removed only for a source that loaded words. An empty custom-words list (which is also what a failed read returns) never removes custom-word cards.
 
-**Next parts:** 4 — streak, daily goal and stats; 5 — word bank filters and one list.
+**Part 4 — streak, daily goal and stats (in review):**
+- **What counts:** each translation, each review card graded and each real quiz answer counts as 1. Practice rounds do not count. The goal is 10 by default; the user can pick 5, 10, 20 or 30 on the Stats screen.
+- **The maths** is pure (`domain/learning/LearningProgress.kt`, `LearningStreak`): the current streak, the best streak, today's count, the last 7 days and the last 84 days.
+- **Storage:** `FirestoreLearningProgressRepository` (`data/progress/`), one document `user_stats/learning_progress` with `dailyGoal` and a `days` map (ADR 0008 follow-up). Review and the quiz call `recordActivity`, a merge-write of `FieldValue.increment` that does not wait for the server.
+- **Home** shows a Today card once progress has loaded: a `ProgressRing` with "6/10", "6 of 10 done" (or "Goal reached"), the day streak and "See your progress". Tapping it opens Stats.
+- **Stats** (`screens/stats/`, route `stats`, login only): 3 `StatTile`s (current streak, best streak, today), the goal chips, a 7-day bar chart with a dashed goal line, a 12-week calendar with a legend, a quiz score line (last 10 attempts) and the top 5 languages by translation count (from the cached counts, 1 read; the primary language is left out, as on the Learn hub).
+- **Charts** are drawn with Compose `Canvas`, no library. Each chart gives TalkBack a one-line text summary instead of its shapes.
+- 23 new keys in all 17 languages. Tests: `LearningStreakTest` (10), `FirestoreLearningProgressRepositoryTest` (4), `StatsLogicTest` (7), 4 Home logic tests, 1 test each in the Review and quiz ViewModel tests, 1 route test, and 3 new screenshots (`stats_light`, `stats_dark`, `stats_empty_light`); the 2 signed-in Home baselines were re-recorded. No Detekt baseline entries were added.
+
+**Decision — translations are counted from history, not written again.** The translate path stays unchanged and pays no extra write. Known limit: only loaded records count (the history view limit), so the best streak can miss old days that had only translations.
+
+**Decision — a streak that ended yesterday is still current.** Otherwise the streak would show 0 every morning until the first action.
+
+**Decision — the daily goal is picked on the Stats screen for now.** Settings is regrouped in Phase 6; the goal moves into its Learning group then.
+
+**Decision — day labels are the day of the month.** Numbers need no translation, so the chart is right in all 17 languages without date-format code.
+
+**Next part:** 5 — word bank filters and one list.
 
 ## Later (needs a backend deploy or paid calls)
 

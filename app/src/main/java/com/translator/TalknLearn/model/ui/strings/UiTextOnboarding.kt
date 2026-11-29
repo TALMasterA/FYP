@@ -735,6 +735,52 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "Meaning",
     // ReviewGradePrompt
     "How well did you remember it?",
+    // StatsTitle
+    "Your progress",
+    // StatsCurrentStreak
+    "Current streak",
+    // StatsBestStreak
+    "Best streak",
+    // StatsToday
+    "Today",
+    // StatsDaysUnit
+    "days",
+    // StatsDailyGoalTitle
+    "Daily goal",
+    // StatsDailyGoalHint
+    "Each translation, review card and quiz answer counts as 1.",
+    // StatsWeekTitle
+    "Last 7 days",
+    // StatsWeekSummaryTemplate
+    "{count} actions in the last 7 days",
+    // StatsCalendarTitle
+    "Last 12 weeks",
+    // StatsCalendarSummaryTemplate
+    "Active on {count} of the last 84 days",
+    // StatsCalendarLess
+    "Less",
+    // StatsCalendarMore
+    "More",
+    // StatsQuizTitle
+    "Quiz scores",
+    // StatsQuizEmpty
+    "Finish a quiz to see your scores here.",
+    // StatsQuizSummaryTemplate
+    "Latest score {latest}%, average {average}%",
+    // StatsLanguagesTitle
+    "Translations by language",
+    // StatsLanguagesEmpty
+    "No translations yet.",
+    // HomeTodayTitle
+    "Today's goal",
+    // HomeGoalTemplate
+    "{done} of {goal} done",
+    // HomeGoalReached
+    "Goal reached. Well done!",
+    // HomeStreakTemplate
+    "Day streak: {days}",
+    // HomeSeeProgress
+    "See your progress",
 
     // --- Extended Error Messages (localized) ---
 )

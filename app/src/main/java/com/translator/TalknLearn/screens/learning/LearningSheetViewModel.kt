@@ -10,6 +10,7 @@ import com.translator.TalknLearn.data.history.SharedHistoryDataSource
 import com.translator.TalknLearn.data.user.FirebaseAuthRepository
 import com.translator.TalknLearn.domain.friends.LearningMaterialToShare
 import com.translator.TalknLearn.domain.friends.ShareLearningMaterialUseCase
+import com.translator.TalknLearn.domain.learning.LearningProgressRepository
 import com.translator.TalknLearn.domain.learning.LearningSheetsRepository
 import com.translator.TalknLearn.domain.learning.ParseAndStoreQuizUseCase
 import com.translator.TalknLearn.domain.learning.QuizRepository
@@ -33,6 +34,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
+import java.time.LocalDate
 import javax.inject.Inject
 
 data class LearningSheetUiState(
@@ -78,6 +80,7 @@ class LearningSheetViewModel @Inject constructor(
     private val sharedHistoryDataSource: SharedHistoryDataSource,
     private val parseAndStoreQuiz: ParseAndStoreQuizUseCase,
     private val quizRepo: QuizRepository,
+    private val progressRepo: LearningProgressRepository,
     private val shareLearningMaterialUseCase: ShareLearningMaterialUseCase,
     private val sharedFriendsDataSource: SharedFriendsDataSource,
     private val performanceTracer: PerformanceTracer,
@@ -350,6 +353,12 @@ class LearningSheetViewModel @Inject constructor(
             try {
                 val completedAttempt = parseAndStoreQuiz.completeAttempt(attempt)
                 val attemptId = parseAndStoreQuiz.saveAttempt(uidNow, completedAttempt)
+                // Each answered question counts toward the daily goal and the streak.
+                progressRepo.recordActivity(
+                    UserId(uidNow),
+                    LocalDate.now().toEpochDay(),
+                    completedAttempt.answers.count { it.selectedOptionIndex >= 0 },
+                )
 
                 // Item 51: emit the first_quiz funnel event (one-shot per install)
                 // after the attempt has successfully been persisted.

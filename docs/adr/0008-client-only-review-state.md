@@ -50,4 +50,9 @@ field `cards` = a map from card key (`w_<wordId>` or `c_<customWordId>`) to
 ### Follow-ups
 
 - Streak and daily goal (Phase 4 part 4) go in `user_stats/learning_progress`
-  under the same rules.
+  under the same rules. Done: fields `dailyGoal` and `days` (a map from local
+  epoch day to the number of review cards graded and real quiz answers). Each
+  action is a merge-write of `FieldValue.increment` on one day. Translations
+  are not written there; they are counted from the history records the app
+  already listens to. Old days are not pruned: about 3,650 entries in ten
+  years is far below the 1 MiB limit.

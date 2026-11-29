@@ -25,6 +25,7 @@ import com.translator.TalknLearn.data.learning.FirestoreLearningSheetsRepository
 import com.translator.TalknLearn.data.learning.FirestoreQuizRepository
 import com.translator.TalknLearn.data.learning.LearningContentRepositoryImpl
 import com.translator.TalknLearn.data.learning.QuizGenerationRepositoryImpl
+import com.translator.TalknLearn.data.progress.FirestoreLearningProgressRepository
 import com.translator.TalknLearn.data.repositories.AzureSpeechRepository
 import com.translator.TalknLearn.data.repositories.FirebaseTranslationRepository
 import com.translator.TalknLearn.data.repositories.SpeechRepository
@@ -42,6 +43,7 @@ import com.translator.TalknLearn.domain.history.HistoryRepository
 import com.translator.TalknLearn.domain.learning.GenerateLearningMaterialsUseCase
 import com.translator.TalknLearn.domain.learning.GenerateQuizUseCase
 import com.translator.TalknLearn.domain.learning.LearningContentRepository
+import com.translator.TalknLearn.domain.learning.LearningProgressRepository
 import com.translator.TalknLearn.domain.learning.LearningSheetsRepository
 import com.translator.TalknLearn.domain.learning.QuizGenerationRepository
 import com.translator.TalknLearn.domain.learning.QuizRepository
@@ -251,6 +253,11 @@ object AppModule {
     @Singleton
     fun provideReviewRepository(db: FirebaseFirestore): ReviewRepository =
         FirestoreReviewRepository(db)
+
+    @Provides
+    @Singleton
+    fun provideLearningProgressRepository(db: FirebaseFirestore): LearningProgressRepository =
+        FirestoreLearningProgressRepository(db)
 
     @Provides
     @Singleton

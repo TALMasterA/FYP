@@ -12,9 +12,10 @@ import com.translator.TalknLearn.screens.home.HomeActions
 import com.translator.TalknLearn.screens.home.HomeScreen
 import com.translator.TalknLearn.screens.speech.ContinuousConversationScreen
 import com.translator.TalknLearn.screens.speech.SpeechRecognitionScreen
+import com.translator.TalknLearn.screens.stats.StatsScreen
 
 /**
- * Navigation sub-graph: Home, speech/translation, continuous conversation, help, and history.
+ * Navigation sub-graph: Home, speech/translation, continuous conversation, help, history and stats.
  */
 internal fun NavGraphBuilder.mainFeatureGraph(
     navController: NavController,
@@ -35,6 +36,7 @@ internal fun NavGraphBuilder.mainFeatureGraph(
                 onOpenHistory = { navController.navigate(AppScreen.History.route) { launchSingleTop = true } },
                 onOpenHelp = { navController.navigate(AppScreen.Help.route) { launchSingleTop = true } },
                 onOpenLogin = { navController.navigate(AppScreen.Login.route) { launchSingleTop = true } },
+                onOpenStats = { navController.navigate(AppScreen.Stats.route) { launchSingleTop = true } },
             ),
         )
     }
@@ -83,6 +85,16 @@ internal fun NavGraphBuilder.mainFeatureGraph(
             onUpdateAppLanguage = updateAppLanguage,
             onBack = { navController.popBackStack() },
             onOpenFavorites = { navController.navigate(AppScreen.Favorites.route) { launchSingleTop = true } }
+        )
+    }
+
+    composableRequireLogin(
+        route = AppScreen.Stats.route,
+        onNeedLogin = navigateToLogin
+    ) {
+        StatsScreen(
+            appLanguageState = appLanguageState,
+            onBack = { navController.popBackStack() }
         )
     }
 }

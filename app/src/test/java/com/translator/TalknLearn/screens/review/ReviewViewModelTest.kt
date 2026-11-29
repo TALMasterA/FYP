@@ -5,6 +5,7 @@ import com.translator.TalknLearn.data.settings.SharedSettingsDataSource
 import com.translator.TalknLearn.data.user.FirebaseAuthRepository
 import com.translator.TalknLearn.data.wordbank.FirestoreCustomWordsRepository
 import com.translator.TalknLearn.data.wordbank.FirestoreWordBankRepository
+import com.translator.TalknLearn.domain.learning.FakeLearningProgressRepository
 import com.translator.TalknLearn.domain.learning.ReviewCard
 import com.translator.TalknLearn.domain.learning.ReviewGrade
 import com.translator.TalknLearn.domain.learning.ReviewRepository
@@ -94,12 +95,15 @@ class ReviewViewModelTest {
         whenever(customWordsRepo.getAllCustomWordsOnce("u1")).thenReturn(custom)
     }
 
+    private val progressRepo = FakeLearningProgressRepository()
+
     private fun viewModel(repo: ReviewRepository, primary: String = "en-US") = ReviewViewModel(
         savedStateHandle = SavedStateHandle(mapOf("primaryCode" to primary, "targetCode" to "ja-JP")),
         authRepo = authRepo,
         wordBankRepo = wordBankRepo,
         customWordsRepo = customWordsRepo,
         reviewRepo = repo,
+        progressRepo = progressRepo,
         speakTextUseCase = speak,
         sharedSettings = settingsSource,
     )
@@ -146,6 +150,18 @@ class ReviewViewModelTest {
         assertEquals(ReviewPhase.Finished, s.phase)
         assertEquals(2, s.done)
         assertEquals(mapOf(ReviewGrade.Good to 1, ReviewGrade.Easy to 1), s.gradeCounts)
+    }
+
+    @Test
+    fun `each grade counts one action toward the daily goal`() = runTest(dispatcher) {
+        givenWords("1")
+        val vm = viewModel(FakeReviewRepository())
+        advanceUntilIdle()
+        vm.flip()
+        vm.grade(ReviewGrade.Again)
+        vm.flip()
+        vm.grade(ReviewGrade.Good)
+        assertEquals(List(2) { Triple("u1", today, 1) }, progressRepo.recorded)
     }
 
     @Test

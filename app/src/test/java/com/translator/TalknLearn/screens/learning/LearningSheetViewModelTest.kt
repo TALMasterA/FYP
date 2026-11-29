@@ -7,6 +7,7 @@ import com.translator.TalknLearn.data.learning.LearningSheetDoc
 import com.translator.TalknLearn.data.user.FirebaseAuthRepository
 import com.translator.TalknLearn.domain.friends.LearningMaterialToShare
 import com.translator.TalknLearn.domain.friends.ShareLearningMaterialUseCase
+import com.translator.TalknLearn.domain.learning.FakeLearningProgressRepository
 import com.translator.TalknLearn.domain.learning.GeneratedQuizDoc
 import com.translator.TalknLearn.domain.learning.LearningSheetsRepository
 import com.translator.TalknLearn.domain.learning.ParseAndStoreQuizUseCase
@@ -38,6 +39,7 @@ import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
 import org.mockito.kotlin.*
+import java.time.LocalDate
 
 /**
  * Unit tests for LearningSheetViewModel.
@@ -65,6 +67,7 @@ import org.mockito.kotlin.*
  * 20. a locked question ignores a second answer
  * 21. practice rounds keep missed questions and are never saved
  * 22. loadQuizIfNeeded keeps the attempt for the same quiz version
+ * 23. submitQuiz counts answered questions toward the daily goal
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class LearningSheetViewModelTest {
@@ -89,6 +92,7 @@ class LearningSheetViewModelTest {
     private lateinit var sharedHistoryDataSource: SharedHistoryDataSource
     private lateinit var parseAndStoreQuiz: ParseAndStoreQuizUseCase
     private lateinit var quizRepo: QuizRepository
+    private lateinit var progressRepo: FakeLearningProgressRepository
     private lateinit var shareLearningMaterialUseCase: ShareLearningMaterialUseCase
     private lateinit var sharedFriendsDataSource: SharedFriendsDataSource
 
@@ -103,6 +107,7 @@ class LearningSheetViewModelTest {
         }
         parseAndStoreQuiz = mock()
         quizRepo = mock()
+        progressRepo = FakeLearningProgressRepository()
         shareLearningMaterialUseCase = mock()
         sharedFriendsDataSource = mock {
             on { friends } doReturn friendsFlow
@@ -127,6 +132,7 @@ class LearningSheetViewModelTest {
             sharedHistoryDataSource = sharedHistoryDataSource,
             parseAndStoreQuiz = parseAndStoreQuiz,
             quizRepo = quizRepo,
+            progressRepo = progressRepo,
             shareLearningMaterialUseCase = shareLearningMaterialUseCase,
             sharedFriendsDataSource = sharedFriendsDataSource,
             performanceTracer = PerformanceTracer(),
@@ -146,7 +152,7 @@ class LearningSheetViewModelTest {
         authStateFlow.value = AuthState.LoggedOut
         val vm = LearningSheetViewModel(
             buildSavedStateHandle(), authRepo, sheetsRepo, sharedHistoryDataSource,
-            parseAndStoreQuiz, quizRepo, shareLearningMaterialUseCase, sharedFriendsDataSource,
+            parseAndStoreQuiz, quizRepo, progressRepo, shareLearningMaterialUseCase, sharedFriendsDataSource,
             PerformanceTracer(), mock()
         )
 
@@ -161,7 +167,7 @@ class LearningSheetViewModelTest {
         authStateFlow.value = AuthState.Loading
         val vm = LearningSheetViewModel(
             buildSavedStateHandle(), authRepo, sheetsRepo, sharedHistoryDataSource,
-            parseAndStoreQuiz, quizRepo, shareLearningMaterialUseCase, sharedFriendsDataSource,
+            parseAndStoreQuiz, quizRepo, progressRepo, shareLearningMaterialUseCase, sharedFriendsDataSource,
             PerformanceTracer(), mock()
         )
 
@@ -220,7 +226,7 @@ class LearningSheetViewModelTest {
         authStateFlow.value = AuthState.LoggedIn(testUser)
         val vm = LearningSheetViewModel(
             blankSavedState, authRepo, sheetsRepo, sharedHistoryDataSource,
-            parseAndStoreQuiz, quizRepo, shareLearningMaterialUseCase, sharedFriendsDataSource,
+            parseAndStoreQuiz, quizRepo, progressRepo, shareLearningMaterialUseCase, sharedFriendsDataSource,
             PerformanceTracer(), mock()
         )
 
@@ -371,6 +377,7 @@ class LearningSheetViewModelTest {
         assertTrue(vm.uiState.value.isQuizTaken)
         assertFalse(vm.uiState.value.coinsAwarded)
         verifyBlocking(parseAndStoreQuiz, never()) { saveAttempt(any(), any()) }
+        assertTrue("practice does not count toward the goal", progressRepo.recorded.isEmpty())
     }
 
     @Test
@@ -436,6 +443,27 @@ class LearningSheetViewModelTest {
         vm.submitQuiz()
 
         assertEquals(StatusText(UiTextKey.QuizMsgSubmitFailed), vm.uiState.value.quizError)
+    }
+
+    @Test
+    fun `submitQuiz counts each answered question toward the daily goal`() = runTest {
+        val answered = QuizAttempt(
+            questions = listOf(q1, q2),
+            answers = listOf(
+                QuizAnswer(questionId = "q1", selectedOptionIndex = 0, isCorrect = true),
+                QuizAnswer(questionId = "q2", selectedOptionIndex = -1),
+            ),
+            maxScore = 2
+        )
+        val vm = loadedViewModel(answered)
+        parseAndStoreQuiz.stub {
+            on { completeAttempt(any()) } doAnswer { it.getArgument(0) }
+            onBlocking { saveAttempt(any(), any()) } doReturn "attempt1"
+        }
+
+        vm.submitQuiz()
+
+        assertEquals(listOf(Triple(testUserId, LocalDate.now().toEpochDay(), 1)), progressRepo.recorded)
     }
 
     // ── resetQuiz ──

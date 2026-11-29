@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.School
@@ -45,6 +46,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.translator.TalknLearn.core.StandardScreenScaffold
 import com.translator.TalknLearn.core.rememberUiTextFunctions
+import com.translator.TalknLearn.domain.learning.LearningSummary
 import com.translator.TalknLearn.model.TranslationRecord
 import com.translator.TalknLearn.model.ui.AppLanguageState
 import com.translator.TalknLearn.model.ui.BaseUiTexts
@@ -53,6 +55,7 @@ import com.translator.TalknLearn.model.user.AuthState
 import com.translator.TalknLearn.screens.login.AuthViewModel
 import com.translator.TalknLearn.ui.components.ListGroup
 import com.translator.TalknLearn.ui.components.ListRow
+import com.translator.TalknLearn.ui.components.ProgressRing
 import com.translator.TalknLearn.ui.components.SectionHeader
 import com.translator.TalknLearn.ui.theme.AppSizes
 import com.translator.TalknLearn.ui.theme.AppSpacing
@@ -67,10 +70,12 @@ data class HomeActions(
     val onOpenHistory: () -> Unit = {},
     val onOpenHelp: () -> Unit = {},
     val onOpenLogin: () -> Unit = {},
+    val onOpenStats: () -> Unit = {},
 )
 
 /**
- * The Home dashboard: a greeting, quick actions and the latest translations.
+ * The Home dashboard: a greeting, today's goal and streak, quick actions
+ * and the latest translations.
  * Guests see a sign-in card instead of the greeting. The app language is
  * changed in Settings, not here.
  *
@@ -163,6 +168,10 @@ internal fun HomeContent(
             )
         }
 
+        state.summary?.let { summary ->
+            if (state.isLoggedIn) TodayCard(summary = summary, t = t, onOpen = actions.onOpenStats)
+        }
+
         QuickActions(t = t, actions = actions)
 
         if (state.isLoggedIn) {
@@ -191,6 +200,68 @@ private fun GuestCard(t: (UiTextKey) -> String, onSignIn: () -> Unit) {
             Text(t(UiTextKey.DisableText), style = MaterialTheme.typography.bodyMedium)
             Button(onClick = onSignIn, modifier = Modifier.padding(top = AppSpacing.small)) {
                 Text(t(UiTextKey.NavSignInAction))
+            }
+        }
+    }
+}
+
+/** Today's goal as a ring, with the streak. Tapping it opens the Stats screen. */
+@Composable
+private fun TodayCard(summary: LearningSummary, t: (UiTextKey) -> String, onOpen: () -> Unit) {
+    Surface(
+        onClick = onOpen,
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    ) {
+        Row(
+            modifier = Modifier.padding(AppSpacing.large),
+            horizontalArrangement = Arrangement.spacedBy(AppSpacing.large),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ProgressRing(progress = summary.goalProgress) {
+                Text(
+                    text = "${summary.todayCount}/${summary.dailyGoal}",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.extraSmall),
+            ) {
+                Text(t(UiTextKey.HomeTodayTitle), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = if (summary.goalReached) {
+                        t(UiTextKey.HomeGoalReached)
+                    } else {
+                        t(UiTextKey.HomeGoalTemplate)
+                            .replace("{done}", summary.todayCount.toString())
+                            .replace("{goal}", summary.dailyGoal.toString())
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.extraSmall),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.LocalFireDepartment,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.tertiary,
+                        modifier = Modifier.size(AppSizes.iconSmall),
+                    )
+                    Text(
+                        text = t(UiTextKey.HomeStreakTemplate).replace("{days}", summary.currentStreak.toString()),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+                Text(
+                    text = t(UiTextKey.HomeSeeProgress),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
             }
         }
     }

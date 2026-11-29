@@ -8,6 +8,7 @@ import com.translator.TalknLearn.data.settings.SharedSettingsDataSource
 import com.translator.TalknLearn.data.user.FirebaseAuthRepository
 import com.translator.TalknLearn.data.wordbank.FirestoreCustomWordsRepository
 import com.translator.TalknLearn.data.wordbank.FirestoreWordBankRepository
+import com.translator.TalknLearn.domain.learning.LearningProgressRepository
 import com.translator.TalknLearn.domain.learning.ReviewCard
 import com.translator.TalknLearn.domain.learning.ReviewGrade
 import com.translator.TalknLearn.domain.learning.ReviewRepository
@@ -82,6 +83,7 @@ class ReviewViewModel @Inject constructor(
     private val wordBankRepo: FirestoreWordBankRepository,
     private val customWordsRepo: FirestoreCustomWordsRepository,
     private val reviewRepo: ReviewRepository,
+    private val progressRepo: LearningProgressRepository,
     private val speakTextUseCase: SpeakTextUseCase,
     private val sharedSettings: SharedSettingsDataSource,
 ) : ViewModel() {
@@ -198,6 +200,8 @@ class ReviewViewModel @Inject constructor(
                 key = item.key,
                 card = updated,
             )
+            // Each graded card counts toward the daily goal and the streak.
+            progressRepo.recordActivity(UserId(it), today, 1)
         }
 
         queue.removeFirst()
