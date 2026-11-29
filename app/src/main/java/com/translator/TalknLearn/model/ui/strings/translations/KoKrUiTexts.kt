@@ -989,7 +989,8 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.EmptySharedItemsMessage to "아직 공유받은 항목이 없습니다",
     UiTextKey.SharedMaterialLoadingContent to "콘텐츠 불러오는 중...",
     UiTextKey.HelpVersionTemplate to "버전: {version}",
-    UiTextKey.StartupTagline to "번역하고 배우기",
+    UiTextKey.NavSignInToUse to "{feature} 기능을 사용하려면 로그인하세요.",
+    UiTextKey.NavSignInAction to "로그인",
 
     // Extended Error Messages
 )

@@ -15,9 +15,6 @@ import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -27,23 +24,11 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.People
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -51,14 +36,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
@@ -74,6 +59,14 @@ import com.translator.TalknLearn.core.validateScale
 import com.translator.TalknLearn.data.azure.AzureLanguageConfig
 import com.translator.TalknLearn.data.azure.LanguageDisplayNames
 import com.translator.TalknLearn.data.ui.rememberUiLanguageState
+import com.translator.TalknLearn.model.ui.UiTextKey
+import com.translator.TalknLearn.navigation.AppBottomBar
+import com.translator.TalknLearn.navigation.BottomNavItem
+import com.translator.TalknLearn.navigation.appEnterTransition
+import com.translator.TalknLearn.navigation.appExitTransition
+import com.translator.TalknLearn.navigation.appPopEnterTransition
+import com.translator.TalknLearn.navigation.appPopExitTransition
+import com.translator.TalknLearn.navigation.tabRootRoutes
 import com.translator.TalknLearn.screens.learning.LearningViewModel
 import com.translator.TalknLearn.screens.onboarding.isOnboardingComplete
 import com.translator.TalknLearn.screens.settings.SettingsViewModel
@@ -83,19 +76,13 @@ import com.translator.TalknLearn.ui.components.LocalAppSnackbarHostState
 import com.translator.TalknLearn.ui.components.showAppSnackbar
 import com.translator.TalknLearn.ui.theme.FYPTheme
 import com.translator.TalknLearn.ui.theme.ThemeHelper
+import kotlinx.coroutines.launch
 import com.translator.TalknLearn.ui.theme.Typography as AppTypography
-
-private data class BottomNavItem(
-    val route: String,
-    val icon: ImageVector,
-    val labelKey: com.translator.TalknLearn.model.ui.UiTextKey,
-    val defaultLabel: String
-)
 
 // AppScreen route destinations are defined in AppScreens.kt
 
 @Composable
-fun AppNavigation() {
+fun AppNavigation(onStartDestinationReady: () -> Unit = {}) {
     val navController = rememberNavController()
     val context = LocalContext.current
 
@@ -122,11 +109,16 @@ fun AppNavigation() {
         onDispose { navController.removeOnDestinationChangedListener(listener) }
     }
 
-    // Async check — avoids blocking the main thread with SharedPreferences I/O
-    val isOnboardingDone by produceState(initialValue = true) {
+    // Async check, so SharedPreferences I/O never blocks the main thread.
+    // null = not known yet: the OS splash stays up until it is (MainActivity),
+    // then the NavHost starts straight on Home or Onboarding.
+    val isOnboardingDone by produceState<Boolean?>(initialValue = null) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            isOnboardingComplete(context)
+            runCatching { isOnboardingComplete(context) }.getOrDefault(true)
         }
+    }
+    LaunchedEffect(isOnboardingDone != null) {
+        if (isOnboardingDone != null) onStartDestinationReady()
     }
 
     val supported by produceState(initialValue = listOf("en-US")) {
@@ -265,14 +257,6 @@ fun AppNavigation() {
         }
     }
 
-    val bottomNavItems = listOf(
-        BottomNavItem(AppScreen.Home.route, Icons.Default.Home, com.translator.TalknLearn.model.ui.UiTextKey.NavHome, "Home"),
-        BottomNavItem(AppScreen.Speech.route, Icons.Default.Mic, com.translator.TalknLearn.model.ui.UiTextKey.NavTranslate, "Translate"),
-        BottomNavItem(AppScreen.Learning.route, Icons.AutoMirrored.Filled.MenuBook, com.translator.TalknLearn.model.ui.UiTextKey.NavLearn, "Learn"),
-        BottomNavItem(AppScreen.Friends.route, Icons.Default.People, com.translator.TalknLearn.model.ui.UiTextKey.NavFriends, "Friends"),
-        BottomNavItem(AppScreen.Settings.route, Icons.Default.Settings, com.translator.TalknLearn.model.ui.UiTextKey.NavSettings, "Settings"),
-    )
-
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background
@@ -287,16 +271,18 @@ fun AppNavigation() {
             FYPTheme(darkTheme = darkTheme, colorPaletteId = colorPaletteId, typography = scaledTypography) {
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentRoute = navBackStackEntry?.destination?.route
-                val showBottomNav = currentRoute in setOf(
-                    AppScreen.Home.route,
-                    AppScreen.Speech.route,
-                    AppScreen.Learning.route,
-                    AppScreen.Friends.route,
-                    AppScreen.Settings.route,
-                )
+                val showBottomNav = currentRoute in tabRootRoutes
 
                 val navigateToLogin: () -> Unit = {
                     navController.navigate(AppScreen.Login.route) { launchSingleTop = true }
+                }
+                val scope = rememberCoroutineScope()
+                val tabLabel: (BottomNavItem) -> String = { item ->
+                    appLanguageState.uiTexts[item.labelKey] ?: item.defaultLabel
+                }
+                val lockedTabMessage: (BottomNavItem) -> String = { item ->
+                    (appLanguageState.uiTexts[UiTextKey.NavSignInToUse] ?: "Sign in to use {feature}.")
+                        .replace("{feature}", tabLabel(item))
                 }
 
                 Scaffold(
@@ -317,93 +303,49 @@ fun AppNavigation() {
                     },
                     bottomBar = {
                         if (showBottomNav) {
-                            NavigationBar(
-                                containerColor = MaterialTheme.colorScheme.background,
-                                tonalElevation = 0.dp,
-                                windowInsets = WindowInsets.navigationBars
-                            ) {
-                                // Friends button badge shows ALL three notification types:
-                                // 1. Friend requests (badge ONLY on Friends button)
-                                // 2. Chat messages (badge on Friends button AND individual friend cards)
-                                // 3. Shared inbox items (badge on Friends button AND shared inbox icon)
-                                val friendsBadgeCount = pendingFriendRequestCount +
+                            AppBottomBar(
+                                currentRoute = currentRoute,
+                                isLoggedIn = settingsUiState.uid != null,
+                                friendsBadgeCount = pendingFriendRequestCount +
                                     unreadMessageCount +
-                                    unseenSharedItemsCount
-
-                                val isUserLoggedIn = settingsUiState.uid != null
-
-                                bottomNavItems.forEach { item ->
-                                    val isSelected = currentRoute == item.route
-                                    val badgeCount = when (item.route) {
-                                        AppScreen.Friends.route -> friendsBadgeCount
-                                        else -> 0
-                                    }
-
-                                    // Disable buttons except Home and Settings when not logged in
-                                    val isDisabled = !isUserLoggedIn && item.route !in listOf(
-                                        AppScreen.Home.route,
-                                        AppScreen.Settings.route
-                                    )
-
-                                    NavigationBarItem(
-                                        icon = {
-                                            BadgedBox(
-                                                badge = {
-                                                    if (badgeCount > 0) {
-                                                        Badge {
-                                                            Text(if (badgeCount > 99) "99+" else "$badgeCount")
-                                                        }
-                                                    }
-                                                }
-                                            ) {
-                                                Icon(item.icon, contentDescription = appLanguageState.uiTexts[item.labelKey] ?: item.defaultLabel)
-                                            }
-                                        },
-                                        label = {
-                                            val label = appLanguageState.uiTexts[item.labelKey] ?: item.defaultLabel
-                                            Text(label, style = MaterialTheme.typography.labelSmall)
-                                        },
-                                        selected = isSelected,
-                                        enabled = !isDisabled,
-                                        onClick = {
-                                            if (isSelected) return@NavigationBarItem
-                                            if (item.route == AppScreen.Home.route) {
-                                                navController.navigate(AppScreen.Home.route) {
-                                                    popUpTo(0) { inclusive = true }
-                                                    launchSingleTop = true
-                                                }
-                                            } else {
-                                                navController.navigate(item.route) {
-                                                    popUpTo(AppScreen.Home.route) {
-                                                        saveState = true
-                                                        inclusive = false
-                                                    }
-                                                    launchSingleTop = true
-                                                    restoreState = true
-                                                }
-                                            }
+                                    unseenSharedItemsCount,
+                                label = tabLabel,
+                                lockedDescription = lockedTabMessage,
+                                onTabClick = { item, isLocked ->
+                                    if (!isLocked) {
+                                        navigateToTab(navController, item.route)
+                                    } else {
+                                        // Explain the lock and offer sign-in.
+                                        scope.launch {
+                                            snackbarHostState.currentSnackbarData?.dismiss()
+                                            val result = snackbarHostState.showAppSnackbar(
+                                                message = lockedTabMessage(item),
+                                                actionLabel = appLanguageState.uiTexts[UiTextKey.NavSignInAction]
+                                                    ?: "Sign in",
+                                            )
+                                            if (result == SnackbarResult.ActionPerformed) navigateToLogin()
                                         }
-                                    )
-                                }
-                            }
+                                    }
+                                },
+                            )
                         }
                     }
                 ) { scaffoldPadding ->
                     Column(modifier = Modifier.padding(scaffoldPadding).fillMaxSize()) {
                         OfflineBanner(isConnected = isConnected)
 
+                        val onboardingDone = isOnboardingDone ?: return@Column
                         NavHost(
                             navController = navController,
-                            startDestination = AppScreen.Startup.route,
-                            enterTransition = { fadeIn(animationSpec = tween(300)) },
-                            exitTransition = { fadeOut(animationSpec = tween(300)) },
-                            popEnterTransition = { fadeIn(animationSpec = tween(300)) },
-                            popExitTransition = { fadeOut(animationSpec = tween(300)) },
+                            startDestination = if (onboardingDone) AppScreen.Home.route else AppScreen.Onboarding.route,
+                            enterTransition = { appEnterTransition() },
+                            exitTransition = { appExitTransition() },
+                            popEnterTransition = { appPopEnterTransition() },
+                            popExitTransition = { appPopExitTransition() },
                             modifier = Modifier.weight(1f)
                         ) {
                             startupAuthGraph(
                                 navController = navController,
-                                isOnboardingDone = isOnboardingDone,
                                 appLanguageState = appLanguageState,
                                 updateAppLanguage = updateAppLanguage,
                                 uiLanguages = uiLanguages,
@@ -449,6 +391,28 @@ fun AppNavigation() {
                     }
                 }
             }
+        }
+    }
+}
+
+/**
+ * Opens a tab. Home clears the back stack; the other tabs keep and restore
+ * their own state, so switching back returns to where the user was.
+ */
+private fun navigateToTab(navController: NavHostController, route: String) {
+    if (route == AppScreen.Home.route) {
+        navController.navigate(AppScreen.Home.route) {
+            popUpTo(0) { inclusive = true }
+            launchSingleTop = true
+        }
+    } else {
+        navController.navigate(route) {
+            popUpTo(AppScreen.Home.route) {
+                saveState = true
+                inclusive = false
+            }
+            launchSingleTop = true
+            restoreState = true
         }
     }
 }

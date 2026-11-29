@@ -287,7 +287,7 @@ ThrottledLaunchedEffect(key = refreshTrigger, intervalMillis = 1000L) { refreshD
 
 ## 14. Bottom Navigation Bar — System Bar Insets
 
-**Invariant:** NavigationBar must include `windowInsets = WindowInsets.navigationBars` to avoid being drawn behind system navigation.
+**Invariant:** NavigationBar must include `windowInsets = WindowInsets.navigationBars` to avoid being drawn behind system navigation. The bar lives in `navigation/AppBottomBar.kt`. Guest-locked tabs (all but Home and Settings) stay tappable, show a lock badge and offer sign-in; they are never navigated to while signed out.
 
 **Rule:** Never omit this parameter.
 
@@ -532,13 +532,13 @@ ThrottledLaunchedEffect(key = refreshTrigger, intervalMillis = 1000L) { refreshD
 
 ---
 
-## 22. Onboarding Screen — Version-Based Re-Show
+## 22. Onboarding Screen — Major-Version Re-Show
 
-**Invariant:** Show onboarding on: (1) first launch, (2) after app update (version differs from stored).
+**Invariant:** Show onboarding on: (1) first launch, (2) after a major update (the major number of the stored version differs from the running one, for example 2.x to 3.0). Minor and patch updates do not show it again.
 
-**Rule:** Store `"onboarding_complete"` (boolean) and `"onboarding_version"` (string). Both must match current `BuildConfig.VERSION_NAME`.
+**Rule:** Store `"onboarding_complete"` (boolean) and `"onboarding_version"` (string, `BuildConfig.VERSION_NAME`). The decision is the pure `isOnboardingCurrent(completed, savedVersion, currentVersion)`; a missing stored version counts as not current. The check runs off the main thread; the OS splash stays up until it finishes, and the NavHost starts on Home or Onboarding (there is no in-app splash route).
 
-**Guard:** `OnboardingLogicTest` verifies all four cases.
+**Guard:** `OnboardingLogicTest` covers first launch, same version, major update, minor update, missing version and debug suffixes.
 
 ---
 

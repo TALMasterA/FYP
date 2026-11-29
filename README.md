@@ -24,10 +24,12 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
   - Phase 1 part 5: localization of Learning, learning sheets and quiz, Word bank, custom words, Favorites, the `EmptyStateView` titles, Help and Startup (48 new keys in all 17 languages).
   - Phase 2a: the redesign mockup, approved.
   - Phase 2b: the theme. Every colour role is built from the palette seed (MaterialKolor, ADR 0007), so all 11 palettes pass WCAG contrast in light and dark mode. New shape, size and motion tokens; Startup and Quiz results use theme colours.
-- **In progress (in review):**
   - Phase 2c part 1: the component kit starts. One app-wide snackbar host (with an error style), a large collapsing title on the tab screens, `ChoiceCard` for quiz options (radio semantics, 48 dp) and `ErrorStateView` with Retry.
+- **In progress (in review, one PR for the rest of Phase 2):**
+  - Phase 2c part 2: section headers and list rows (`SectionHeader`, `ListRow`, `SettingsRow`) in Settings, Notification settings and Help; theme modes as radio cards.
+  - Phase 2d: the navigation shell. One splash (the OS splash, no extra 1.8 s wait), onboarding once per major version, fade-through and slide transitions, and a bottom bar where guest-locked tabs show a lock and offer sign-in.
 - **Next:**
-  - Phase 2c part 2: section headers and list rows for Settings and Help. Phase 2d: the navigation shell.
+  - Phase 3: Home dashboard and translation tools.
 - **Known problems** (each one is tracked in the roadmap):
   - Some English text still bypasses the 17-language system: the speech, translation and OCR error mappers, and error details that come straight from a service (for example the AI server's message).
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
@@ -143,7 +145,7 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
 - Except App UI language, all settings and data are tied to user accounts and synced via Firestore
 
 **Navigation & UI:**
-- Bottom navigation bar (Home, Quick Translate, Learn, Friends, Settings) with unread badge
+- Bottom navigation bar (Home, Quick Translate, Learn, Friends, Settings) with unread badge; tabs that need an account show a lock and offer sign-in
 - Offline banner when connectivity lost
 - Help & Notes screen (Cautions, Features, Tips, Friend System, Privacy)
 - App-wide troubleshooting guidance: if an action stays unavailable after required steps, restart the app and try again
@@ -284,7 +286,7 @@ gh pr checkout "PR number"
 See `docs/TEST_COVERAGE.md` for detailed breakdown, including Kover tasks (`koverHtmlReportDebug`, `koverXmlReportDebug`, `koverVerifyDebug`) and the `:macrobenchmark` startup benchmark module (run locally with `:macrobenchmark:connectedBenchmarkAndroidTest`; CI assembles only).
 
 **Key test suites:**
-- `OnboardingLogicTest` — First-launch & version-based re-show
+- `OnboardingLogicTest` — First-launch & major-version re-show
 - `GenerationEligibilityTest` — Word bank & learning sheet regen rules
 - `QuizCoinEarningGuardTest` — Coin award anti-cheat
 - `UiTextAlignmentTest` — Critical guard: enum count == list count

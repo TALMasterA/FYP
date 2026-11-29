@@ -32,17 +32,33 @@ private const val KEY_ONBOARDING_COMPLETE = "onboarding_complete"
 private const val KEY_ONBOARDING_VERSION = "onboarding_version"
 
 /**
- * Returns true when the user has completed onboarding for the current app version.
- * Returns false (triggering the onboarding screen) on:
+ * Returns true when the user has completed onboarding for the current major
+ * app version. Returns false (triggering the onboarding screen) on:
  * - First launch on a device (no prefs stored)
- * - App update (stored version differs from current [BuildConfig.VERSION_NAME])
+ * - A major update (for example 2.x to 3.0). Minor updates do not show it again.
  */
 fun isOnboardingComplete(context: Context): Boolean {
     val prefs = context.getSharedPreferences(ONBOARDING_PREFS, Context.MODE_PRIVATE)
-    if (!prefs.getBoolean(KEY_ONBOARDING_COMPLETE, false)) return false
-    val savedVersion = prefs.getString(KEY_ONBOARDING_VERSION, null)
-    return savedVersion == com.translator.TalknLearn.BuildConfig.VERSION_NAME
+    return isOnboardingCurrent(
+        completed = prefs.getBoolean(KEY_ONBOARDING_COMPLETE, false),
+        savedVersion = prefs.getString(KEY_ONBOARDING_VERSION, null),
+        currentVersion = com.translator.TalknLearn.BuildConfig.VERSION_NAME,
+    )
 }
+
+/**
+ * Pure rule behind [isOnboardingComplete]: onboarding is current when it was
+ * completed and the saved version has the same major number ("2" in "2.3.0")
+ * as the running app. A missing saved version (old installs) counts as not
+ * current.
+ */
+internal fun isOnboardingCurrent(completed: Boolean, savedVersion: String?, currentVersion: String): Boolean {
+    if (!completed || savedVersion == null) return false
+    return majorVersion(savedVersion) == majorVersion(currentVersion)
+}
+
+private fun majorVersion(versionName: String): String =
+    versionName.trim().substringBefore('.').substringBefore('-')
 
 private fun markOnboardingComplete(context: Context) {
     context.getSharedPreferences(ONBOARDING_PREFS, Context.MODE_PRIVATE)

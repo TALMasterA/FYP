@@ -999,7 +999,8 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.EmptySharedItemsMessage to "Aún no han compartido elementos contigo",
     UiTextKey.SharedMaterialLoadingContent to "Cargando contenido...",
     UiTextKey.HelpVersionTemplate to "Versión: {version}",
-    UiTextKey.StartupTagline to "Traduce y aprende",
+    UiTextKey.NavSignInToUse to "Inicia sesión para usar {feature}.",
+    UiTextKey.NavSignInAction to "Iniciar sesión",
 
     // Extended Error Messages
 )

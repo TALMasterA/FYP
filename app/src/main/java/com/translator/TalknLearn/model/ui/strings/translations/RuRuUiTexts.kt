@@ -994,7 +994,8 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.EmptySharedItemsMessage to "С вами пока ничем не поделились",
     UiTextKey.SharedMaterialLoadingContent to "Загрузка содержимого...",
     UiTextKey.HelpVersionTemplate to "Версия: {version}",
-    UiTextKey.StartupTagline to "Переводите и учитесь",
+    UiTextKey.NavSignInToUse to "Войдите, чтобы открыть раздел «{feature}».",
+    UiTextKey.NavSignInAction to "Войти",
 
     // Extended Error Messages
 )

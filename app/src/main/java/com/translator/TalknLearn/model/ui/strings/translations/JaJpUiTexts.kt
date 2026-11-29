@@ -989,7 +989,8 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.EmptySharedItemsMessage to "共有されたアイテムはまだありません",
     UiTextKey.SharedMaterialLoadingContent to "コンテンツを読み込み中...",
     UiTextKey.HelpVersionTemplate to "バージョン：{version}",
-    UiTextKey.StartupTagline to "翻訳して学ぶ",
+    UiTextKey.NavSignInToUse to "{feature}を使うにはログインしてください。",
+    UiTextKey.NavSignInAction to "ログイン",
 
     // Extended Error Messages
 )

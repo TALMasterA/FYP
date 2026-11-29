@@ -13,8 +13,8 @@ import org.mockito.kotlin.*
  * Tests:
  * 1. First launch shows onboarding (no prefs stored)
  * 2. After completing onboarding, it reports complete for the same version
- * 3. After app update (different version), onboarding shows again
- * 4. Version name is stored when onboarding is completed
+ * 3. After a major update (different major version), onboarding shows again
+ * 4. A minor update (same major version) does not show it again
  */
 class OnboardingLogicTest {
 
@@ -57,7 +57,7 @@ class OnboardingLogicTest {
     }
 
     @Test
-    fun `returns false when version does not match (simulates app update)`() {
+    fun `returns false when major version differs (simulates major update)`() {
         whenever(prefs.getBoolean("onboarding_complete", false)).thenReturn(true)
         whenever(prefs.getString("onboarding_version", null)).thenReturn("0.0.0")
 
@@ -74,5 +74,26 @@ class OnboardingLogicTest {
         val result = isOnboardingComplete(context)
 
         assertFalse(result)
+    }
+
+    @Test
+    fun `minor update keeps onboarding complete`() {
+        assertTrue(isOnboardingCurrent(completed = true, savedVersion = "2.0.0", currentVersion = "2.3.0"))
+    }
+
+    @Test
+    fun `major update shows onboarding again`() {
+        assertFalse(isOnboardingCurrent(completed = true, savedVersion = "1.9.4", currentVersion = "2.0.0"))
+    }
+
+    @Test
+    fun `debug suffix does not change the major version`() {
+        assertTrue(isOnboardingCurrent(completed = true, savedVersion = "2.3.0", currentVersion = "2.3.1-dev"))
+        assertTrue(isOnboardingCurrent(completed = true, savedVersion = "2-dev", currentVersion = "2.0.0"))
+    }
+
+    @Test
+    fun `not completed is never current`() {
+        assertFalse(isOnboardingCurrent(completed = false, savedVersion = "2.3.0", currentVersion = "2.3.0"))
     }
 }

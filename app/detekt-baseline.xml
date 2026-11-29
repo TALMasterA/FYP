@@ -193,7 +193,7 @@
     <ID>ComplexCondition:NetworkRetry.kt$NetworkRetry$message.contains("network") || message.contains("timeout") || message.contains("connection") || message.contains("unavailable")</ID>
     <ID>ComplexCondition:SharedFriendsDataSource.kt$SharedFriendsDataSource$userId == currentUserId &amp;&amp; friendsJob?.isActive == true &amp;&amp; requestsJob?.isActive == true &amp;&amp; inboxJob?.isActive == true</ID>
     <ID>ComplexCondition:WordBankShareDelegate.kt$WordBankShareDelegate$word.originalWord.isBlank() || word.translatedWord.isBlank() || sourceLang.isBlank() || targetLang.isBlank()</ID>
-    <ID>CyclomaticComplexMethod:AppNavigation.kt$@Composable fun AppNavigation()</ID>
+    <ID>CyclomaticComplexMethod:AppNavigation.kt$@Composable fun AppNavigation(onStartDestinationReady: () -&gt; Unit = {})</ID>
     <ID>CyclomaticComplexMethod:ChatScreen.kt$@Composable fun ChatScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, viewModel: ChatViewModel = hiltViewModel() )</ID>
     <ID>CyclomaticComplexMethod:CloudGenAiClient.kt$CloudGenAiClient$suspend fun generateLearningContent( deployment: String, prompt: String ): String</ID>
     <ID>CyclomaticComplexMethod:CustomWordsViewModel.kt$CustomWordsViewModel$private fun normalizeLanguageCode(code: String): String</ID>
@@ -311,7 +311,7 @@
     <ID>FinalNewline:UserSettings.kt$com.translator.TalknLearn.model.user.UserSettings.kt</ID>
     <ID>FinalNewline:UserSettingsRepository.kt$com.translator.TalknLearn.data.settings.UserSettingsRepository.kt</ID>
     <ID>FinalNewline:UserSettingsTest.kt$com.translator.TalknLearn.model.user.UserSettingsTest.kt</ID>
-    <ID>FunctionNaming:AppNavigation.kt$@Composable fun AppNavigation()</ID>
+    <ID>FunctionNaming:AppNavigation.kt$@Composable fun AppNavigation(onStartDestinationReady: () -&gt; Unit = {})</ID>
     <ID>FunctionNaming:BlockedUsersScreen.kt$@Composable fun BlockedUsersScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, viewModel: FriendsViewModel = hiltViewModel() )</ID>
     <ID>FunctionNaming:BlockedUsersScreen.kt$@Composable private fun BlockedUserCard( blockedUser: BlockedUser, unblockText: String, idTemplate: String, onUnblock: () -&gt; Unit )</ID>
     <ID>FunctionNaming:CameraPermissions.kt$@Composable private fun CameraPermissionRationaleDialog( onRequestPermission: () -&gt; Unit, onDismiss: () -&gt; Unit )</ID>
@@ -413,7 +413,6 @@
     <ID>FunctionNaming:SpeechRecognitionComponents.kt$@Composable fun TranslatedResultBox( text: String, placeholder: String, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:SpeechRecognitionComponents.kt$@Composable fun TranslationActionsRow( copyLabel: String, speakLabel: String, isTtsRunning: Boolean, enableCopy: Boolean, enableSpeak: Boolean, onCopy: () -&gt; Unit, onSpeak: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:SpeechRecognitionScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class) @Composable fun SpeechRecognitionScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, onOpenConversation: (() -&gt; Unit)? = null, )</ID>
-    <ID>FunctionNaming:StartupScreen.kt$@Composable fun StartupScreen(onFinished: () -&gt; Unit)</ID>
     <ID>FunctionNaming:Theme.kt$@Composable fun FYPTheme( darkTheme: Boolean = isSystemInDarkTheme(), colorPaletteId: String = "default", // Dynamic color is available on Android 12+ dynamicColor: Boolean = true, typography: androidx.compose.material3.Typography = Typography, content: @Composable () -&gt; Unit )</ID>
     <ID>FunctionNaming:VoiceSettingsSelector.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun VoiceSettingsSelector( voiceSettings: Map&lt;String, String&gt;, supportedLanguages: List&lt;String&gt;, onVoiceSelected: (languageCode: String, voiceName: String) -&gt; Unit, languageNameFor: (String) -&gt; String, t: (UiTextKey) -&gt; String )</ID>
     <ID>FunctionNaming:WordBankDetailView.kt$@Composable private fun WordBankEmptyState(t: (UiTextKey) -&gt; String)</ID>
@@ -717,7 +716,7 @@
     <ID>InvalidPackageDeclaration:ViVnUiTexts.kt$package com.translator.TalknLearn.model.ui</ID>
     <ID>InvalidPackageDeclaration:ZhCnUiTexts.kt$package com.translator.TalknLearn.model.ui</ID>
     <ID>InvalidPackageDeclaration:ZhTwUiTexts.kt$package com.translator.TalknLearn.model.ui</ID>
-    <ID>LongMethod:AppNavigation.kt$@Composable fun AppNavigation()</ID>
+    <ID>LongMethod:AppNavigation.kt$@Composable fun AppNavigation(onStartDestinationReady: () -&gt; Unit = {})</ID>
     <ID>LongMethod:BlockedUsersScreen.kt$@Composable fun BlockedUsersScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, viewModel: FriendsViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:ChatScreen.kt$@Composable fun ChatScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, viewModel: ChatViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:ColorPaletteSelector.kt$@Composable private fun ColorPaletteCard( palette: com.translator.TalknLearn.ui.theme.ColorPalette, isSelected: Boolean, isUnlocked: Boolean, onSelect: () -&gt; Unit, onUnlock: () -&gt; Unit, t: (UiTextKey) -&gt; String )</ID>
@@ -759,7 +758,6 @@
     <ID>LongMethod:SharedMaterialDetailScreen.kt$@Composable fun SharedMaterialDetailScreen( itemId: String, appLanguageState: AppLanguageState, onBack: () -&gt; Unit, detailViewModel: SharedMaterialDetailViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:ShopScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ShopScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, viewModel: ShopViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:SpeechRecognitionScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class) @Composable fun SpeechRecognitionScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, onOpenConversation: (() -&gt; Unit)? = null, )</ID>
-    <ID>LongMethod:StartupScreen.kt$@Composable fun StartupScreen(onFinished: () -&gt; Unit)</ID>
     <ID>LongMethod:Theme.kt$@Composable fun FYPTheme( darkTheme: Boolean = isSystemInDarkTheme(), colorPaletteId: String = "default", // Dynamic color is available on Android 12+ dynamicColor: Boolean = true, typography: androidx.compose.material3.Typography = Typography, content: @Composable () -&gt; Unit )</ID>
     <ID>LongMethod:VoiceSettingsSelector.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun VoiceSettingsSelector( voiceSettings: Map&lt;String, String&gt;, supportedLanguages: List&lt;String&gt;, onVoiceSelected: (languageCode: String, voiceName: String) -&gt; Unit, languageNameFor: (String) -&gt; String, t: (UiTextKey) -&gt; String )</ID>
     <ID>LongMethod:WordBankDetailView.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun WordBankFilterDialog( wordBank: WordBank, filterKeyword: String, filterCategory: String, filterDifficulty: String, onFilterKeywordChange: (String) -&gt; Unit, onFilterCategoryChange: (String) -&gt; Unit, onFilterDifficultyChange: (String) -&gt; Unit, onApply: () -&gt; Unit, onDismiss: () -&gt; Unit, t: (UiTextKey) -&gt; String )</ID>
@@ -1105,8 +1103,6 @@
     <ID>MultiLineIfElse:SpeechRecognitionScreen.kt$ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)</ID>
     <ID>MultiLineIfElse:SpeechRecognitionScreen.kt$Icons.Filled.Mic</ID>
     <ID>MultiLineIfElse:SpeechRecognitionScreen.kt$Icons.Filled.Stop</ID>
-    <ID>MultiLineIfElse:StartupAuthGraph.kt$AppScreen.Home.route</ID>
-    <ID>MultiLineIfElse:StartupAuthGraph.kt$AppScreen.Onboarding.route</ID>
     <ID>MultiLineIfElse:UiLanguageStateController.kt$emptyMap()</ID>
     <ID>MultiLineIfElse:UiLanguageStateController.kt$hardcodedUiTexts[selected] ?: emptyMap()</ID>
     <ID>MultiLineIfElse:WordBankCacheDataStore.kt$WordBankCacheDataStore$WordBankCacheData()</ID>
@@ -1327,7 +1323,6 @@
     <ID>NoMultipleSpaces:SharedItem.kt$SharedItemType.LEARNING_SHEET$ </ID>
     <ID>NoMultipleSpaces:SharedItem.kt$SharedItemType.WORD$ </ID>
     <ID>NoMultipleSpaces:SharedMaterialDetailScreen.kt$ </ID>
-    <ID>NoMultipleSpaces:StartupScreen.kt$ </ID>
     <ID>NoMultipleSpaces:ThemeHelper.kt$ThemeHelper$ </ID>
     <ID>NoMultipleSpaces:TranslationCache.kt$TranslationCache$ </ID>
     <ID>NoMultipleSpaces:TranslationRecord.kt$TranslationRecord$ </ID>
@@ -1616,7 +1611,6 @@
     <ID>NoWildcardImports:SpeechViewModelTest.kt$import org.mockito.kotlin.*</ID>
     <ID>NoWildcardImports:StartContinuousConversationUseCaseTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:StartContinuousConversationUseCaseTest.kt$import org.mockito.kotlin.*</ID>
-    <ID>NoWildcardImports:StartupScreenLogicTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:ThemeHelperExtendedTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:ThemeHelperTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:TranslateAllMessagesUseCaseTest.kt$import org.junit.Assert.*</ID>
@@ -2070,7 +2064,6 @@
     <ID>WildcardImport:SpeechViewModelTest.kt$import org.mockito.kotlin.*</ID>
     <ID>WildcardImport:StartContinuousConversationUseCaseTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:StartContinuousConversationUseCaseTest.kt$import org.mockito.kotlin.*</ID>
-    <ID>WildcardImport:StartupScreenLogicTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:ThemeHelperExtendedTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:ThemeHelperTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:TranslateAllMessagesUseCaseTest.kt$import org.junit.Assert.*</ID>

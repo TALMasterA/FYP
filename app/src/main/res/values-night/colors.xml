@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark splash background, so a dark-mode phone does not flash white on launch. -->
+    <color name="splash_background">#121212</color>
+</resources>

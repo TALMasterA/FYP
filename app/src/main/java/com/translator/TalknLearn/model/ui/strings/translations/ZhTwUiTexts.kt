@@ -989,7 +989,8 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.EmptySharedItemsMessage to "尚無與您分享的項目",
     UiTextKey.SharedMaterialLoadingContent to "正在載入內容...",
     UiTextKey.HelpVersionTemplate to "版本：{version}",
-    UiTextKey.StartupTagline to "翻譯與學習",
+    UiTextKey.NavSignInToUse to "登入後才能使用{feature}。",
+    UiTextKey.NavSignInAction to "登入",
 
     // Extended Error Messages
 )

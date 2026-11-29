@@ -995,7 +995,8 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.EmptySharedItemsMessage to "Chưa có mục nào được chia sẻ với bạn",
     UiTextKey.SharedMaterialLoadingContent to "Đang tải nội dung...",
     UiTextKey.HelpVersionTemplate to "Phiên bản: {version}",
-    UiTextKey.StartupTagline to "Dịch và học",
+    UiTextKey.NavSignInToUse to "Đăng nhập để dùng {feature}.",
+    UiTextKey.NavSignInAction to "Đăng nhập",
 
     // Extended Error Messages
 )

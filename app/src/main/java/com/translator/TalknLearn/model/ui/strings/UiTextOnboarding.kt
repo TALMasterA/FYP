@@ -597,8 +597,12 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "Loading content...",
     // HelpVersionTemplate
     "Version: {version}",
-    // StartupTagline
-    "Translate & Learn",
+
+    // --- Phase 2d: guest bottom bar ---
+    // NavSignInToUse
+    "Sign in to use {feature}.",
+    // NavSignInAction
+    "Sign in",
 
     // --- Extended Error Messages (localized) ---
 )

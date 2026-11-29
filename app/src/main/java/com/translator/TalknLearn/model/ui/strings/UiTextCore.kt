@@ -906,7 +906,10 @@ enum class UiTextKey {
     EmptySharedItemsMessage,
     SharedMaterialLoadingContent,
     HelpVersionTemplate,
-    StartupTagline,
+
+    // --- Phase 2d: guest bottom bar ---
+    NavSignInToUse,
+    NavSignInAction,
 
     // --- Extended Error Messages (localized) ---
 }

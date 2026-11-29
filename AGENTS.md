@@ -67,8 +67,10 @@ Other locations:
   - **Messages after an action** (shared, saved, failed) go to the one app-wide snackbar host: `AppSnackbarEffect(message, isError) { clear() }`, or `LocalAppSnackbarHostState.current.showAppSnackbar(...)`. Never place a `Snackbar` or a `SnackbarHost` inside a screen. Clear the ViewModel message in the callback, after the snackbar closes.
   - **Tab roots** (Home, Translate, Learn, Friends, Settings) pass `hasBottomNav = true` to `StandardScreenScaffold`. They get a large title that collapses on scroll and no back arrow.
   - **A whole screen failed to load:** `ErrorStateView` with Retry. **Loaded but empty:** `EmptyStateView`.
-  - **Single choice** (quiz options): `ChoiceCard` inside a `Modifier.selectableGroup()` parent.
+  - **Single choice** (quiz options, theme mode): `ChoiceCard` inside a `Modifier.selectableGroup()` parent.
+  - **Lists of settings or links** (`ListRows.kt`): a `SectionHeader` (a TalkBack heading) above a `ListGroup` that holds `ListRow`s (open a screen or run an action; chevron) and `SettingsRow`s (on/off switch; the whole row toggles). Do not build label + `Switch` rows by hand.
   - **Touch targets** are at least `AppSizes.minTouchTarget` (48 dp).
+- **Navigation shell (`navigation/`):** screen transitions come from `NavTransitions.kt` (fade through between tabs, a short slide into a screen and back); do not set per-route transitions. The tabs and the guest rule live in `BottomNavItem.kt`: a tab that needs an account stays tappable, shows a lock and offers sign-in, never a disabled tab. There is no in-app splash: the OS splash stays up until `AppNavigation` knows whether to start on Home or Onboarding. Onboarding shows again only on a major version change (ARCHITECTURE_NOTES §22).
 - **Colour pairs:** put text on a colour with its matching "on" role (`onPrimaryContainer` on `primaryContainer`, `onSurfaceVariant` on `surfaceContainer*`). Do not tint a container with `.copy(alpha = …)` behind text; use a `surfaceContainer*` role instead. `SeedColorSchemeTest` guards the pairs.
 - **User-facing text:** always use `t(UiTextKey.X)`. No English literals in UI or ViewModels, and that includes `contentDescription`. ViewModels have no translator: emit a `UiTextKey` (for example an `errorKey` field) or a `StatusText(key, args)` (`model/ui/StatusText.kt`) when the text contains data, and let the screen resolve it. Args hold data only, never English UI text. Map exceptions with `ErrorMessages.statusFromException(e, fallbackKey)`; use `StatusText.raw(text)` only to pass through text from the data layer.
 - **Formatting:** Detekt and ktlint. New code must not add Detekt issues; the baseline only covers old code. Keep imports sorted (lexicographic, with `java`, `javax` and `kotlin` last). `@Composable` functions use PascalCase names; Detekt allows this (`FunctionNaming.ignoreAnnotated` in `config/detekt/detekt.yml`).
@@ -78,7 +80,7 @@ Other locations:
 ## 5. Branches and pull requests
 
 - **Never push to `main` and never merge.** Only the user merges.
-- Work on a feature branch. Each piece of work gets one **draft** PR.
+- Work on a feature branch. Each piece of work gets one **draft** PR. For the redesign (`docs/ROADMAP.md`), that is one PR per phase: push each part of the phase as a new commit to the same PR, without waiting for a merge between parts.
 - Fill in the `.github/PULL_REQUEST_TEMPLATE.md` headings, including the test counts and, for UI changes, screenshots.
 - Update the docs (README, `docs/`, the tree file, this file) **in the same PR** as the code change.
 - Never commit secrets or gitignored config: `app/google-services.json`, `local.properties`, `firebase-sa.json`, `.env`.

@@ -1009,7 +1009,8 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.EmptySharedItemsMessage to "Noch keine Elemente mit dir geteilt",
     UiTextKey.SharedMaterialLoadingContent to "Inhalt wird geladen...",
     UiTextKey.HelpVersionTemplate to "Version: {version}",
-    UiTextKey.StartupTagline to "Übersetzen und lernen",
+    UiTextKey.NavSignInToUse to "Melde dich an, um {feature} zu nutzen.",
+    UiTextKey.NavSignInAction to "Anmelden",
 
     // Extended Error Messages
 )

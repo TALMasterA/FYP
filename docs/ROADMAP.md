@@ -17,13 +17,13 @@ the FYP was graded. Keep the status table up to date in every PR.
 | --- | --- | --- |
 | 0 | Agent docs (AGENTS.md), roadmap, screenshot tests, baseline screenshots | Done |
 | 1 | Correctness fixes, no new look | Done |
-| 2 | Design system: mockup approval, theme, component kit, navigation shell | 2a, 2b done; 2c part 1 (component kit) in review; 2c part 2 and 2d not started |
+| 2 | Design system: mockup approval, theme, component kit, navigation shell | 2a, 2b, 2c part 1 done; 2c part 2 and 2d in review |
 | 3 | Home dashboard and translation tools | Not started |
 | 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | Not started |
 | 5 | Social: chat, friends, sharing | Not started |
 | 6 | Settings, account, onboarding, accessibility pass, docs | Not started |
 
-Each phase is one draft PR. The next phase starts after the previous PR is merged.
+Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
 ## Decisions
 
@@ -138,7 +138,7 @@ Phase 2 is split into four parts.
 
 **2c — component kit.** Split into parts so each piece arrives with the screen that uses it (AGENTS.md §7: no unused code).
 
-**2c part 1 (in review):**
+**2c part 1 (done, PR 88):**
 - **One snackbar host** (`ui/components/AppSnackbar.kt`). `AppNavigation` owns it and provides it as `LocalAppSnackbarHostState`. `showAppSnackbar(message, isError)` shows errors in the error colours, and `AppSnackbarEffect` shows a ViewModel message and clears it afterwards. Word bank and Learning sheet (share and custom-word messages) and Chat and Friends now use it. This fixes the Word bank messages that were drawn under the word list. `StandardScreenScaffold` loses its `snackbarHost` parameter.
 - **Top bar** (`core/ui/CommonUi.kt`). Tab roots (`hasBottomNav = true`) get a large title that collapses on scroll and no back arrow. Other screens keep the back arrow, and the bar takes a tinted colour when content scrolls under it.
 - **`ChoiceCard`** (`ui/components/ChoiceCard.kt`): quiz options are radio buttons for TalkBack ("selected, 1 of 4"), at least 48 dp high, with a radio dot and a border so the choice does not depend on colour alone.
@@ -151,9 +151,31 @@ Phase 2 is split into four parts.
 
 **Decision — tab roots ignore `onBack`.** On the five tab screens the bottom nav is how you leave, as in the approved mockup. System back still works.
 
-**Deferred so no component is unused:** `SectionHeader`, `ListRow` and `SettingsRow` come in 2c part 2 with the Settings and Help screens. `StatTile` and `ProgressRing` come with the Home dashboard (Phase 3). `LoadingButton` comes with Login (Phase 6). Right and wrong states for `ChoiceCard` come with quiz feedback (Phase 4).
+**Deferred so no component is unused:** `StatTile` and `ProgressRing` come with the Home dashboard (Phase 3). `LoadingButton` comes with Login (Phase 6). Right and wrong states for `ChoiceCard` come with quiz feedback (Phase 4).
 
-**2d — navigation shell**, as in the plan.
+**2c part 2 (in review):**
+- **List rows** (`ui/components/ListRows.kt`): `SectionHeader` (title and optional description, a TalkBack heading), `ListGroup` (a rounded `surfaceContainerLow` block), `ListRow` (icon, headline, optional supporting text, chevron; the whole row is a button) and `SettingsRow` (the whole row toggles a switch; TalkBack reads one "switch, on/off" node).
+- **Settings:** each section uses `SectionHeader`. The quick-link buttons are now one list of rows with icons: Profile, My profile, Shop, Reset password (or "managed by Google"), Feedback, and Tester feedback in debug builds. The theme modes are `ChoiceCard`s in a selectable group, so TalkBack reads them as radio buttons. Errors go to the app-wide snackbar instead of an inline card. The sections and what guests see are unchanged; the full regroup is Phase 6.
+- **Notification settings:** two `ListGroup`s of `SettingsRow`s replace the hand-made label + switch rows.
+- **Help:** each topic is a `SectionHeader` over a tonal card. Cautions and privacy use the error container with its matching text colour (they used a see-through tint before).
+- Tested by 2 new `ComponentKitTest` tests (switch row role and toggle; row click and heading) and 2 new screenshots (`kit_settings_list_{light,dark}`).
+
+**Decision — Reset password moved into the quick-links list.** It was a lone text button between sections. As a row it sits with the other account links and gets a 48 dp target. Phase 6 still does the full Account / Appearance / Learning regroup.
+
+**Decision — Settings errors use the snackbar.** They are the result of an action (saving a setting), so they follow the AGENTS.md rule. The old inline card and its timer are gone.
+
+**2d — navigation shell (in review):**
+- **One splash.** The in-app `StartupScreen` (a fixed 1.8 s wait after the OS splash) is gone, with its route, screenshot, test and the `StartupTagline` key. `MainActivity` now uses `Theme.FYP.Splash` with `installSplashScreen()` and keeps the OS splash on screen only until `AppNavigation` knows the start destination; the NavHost then starts straight on Home or Onboarding. The splash background has a dark-mode colour (`values-night/colors.xml`).
+- **Onboarding once per major version.** `isOnboardingCurrent(completed, savedVersion, currentVersion)` is a pure, tested rule: onboarding shows again only when the major number changes (2.x to 3.0), not after every update.
+- **Screen transitions** (`navigation/NavTransitions.kt`): moving between tabs is a "fade through"; opening a screen and going back is a short "shared axis X" slide plus fade. The slide follows the layout direction, so right-to-left languages mirror it. Durations come from `AppMotion`.
+- **Bottom bar** (`navigation/AppBottomBar.kt`, tab rules in `BottomNavItem.kt`): tabs that need an account are no longer greyed out and dead. They show a small lock, and tapping one shows a snackbar ("Sign in to use Learn.") with a **Sign in** action. 2 new keys in all 17 languages.
+- Tested by `NavigationShellTest` (6 tests: tab roots, guest locks, tab-switch rule, badge text, locked and normal taps), 4 new `OnboardingLogicTest` tests, and 2 new screenshots (`nav_bottom_bar_{light,dark}`).
+
+**Decision — keep the OS splash until the start destination is known,** instead of a branded Compose splash. Android 12+ always shows the system splash, so a second one only added a wait. The onboarding check still runs off the main thread; if it fails, the app starts on Home.
+
+**Decision — locked tabs stay tappable.** A disabled tab gave no reason and no way forward. The lock badge says "needs an account", and the tap explains and offers sign-in. Home and Settings stay open to guests, as before.
+
+**Decision — the Detekt baseline keys for `AppNavigation` were renamed** to its new signature (`onStartDestinationReady`). These are the same old `LongMethod`, `CyclomaticComplexMethod` and `FunctionNaming` entries, not new issues; the function is shorter than before because the bottom bar moved out. Baseline entries for the deleted Startup files were removed.
 
 ## Later (needs a backend deploy or paid calls)
 
