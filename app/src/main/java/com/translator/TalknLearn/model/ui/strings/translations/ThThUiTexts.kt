@@ -1017,6 +1017,20 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FavoritesNoteSaved to "บันทึกโน้ตแล้ว",
     UiTextKey.FavoritesNoteSaveFailed to "บันทึกโน้ตไม่ได้ โปรดลองอีกครั้ง",
     UiTextKey.FavoritesFilterAll to "ทั้งหมด",
+    UiTextKey.QuizFeedbackCorrect to "ถูกต้อง!",
+    UiTextKey.QuizFeedbackWrong to "ยังไม่ถูก",
+    UiTextKey.QuizStateCorrectAnswer to "คำตอบที่ถูก",
+    UiTextKey.QuizStateWrongAnswer to "คำตอบที่ผิด",
+    UiTextKey.QuizUnansweredTitle to "ยังมีคำถามที่ไม่ได้ตอบ",
+    UiTextKey.QuizUnansweredMessage to "มี {count} ข้อที่ยังไม่ได้ตอบ จะนับเป็นตอบผิด",
+    UiTextKey.QuizSubmitAnyway to "ส่งเลย",
+    UiTextKey.QuizGoToUnanswered to "ไปตอบ",
+    UiTextKey.QuizResultExcellent to "ยอดเยี่ยม!",
+    UiTextKey.QuizResultGood to "ทำได้ดี!",
+    UiTextKey.QuizResultKeepPractising to "ฝึกต่อไป!",
+    UiTextKey.QuizPracticeWrong to "ฝึกข้อที่ตอบผิด",
+    UiTextKey.QuizPracticeNoCoins to "รอบฝึก: ไม่ได้รับเหรียญ",
+    UiTextKey.LearningSheetStartQuiz to "เริ่มแบบทดสอบ",
 
     // Extended Error Messages
 )

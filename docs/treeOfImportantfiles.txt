@@ -382,7 +382,8 @@ FYP/
 │       │       │   │   ├── LearningSheetScreen.kt
 │       │       │   │   ├── LearningSheetViewModel.kt
 │       │       │   │   ├── LearningViewModel.kt
-│       │       │   │   ├── QuizDialogs.kt
+│       │       │   │   ├── QuizDialogs.kt                  ← Leave-quiz and unanswered-questions dialogs
+│       │       │   │   ├── QuizFeedback.kt                 ← Pure quiz rules: answer lock, option feedback, practice round, score band
 │       │       │   │   ├── QuizRegenerateButton.kt
 │       │       │   │   ├── QuizResultsScreen.kt
 │       │       │   │   ├── QuizScreen.kt
@@ -431,11 +432,13 @@ FYP/
 │       │       └── ui/
 │       │           ├── components/
 │       │           │   ├── AppSnackbar.kt                      ← The one app-wide snackbar host (LocalAppSnackbarHostState, error tone)
-│       │           │   ├── ChoiceCard.kt                       ← Single-choice answer card with radio semantics (quiz options)
+│       │           │   ├── ChoiceCard.kt                       ← Single-choice answer card with radio semantics and right/wrong feedback (quiz options)
 │       │           │   ├── EmptyStateView.kt
 │       │           │   ├── FriendSelectorDialog.kt
 │       │           │   ├── ListRows.kt                         ← SectionHeader, ListGroup, ListRow, SettingsRow (Settings, Notifications)
 │       │           │   ├── LoadingSkeletons.kt
+│       │           │   ├── MarkdownBlock.kt                    ← In-house Markdown parser: blocks and inline bold/italic/code/links (learning sheets)
+│       │           │   ├── MarkdownText.kt                     ← Draws parsed Markdown blocks with the M3 type scale
 │       │           │   └── StateView.kt                        ← ErrorStateView: "could not load" with Retry
 │       │           └── theme/
 │       │               ├── ColorPalette.kt
@@ -663,8 +666,9 @@ FYP/
 │       │   │   │   └── HomeScreenLogicTest.kt             ← Home dashboard rules
 │       │   │   ├── learning/
 │       │   │   │   ├── LearningModelsTest.kt              ← Learning data model tests
-│       │   │   │   ├── LearningSheetViewModelTest.kt      ← Learning sheet ViewModel tests
-│       │   │   │   └── LearningViewModelTest.kt
+│       │   │   │   ├── LearningSheetViewModelTest.kt      ← Learning sheet ViewModel tests (answer lock, practice round)
+│       │   │   │   ├── LearningViewModelTest.kt
+│       │   │   │   └── QuizFeedbackTest.kt                ← Quiz feedback, practice round and score band rules
 │       │   │   ├── login/
 │       │   │   │   ├── AuthViewModelTest.kt
 │       │   │   │   ├── LoginScreenLogicTest.kt
@@ -695,7 +699,7 @@ FYP/
 │       │   │       ├── WordBankLogicTest.kt
 │       │   │       └── WordBankViewModelTest.kt
 │       │   ├── screenshots/
-│       │   │   ├── BaselineScreenshotTest.kt              ← Roborazzi screenshots: Onboarding, Quiz taking/results (light + dark)
+│       │   │   ├── BaselineScreenshotTest.kt              ← Roborazzi screenshots: Onboarding, Quiz taking/results, learning sheet (light + dark), wrong-answer feedback
 │       │   │   ├── ComponentKitScreenshotTest.kt          ← Roborazzi screenshots: tab-root and detail scaffolds, ChoiceCard, ErrorStateView, error snackbar, settings list
 │       │   │   ├── FavoritesScreenshotTest.kt             ← Roborazzi screenshots: Favorites phrasebook (light + dark)
 │       │   │   ├── HomeScreenshotTest.kt                  ← Roborazzi screenshots: Home dashboard, signed in (light + dark) and guest
@@ -704,7 +708,8 @@ FYP/
 │       │   │   └── TranslateScreenshotTest.kt             ← Roborazzi screenshots: Translate result (light + dark) and recent list
 │       │   ├── ui/
 │       │   │   ├── components/
-│       │   │   │   └── ComponentKitTest.kt                ← ChoiceCard, SettingsRow, ListRow and SectionHeader semantics; AppSnackbarEffect timing
+│       │   │   │   ├── ComponentKitTest.kt                ← ChoiceCard, SettingsRow, ListRow and SectionHeader semantics; AppSnackbarEffect timing
+│       │   │   │   └── MarkdownTest.kt                    ← Markdown block and inline parsing
 │       │   │   └── theme/
 │       │   │       ├── ColorPaletteTest.kt
 │       │   │       ├── SeedColorSchemeTest.kt             ← WCAG contrast of every palette's colour pairs (ADR 0007)
@@ -715,7 +720,7 @@ FYP/
 │       │       ├── ErrorMessageMapperKeyTest.kt
 │       │       └── ErrorMessageMapperTest.kt
 │       ├── test/resources/robolectric.properties     ← Robolectric SDK 35, plain Application, Pixel 7 screen
-│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (22 images)
+│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (25 images)
 │       │
 │       └── androidTest/java/com/translator/TalknLearn/        ← Instrumented (on-device) UI tests
 │           ├── HiltTestRunner.kt                    ← Custom test runner wiring Hilt into instrumented tests

@@ -1017,6 +1017,20 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FavoritesNoteSaved to "Заметка сохранена",
     UiTextKey.FavoritesNoteSaveFailed to "Не удалось сохранить заметку. Попробуйте ещё раз.",
     UiTextKey.FavoritesFilterAll to "Все",
+    UiTextKey.QuizFeedbackCorrect to "Верно!",
+    UiTextKey.QuizFeedbackWrong to "Не совсем",
+    UiTextKey.QuizStateCorrectAnswer to "Правильный ответ",
+    UiTextKey.QuizStateWrongAnswer to "Неверный ответ",
+    UiTextKey.QuizUnansweredTitle to "Есть вопросы без ответа",
+    UiTextKey.QuizUnansweredMessage to "Без ответа: {count}. Они будут засчитаны как неверные.",
+    UiTextKey.QuizSubmitAnyway to "Всё равно отправить",
+    UiTextKey.QuizGoToUnanswered to "Ответить",
+    UiTextKey.QuizResultExcellent to "Отличная работа!",
+    UiTextKey.QuizResultGood to "Хорошая попытка!",
+    UiTextKey.QuizResultKeepPractising to "Продолжайте практиковаться!",
+    UiTextKey.QuizPracticeWrong to "Повторить ошибки",
+    UiTextKey.QuizPracticeNoCoins to "Тренировочный раунд: монеты не начисляются.",
+    UiTextKey.LearningSheetStartQuiz to "Начать тест",
 
     // Extended Error Messages
 )

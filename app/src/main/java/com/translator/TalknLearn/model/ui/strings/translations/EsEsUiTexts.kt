@@ -1022,6 +1022,20 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FavoritesNoteSaved to "Nota guardada",
     UiTextKey.FavoritesNoteSaveFailed to "No se pudo guardar la nota. Inténtalo de nuevo.",
     UiTextKey.FavoritesFilterAll to "Todo",
+    UiTextKey.QuizFeedbackCorrect to "¡Correcto!",
+    UiTextKey.QuizFeedbackWrong to "No del todo",
+    UiTextKey.QuizStateCorrectAnswer to "Respuesta correcta",
+    UiTextKey.QuizStateWrongAnswer to "Respuesta incorrecta",
+    UiTextKey.QuizUnansweredTitle to "Hay preguntas sin responder",
+    UiTextKey.QuizUnansweredMessage to "{count} preguntas no tienen respuesta. Contarán como incorrectas.",
+    UiTextKey.QuizSubmitAnyway to "Enviar de todos modos",
+    UiTextKey.QuizGoToUnanswered to "Responderlas",
+    UiTextKey.QuizResultExcellent to "¡Excelente trabajo!",
+    UiTextKey.QuizResultGood to "¡Buen esfuerzo!",
+    UiTextKey.QuizResultKeepPractising to "¡Sigue practicando!",
+    UiTextKey.QuizPracticeWrong to "Practicar las incorrectas",
+    UiTextKey.QuizPracticeNoCoins to "Ronda de práctica: no se dan monedas.",
+    UiTextKey.LearningSheetStartQuiz to "Empezar el quiz",
 
     // Extended Error Messages
 )

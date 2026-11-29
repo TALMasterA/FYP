@@ -1026,6 +1026,20 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FavoritesNoteSaved to "Note enregistrée",
     UiTextKey.FavoritesNoteSaveFailed to "Impossible d'enregistrer la note. Veuillez réessayer.",
     UiTextKey.FavoritesFilterAll to "Tout",
+    UiTextKey.QuizFeedbackCorrect to "Correct !",
+    UiTextKey.QuizFeedbackWrong to "Pas tout à fait",
+    UiTextKey.QuizStateCorrectAnswer to "Bonne réponse",
+    UiTextKey.QuizStateWrongAnswer to "Mauvaise réponse",
+    UiTextKey.QuizUnansweredTitle to "Certaines questions sont sans réponse",
+    UiTextKey.QuizUnansweredMessage to "{count} questions sont sans réponse. Elles compteront comme fausses.",
+    UiTextKey.QuizSubmitAnyway to "Envoyer quand même",
+    UiTextKey.QuizGoToUnanswered to "Y répondre",
+    UiTextKey.QuizResultExcellent to "Excellent travail !",
+    UiTextKey.QuizResultGood to "Bel effort !",
+    UiTextKey.QuizResultKeepPractising to "Continue à t'entraîner !",
+    UiTextKey.QuizPracticeWrong to "Revoir les erreurs",
+    UiTextKey.QuizPracticeNoCoins to "Manche d'entraînement : aucune pièce n'est donnée.",
+    UiTextKey.LearningSheetStartQuiz to "Commencer le quiz",
 
     // Extended Error Messages
 )

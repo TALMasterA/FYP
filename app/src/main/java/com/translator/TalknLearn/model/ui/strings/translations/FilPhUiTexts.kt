@@ -1025,6 +1025,20 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FavoritesNoteSaved to "Na-save ang tala",
     UiTextKey.FavoritesNoteSaveFailed to "Hindi ma-save ang tala. Pakisubukang muli.",
     UiTextKey.FavoritesFilterAll to "Lahat",
+    UiTextKey.QuizFeedbackCorrect to "Tama!",
+    UiTextKey.QuizFeedbackWrong to "Hindi pa tama",
+    UiTextKey.QuizStateCorrectAnswer to "Tamang sagot",
+    UiTextKey.QuizStateWrongAnswer to "Maling sagot",
+    UiTextKey.QuizUnansweredTitle to "May mga tanong na walang sagot",
+    UiTextKey.QuizUnansweredMessage to "{count} tanong ang walang sagot. Ituturing itong mali.",
+    UiTextKey.QuizSubmitAnyway to "Ipasa pa rin",
+    UiTextKey.QuizGoToUnanswered to "Sagutin",
+    UiTextKey.QuizResultExcellent to "Napakahusay!",
+    UiTextKey.QuizResultGood to "Magaling!",
+    UiTextKey.QuizResultKeepPractising to "Patuloy na magsanay!",
+    UiTextKey.QuizPracticeWrong to "Sanayin ang maling sagot",
+    UiTextKey.QuizPracticeNoCoins to "Practice round: walang ibibigay na coin.",
+    UiTextKey.LearningSheetStartQuiz to "Simulan ang quiz",
 
     // Extended Error Messages
 )

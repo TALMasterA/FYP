@@ -1018,6 +1018,20 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FavoritesNoteSaved to "Catatan disimpan",
     UiTextKey.FavoritesNoteSaveFailed to "Tidak dapat menyimpan catatan. Silakan coba lagi.",
     UiTextKey.FavoritesFilterAll to "Semua",
+    UiTextKey.QuizFeedbackCorrect to "Benar!",
+    UiTextKey.QuizFeedbackWrong to "Belum tepat",
+    UiTextKey.QuizStateCorrectAnswer to "Jawaban benar",
+    UiTextKey.QuizStateWrongAnswer to "Jawaban salah",
+    UiTextKey.QuizUnansweredTitle to "Beberapa soal belum dijawab",
+    UiTextKey.QuizUnansweredMessage to "{count} soal belum dijawab. Soal itu akan dihitung salah.",
+    UiTextKey.QuizSubmitAnyway to "Tetap kirim",
+    UiTextKey.QuizGoToUnanswered to "Jawab sekarang",
+    UiTextKey.QuizResultExcellent to "Luar biasa!",
+    UiTextKey.QuizResultGood to "Usaha yang bagus!",
+    UiTextKey.QuizResultKeepPractising to "Terus berlatih!",
+    UiTextKey.QuizPracticeWrong to "Latih jawaban salah",
+    UiTextKey.QuizPracticeNoCoins to "Ronde latihan: tidak ada koin yang diberikan.",
+    UiTextKey.LearningSheetStartQuiz to "Mulai kuis",
 
     // Extended Error Messages
 )

@@ -18,8 +18,8 @@ the FYP was graded. Keep the status table up to date in every PR.
 | 0 | Agent docs (AGENTS.md), roadmap, screenshot tests, baseline screenshots | Done |
 | 1 | Correctness fixes, no new look | Done |
 | 2 | Design system: mockup approval, theme, component kit, navigation shell | Done |
-| 3 | Home dashboard and translation tools | Part 1 (Home dashboard) in review |
-| 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | Not started |
+| 3 | Home dashboard and translation tools | Done |
+| 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | Part 1 (learning sheet and quiz feedback) in review |
 | 5 | Social: chat, friends, sharing | Not started |
 | 6 | Settings, account, onboarding, accessibility pass, docs | Not started |
 
@@ -181,7 +181,7 @@ Phase 2 is split into four parts.
 
 One PR for the phase; each part is a commit.
 
-**Part 1 — Home dashboard (in review):**
+**Part 1 — Home dashboard (done):**
 - **`HomeViewModel`** (new) combines two flows the app already has: the auth state and the shared history listener that `AppViewModel` starts on login. Home adds **no Firestore reads or listeners**. The rules (newest 3 records, guests never see history, display-name fallback, one-line previews) are pure functions in `screens/home/HomeDashboard.kt`.
 - **Layout:** a greeting (signed in) or a sign-in card (guest); "Start translating" with three tonal action tiles (Quick Translate, Live Conversation, Learning) of equal height; "Recent translations" with the 3 newest records and "See all" (opens History), or a short empty message.
 - **The app-language dropdown left Home.** It is still in Settings, Login, Reset password and Help.
@@ -197,7 +197,7 @@ One PR for the phase; each part is a commit.
 
 **Decision — logout stays in Home's top bar until Phase 6,** which moves it into the Settings regroup. `AuthViewModel` is still used on Home only for that.
 
-**Part 2 — translation tools (in review):**
+**Part 2 — translation tools (done):**
 - **Language bar** (`LanguageBar`): "From" and "To" pickers with an icon-only swap button between them. Swap is off while the source is "Detect language", because a detected language has no fixed code to move.
 - **The pair is remembered on this device** (`data/settings/TranslatePreferencesStore.kt`, DataStore; it was `TranslateLanguageStore` until part 3). On open, `resolveTranslateLanguages` keeps each saved side only if it is still supported and the target is not the same as the source.
 - **Typed input is first-class** (`SourceTextEditor`): a clear button, and Copy and Speak icons. Translation runs only on the Translate button, never while typing, so the number of Azure calls does not grow.
@@ -224,7 +224,7 @@ One PR for the phase; each part is a commit.
 
 **Decision — stale Detekt baseline entries were removed.** The baseline was regenerated; the diff only deletes entries (288 lines) for code that no longer exists, and adds none.
 
-**Part 3 — auto-translate and the Favorites phrasebook (in review):**
+**Part 3 — auto-translate and the Favorites phrasebook (done):**
 - **"Translate after speaking"** switch on the Translate screen (`AutoTranslateSwitch`), on by default. When on, a signed-in user's mic result is translated at once; guests still need the Translate button, as before. The switch is saved on the device in `TranslatePreferencesStore` (renamed from `TranslateLanguageStore`, DataStore file `translate_preferences`).
 - `SpeechViewModel.recognize` and `recognizeWithAutoDetect` take an optional `onRecognized` callback. It runs only for a non-blank result, and for auto-detect only after the detected language is reported, so the translation uses the right source language.
 - **Favorites is a phrasebook.** One scrolling list (the 10-per-page paging and `PaginationRow` are gone from this screen; "Load more" is the last list item). Chips filter by language pair ("All" plus each pair) when there is more than one pair. Each card shows the note as a tappable block, or an "Add note" button.
@@ -239,6 +239,29 @@ One PR for the phase; each part is a commit.
 **Decision — no Firestore rules change for notes.** The generic owner-write rule already covers `users/{uid}/favorites`, so writing the `note` field needs no backend deploy.
 
 **Decision — the pair filter works on the loaded favorites.** The ViewModel loads up to 20 at first and more with "Load more"; filtering locally adds no Firestore query or index.
+
+## Phase 4 — Learning loop
+
+One PR for the phase; each part is a commit.
+
+**Part 1 — learning sheet and quiz feedback (in review):**
+- **The learning sheet is formatted Markdown.** `ui/components/MarkdownBlock.kt` splits the AI text into blocks (headings, bullets with nesting, numbered items, quotes, dividers, table rows, paragraphs) and styles inline `**bold**`, `*italic*`, `` `code` `` and `[links](url)` (shown as text). `MarkdownText` draws the blocks. Unclosed markers, `snake_case` and `\*` stay as typed.
+- **A sticky "Start quiz" bar** stays at the bottom while the sheet scrolls. The regenerate rules moved into `sheetRegenState` (a pure function) and the body into a stateless `LearningSheetBody`, so screenshot tests can show it. The unused `uiLanguages` and `onUpdateAppLanguage` parameters were removed.
+- **Quiz answers lock and show feedback.** The first tap on an option locks the question: the right option is marked correct, a wrong pick is marked wrong (icon and text, not colour alone), and a card shows "Correct!" or "Not quite", the right answer and the explanation. A screen-reader live region reads it out. Haptics: confirm for right, reject for wrong.
+- **Submit warns about unanswered questions** ("Answer them" or "Submit anyway").
+- **The question index survives rotation** (`rememberSaveable`), and `QuizScreen` loads the quiz only when the quiz version changes (`loadQuizIfNeeded`), which also removes a second Firestore read on open.
+- **Results:** a score band message (80% and up, 50% and up, below) with a small spring animation, each answer marked with a tick or cross icon, and **"Practice wrong answers"** when something was missed.
+- 14 new keys in all 17 languages. Tests: `MarkdownTest` (10), `QuizFeedbackTest` (7), 5 new `LearningSheetViewModelTest` tests (lock, practice round, practice reset, `loadQuizIfNeeded`), and 3 new screenshots (`learning_sheet_light`, `learning_sheet_dark`, `quiz_wrong_answer_light`). The 4 quiz baselines were re-recorded. 19 stale Detekt baseline entries were removed and none were added.
+
+**Decision — an in-house Markdown renderer, no library.** The AI sheets use a small, known part of Markdown. About 200 lines of tested code avoid a new dependency and keep full control of the M3 styles.
+
+**Decision — answers lock after the first choice.** The right answer is shown at once, so changing a choice afterwards would make every score perfect. Scoring, the first-attempt coin rule and the anti-cheat checks are unchanged.
+
+**Decision — practice rounds are scored on the device only.** A practice round has only the missed questions. It is never saved to Firestore, earns no coins, and adds no stats or events, so it cannot be used to farm coins.
+
+**Deferred:** `StatTile` and `ProgressRing` come with the streak and stats (part 4), so no component is unused.
+
+**Next parts:** 2 — Learn hub cards and the reason Generate is off ("N more translations needed"); 3 — spaced-repetition review (SM-2); 4 — streak, daily goal and stats; 5 — word bank filters and one list.
 
 ## Later (needs a backend deploy or paid calls)
 

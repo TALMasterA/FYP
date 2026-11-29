@@ -935,6 +935,20 @@ enum class UiTextKey {
     FavoritesNoteSaved,
     FavoritesNoteSaveFailed,
     FavoritesFilterAll,
+    QuizFeedbackCorrect,
+    QuizFeedbackWrong,
+    QuizStateCorrectAnswer,
+    QuizStateWrongAnswer,
+    QuizUnansweredTitle,
+    QuizUnansweredMessage,
+    QuizSubmitAnyway,
+    QuizGoToUnanswered,
+    QuizResultExcellent,
+    QuizResultGood,
+    QuizResultKeepPractising,
+    QuizPracticeWrong,
+    QuizPracticeNoCoins,
+    LearningSheetStartQuiz,
 
     // --- Extended Error Messages (localized) ---
 }

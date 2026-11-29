@@ -1012,6 +1012,20 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FavoritesNoteSaved to "메모를 저장했습니다",
     UiTextKey.FavoritesNoteSaveFailed to "메모를 저장하지 못했습니다. 다시 시도해 주세요.",
     UiTextKey.FavoritesFilterAll to "전체",
+    UiTextKey.QuizFeedbackCorrect to "정답!",
+    UiTextKey.QuizFeedbackWrong to "아쉬워요",
+    UiTextKey.QuizStateCorrectAnswer to "정답",
+    UiTextKey.QuizStateWrongAnswer to "오답",
+    UiTextKey.QuizUnansweredTitle to "답하지 않은 문제가 있습니다",
+    UiTextKey.QuizUnansweredMessage to "{count}개 문제에 답하지 않았습니다. 오답으로 처리됩니다.",
+    UiTextKey.QuizSubmitAnyway to "그래도 제출",
+    UiTextKey.QuizGoToUnanswered to "답하러 가기",
+    UiTextKey.QuizResultExcellent to "훌륭해요!",
+    UiTextKey.QuizResultGood to "잘했어요!",
+    UiTextKey.QuizResultKeepPractising to "계속 연습해요!",
+    UiTextKey.QuizPracticeWrong to "틀린 문제 연습",
+    UiTextKey.QuizPracticeNoCoins to "연습 라운드: 코인이 지급되지 않습니다.",
+    UiTextKey.LearningSheetStartQuiz to "퀴즈 시작",
 
     // Extended Error Messages
 )

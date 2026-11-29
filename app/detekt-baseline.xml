@@ -114,13 +114,8 @@
     <ID>ArgumentListWrapping:QuizGenerationRepositoryImplTest.kt$QuizGenerationRepositoryImplTest$( "Output must never contain duplicate sourceTexts", keys.size, keys.distinct().size )</ID>
     <ID>ArgumentListWrapping:QuizGenerationRepositoryImplTest.kt$QuizGenerationRepositoryImplTest$( "Result should contain no duplicate sourceText (case-insensitive)", keys.size, keys.distinct().size )</ID>
     <ID>ArgumentListWrapping:QuizGenerationRepositoryImplTest.kt$QuizGenerationRepositoryImplTest$( "Whitespace-trimmed duplicates should collapse to 1", 1, result.size )</ID>
-    <ID>ArgumentListWrapping:QuizResultsScreen.kt$("{Answer}", question.options[question.correctOptionIndex])</ID>
-    <ID>ArgumentListWrapping:QuizResultsScreen.kt$(UiTextKey.QuizCorrectAnswerTemplate)</ID>
     <ID>ArgumentListWrapping:QuizScreen.kt$(UiTextKey.QuizGeneratingText)</ID>
     <ID>ArgumentListWrapping:QuizScreen.kt$(UiTextKey.QuizLoadingText)</ID>
-    <ID>ArgumentListWrapping:QuizTakingScreen.kt$(UiTextKey.QuizNextButton)</ID>
-    <ID>ArgumentListWrapping:QuizTakingScreen.kt$(UiTextKey.QuizSubmitButton)</ID>
-    <ID>ArgumentListWrapping:QuizTakingScreen.kt$(question.options, key = { index, _ -&gt; "${question.id}_option_$index" })</ID>
     <ID>ArgumentListWrapping:SetPrimaryLanguageUseCase.kt$SetPrimaryLanguageUseCase$( settings.lastPrimaryLanguageChangeMs, now )</ID>
     <ID>ArgumentListWrapping:SettingsNotificationFieldsTest.kt$SettingsNotificationFieldsTest$( "notifyNewMessages", "notifyFriendRequests", "notifyRequestAccepted", "notifySharedInbox", "inAppBadgeMessages", "inAppBadgeFriendRequests", "inAppBadgeSharedInbox" )</ID>
     <ID>ArgumentListWrapping:ShareLearningMaterialUseCaseTest.kt$RecordingSharingRepository$(SharedItem())</ID>
@@ -188,7 +183,6 @@
     <ID>CyclomaticComplexMethod:HistoryContinuousSessionBubbles.kt$@Composable fun HistoryContinuousSessionBubbles( records: List&lt;TranslationRecord&gt;, speakerAName: String, speakerBName: String, speakingRecordId: String?, speakingType: String?, isTtsRunning: Boolean, ttsStatus: String, onSpeakOriginal: (TranslationRecord) -&gt; Unit, onSpeakTranslation: (TranslationRecord) -&gt; Unit, onDelete: (TranslationRecord) -&gt; Unit, onToggleFavorite: (TranslationRecord) -&gt; Unit, favoritedTexts: Set&lt;String&gt;, addingFavoriteId: String?, deleteLabel: String, modifier: Modifier = Modifier, )</ID>
     <ID>CyclomaticComplexMethod:HistoryScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HistoryScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, onOpenFavorites: () -&gt; Unit = {}, )</ID>
     <ID>CyclomaticComplexMethod:LearningScreen.kt$@Suppress("UNUSED_PARAMETER", "SENSELESS_COMPARISON") @OptIn(ExperimentalMaterial3Api::class) @Composable fun LearningScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, viewModel: LearningViewModel = hiltViewModel(), onOpenSheet: (primaryCode: String, targetCode: String) -&gt; Unit, onOpenWordBank: (() -&gt; Unit)? = null, )</ID>
-    <ID>CyclomaticComplexMethod:LearningSheetScreen.kt$@Suppress("UNUSED_PARAMETER", "SENSELESS_COMPARISON") @OptIn(ExperimentalMaterial3Api::class) @Composable fun LearningSheetScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, primaryCode: String, targetCode: String, onBack: () -&gt; Unit, learningViewModel: LearningViewModel, onOpenQuiz: () -&gt; Unit, viewModel: LearningSheetViewModel = hiltViewModel(), )</ID>
     <ID>CyclomaticComplexMethod:LearningViewModel.kt$LearningViewModel$private fun refreshSheetMetaForClusters()</ID>
     <ID>CyclomaticComplexMethod:LoginScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun LoginScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, modifier: Modifier = Modifier, viewModel: AuthViewModel = hiltViewModel(), onLoginSuccess: () -&gt; Unit = {}, onOpenResetPassword: () -&gt; Unit = {}, )</ID>
     <ID>CyclomaticComplexMethod:NetworkRetry.kt$NetworkRetry$fun isRetryableFirebaseException(exception: Exception): Boolean</ID>
@@ -402,7 +396,6 @@
     <ID>Indentation:LanguageValidationTest.kt$LanguageValidationTest$ </ID>
     <ID>Indentation:LearningContentRepositoryImpl.kt$LearningContentRepositoryImpl$ </ID>
     <ID>Indentation:LearningScreen.kt$ </ID>
-    <ID>Indentation:LearningSheetScreen.kt$ </ID>
     <ID>Indentation:LoginScreen.kt$ </ID>
     <ID>Indentation:MsMyUiTexts.kt$ </ID>
     <ID>Indentation:OnboardingScreen.kt$ </ID>
@@ -410,7 +403,6 @@
     <ID>Indentation:QuizGenerationRepositoryImpl.kt$QuizGenerationRepositoryImpl$ </ID>
     <ID>Indentation:QuizGenerationRepositoryImplTest.kt$QuizGenerationRepositoryImplTest$ </ID>
     <ID>Indentation:QuizScreen.kt$ </ID>
-    <ID>Indentation:QuizTakingScreen.kt$ </ID>
     <ID>Indentation:RuRuUiTexts.kt$ </ID>
     <ID>Indentation:SettingsViewModel.kt$SettingsViewModel$ </ID>
     <ID>Indentation:SharedInboxScreen.kt$ </ID>
@@ -508,16 +500,13 @@
     <ID>LongMethod:HistoryScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HistoryScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, onOpenFavorites: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:ImageCaptureComponents.kt$@Composable fun CameraCaptureScreen( onImageCaptured: (Uri) -&gt; Unit, onError: (Exception) -&gt; Unit, onCancel: () -&gt; Unit, captureContentDesc: String, cancelLabel: String )</ID>
     <ID>LongMethod:LearningScreen.kt$@Suppress("UNUSED_PARAMETER", "SENSELESS_COMPARISON") @OptIn(ExperimentalMaterial3Api::class) @Composable fun LearningScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, viewModel: LearningViewModel = hiltViewModel(), onOpenSheet: (primaryCode: String, targetCode: String) -&gt; Unit, onOpenWordBank: (() -&gt; Unit)? = null, )</ID>
-    <ID>LongMethod:LearningSheetScreen.kt$@Suppress("UNUSED_PARAMETER", "SENSELESS_COMPARISON") @OptIn(ExperimentalMaterial3Api::class) @Composable fun LearningSheetScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, primaryCode: String, targetCode: String, onBack: () -&gt; Unit, learningViewModel: LearningViewModel, onOpenQuiz: () -&gt; Unit, viewModel: LearningSheetViewModel = hiltViewModel(), )</ID>
     <ID>LongMethod:LearningWordBankGraph.kt$internal fun NavGraphBuilder.learningWordBankGraph( navController: NavController, navigateToLogin: () -&gt; Unit, appLanguageState: AppLanguageState, updateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, learningViewModel: LearningViewModel, wordBankViewModel: WordBankViewModel, customWordsViewModel: CustomWordsViewModel, )</ID>
     <ID>LongMethod:LoginScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun LoginScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, modifier: Modifier = Modifier, viewModel: AuthViewModel = hiltViewModel(), onLoginSuccess: () -&gt; Unit = {}, onOpenResetPassword: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:MyProfileScreen.kt$@Composable fun MyProfileScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, viewModel: MyProfileViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:OnboardingScreen.kt$@OptIn(ExperimentalFoundationApi::class) @Composable fun OnboardingScreen( appLanguageState: AppLanguageState, onComplete: () -&gt; Unit )</ID>
     <ID>LongMethod:ProfileScreen.kt$@Composable fun ProfileScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, onAccountDeleted: () -&gt; Unit, viewModel: ProfileViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:ProfileViewModel.kt$ProfileViewModel$fun updateUsername(username: String)</ID>
-    <ID>LongMethod:QuizResultsScreen.kt$@Composable fun QuizResultsScreen( modifier: Modifier = Modifier, attempt: com.translator.TalknLearn.model.QuizAttempt, onRetake: () -&gt; Unit, onBack: () -&gt; Unit, appLanguageState: AppLanguageState, )</ID>
     <ID>LongMethod:QuizScreen.kt$@Composable fun QuizScreen( appLanguageState: AppLanguageState, primaryCode: String, targetCode: String, onBack: () -&gt; Unit, learningViewModel: LearningViewModel, viewModel: LearningSheetViewModel = hiltViewModel(), )</ID>
-    <ID>LongMethod:QuizTakingScreen.kt$@Composable fun QuizTakingScreen( modifier: Modifier = Modifier, attempt: com.translator.TalknLearn.model.QuizAttempt, onAnswerSelected: (String, Int) -&gt; Unit, onSubmit: () -&gt; Unit, isLoading: Boolean, appLanguageState: AppLanguageState, errorMessage: String? = null, isQuizOutdated: Boolean, onRegenerate: () -&gt; Unit, regenEnabled: Boolean = true, )</ID>
     <ID>LongMethod:ResetPasswordScreen.kt$@Composable fun ResetPasswordScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, viewModel: AuthViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:SettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SettingsScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, onOpenResetPassword: () -&gt; Unit = {}, onOpenProfile: () -&gt; Unit = {}, onOpenMyProfile: () -&gt; Unit = {}, onOpenShop: () -&gt; Unit = {}, onOpenFeedback: () -&gt; Unit = {}, viewModel: SettingsViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:SharedInboxScreen.kt$@Composable private fun SharedItemCard( item: SharedItem, t: (UiTextKey) -&gt; String, isNew: Boolean = false, onAccept: () -&gt; Unit, onDismiss: () -&gt; Unit, onDelete: () -&gt; Unit = {}, onViewMaterial: () -&gt; Unit = {}, isProcessing: Boolean )</ID>
@@ -546,12 +535,10 @@
     <ID>LongParameterList:HistoryDiscreteTab.kt$( records: List&lt;TranslationRecord&gt;, languageNameFor: (String) -&gt; String, speakingRecordId: String?, speakingType: String?, isTtsRunning: Boolean, ttsStatus: String, onSpeakOriginal: (TranslationRecord) -&gt; Unit, onSpeakTranslation: (TranslationRecord) -&gt; Unit, onDelete: (TranslationRecord) -&gt; Unit, onToggleFavorite: (TranslationRecord) -&gt; Unit, favoritedTexts: Set&lt;String&gt;, addingFavoriteId: String?, deleteLabel: String, modifier: Modifier = Modifier, hasMoreRecords: Boolean = false, isLoadingMore: Boolean = false, totalRecordsCount: Int = 0, onLoadMore: () -&gt; Unit = {}, )</ID>
     <ID>LongParameterList:HistoryDiscreteTab.kt$( records: List&lt;TranslationRecord&gt;, speakingRecordId: String?, speakingType: String?, isTtsRunning: Boolean, ttsStatus: String, languageNameFor: (String) -&gt; String, onDelete: (TranslationRecord) -&gt; Unit, onSpeakOriginal: (TranslationRecord) -&gt; Unit, onSpeakTranslation: (TranslationRecord) -&gt; Unit, onToggleFavorite: (TranslationRecord) -&gt; Unit, favoritedTexts: Set&lt;String&gt;, addingFavoriteId: String?, deleteLabel: String, noRecordsText: String, modifier: Modifier = Modifier, hasMoreRecords: Boolean = false, isLoadingMore: Boolean = false, totalRecordsCount: Int = 0, onLoadMore: () -&gt; Unit = {}, )</ID>
     <ID>LongParameterList:ImageCaptureComponents.kt$( onCamera: () -&gt; Unit, onGallery: () -&gt; Unit, onDismiss: () -&gt; Unit, accuracyWarning: String, languageHint: String, title: String, cameraLabel: String, galleryLabel: String, cancelLabel: String, )</ID>
-    <ID>LongParameterList:LearningSheetScreen.kt$( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, primaryCode: String, targetCode: String, onBack: () -&gt; Unit, learningViewModel: LearningViewModel, onOpenQuiz: () -&gt; Unit, viewModel: LearningSheetViewModel = hiltViewModel(), )</ID>
     <ID>LongParameterList:LearningWordBankGraph.kt$( navController: NavController, navigateToLogin: () -&gt; Unit, appLanguageState: AppLanguageState, updateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, learningViewModel: LearningViewModel, wordBankViewModel: WordBankViewModel, customWordsViewModel: CustomWordsViewModel, )</ID>
     <ID>LongParameterList:LoginScreen.kt$( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, modifier: Modifier = Modifier, viewModel: AuthViewModel = hiltViewModel(), onLoginSuccess: () -&gt; Unit = {}, onOpenResetPassword: () -&gt; Unit = {}, )</ID>
     <ID>LongParameterList:Pagination.kt$( page: Int, totalPages: Int, prevLabel: String, nextLabel: String, pageLabelTemplate: String, onPrev: () -&gt; Unit, onNext: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
     <ID>LongParameterList:QuizRegenerateButton.kt$( isGeneratingQuiz: Boolean, isAnyGenerationOngoing: Boolean, sheetLowerThanQuiz: Boolean, quizGenEnabled: Boolean, canEarnCoinsOnRegen: Boolean, onShowRegenConfirm: () -&gt; Unit, onCancelGenerate: () -&gt; Unit, appLanguageState: AppLanguageState, )</ID>
-    <ID>LongParameterList:QuizTakingScreen.kt$( modifier: Modifier = Modifier, attempt: com.translator.TalknLearn.model.QuizAttempt, onAnswerSelected: (String, Int) -&gt; Unit, onSubmit: () -&gt; Unit, isLoading: Boolean, appLanguageState: AppLanguageState, errorMessage: String? = null, isQuizOutdated: Boolean, onRegenerate: () -&gt; Unit, regenEnabled: Boolean = true, )</ID>
     <ID>LongParameterList:SearchUsersDialog.kt$( searchQuery: String, searchResults: List&lt;PublicUserProfile&gt;, isSearching: Boolean, onQueryChange: (String) -&gt; Unit, onSendRequest: (String, String) -&gt; Unit, requestStatusFor: (String) -&gt; RequestStatus, onDismiss: () -&gt; Unit, t: (UiTextKey) -&gt; String )</ID>
     <ID>LongParameterList:SearchUsersDialog.kt$( user: PublicUserProfile, onSendRequest: (String) -&gt; Unit, requestStatus: RequestStatus, addButtonText: String, noteLabel: String = "Request Note (optional)", notePlaceholder: String = "Add a short note...", statusAlreadyFriends: String = "Already friends", statusRequestSent: String = "Request sent — awaiting reply", statusRequestReceived: String = "This user sent you a request" )</ID>
     <ID>LongParameterList:SettingsScreen.kt$( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, onOpenResetPassword: () -&gt; Unit = {}, onOpenProfile: () -&gt; Unit = {}, onOpenMyProfile: () -&gt; Unit = {}, onOpenShop: () -&gt; Unit = {}, onOpenFeedback: () -&gt; Unit = {}, viewModel: SettingsViewModel = hiltViewModel() )</ID>
@@ -805,7 +792,6 @@
     <ID>MultiLineIfElse:HistoryScreen.kt$t(UiTextKey.FilterDropdownDefault)</ID>
     <ID>MultiLineIfElse:LearningScreen.kt$(c.count - (lastCount ?: 0)).coerceAtLeast(0)</ID>
     <ID>MultiLineIfElse:LearningScreen.kt$c.count</ID>
-    <ID>MultiLineIfElse:LearningSheetScreen.kt$0</ID>
     <ID>MultiLineIfElse:LoginScreen.kt$viewModel.login(email.trim(), password.trim())</ID>
     <ID>MultiLineIfElse:LoginScreen.kt$viewModel.register(email.trim(), password.trim())</ID>
     <ID>MultiLineIfElse:MyProfileScreen.kt$"Not set"</ID>
@@ -942,7 +928,6 @@
     <ID>NoConsecutiveBlankLines:KoKrUiTexts.kt$ </ID>
     <ID>NoConsecutiveBlankLines:LanguageDisplayNamesExtendedTest.kt$ </ID>
     <ID>NoConsecutiveBlankLines:LearningModelsTest.kt$ </ID>
-    <ID>NoConsecutiveBlankLines:LearningSheetScreen.kt$ </ID>
     <ID>NoConsecutiveBlankLines:LearningSheetScreenLogicTest.kt$ </ID>
     <ID>NoConsecutiveBlankLines:LoadingSkeletons.kt$ </ID>
     <ID>NoConsecutiveBlankLines:Logger.kt$ </ID>
@@ -1483,9 +1468,6 @@
     <ID>UnusedParameter:HistoryScreen.kt$uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;</ID>
     <ID>UnusedParameter:HistoryViewModel.kt$HistoryViewModel$sessionRecords: List&lt;TranslationRecord&gt;</ID>
     <ID>UnusedParameter:QuizScreen.kt$primaryCode: String</ID>
-    <ID>UnusedParameter:QuizTakingScreen.kt$isQuizOutdated: Boolean</ID>
-    <ID>UnusedParameter:QuizTakingScreen.kt$onRegenerate: () -&gt; Unit</ID>
-    <ID>UnusedParameter:QuizTakingScreen.kt$regenEnabled: Boolean = true</ID>
     <ID>UnusedParameter:SharedMaterialDetailScreen.kt$itemId: String</ID>
     <ID>UseCheckOrError:CloudSpeechTokenClient.kt$CloudSpeechTokenClient$throw IllegalStateException("Missing region in result")</ID>
     <ID>UseCheckOrError:CloudSpeechTokenClient.kt$CloudSpeechTokenClient$throw IllegalStateException("Missing token in result")</ID>
@@ -1806,7 +1788,6 @@
     <ID>Wrapping:NetworkRetry.kt$NetworkRetry$(</ID>
     <ID>Wrapping:PersistentRateLimiterTest.kt$PersistentRateLimiterTest$(</ID>
     <ID>Wrapping:QuizCoinEarningGuardTest.kt$QuizCoinEarningGuardTest$(</ID>
-    <ID>Wrapping:QuizScreen.kt$;</ID>
     <ID>Wrapping:RequestIdInterceptorTest.kt$RequestIdInterceptorTest$;</ID>
     <ID>Wrapping:SettingsViewModelTest.kt$SettingsViewModelTest$invoke(UserId(testUserId), SettingsViewModel.PREF_NOTIFY_NEW_MESSAGES, true)</ID>
     <ID>Wrapping:SpeechViewModelTest.kt$SpeechViewModelTest$(</ID>

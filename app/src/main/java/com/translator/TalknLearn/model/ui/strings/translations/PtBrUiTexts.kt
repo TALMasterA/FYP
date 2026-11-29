@@ -1020,6 +1020,20 @@ val PtBrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FavoritesNoteSaved to "Nota salva",
     UiTextKey.FavoritesNoteSaveFailed to "Não foi possível salvar a nota. Tente novamente.",
     UiTextKey.FavoritesFilterAll to "Todos",
+    UiTextKey.QuizFeedbackCorrect to "Correto!",
+    UiTextKey.QuizFeedbackWrong to "Quase",
+    UiTextKey.QuizStateCorrectAnswer to "Resposta correta",
+    UiTextKey.QuizStateWrongAnswer to "Resposta errada",
+    UiTextKey.QuizUnansweredTitle to "Algumas perguntas estão sem resposta",
+    UiTextKey.QuizUnansweredMessage to "{count} perguntas estão sem resposta. Elas contarão como erradas.",
+    UiTextKey.QuizSubmitAnyway to "Enviar mesmo assim",
+    UiTextKey.QuizGoToUnanswered to "Responder",
+    UiTextKey.QuizResultExcellent to "Excelente trabalho!",
+    UiTextKey.QuizResultGood to "Bom esforço!",
+    UiTextKey.QuizResultKeepPractising to "Continue praticando!",
+    UiTextKey.QuizPracticeWrong to "Praticar as erradas",
+    UiTextKey.QuizPracticeNoCoins to "Rodada de prática: nenhuma moeda é dada.",
+    UiTextKey.LearningSheetStartQuiz to "Começar o quiz",
 
     // Extended Error Messages
 )

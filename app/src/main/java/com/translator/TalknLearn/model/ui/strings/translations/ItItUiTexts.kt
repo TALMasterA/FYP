@@ -1020,6 +1020,20 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FavoritesNoteSaved to "Nota salvata",
     UiTextKey.FavoritesNoteSaveFailed to "Impossibile salvare la nota. Riprova.",
     UiTextKey.FavoritesFilterAll to "Tutti",
+    UiTextKey.QuizFeedbackCorrect to "Corretto!",
+    UiTextKey.QuizFeedbackWrong to "Non proprio",
+    UiTextKey.QuizStateCorrectAnswer to "Risposta corretta",
+    UiTextKey.QuizStateWrongAnswer to "Risposta sbagliata",
+    UiTextKey.QuizUnansweredTitle to "Alcune domande non hanno risposta",
+    UiTextKey.QuizUnansweredMessage to "{count} domande non hanno risposta. Conteranno come sbagliate.",
+    UiTextKey.QuizSubmitAnyway to "Invia comunque",
+    UiTextKey.QuizGoToUnanswered to "Rispondi",
+    UiTextKey.QuizResultExcellent to "Ottimo lavoro!",
+    UiTextKey.QuizResultGood to "Bell'impegno!",
+    UiTextKey.QuizResultKeepPractising to "Continua ad allenarti!",
+    UiTextKey.QuizPracticeWrong to "Ripassa le sbagliate",
+    UiTextKey.QuizPracticeNoCoins to "Turno di pratica: nessuna moneta.",
+    UiTextKey.LearningSheetStartQuiz to "Inizia il quiz",
 
     // Extended Error Messages
 )

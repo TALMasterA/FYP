@@ -649,6 +649,34 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "Could not save the note. Please try again.",
     // FavoritesFilterAll
     "All",
+    // QuizFeedbackCorrect
+    "Correct!",
+    // QuizFeedbackWrong
+    "Not quite",
+    // QuizStateCorrectAnswer
+    "Correct answer",
+    // QuizStateWrongAnswer
+    "Wrong answer",
+    // QuizUnansweredTitle
+    "Some questions have no answer",
+    // QuizUnansweredMessage
+    "{count} questions have no answer. They will count as wrong.",
+    // QuizSubmitAnyway
+    "Submit anyway",
+    // QuizGoToUnanswered
+    "Answer them",
+    // QuizResultExcellent
+    "Excellent work!",
+    // QuizResultGood
+    "Good effort!",
+    // QuizResultKeepPractising
+    "Keep practising!",
+    // QuizPracticeWrong
+    "Practice wrong answers",
+    // QuizPracticeNoCoins
+    "Practice round: no coins are given.",
+    // LearningSheetStartQuiz
+    "Start quiz",
 
     // --- Extended Error Messages (localized) ---
 )

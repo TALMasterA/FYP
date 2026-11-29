@@ -1012,6 +1012,20 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FavoritesNoteSaved to "备注已保存",
     UiTextKey.FavoritesNoteSaveFailed to "无法保存备注，请重试。",
     UiTextKey.FavoritesFilterAll to "全部",
+    UiTextKey.QuizFeedbackCorrect to "答对了！",
+    UiTextKey.QuizFeedbackWrong to "不太对",
+    UiTextKey.QuizStateCorrectAnswer to "正确答案",
+    UiTextKey.QuizStateWrongAnswer to "错误答案",
+    UiTextKey.QuizUnansweredTitle to "有些题目还没作答",
+    UiTextKey.QuizUnansweredMessage to "有 {count} 题还没作答，将算作答错。",
+    UiTextKey.QuizSubmitAnyway to "仍然提交",
+    UiTextKey.QuizGoToUnanswered to "去作答",
+    UiTextKey.QuizResultExcellent to "表现优秀！",
+    UiTextKey.QuizResultGood to "做得不错！",
+    UiTextKey.QuizResultKeepPractising to "继续练习！",
+    UiTextKey.QuizPracticeWrong to "练习答错的题目",
+    UiTextKey.QuizPracticeNoCoins to "练习回合：不会获得金币。",
+    UiTextKey.LearningSheetStartQuiz to "开始测验",
 
     // Extended Error Messages
 )

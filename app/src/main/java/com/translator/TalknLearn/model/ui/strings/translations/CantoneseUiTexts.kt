@@ -1012,6 +1012,20 @@ val CantoneseUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FavoritesNoteSaved to "備註已儲存",
     UiTextKey.FavoritesNoteSaveFailed to "儲存唔到備註，請再試一次。",
     UiTextKey.FavoritesFilterAll to "全部",
+    UiTextKey.QuizFeedbackCorrect to "答啱咗！",
+    UiTextKey.QuizFeedbackWrong to "唔係幾啱",
+    UiTextKey.QuizStateCorrectAnswer to "正確答案",
+    UiTextKey.QuizStateWrongAnswer to "錯誤答案",
+    UiTextKey.QuizUnansweredTitle to "有啲題目未答",
+    UiTextKey.QuizUnansweredMessage to "有 {count} 題未答，會當答錯。",
+    UiTextKey.QuizSubmitAnyway to "照樣提交",
+    UiTextKey.QuizGoToUnanswered to "去作答",
+    UiTextKey.QuizResultExcellent to "好叻！",
+    UiTextKey.QuizResultGood to "做得唔錯！",
+    UiTextKey.QuizResultKeepPractising to "繼續練習！",
+    UiTextKey.QuizPracticeWrong to "練習答錯嘅題目",
+    UiTextKey.QuizPracticeNoCoins to "練習回合：唔會攞到金幣。",
+    UiTextKey.LearningSheetStartQuiz to "開始測驗",
 
     // Extended Error Messages
 )

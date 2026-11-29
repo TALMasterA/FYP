@@ -55,6 +55,8 @@ data class LearningSheetUiState(
     val quizError: StatusText? = null,
     /** True after a submit that awarded coins; the screen then shows the coins dialog. */
     val coinsAwarded: Boolean = false,
+    /** A "practice wrong answers" round: not saved and never earns coins. */
+    val isPracticeRound: Boolean = false,
 
     // Generated quiz metadata
     val generatedQuizHistoryCountAtGenerate: Int? = null,
@@ -274,6 +276,7 @@ class LearningSheetViewModel @Inject constructor(
                     quizQuestions = questions,
                     currentAttempt = attempt,
                     isQuizTaken = false,
+                    isPracticeRound = false,
                     quizError = null,
                     generatedQuizHistoryCountAtGenerate = doc.historyCountAtGenerate,
                     isQuizOutdated = isOutdated
@@ -289,15 +292,58 @@ class LearningSheetViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Loads the quiz unless the one on screen already belongs to [quizVersion]
+     * (the sheet history count it was made from). The screen calls this every
+     * time it is composed, so a rotation or a late version update keeps the
+     * answers instead of starting the quiz again. Null means "not known yet".
+     */
+    fun loadQuizIfNeeded(quizVersion: Int?) {
+        val attempt = _uiState.value.currentAttempt
+        val sameQuiz = attempt != null &&
+            (quizVersion == null || quizVersion == attempt.generatedHistoryCountAtGenerate)
+        if (!sameQuiz) initializeQuiz()
+    }
+
+    /**
+     * Records an answer. A question that already has one is locked, because
+     * the right answer is shown as soon as the first choice is made.
+     */
     fun recordQuizAnswer(questionId: String, selectedOptionIndex: Int) {
         val attempt = _uiState.value.currentAttempt ?: return
+        if (attempt.isAnswered(questionId)) return
         val updatedAttempt = parseAndStoreQuiz.recordAnswer(attempt, questionId, selectedOptionIndex)
         _uiState.value = _uiState.value.copy(currentAttempt = updatedAttempt)
+    }
+
+    /** Starts a practice round with the questions that were wrong or skipped. */
+    fun startPracticeRound() {
+        val attempt = _uiState.value.currentAttempt ?: return
+        val practice = practiceAttemptFrom(attempt) ?: return
+        _uiState.value = _uiState.value.copy(
+            currentAttempt = practice,
+            isQuizTaken = false,
+            isPracticeRound = true,
+            coinsAwarded = false,
+            quizError = null
+        )
     }
 
     fun submitQuiz() {
         val uidNow = uid ?: return
         val attempt = _uiState.value.currentAttempt ?: return
+
+        if (_uiState.value.isPracticeRound) {
+            // Practice is only scored on the device: no saved attempt, no coins,
+            // so it cannot change the first-attempt coin rules or the stats.
+            _uiState.value = _uiState.value.copy(
+                currentAttempt = parseAndStoreQuiz.completeAttempt(attempt),
+                isQuizTaken = true,
+                quizError = null,
+                coinsAwarded = false
+            )
+            return
+        }
 
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(quizLoading = true)
@@ -341,7 +387,8 @@ class LearningSheetViewModel @Inject constructor(
             currentAttempt = null,
             isQuizTaken = false,
             quizError = null,
-            coinsAwarded = false
+            coinsAwarded = false,
+            isPracticeRound = false
         )
     }
 

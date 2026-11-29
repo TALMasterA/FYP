@@ -71,9 +71,7 @@ internal fun NavGraphBuilder.learningWordBankGraph(
         }
 
         LearningSheetScreen(
-            uiLanguages = uiLanguages,
             appLanguageState = appLanguageState,
-            onUpdateAppLanguage = updateAppLanguage,
             primaryCode = primaryCode,
             targetCode = targetCode,
             onBack = { navController.popBackStack() },

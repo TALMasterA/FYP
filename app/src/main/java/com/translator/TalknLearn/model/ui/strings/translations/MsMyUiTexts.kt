@@ -1020,6 +1020,20 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FavoritesNoteSaved to "Nota disimpan",
     UiTextKey.FavoritesNoteSaveFailed to "Tidak dapat menyimpan nota. Sila cuba lagi.",
     UiTextKey.FavoritesFilterAll to "Semua",
+    UiTextKey.QuizFeedbackCorrect to "Betul!",
+    UiTextKey.QuizFeedbackWrong to "Belum tepat",
+    UiTextKey.QuizStateCorrectAnswer to "Jawapan betul",
+    UiTextKey.QuizStateWrongAnswer to "Jawapan salah",
+    UiTextKey.QuizUnansweredTitle to "Beberapa soalan belum dijawab",
+    UiTextKey.QuizUnansweredMessage to "{count} soalan belum dijawab. Ia akan dikira salah.",
+    UiTextKey.QuizSubmitAnyway to "Hantar juga",
+    UiTextKey.QuizGoToUnanswered to "Jawab sekarang",
+    UiTextKey.QuizResultExcellent to "Hebat!",
+    UiTextKey.QuizResultGood to "Usaha yang baik!",
+    UiTextKey.QuizResultKeepPractising to "Teruskan berlatih!",
+    UiTextKey.QuizPracticeWrong to "Latih jawapan salah",
+    UiTextKey.QuizPracticeNoCoins to "Pusingan latihan: tiada syiling diberi.",
+    UiTextKey.LearningSheetStartQuiz to "Mula kuiz",
 
     // Extended Error Messages
 )

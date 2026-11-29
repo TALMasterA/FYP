@@ -209,3 +209,32 @@ fun QuizLeaveConfirmDialog(
         }
     )
 }
+
+/**
+ * Asks before submitting with [unansweredCount] questions left, because an
+ * empty answer counts as wrong.
+ */
+@Composable
+fun QuizUnansweredDialog(
+    isVisible: Boolean,
+    unansweredCount: Int,
+    onSubmitAnyway: () -> Unit,
+    onGoToUnanswered: () -> Unit,
+    appLanguageState: AppLanguageState,
+) {
+    if (!isVisible) return
+
+    val t = rememberTranslator(appLanguageState)
+
+    AlertDialog(
+        onDismissRequest = onGoToUnanswered,
+        title = { Text(t(UiTextKey.QuizUnansweredTitle)) },
+        text = { Text(t(UiTextKey.QuizUnansweredMessage).replace("{count}", unansweredCount.toString())) },
+        confirmButton = {
+            Button(onClick = onGoToUnanswered) { Text(t(UiTextKey.QuizGoToUnanswered)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onSubmitAnyway) { Text(t(UiTextKey.QuizSubmitAnyway)) }
+        }
+    )
+}

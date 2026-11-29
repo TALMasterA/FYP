@@ -1018,6 +1018,20 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FavoritesNoteSaved to "Đã lưu ghi chú",
     UiTextKey.FavoritesNoteSaveFailed to "Không thể lưu ghi chú. Vui lòng thử lại.",
     UiTextKey.FavoritesFilterAll to "Tất cả",
+    UiTextKey.QuizFeedbackCorrect to "Chính xác!",
+    UiTextKey.QuizFeedbackWrong to "Chưa đúng",
+    UiTextKey.QuizStateCorrectAnswer to "Đáp án đúng",
+    UiTextKey.QuizStateWrongAnswer to "Đáp án sai",
+    UiTextKey.QuizUnansweredTitle to "Có câu hỏi chưa trả lời",
+    UiTextKey.QuizUnansweredMessage to "Có {count} câu chưa trả lời. Các câu này sẽ tính là sai.",
+    UiTextKey.QuizSubmitAnyway to "Vẫn nộp bài",
+    UiTextKey.QuizGoToUnanswered to "Trả lời tiếp",
+    UiTextKey.QuizResultExcellent to "Xuất sắc!",
+    UiTextKey.QuizResultGood to "Cố gắng tốt!",
+    UiTextKey.QuizResultKeepPractising to "Tiếp tục luyện tập!",
+    UiTextKey.QuizPracticeWrong to "Luyện câu trả lời sai",
+    UiTextKey.QuizPracticeNoCoins to "Vòng luyện tập: không nhận xu.",
+    UiTextKey.LearningSheetStartQuiz to "Bắt đầu bài kiểm tra",
 
     // Extended Error Messages
 )

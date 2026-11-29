@@ -84,12 +84,12 @@ fun QuizScreen(
 
     LaunchedEffect(Unit) {
         viewModel.loadSheet()
-        viewModel.initializeQuiz()
     }
 
-    // Reload quiz when generation finishes
-    LaunchedEffect(learningUiState.quizCountByLanguage[targetCode]) {
-        viewModel.initializeQuiz()
+    // Load the quiz once, and again only when a new quiz is generated. A
+    // rotation keeps the attempt in progress (see loadQuizIfNeeded).
+    LaunchedEffect(currentQuizCount) {
+        viewModel.loadQuizIfNeeded(currentQuizCount)
     }
 
     // Dialogs
@@ -191,6 +191,13 @@ fun QuizScreen(
                     )
                 }
 
+                uiState.quizError?.resolve(t)?.takeIf { it.isNotBlank() }?.let { error ->
+                    Text(
+                        error,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+                }
                 QuizTakingScreen(
                     modifier = Modifier.weight(1f),
                     attempt = uiState.currentAttempt!!,
@@ -198,14 +205,7 @@ fun QuizScreen(
                     onSubmit = viewModel::submitQuiz,
                     isLoading = uiState.quizLoading || isGeneratingQuiz,
                     appLanguageState = appLanguageState,
-                    errorMessage = uiState.quizError?.resolve(t),
-                    isQuizOutdated = uiState.isQuizOutdated,
-                    onRegenerate = {
-                        val content = uiState.content.orEmpty()
-                        val historyCount = uiState.historyCountAtGenerate ?: 0
-                        learningViewModel.generateQuizFor(targetCode, content, historyCount)
-                    },
-                    regenEnabled = quizGenEnabled
+                    isPractice = uiState.isPracticeRound,
                 )
             }
         } else {
@@ -235,9 +235,14 @@ fun QuizScreen(
                         QuizResultsScreen(
                             modifier = Modifier.weight(1f),
                             attempt = uiState.currentAttempt!!,
-                            onRetake = { viewModel.resetQuiz(); viewModel.initializeQuiz() },
+                            onRetake = {
+                                viewModel.resetQuiz()
+                                viewModel.initializeQuiz()
+                            },
+                            onPractice = viewModel::startPracticeRound,
                             onBack = onBack,
-                            appLanguageState = appLanguageState
+                            appLanguageState = appLanguageState,
+                            isPractice = uiState.isPracticeRound,
                         )
                     }
 

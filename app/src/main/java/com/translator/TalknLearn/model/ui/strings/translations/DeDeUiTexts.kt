@@ -1032,6 +1032,20 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FavoritesNoteSaved to "Notiz gespeichert",
     UiTextKey.FavoritesNoteSaveFailed to "Die Notiz konnte nicht gespeichert werden. Bitte versuche es erneut.",
     UiTextKey.FavoritesFilterAll to "Alle",
+    UiTextKey.QuizFeedbackCorrect to "Richtig!",
+    UiTextKey.QuizFeedbackWrong to "Nicht ganz",
+    UiTextKey.QuizStateCorrectAnswer to "Richtige Antwort",
+    UiTextKey.QuizStateWrongAnswer to "Falsche Antwort",
+    UiTextKey.QuizUnansweredTitle to "Einige Fragen sind unbeantwortet",
+    UiTextKey.QuizUnansweredMessage to "{count} Fragen sind unbeantwortet. Sie zählen als falsch.",
+    UiTextKey.QuizSubmitAnyway to "Trotzdem abgeben",
+    UiTextKey.QuizGoToUnanswered to "Beantworten",
+    UiTextKey.QuizResultExcellent to "Ausgezeichnet!",
+    UiTextKey.QuizResultGood to "Gute Leistung!",
+    UiTextKey.QuizResultKeepPractising to "Weiter üben!",
+    UiTextKey.QuizPracticeWrong to "Falsche Antworten üben",
+    UiTextKey.QuizPracticeNoCoins to "Übungsrunde: Es gibt keine Münzen.",
+    UiTextKey.LearningSheetStartQuiz to "Quiz starten",
 
     // Extended Error Messages
 )

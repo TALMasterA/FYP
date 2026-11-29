@@ -1012,6 +1012,20 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FavoritesNoteSaved to "メモを保存しました",
     UiTextKey.FavoritesNoteSaveFailed to "メモを保存できませんでした。もう一度お試しください。",
     UiTextKey.FavoritesFilterAll to "すべて",
+    UiTextKey.QuizFeedbackCorrect to "正解！",
+    UiTextKey.QuizFeedbackWrong to "惜しい",
+    UiTextKey.QuizStateCorrectAnswer to "正しい答え",
+    UiTextKey.QuizStateWrongAnswer to "間違った答え",
+    UiTextKey.QuizUnansweredTitle to "未回答の問題があります",
+    UiTextKey.QuizUnansweredMessage to "{count} 問が未回答です。不正解として数えられます。",
+    UiTextKey.QuizSubmitAnyway to "このまま提出",
+    UiTextKey.QuizGoToUnanswered to "回答する",
+    UiTextKey.QuizResultExcellent to "素晴らしい！",
+    UiTextKey.QuizResultGood to "よく頑張りました！",
+    UiTextKey.QuizResultKeepPractising to "練習を続けよう！",
+    UiTextKey.QuizPracticeWrong to "間違えた問題を練習",
+    UiTextKey.QuizPracticeNoCoins to "練習ラウンド：コインはもらえません。",
+    UiTextKey.LearningSheetStartQuiz to "クイズを始める",
 
     // Extended Error Messages
 )
