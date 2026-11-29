@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.outlined.ManageAccounts
+import androidx.compose.material.icons.outlined.Storefront
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.SnackbarDuration
@@ -24,6 +26,10 @@ import com.translator.TalknLearn.core.StandardScreenScaffold
 import com.translator.TalknLearn.ui.components.AppSnackbarHost
 import com.translator.TalknLearn.ui.components.ChoiceCard
 import com.translator.TalknLearn.ui.components.ErrorStateView
+import com.translator.TalknLearn.ui.components.ListGroup
+import com.translator.TalknLearn.ui.components.ListRow
+import com.translator.TalknLearn.ui.components.SectionHeader
+import com.translator.TalknLearn.ui.components.SettingsRow
 import com.translator.TalknLearn.ui.components.showAppSnackbar
 import com.translator.TalknLearn.ui.theme.AppSpacing
 import org.junit.Rule
@@ -35,7 +41,8 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * Screenshots of the Phase 2c component kit, in light and dark mode:
  * a tab-root scaffold (large title, no back arrow) with the error state,
- * and a detail scaffold with choice cards and an error snackbar.
+ * a detail scaffold with choice cards and an error snackbar, and a
+ * settings-style list (section headers, rows and switch rows).
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -70,6 +77,18 @@ class ComponentKitScreenshotTest {
     fun detailDark() {
         composeRule.setContent { ScreenshotTheme(darkTheme = true) { Detail() } }
         capture("kit_detail_dark")
+    }
+
+    @Test
+    fun settingsListLight() {
+        composeRule.setContent { ScreenshotTheme(darkTheme = false) { SettingsList() } }
+        capture("kit_settings_list_light")
+    }
+
+    @Test
+    fun settingsListDark() {
+        composeRule.setContent { ScreenshotTheme(darkTheme = true) { SettingsList() } }
+        capture("kit_settings_list_dark")
     }
 
     @Composable
@@ -116,6 +135,40 @@ class ComponentKitScreenshotTest {
                 }
             }
             AppSnackbarHost(hostState, Modifier.align(Alignment.BottomCenter))
+        }
+    }
+
+    @Composable
+    private fun SettingsList() {
+        StandardScreenScaffold(title = "Settings", onBack = {}) { padding ->
+            Column(
+                modifier = Modifier
+                    .padding(padding)
+                    .padding(AppSpacing.screenGutter),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.small),
+            ) {
+                SectionHeader(title = "Quick links", description = "Your profile, the shop and feedback.")
+                ListGroup {
+                    ListRow(headline = "Profile", leadingIcon = Icons.Outlined.ManageAccounts, onClick = {})
+                    ListRow(
+                        headline = "Shop",
+                        supporting = "120 coins",
+                        leadingIcon = Icons.Outlined.Storefront,
+                        onClick = {},
+                    )
+                }
+                SectionHeader(title = "Push notifications", modifier = Modifier.padding(top = AppSpacing.medium))
+                ListGroup {
+                    SettingsRow(headline = "New messages", checked = true, onCheckedChange = {})
+                    SettingsRow(headline = "Friend requests", checked = false, onCheckedChange = {})
+                    SettingsRow(
+                        headline = "Shared inbox",
+                        supporting = "Words and notes from friends",
+                        checked = true,
+                        onCheckedChange = {},
+                    )
+                }
+            }
         }
     }
 }

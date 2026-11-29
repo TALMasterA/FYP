@@ -424,6 +424,7 @@ FYP/
 │       │           │   ├── ChoiceCard.kt                       ← Single-choice answer card with radio semantics (quiz options)
 │       │           │   ├── EmptyStateView.kt
 │       │           │   ├── FriendSelectorDialog.kt
+│       │           │   ├── ListRows.kt                         ← SectionHeader, ListGroup, ListRow, SettingsRow (Settings, Notifications)
 │       │           │   ├── LoadingSkeletons.kt
 │       │           │   └── StateView.kt                        ← ErrorStateView: "could not load" with Retry
 │       │           └── theme/
@@ -683,11 +684,11 @@ FYP/
 │       │   │       └── WordBankViewModelTest.kt
 │       │   ├── screenshots/
 │       │   │   ├── BaselineScreenshotTest.kt              ← Roborazzi screenshots: Startup, Onboarding, Quiz taking/results (light + dark)
-│       │   │   ├── ComponentKitScreenshotTest.kt          ← Roborazzi screenshots: tab-root and detail scaffolds, ChoiceCard, ErrorStateView, error snackbar
+│       │   │   ├── ComponentKitScreenshotTest.kt          ← Roborazzi screenshots: tab-root and detail scaffolds, ChoiceCard, ErrorStateView, error snackbar, settings list
 │       │   │   └── ScreenshotSupport.kt                   ← ScreenshotTheme, English language state, fixed SampleData
 │       │   ├── ui/
 │       │   │   ├── components/
-│       │   │   │   └── ComponentKitTest.kt                ← ChoiceCard semantics, AppSnackbarEffect timing
+│       │   │   │   └── ComponentKitTest.kt                ← ChoiceCard, SettingsRow, ListRow and SectionHeader semantics; AppSnackbarEffect timing
 │       │   │   └── theme/
 │       │   │       ├── ColorPaletteTest.kt
 │       │   │       ├── SeedColorSchemeTest.kt             ← WCAG contrast of every palette's colour pairs (ADR 0007)
@@ -698,7 +699,7 @@ FYP/
 │       │       ├── ErrorMessageMapperKeyTest.kt
 │       │       └── ErrorMessageMapperTest.kt
 │       ├── test/resources/robolectric.properties     ← Robolectric SDK 35, plain Application, Pixel 7 screen
-│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (11 images)
+│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (13 images)
 │       │
 │       └── androidTest/java/com/translator/TalknLearn/        ← Instrumented (on-device) UI tests
 │           ├── HiltTestRunner.kt                    ← Custom test runner wiring Hilt into instrumented tests
