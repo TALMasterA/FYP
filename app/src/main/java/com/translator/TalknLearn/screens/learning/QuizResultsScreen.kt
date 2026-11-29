@@ -24,6 +24,7 @@ import com.translator.TalknLearn.core.rememberTranslator
 import com.translator.TalknLearn.model.ui.AppLanguageState
 import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.ui.components.AiModelAttribution
+import com.translator.TalknLearn.ui.theme.extendedColors
 
 @Composable
 fun QuizResultsScreen(
@@ -60,7 +61,8 @@ fun QuizResultsScreen(
             elevation = CardDefaults.elevatedCardElevation(defaultElevation = 4.dp),
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.elevatedCardColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer
+                containerColor = MaterialTheme.extendedColors.brandContainer,
+                contentColor = MaterialTheme.extendedColors.onBrandContainer
             )
         ) {
             Column(
@@ -73,14 +75,12 @@ fun QuizResultsScreen(
                 Text(
                     "${attempt.totalScore}/${attempt.maxScore}",
                     style = MaterialTheme.typography.displayMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
+                    fontWeight = FontWeight.Bold
                 )
 
                 Text(
                     "%.1f%%".format(attempt.percentage),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                    style = MaterialTheme.typography.headlineSmall
                 )
             }
         }
@@ -103,11 +103,19 @@ fun QuizResultsScreen(
                 modifier = Modifier.fillMaxWidth(),
                 elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp),
                 shape = RoundedCornerShape(12.dp),
+                // Right answers are green (success), wrong ones red (error), so the
+                // meaning never depends on the palette colour (ADR 0007).
                 colors = CardDefaults.elevatedCardColors(
-                    containerColor = if (isCorrect)
-                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
-                    else
-                        MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.5f)
+                    containerColor = if (isCorrect) {
+                        MaterialTheme.extendedColors.successContainer
+                    } else {
+                        MaterialTheme.colorScheme.errorContainer
+                    },
+                    contentColor = if (isCorrect) {
+                        MaterialTheme.extendedColors.onSuccessContainer
+                    } else {
+                        MaterialTheme.colorScheme.onErrorContainer
+                    }
                 )
             ) {
                 Column(
@@ -126,7 +134,7 @@ fun QuizResultsScreen(
                         Text(
                             t(UiTextKey.QuizYourAnswerTemplate).replace("{Answer}", question.options[selectedIndex]),
                             style = MaterialTheme.typography.bodySmall,
-                            color = if (isCorrect) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+                            color = if (isCorrect) MaterialTheme.extendedColors.success else MaterialTheme.colorScheme.error
                         )
                     }
 
@@ -134,7 +142,7 @@ fun QuizResultsScreen(
                         Text(
                             t(UiTextKey.QuizCorrectAnswerTemplate).replace("{Answer}", question.options[question.correctOptionIndex]),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
 

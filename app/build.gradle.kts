@@ -140,6 +140,8 @@ dependencies {
     // Core UI
     implementation(libs.ui)
     implementation(libs.androidx.material3)
+    // Builds every Material 3 colour role from a palette seed colour (ADR 0007).
+    implementation(libs.materialkolor.utilities)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)

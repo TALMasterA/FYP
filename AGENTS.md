@@ -21,6 +21,7 @@ portfolio polish: a UI/UX redesign plus client-only learning features. See
 | --- | --- |
 | Language | Kotlin 2.0, JVM target 11, JDK 17+ |
 | UI | Jetpack Compose with Material 3 (Compose BOM `2024.09.00`) and Navigation Compose |
+| Theme colours | Every colour role is built from the palette seed with MaterialKolor `material-color-utilities` 2.0.0 ([ADR 0007](docs/adr/0007-materialkolor-seed-color-scheme.md)) |
 | Architecture | MVVM + Clean Architecture: UI → ViewModel → UseCase → Repository |
 | Dependency injection | Hilt |
 | Async | Coroutines + Flow |
@@ -47,7 +48,7 @@ The paths below are inside `app/src/main/java/com/translator/TalknLearn/`.
 | `domain/` | Use cases and pure business rules, unit-tested with no Android dependencies |
 | `data/` | Repositories, Cloud Function clients, caches and Firestore wrappers |
 | `core/` | Shared utilities. `core/ui/CommonUi.kt` holds `StandardScreenScaffold`, `StandardScreenBody` and `ConfirmationDialog` |
-| `ui/theme/` | Theme (`FYPTheme`), palettes, typography and `Dimens.kt` (spacing and corner tokens) |
+| `ui/theme/` | Theme (`FYPTheme`), palettes, the seed colour scheme (`SeedColorScheme.kt`, `ExtendedColors.kt`), `Shape.kt`, typography and `Dimens.kt` (spacing, corner, elevation, size and motion tokens) |
 | `model/ui/strings/` | `UiTextKey` (in `UiTextCore.kt`), the English base texts and `translations/` (16 locale maps) |
 
 Other locations:
@@ -61,7 +62,8 @@ Other locations:
 - **Follow the existing structure and patterns.** Do not restructure folders or replace libraries unless the user asks.
 - **Layering:** UI never calls repositories or Firebase directly. ViewModels expose `StateFlow` UI state, and screens collect it with `collectAsStateWithLifecycle()`.
 - **Firestore writes:** use `update()` with dot-notation for nested fields ([ARCHITECTURE_NOTES §2](docs/ARCHITECTURE_NOTES.md)).
-- **Screens:** build them with `StandardScreenScaffold` and the tokens in `ui/theme/Dimens.kt`. Do not hardcode colors; use `MaterialTheme.colorScheme`.
+- **Screens:** build them with `StandardScreenScaffold` and the tokens in `ui/theme/Dimens.kt` (`AppSpacing`, `AppCorners`, `AppSizes`, `AppMotion`) and `MaterialTheme.shapes`. Do not hardcode colors; use `MaterialTheme.colorScheme`, or `MaterialTheme.extendedColors` for the brand hero card and success (right answer) colours.
+- **Colour pairs:** put text on a colour with its matching "on" role (`onPrimaryContainer` on `primaryContainer`, `onSurfaceVariant` on `surfaceContainer*`). Do not tint a container with `.copy(alpha = …)` behind text; use a `surfaceContainer*` role instead. `SeedColorSchemeTest` guards the pairs.
 - **User-facing text:** always use `t(UiTextKey.X)`. No English literals in UI or ViewModels, and that includes `contentDescription`. ViewModels have no translator: emit a `UiTextKey` (for example an `errorKey` field) or a `StatusText(key, args)` (`model/ui/StatusText.kt`) when the text contains data, and let the screen resolve it. Args hold data only, never English UI text. Map exceptions with `ErrorMessages.statusFromException(e, fallbackKey)`; use `StatusText.raw(text)` only to pass through text from the data layer.
 - **Formatting:** Detekt and ktlint. New code must not add Detekt issues; the baseline only covers old code. Keep imports sorted (lexicographic, with `java`, `javax` and `kotlin` last). `@Composable` functions use PascalCase names; Detekt allows this (`FunctionNaming.ignoreAnnotated` in `config/detekt/detekt.yml`).
 - **Previews are allowed.** Write them as `private @Preview` functions wrapped in `FYPTheme(dynamicColor = false) { }`. They are the one exception to the "no unwired code" rule in §7.
@@ -152,6 +154,7 @@ a new ADR that supersedes the old one; do not edit an accepted ADR.
 | 0004 | AI generation stays on the server (Azure OpenAI-compatible gateway) |
 | 0005 | UI translations are hardcoded Kotlin maps |
 | 0006 | Roborazzi JVM screenshot tests, plus private `@Preview`s |
+| 0007 | Theme colours built from each palette seed with MaterialKolor; extra brand and success roles |
 
 Smaller decisions and the phase plan are in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 

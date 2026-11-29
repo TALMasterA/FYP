@@ -16,8 +16,8 @@ the FYP was graded. Keep the status table up to date in every PR.
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 0 | Agent docs (AGENTS.md), roadmap, screenshot tests, baseline screenshots | Done |
-| 1 | Correctness fixes, no new look | Parts 1–4 done; part 5 in review |
-| 2 | Design system: mockup approval, theme, component kit, navigation shell | Not started |
+| 1 | Correctness fixes, no new look | Done |
+| 2 | Design system: mockup approval, theme, component kit, navigation shell | 2a mockup approved; 2b theme in review; 2c, 2d not started |
 | 3 | Home dashboard and translation tools | Not started |
 | 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | Not started |
 | 5 | Social: chat, friends, sharing | Not started |
@@ -35,7 +35,7 @@ phase that carries it out.
    - The account-deletion list in `fyp-backend/functions/src/accountDeletion.ts` already deletes them.
    - So there are no rules changes and no backend deploy.
 2. **Keep the stack and the conventions.** This means the same layering and the same `UiTextKey` system with 17 languages. There is no Compose BOM upgrade; version 2024.09 already has what the redesign needs.
-3. **Build the theme from each palette's seed color** with MaterialKolor, a port of Google's material-color-utilities (Phase 2, new ADR).
+3. **Build the theme from each palette's seed color** with MaterialKolor, a port of Google's material-color-utilities ([ADR 0007](adr/0007-materialkolor-seed-color-scheme.md)).
    - This fixes WCAG contrast for all 11 palettes and adds the missing color roles (`surfaceContainer*`).
 4. **Roborazzi screenshot tests** run on the JVM, so every UI change can be seen without an emulator ([ADR 0006](adr/0006-roborazzi-screenshot-tests.md)).
 5. **A small in-house Markdown renderer** for learning sheets (headings, bullets, bold), unit-tested. The sheet format does not need a library.
@@ -117,6 +117,26 @@ Phase 1 is split into five PRs so each one stays small enough to review.
 **Decision — `StartupScreen` takes `appLanguageState`,** like the other screens. It shows `HomeTitle` and the new `StartupTagline`, so its English screenshot baseline is unchanged. The logo and text block moved into a private `StartupBranding` composable to keep the function under the Detekt length limit.
 
 **Decision — custom word validation has one key per field** (`validateCustomWordInput` in `CustomWordsViewModel.kt`, tested in `CustomWordValidationTest`). The shared `validateTextLength` in `SecurityUtils` builds English text from a field name, so it cannot be localized; it stays for its other callers.
+
+## Phase 2 — design system
+
+Phase 2 is split into four parts.
+
+**2a (done):** a clickable HTML mockup of the key screens (Home, Translate, Learn, Review, Quiz, Chat, Settings). The user approved it before any Compose work.
+
+**2b (in review) — theme:**
+- **Seed colour scheme** (`ui/theme/SeedColorScheme.kt`): every Material 3 colour role, for all 11 palettes in light and dark mode, is built from the palette seed with MaterialKolor ([ADR 0007](adr/0007-materialkolor-seed-color-scheme.md)). This fixes the palettes that failed WCAG contrast and adds the missing `surfaceContainer*` roles.
+- **Extra roles** (`ui/theme/ExtendedColors.kt`): `brandContainer` (the exact seed colour, for one hero card) and `success` (a calm green for right answers). Quiz results now use them: the score card is the brand card, and right and wrong answers are green and red cards.
+- **Tokens:** `Shape.kt` (Material `Shapes`), and `Dimens.kt` gains `AppSizes`, `AppMotion` and the 16 dp screen gutter. Theme changes cross-fade over `AppMotion.themeChangeMillis`.
+- **Startup** uses theme colours instead of its own hardcoded navy and gold.
+- `Color.kt` is removed; its colours were only used by the old `Theme.kt`.
+- Tested by `SeedColorSchemeTest` (8 tests).
+
+**Decision — Tonal Spot tones, not Content.** With the Content variant, `primaryContainer` is the seed itself (a strong colour). Many existing screens put `primary` text or alpha tints on `primaryContainer`, and those became hard to read. Tonal Spot keeps containers soft, and the exact seed lives on as `brandContainer` for hero cards only.
+
+**Decision — wallpaper colour keeps priority** for the default palette on Android 12+, as before. `brandContainer` then follows the wallpaper's `primary`.
+
+**2c (next) — component kit**, and **2d — navigation shell**, as in the plan.
 
 ## Later (needs a backend deploy or paid calls)
 
