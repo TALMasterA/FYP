@@ -997,7 +997,8 @@ val PtBrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.EmptySharedItemsMessage to "Nenhum item compartilhado com você ainda",
     UiTextKey.SharedMaterialLoadingContent to "Carregando conteúdo...",
     UiTextKey.HelpVersionTemplate to "Versão: {version}",
-    UiTextKey.StartupTagline to "Traduza e aprenda",
+    UiTextKey.NavSignInToUse to "Entre para usar {feature}.",
+    UiTextKey.NavSignInAction to "Entrar",
 
     // Extended Error Messages
 )

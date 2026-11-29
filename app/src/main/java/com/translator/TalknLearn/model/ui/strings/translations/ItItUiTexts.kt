@@ -997,7 +997,8 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.EmptySharedItemsMessage to "Nessun elemento condiviso con te",
     UiTextKey.SharedMaterialLoadingContent to "Caricamento contenuto...",
     UiTextKey.HelpVersionTemplate to "Versione: {version}",
-    UiTextKey.StartupTagline to "Traduci e impara",
+    UiTextKey.NavSignInToUse to "Accedi per usare {feature}.",
+    UiTextKey.NavSignInAction to "Accedi",
 
     // Extended Error Messages
 )

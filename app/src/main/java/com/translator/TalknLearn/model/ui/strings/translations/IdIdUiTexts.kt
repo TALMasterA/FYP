@@ -995,7 +995,8 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.EmptySharedItemsMessage to "Belum ada item yang dibagikan kepada Anda",
     UiTextKey.SharedMaterialLoadingContent to "Memuat konten...",
     UiTextKey.HelpVersionTemplate to "Versi: {version}",
-    UiTextKey.StartupTagline to "Terjemahkan & Belajar",
+    UiTextKey.NavSignInToUse to "Masuk untuk menggunakan {feature}.",
+    UiTextKey.NavSignInAction to "Masuk",
 
     // Extended Error Messages
 )

@@ -83,7 +83,6 @@ class AppScreenRoutesExtendedTest {
             AppScreen.BlockedUsers.route,
             AppScreen.Onboarding.route,
             AppScreen.NotificationSettings.route,
-            AppScreen.Startup.route,
         )
 
         assertEquals("All static routes should be unique", routes.size, routes.toSet().size)
@@ -98,7 +97,6 @@ class AppScreenRoutesExtendedTest {
             AppScreen.Settings.route,
             AppScreen.Friends.route,
             AppScreen.Onboarding.route,
-            AppScreen.Startup.route,
         )
 
         routes.forEach { route ->

@@ -989,7 +989,8 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.EmptySharedItemsMessage to "暂无与您分享的项目",
     UiTextKey.SharedMaterialLoadingContent to "正在加载内容...",
     UiTextKey.HelpVersionTemplate to "版本：{version}",
-    UiTextKey.StartupTagline to "翻译与学习",
+    UiTextKey.NavSignInToUse to "登录后才能使用{feature}。",
+    UiTextKey.NavSignInAction to "登录",
 
     // Extended Error Messages
 )

@@ -989,7 +989,8 @@ val CantoneseUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.EmptySharedItemsMessage to "仲未有人同你分享項目",
     UiTextKey.SharedMaterialLoadingContent to "載入內容中...",
     UiTextKey.HelpVersionTemplate to "版本：{version}",
-    UiTextKey.StartupTagline to "翻譯同學習",
+    UiTextKey.NavSignInToUse to "登入之後先可以用{feature}。",
+    UiTextKey.NavSignInAction to "登入",
 
     // Extended Error Messages
 )

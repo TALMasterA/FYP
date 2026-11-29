@@ -5,8 +5,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.translator.TalknLearn.ui.theme.FYPTheme
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.google.firebase.auth.FirebaseAuth
+import com.translator.TalknLearn.ui.theme.FYPTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 private const val PREFS_NAME = "app_update_prefs"
@@ -22,11 +23,19 @@ private const val LOGOUT_REASON_UPDATED = "updated"
  * is signed out to force re-authentication (ensuring token freshness and
  * Firestore rule compatibility). The Compose navigation graph is set as
  * the content root via [AppNavigation].
+ *
+ * The OS splash (Theme.FYP.Splash) is the only splash: it stays on screen
+ * until [AppNavigation] knows whether to start on Home or Onboarding.
  */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
+    @Volatile
+    private var isStartDestinationReady = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Must run before super.onCreate so the splash theme hands over cleanly.
+        installSplashScreen().setKeepOnScreenCondition { !isStartDestinationReady }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
@@ -48,7 +57,7 @@ class MainActivity : ComponentActivity() {
         prefs.edit().putInt(KEY_LAST_VERSION_CODE, currentVersion).apply()
 
         setContent {
-            FYPTheme { AppNavigation() }
+            FYPTheme { AppNavigation(onStartDestinationReady = { isStartDestinationReady = true }) }
         }
     }
 }

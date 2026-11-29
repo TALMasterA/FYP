@@ -8,32 +8,18 @@ import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.screens.login.LoginScreen
 import com.translator.TalknLearn.screens.login.ResetPasswordScreen
 import com.translator.TalknLearn.screens.onboarding.OnboardingScreen
-import com.translator.TalknLearn.screens.startup.StartupScreen
 
 /**
- * Navigation sub-graph: Startup splash, onboarding, login, and password reset.
+ * Navigation sub-graph: onboarding, login, and password reset.
+ * There is no in-app splash: the OS splash stays up until the start
+ * destination is known (see MainActivity and AppNavigation).
  */
 internal fun NavGraphBuilder.startupAuthGraph(
     navController: NavController,
-    isOnboardingDone: Boolean,
     appLanguageState: AppLanguageState,
     updateAppLanguage: (String, Map<UiTextKey, String>) -> Unit,
     uiLanguages: List<Pair<String, String>>,
 ) {
-    composable(AppScreen.Startup.route) {
-        StartupScreen(
-            appLanguageState = appLanguageState,
-            onFinished = {
-                val destination = if (isOnboardingDone) AppScreen.Home.route
-                                  else AppScreen.Onboarding.route
-                navController.navigate(destination) {
-                    popUpTo(AppScreen.Startup.route) { inclusive = true }
-                    launchSingleTop = true
-                }
-            }
-        )
-    }
-
     composable(AppScreen.Onboarding.route) {
         OnboardingScreen(
             appLanguageState = appLanguageState,

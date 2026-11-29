@@ -17,7 +17,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | --- | --- | --- |
 | 0 | Agent docs (AGENTS.md), roadmap, screenshot tests, baseline screenshots | Done |
 | 1 | Correctness fixes, no new look | Done |
-| 2 | Design system: mockup approval, theme, component kit, navigation shell | 2a, 2b, 2c part 1 done; 2c part 2 in review; 2d not started |
+| 2 | Design system: mockup approval, theme, component kit, navigation shell | 2a, 2b, 2c part 1 done; 2c part 2 and 2d in review |
 | 3 | Home dashboard and translation tools | Not started |
 | 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | Not started |
 | 5 | Social: chat, friends, sharing | Not started |
@@ -164,7 +164,18 @@ Phase 2 is split into four parts.
 
 **Decision — Settings errors use the snackbar.** They are the result of an action (saving a setting), so they follow the AGENTS.md rule. The old inline card and its timer are gone.
 
-**2d — navigation shell**, as in the plan.
+**2d — navigation shell (in review):**
+- **One splash.** The in-app `StartupScreen` (a fixed 1.8 s wait after the OS splash) is gone, with its route, screenshot, test and the `StartupTagline` key. `MainActivity` now uses `Theme.FYP.Splash` with `installSplashScreen()` and keeps the OS splash on screen only until `AppNavigation` knows the start destination; the NavHost then starts straight on Home or Onboarding. The splash background has a dark-mode colour (`values-night/colors.xml`).
+- **Onboarding once per major version.** `isOnboardingCurrent(completed, savedVersion, currentVersion)` is a pure, tested rule: onboarding shows again only when the major number changes (2.x to 3.0), not after every update.
+- **Screen transitions** (`navigation/NavTransitions.kt`): moving between tabs is a "fade through"; opening a screen and going back is a short "shared axis X" slide plus fade. The slide follows the layout direction, so right-to-left languages mirror it. Durations come from `AppMotion`.
+- **Bottom bar** (`navigation/AppBottomBar.kt`, tab rules in `BottomNavItem.kt`): tabs that need an account are no longer greyed out and dead. They show a small lock, and tapping one shows a snackbar ("Sign in to use Learn.") with a **Sign in** action. 2 new keys in all 17 languages.
+- Tested by `NavigationShellTest` (6 tests: tab roots, guest locks, tab-switch rule, badge text, locked and normal taps), 4 new `OnboardingLogicTest` tests, and 2 new screenshots (`nav_bottom_bar_{light,dark}`).
+
+**Decision — keep the OS splash until the start destination is known,** instead of a branded Compose splash. Android 12+ always shows the system splash, so a second one only added a wait. The onboarding check still runs off the main thread; if it fails, the app starts on Home.
+
+**Decision — locked tabs stay tappable.** A disabled tab gave no reason and no way forward. The lock badge says "needs an account", and the tap explains and offers sign-in. Home and Settings stay open to guests, as before.
+
+**Decision — the Detekt baseline keys for `AppNavigation` were renamed** to its new signature (`onStartDestinationReady`). These are the same old `LongMethod`, `CyclomaticComplexMethod` and `FunctionNaming` entries, not new issues; the function is shorter than before because the bottom bar moved out. Baseline entries for the deleted Startup files were removed.
 
 ## Later (needs a backend deploy or paid calls)
 

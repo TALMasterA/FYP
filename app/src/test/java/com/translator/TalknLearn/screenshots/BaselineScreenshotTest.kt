@@ -6,7 +6,6 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.translator.TalknLearn.screens.learning.QuizResultsScreen
 import com.translator.TalknLearn.screens.learning.QuizTakingScreen
 import com.translator.TalknLearn.screens.onboarding.OnboardingScreen
-import com.translator.TalknLearn.screens.startup.StartupScreen
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -32,18 +31,6 @@ class BaselineScreenshotTest {
 
     private fun capture(name: String) {
         composeRule.onRoot().captureRoboImage("$SCREENSHOT_DIR/$name.png")
-    }
-
-    @Test
-    fun startup() {
-        composeRule.mainClock.autoAdvance = false
-        composeRule.setContent {
-            ScreenshotTheme(darkTheme = false) {
-                StartupScreen(appLanguageState = englishLanguageState, onFinished = {})
-            }
-        }
-        composeRule.mainClock.advanceTimeBy(FRAME_MS)
-        capture("startup_light")
     }
 
     @Test
@@ -111,9 +98,5 @@ class BaselineScreenshotTest {
             onBack = {},
             appLanguageState = englishLanguageState,
         )
-    }
-
-    private companion object {
-        const val FRAME_MS = 500L
     }
 }

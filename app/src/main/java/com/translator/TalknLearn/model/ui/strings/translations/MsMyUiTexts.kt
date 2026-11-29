@@ -997,7 +997,8 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.EmptySharedItemsMessage to "Belum ada item yang dikongsi dengan anda",
     UiTextKey.SharedMaterialLoadingContent to "Memuatkan kandungan...",
     UiTextKey.HelpVersionTemplate to "Versi: {version}",
-    UiTextKey.StartupTagline to "Terjemah & Belajar",
+    UiTextKey.NavSignInToUse to "Log masuk untuk menggunakan {feature}.",
+    UiTextKey.NavSignInAction to "Log masuk",
 
     // Extended Error Messages
 )

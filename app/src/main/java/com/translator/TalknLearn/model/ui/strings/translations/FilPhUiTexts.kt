@@ -1002,7 +1002,8 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.EmptySharedItemsMessage to "Wala pang item na ibinahagi sa iyo",
     UiTextKey.SharedMaterialLoadingContent to "Nilo-load ang nilalaman...",
     UiTextKey.HelpVersionTemplate to "Bersyon: {version}",
-    UiTextKey.StartupTagline to "Magsalin at Matuto",
+    UiTextKey.NavSignInToUse to "Mag-log in para magamit ang {feature}.",
+    UiTextKey.NavSignInAction to "Mag-log in",
 
     // Extended Error Messages
 )

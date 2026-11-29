@@ -1003,7 +1003,8 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.EmptySharedItemsMessage to "Aucun élément partagé avec vous pour l'instant",
     UiTextKey.SharedMaterialLoadingContent to "Chargement du contenu...",
     UiTextKey.HelpVersionTemplate to "Version : {version}",
-    UiTextKey.StartupTagline to "Traduire et apprendre",
+    UiTextKey.NavSignInToUse to "Connectez-vous pour utiliser {feature}.",
+    UiTextKey.NavSignInAction to "Se connecter",
 
     // Extended Error Messages
 )

@@ -78,20 +78,24 @@ FYP/
 │       │   │   ├── backup_rules.xml                     ← §2.14 explicit excludes (secure_prefs + DataStore caches)
 │       │   │   ├── data_extraction_rules.xml           ← §2.14 cloud-backup + device-transfer excludes
 │       │   │   └── network_security_config.xml         ← §2.8 cleartext disabled, system trust anchors only
+│       │   ├── res/values-night/colors.xml              ← dark splash background
 │       │   └── java/com/translator/TalknLearn/
 │       │       ├── navigation/                          ← Navigation routes & composables
-│       │       │   ├── AppNavigation.kt                 ← composable nav graph
+│       │       │   ├── AppNavigation.kt                 ← composable nav graph (starts on Home or Onboarding)
+│       │       │   ├── AppBottomBar.kt                  ← bottom bar; guest-locked tabs show a lock and offer sign-in
+│       │       │   ├── BottomNavItem.kt                 ← the five tabs, tab-root routes, guest lock rule
+│       │       │   ├── NavTransitions.kt                ← fade-through between tabs, shared-axis slide into screens
 │       │       │   ├── AppScreens.kt                    ← AppScreen sealed class (all route destinations)
 │       │       │   ├── MainFeatureGraph.kt              ← Home, speech, history, favorites sub-graph
 │       │       │   ├── LearningWordBankGraph.kt         ← Learning, quiz, word bank sub-graph
 │       │       │   ├── FriendsChatGraph.kt              ← Friends, chat, shared inbox sub-graph
 │       │       │   ├── SettingsProfileGraph.kt          ← Settings, profile, shop, voice, favorites, feedback, notification sub-graph
-│       │       │   └── StartupAuthGraph.kt              ← Startup, login, onboarding sub-graph
+│       │       │   └── StartupAuthGraph.kt              ← Onboarding, login, reset password sub-graph (no in-app splash)
 │       │       │
 │       │       ├── appstate/                            ← App-level state & lifecycle
 │       │       │   ├── AppViewModel.kt                  ← app-wide state & notifications
 │       │       │   ├── FYPApplication.kt                ← Firebase init & DI config
-│       │       │   └── MainActivity.kt                  ← Activity entry point
+│       │       │   └── MainActivity.kt                  ← Activity entry point; holds the OS splash until the start destination is known
 │       │       │
 │       │       ├── utils/
 │       │       │   └── ErrorMessageMapper.kt
@@ -403,8 +407,6 @@ FYP/
 │       │       │   │   ├── SpeechRecognitionScreen.kt
 │       │       │   │   ├── SpeechViewModel.kt
 │       │       │   │   └── TtsController.kt
-│       │       │   ├── startup/
-│       │       │   │   └── StartupScreen.kt
 │       │       │   └── wordbank/
 │       │       │       ├── CustomWordBankView.kt
 │       │       │       ├── CustomWordsViewModel.kt
@@ -626,7 +628,8 @@ FYP/
 │       │   │   ├── AppScreenRoutesExtendedTest.kt         ← Route formatting, uniqueness tests
 │       │   │   ├── AppScreenRoutesTest.kt
 │       │   │   ├── NavigationAccessTest.kt
-│       │   │   └── NavigationBarInsetsTest.kt
+│       │   │   ├── NavigationBarInsetsTest.kt
+│       │   │   └── NavigationShellTest.kt                 ← Tab roots, guest locks, tab-switch rule, badge text, bottom bar taps
 │       │   ├── observability/
 │       │   │   └── CrashlyticsKeysControllerTest.kt      ← Pure-function bucket boundary tests for accountAgeBucket
 │       │   ├── screens/
@@ -658,7 +661,7 @@ FYP/
 │       │   │   │   ├── LoginScreenLogicTest.kt
 │       │   │   │   └── LoginScreenRulesTest.kt
 │       │   │   ├── onboarding/
-│       │   │   │   └── OnboardingLogicTest.kt             ← First-launch + version re-show tests
+│       │   │   │   └── OnboardingLogicTest.kt             ← First-launch + major-version re-show tests
 │       │   │   ├── settings/
 │       │   │   │   ├── HistoryLimitExpansionTest.kt
 │       │   │   │   ├── ProfileViewModelTest.kt
@@ -675,16 +678,15 @@ FYP/
 │       │   │   │   ├── SpeechModelsTest.kt                ← Speech data model tests
 │       │   │   │   ├── SpeechViewModelTest.kt
 │       │   │   │   └── TtsControllerTest.kt               ← TTS controller tests
-│       │   │   ├── startup/
-│       │   │   │   └── StartupScreenLogicTest.kt
 │       │   │   └── wordbank/
 │       │   │       ├── CustomWordValidationTest.kt        ← Custom word field validation keys
 │       │   │       ├── CustomWordsViewModelTest.kt        ← Custom words ViewModel tests
 │       │   │       ├── WordBankLogicTest.kt
 │       │   │       └── WordBankViewModelTest.kt
 │       │   ├── screenshots/
-│       │   │   ├── BaselineScreenshotTest.kt              ← Roborazzi screenshots: Startup, Onboarding, Quiz taking/results (light + dark)
+│       │   │   ├── BaselineScreenshotTest.kt              ← Roborazzi screenshots: Onboarding, Quiz taking/results (light + dark)
 │       │   │   ├── ComponentKitScreenshotTest.kt          ← Roborazzi screenshots: tab-root and detail scaffolds, ChoiceCard, ErrorStateView, error snackbar, settings list
+│       │   │   ├── NavigationShellScreenshotTest.kt       ← Roborazzi screenshots: bottom bar, signed in and guest (light + dark)
 │       │   │   └── ScreenshotSupport.kt                   ← ScreenshotTheme, English language state, fixed SampleData
 │       │   ├── ui/
 │       │   │   ├── components/
@@ -699,7 +701,7 @@ FYP/
 │       │       ├── ErrorMessageMapperKeyTest.kt
 │       │       └── ErrorMessageMapperTest.kt
 │       ├── test/resources/robolectric.properties     ← Robolectric SDK 35, plain Application, Pixel 7 screen
-│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (13 images)
+│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (14 images)
 │       │
 │       └── androidTest/java/com/translator/TalknLearn/        ← Instrumented (on-device) UI tests
 │           ├── HiltTestRunner.kt                    ← Custom test runner wiring Hilt into instrumented tests

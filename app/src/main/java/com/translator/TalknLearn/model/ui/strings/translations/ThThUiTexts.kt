@@ -994,7 +994,8 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.EmptySharedItemsMessage to "ยังไม่มีรายการที่แชร์กับคุณ",
     UiTextKey.SharedMaterialLoadingContent to "กำลังโหลดเนื้อหา...",
     UiTextKey.HelpVersionTemplate to "เวอร์ชัน: {version}",
-    UiTextKey.StartupTagline to "แปลและเรียนรู้",
+    UiTextKey.NavSignInToUse to "เข้าสู่ระบบเพื่อใช้ {feature}",
+    UiTextKey.NavSignInAction to "เข้าสู่ระบบ",
 
     // Extended Error Messages
 )
