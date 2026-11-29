@@ -69,6 +69,7 @@ class LearnHubScreenshotTest {
                 onGenerate = {},
                 onCancel = {},
                 onOpenSheet = {},
+                onReview = {},
             )
         }
     }

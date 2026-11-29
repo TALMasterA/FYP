@@ -272,7 +272,25 @@ One PR for the phase; each part is a commit.
 
 **Decision — "N more needed" counts from the saved count.** It is `saved + 5 − now`. If the user deleted history after the last sheet, the number is larger than 5 and tells the truth, instead of a message that never goes away.
 
-**Next parts:** 3 — spaced-repetition review (SM-2); 4 — streak, daily goal and stats; 5 — word bank filters and one list.
+**Part 3 — spaced-repetition review (in review):**
+- **"Review words"** on each Learn hub card opens `review/{primary}/{target}` (`screens/review/`).
+- **The deck** is the pair's word bank plus the custom words for that pair, in either direction (`buildReviewDeck`). The front is always the target-language word; duplicates (same front) are shown once.
+- **The card flips** with a 3D turn (tap the card or "Show answer"). The back shows the pronunciation, the meaning and the example. The speaker button reads the front with the user's chosen voice (`SpeakTextUseCase`).
+- **Again / Hard / Good / Easy** each show the days until the card comes back. Again puts the card back at the end of the session. The summary shows how often each grade was used.
+- **Empty states:** no words (with "Open word bank"), all caught up (with the days until the next card), and a load error with Retry.
+- **Scheduler:** `domain/learning/ReviewScheduler.kt`, a pure SM-2 function, plus `pickSession` (due cards first, most overdue first, then up to 10 new; 20 cards at most).
+- **Storage:** `FirestoreReviewRepository`, one document per pair in `user_stats` (ADR 0008).
+- 24 new keys in all 17 languages. Tests: `ReviewSchedulerTest` (15), `ReviewDeckTest` (7), `ReviewViewModelTest` (13), `FirestoreReviewRepositoryTest` (5), 1 route test, and 4 new screenshots (`review_front_light`, `review_back_light`, `review_back_dark`, `review_summary_light`). The 3 Learn hub baselines were re-recorded. No Detekt baseline entries were added.
+
+**Decision — SM-2, client-only, one document per pair (ADR 0008).** No backend deploy and no cost; the Firestore cache makes it work offline.
+
+**Decision — Hard and Easy always differ from Good.** Classic SM-2 gives the same interval to every passing grade on the first two reviews. Here Hard is 60% of Good and Easy is at least one day more (×1.3), so the buttons mean something from the first card.
+
+**Decision — grades are saved at once, without waiting.** Each grade is a merge-write of one map entry. Leaving mid-session keeps every card already graded.
+
+**Decision — cleanup never runs on a failed read.** Saved cards for deleted words are removed only for a source that loaded words. An empty custom-words list (which is also what a failed read returns) never removes custom-word cards.
+
+**Next parts:** 4 — streak, daily goal and stats; 5 — word bank filters and one list.
 
 ## Later (needs a backend deploy or paid calls)
 

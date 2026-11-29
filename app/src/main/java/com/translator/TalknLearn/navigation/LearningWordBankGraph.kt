@@ -10,6 +10,7 @@ import com.translator.TalknLearn.screens.learning.LearningScreen
 import com.translator.TalknLearn.screens.learning.LearningSheetScreen
 import com.translator.TalknLearn.screens.learning.LearningViewModel
 import com.translator.TalknLearn.screens.learning.QuizScreen
+import com.translator.TalknLearn.screens.review.ReviewScreen
 import com.translator.TalknLearn.screens.wordbank.CustomWordsViewModel
 import com.translator.TalknLearn.screens.wordbank.WordBankScreen
 import com.translator.TalknLearn.screens.wordbank.WordBankViewModel
@@ -40,7 +41,10 @@ internal fun NavGraphBuilder.learningWordBankGraph(
             },
             onOpenWordBank = {
                 navController.navigate(AppScreen.WordBank.route) { launchSingleTop = true }
-            }
+            },
+            onReview = { primary, target ->
+                navController.navigate(AppScreen.Review.routeFor(primary, target)) { launchSingleTop = true }
+            },
         )
     }
 
@@ -95,6 +99,8 @@ internal fun NavGraphBuilder.learningWordBankGraph(
         )
     }
 
+    reviewDestination(navController, navigateToLogin, appLanguageState)
+
     composableRequireLogin(
         route = AppScreen.WordBank.route,
         onNeedLogin = navigateToLogin
@@ -104,6 +110,33 @@ internal fun NavGraphBuilder.learningWordBankGraph(
             customWordsViewModel = customWordsViewModel,
             appLanguageState = appLanguageState,
             onBack = { navController.popBackStack() }
+        )
+    }
+}
+
+/** Flashcard review for one language pair; the codes come from the route. */
+private fun NavGraphBuilder.reviewDestination(
+    navController: NavController,
+    navigateToLogin: () -> Unit,
+    appLanguageState: AppLanguageState,
+) {
+    composableRequireLoginWithArgs(
+        route = AppScreen.Review.route,
+        argNames = listOf("primaryCode", "targetCode"),
+        onNeedLogin = navigateToLogin
+    ) { backStackEntry ->
+        val args = backStackEntry.arguments
+        if (args?.getString("primaryCode").isNullOrBlank() || args?.getString("targetCode").isNullOrBlank()) {
+            LaunchedEffect(Unit) { navController.popBackStack() }
+            return@composableRequireLoginWithArgs
+        }
+        // The ViewModel reads both codes from the route through SavedStateHandle.
+        ReviewScreen(
+            appLanguageState = appLanguageState,
+            onBack = { navController.popBackStack() },
+            onOpenWordBank = {
+                navController.navigate(AppScreen.WordBank.route) { launchSingleTop = true }
+            },
         )
     }
 }

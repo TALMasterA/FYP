@@ -164,6 +164,7 @@ a new ADR that supersedes the old one; do not edit an accepted ADR.
 | 0005 | UI translations are hardcoded Kotlin maps |
 | 0006 | Roborazzi JVM screenshot tests, plus private `@Preview`s |
 | 0007 | Theme colours built from each palette seed with MaterialKolor; extra brand and success roles |
+| 0008 | Spaced-repetition review state is client-only: SM-2 on the device, one `user_stats/reviews_{pair}` doc per pair |
 
 Smaller decisions and the phase plan are in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 

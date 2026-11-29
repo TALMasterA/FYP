@@ -64,6 +64,7 @@ fun LearningScreen(
     onOpenSheet: (primaryCode: String, targetCode: String) -> Unit,
     viewModel: LearningViewModel = hiltViewModel(),
     onOpenWordBank: (() -> Unit)? = null,
+    onReview: (primaryCode: String, targetCode: String) -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val (uiText, uiLanguageNameFor) = rememberUiTextFunctions(appLanguageState)
@@ -137,6 +138,7 @@ fun LearningScreen(
                     onGenerate = { pendingGenerateLang = card.languageCode },
                     onCancel = viewModel::cancelGenerate,
                     onOpenSheet = { onOpenSheet(uiState.primaryLanguageCode, card.languageCode) },
+                    onReview = { onReview(uiState.primaryLanguageCode, card.languageCode) },
                 )
             }
         }

@@ -57,6 +57,12 @@ class AppScreenRoutesExtendedTest {
         assertEquals("quiz/en-US/zh-TW", route)
     }
 
+    @Test
+    fun `Review routeFor constructs correct path`() {
+        assertEquals("review/en-US/ja-JP", AppScreen.Review.routeFor("en-US", "ja-JP"))
+        assertEquals("review/{primaryCode}/{targetCode}", AppScreen.Review.route)
+    }
+
     // ── Static routes ───────────────────────────────────────────────
 
     @Test

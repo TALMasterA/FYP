@@ -687,6 +687,54 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "Enough new translations for a new sheet.",
     // LearningCardOpenSheet
     "Open sheet",
+    // ReviewTitle
+    "Review",
+    // ReviewShowAnswer
+    "Show answer",
+    // ReviewGradeAgain
+    "Again",
+    // ReviewGradeHard
+    "Hard",
+    // ReviewGradeGood
+    "Good",
+    // ReviewGradeEasy
+    "Easy",
+    // ReviewIntervalDaysTemplate
+    "{days}d",
+    // ReviewProgressTemplate
+    "{current} / {total}",
+    // ReviewNewBadge
+    "New",
+    // ReviewTapToFlip
+    "Tap the card to see the answer",
+    // ReviewListen
+    "Listen",
+    // ReviewEmptyTitle
+    "No words to review yet",
+    // ReviewEmptyMessage
+    "Generate a word bank or add your own words first.",
+    // ReviewOpenWordBank
+    "Open word bank",
+    // ReviewCaughtUpTitle
+    "All caught up!",
+    // ReviewCaughtUpTomorrow
+    "Come back tomorrow for your next review.",
+    // ReviewCaughtUpTemplate
+    "Your next review is in {days} days.",
+    // ReviewFinishedTitle
+    "Session complete",
+    // ReviewFinishedTemplate
+    "Cards reviewed: {count}",
+    // ReviewLoadError
+    "Could not load your words. Check your connection and try again.",
+    // ReviewDoneButton
+    "Done",
+    // LearningCardReview
+    "Review words",
+    // ReviewAnswerLabel
+    "Meaning",
+    // ReviewGradePrompt
+    "How well did you remember it?",
 
     // --- Extended Error Messages (localized) ---
 )

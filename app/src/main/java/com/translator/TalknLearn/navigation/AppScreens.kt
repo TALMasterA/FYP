@@ -47,4 +47,9 @@ sealed class AppScreen(val route: String) {
         fun routeFor(primaryCode: String, targetCode: String) =
             "quiz/$primaryCode/$targetCode"
     }
+
+    object Review : AppScreen("review/{primaryCode}/{targetCode}") {
+        fun routeFor(primaryCode: String, targetCode: String) =
+            "review/$primaryCode/$targetCode"
+    }
 }
