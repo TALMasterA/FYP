@@ -35,7 +35,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.translator.TalknLearn.core.ConfirmationDialog
 import com.translator.TalknLearn.core.StandardScreenScaffold
 import com.translator.TalknLearn.core.rememberUiTextFunctions
-import com.translator.TalknLearn.domain.learning.GenerationEligibility
 import com.translator.TalknLearn.model.ui.AppLanguageState
 import com.translator.TalknLearn.model.ui.BaseUiTexts
 import com.translator.TalknLearn.model.ui.UiTextKey
@@ -60,10 +59,7 @@ internal data class SheetRegenState(
     /** Ready except for "not enough new records": tapping explains how many are needed. */
     val regenBlockedByRecords: Boolean,
 ) {
-    val recordsNeeded: Int
-        get() = savedCount?.let {
-            (it + GenerationEligibility.MIN_RECORDS_FOR_LEARNING_SHEET - countNow).coerceAtLeast(0)
-        } ?: 0
+    val recordsNeeded: Int get() = recordsNeededFor(countNow, savedCount)
 }
 
 internal fun sheetRegenState(
@@ -92,16 +88,6 @@ internal fun sheetRegenState(
         regenEnabled = regenEnabled,
         regenBlockedByRecords = ready && !regenEnabled,
     )
-}
-
-/**
- * True when there are enough new translations since the last sheet: always
- * for the first sheet, otherwise the count must be higher and pass the
- * minimum-new-records rule.
- */
-private fun hasEnoughNewRecords(countNow: Int, savedCount: Int?): Boolean {
-    if (savedCount == null) return true
-    return countNow > savedCount && GenerationEligibility.canRegenerateLearningSheet(countNow, savedCount)
 }
 
 /**

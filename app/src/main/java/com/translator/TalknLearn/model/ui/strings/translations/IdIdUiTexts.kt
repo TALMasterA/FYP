@@ -1032,6 +1032,11 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.QuizPracticeWrong to "Latih jawaban salah",
     UiTextKey.QuizPracticeNoCoins to "Ronde latihan: tidak ada koin yang diberikan.",
     UiTextKey.LearningSheetStartQuiz to "Mulai kuis",
+    UiTextKey.LearningCardCountTemplate to "{count} terjemahan",
+    UiTextKey.LearningCardWaitOther to "Lembar lain sedang dibuat. Harap tunggu.",
+    UiTextKey.LearningCardReadyFirst to "Siap membuat lembar pertama Anda.",
+    UiTextKey.LearningCardReadyRegen to "Cukup terjemahan baru untuk lembar baru.",
+    UiTextKey.LearningCardOpenSheet to "Buka lembar",
 
     // Extended Error Messages
 )

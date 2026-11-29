@@ -677,6 +677,16 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "Practice round: no coins are given.",
     // LearningSheetStartQuiz
     "Start quiz",
+    // LearningCardCountTemplate
+    "{count} translations",
+    // LearningCardWaitOther
+    "Another sheet is being generated. Please wait.",
+    // LearningCardReadyFirst
+    "Ready to generate your first sheet.",
+    // LearningCardReadyRegen
+    "Enough new translations for a new sheet.",
+    // LearningCardOpenSheet
+    "Open sheet",
 
     // --- Extended Error Messages (localized) ---
 )

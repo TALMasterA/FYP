@@ -1031,6 +1031,11 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.QuizPracticeWrong to "Повторить ошибки",
     UiTextKey.QuizPracticeNoCoins to "Тренировочный раунд: монеты не начисляются.",
     UiTextKey.LearningSheetStartQuiz to "Начать тест",
+    UiTextKey.LearningCardCountTemplate to "Переводов: {count}",
+    UiTextKey.LearningCardWaitOther to "Создаётся другой лист. Подождите.",
+    UiTextKey.LearningCardReadyFirst to "Можно создать первый лист.",
+    UiTextKey.LearningCardReadyRegen to "Новых переводов хватает для нового листа.",
+    UiTextKey.LearningCardOpenSheet to "Открыть лист",
 
     // Extended Error Messages
 )

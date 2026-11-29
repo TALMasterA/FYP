@@ -1032,6 +1032,11 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.QuizPracticeWrong to "Luyện câu trả lời sai",
     UiTextKey.QuizPracticeNoCoins to "Vòng luyện tập: không nhận xu.",
     UiTextKey.LearningSheetStartQuiz to "Bắt đầu bài kiểm tra",
+    UiTextKey.LearningCardCountTemplate to "{count} bản dịch",
+    UiTextKey.LearningCardWaitOther to "Đang tạo một trang khác. Vui lòng chờ.",
+    UiTextKey.LearningCardReadyFirst to "Sẵn sàng tạo trang học đầu tiên.",
+    UiTextKey.LearningCardReadyRegen to "Đã đủ bản dịch mới cho trang học mới.",
+    UiTextKey.LearningCardOpenSheet to "Mở trang học",
 
     // Extended Error Messages
 )

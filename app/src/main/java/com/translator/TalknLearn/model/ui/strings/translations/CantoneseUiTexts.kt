@@ -1026,6 +1026,11 @@ val CantoneseUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.QuizPracticeWrong to "練習答錯嘅題目",
     UiTextKey.QuizPracticeNoCoins to "練習回合：唔會攞到金幣。",
     UiTextKey.LearningSheetStartQuiz to "開始測驗",
+    UiTextKey.LearningCardCountTemplate to "{count} 條翻譯",
+    UiTextKey.LearningCardWaitOther to "正在生成另一份學習表，請等等。",
+    UiTextKey.LearningCardReadyFirst to "可以生成你第一份學習表。",
+    UiTextKey.LearningCardReadyRegen to "新翻譯夠晒，可以生成新嘅學習表。",
+    UiTextKey.LearningCardOpenSheet to "打開學習表",
 
     // Extended Error Messages
 )

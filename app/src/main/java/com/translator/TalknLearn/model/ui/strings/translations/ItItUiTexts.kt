@@ -1034,6 +1034,11 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.QuizPracticeWrong to "Ripassa le sbagliate",
     UiTextKey.QuizPracticeNoCoins to "Turno di pratica: nessuna moneta.",
     UiTextKey.LearningSheetStartQuiz to "Inizia il quiz",
+    UiTextKey.LearningCardCountTemplate to "{count} traduzioni",
+    UiTextKey.LearningCardWaitOther to "È in creazione un'altra scheda. Attendi.",
+    UiTextKey.LearningCardReadyFirst to "Pronto per creare la tua prima scheda.",
+    UiTextKey.LearningCardReadyRegen to "Ci sono abbastanza nuove traduzioni per una nuova scheda.",
+    UiTextKey.LearningCardOpenSheet to "Apri scheda",
 
     // Extended Error Messages
 )

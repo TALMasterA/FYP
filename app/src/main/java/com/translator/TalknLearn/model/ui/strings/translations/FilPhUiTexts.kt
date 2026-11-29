@@ -1039,6 +1039,11 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.QuizPracticeWrong to "Sanayin ang maling sagot",
     UiTextKey.QuizPracticeNoCoins to "Practice round: walang ibibigay na coin.",
     UiTextKey.LearningSheetStartQuiz to "Simulan ang quiz",
+    UiTextKey.LearningCardCountTemplate to "{count} pagsasalin",
+    UiTextKey.LearningCardWaitOther to "May ibang sheet na ginagawa. Pakihintay.",
+    UiTextKey.LearningCardReadyFirst to "Handa nang gawin ang una mong sheet.",
+    UiTextKey.LearningCardReadyRegen to "Sapat na ang bagong pagsasalin para sa bagong sheet.",
+    UiTextKey.LearningCardOpenSheet to "Buksan ang sheet",
 
     // Extended Error Messages
 )

@@ -1046,6 +1046,11 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.QuizPracticeWrong to "Falsche Antworten üben",
     UiTextKey.QuizPracticeNoCoins to "Übungsrunde: Es gibt keine Münzen.",
     UiTextKey.LearningSheetStartQuiz to "Quiz starten",
+    UiTextKey.LearningCardCountTemplate to "{count} Übersetzungen",
+    UiTextKey.LearningCardWaitOther to "Ein anderes Blatt wird erstellt. Bitte warten.",
+    UiTextKey.LearningCardReadyFirst to "Bereit für dein erstes Blatt.",
+    UiTextKey.LearningCardReadyRegen to "Genug neue Übersetzungen für ein neues Blatt.",
+    UiTextKey.LearningCardOpenSheet to "Blatt öffnen",
 
     // Extended Error Messages
 )

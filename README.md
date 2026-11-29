@@ -30,8 +30,9 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
   - Phase 3: the Home dashboard (greeting or guest card, quick actions, 3 newest translations), translation tools (language bar with swap, typed input, result actions, recent list), "Translate after speaking", and the Favorites phrasebook with notes.
 - **In progress (in review, one PR for Phase 4):**
   - Phase 4 part 1: learning sheets shown as formatted Markdown with a sticky "Start quiz" bar; quiz answers lock and show right or wrong with the explanation; a warning before submitting with unanswered questions; results with a score message, tick/cross icons and "Practice wrong answers" (no coins, not saved).
+  - Phase 4 part 2: Learn hub cards, one per language, with the count, one main action and the reason Generate is off ("3 more translations needed" with a progress bar).
 - **Next:**
-  - Phase 4 parts 2–5: Learn hub cards, spaced-repetition review, streak and daily goal, stats, word bank filters.
+  - Phase 4 parts 3–5: spaced-repetition review, streak and daily goal, stats, word bank filters.
 - **Known problems** (each one is tracked in the roadmap):
   - Some English text still bypasses the 17-language system: the speech, translation and OCR error mappers, and error details that come straight from a service (for example the AI server's message).
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
@@ -282,7 +283,7 @@ gh pr checkout "PR number"
 ## 🧪 Testing
 
 **Coverage:**
-- **Android:** 214 test suites, 2,626 unit tests (from the latest `testDebugUnitTest` report, including 25 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
+- **Android:** 216 test suites, 2,637 unit tests (from the latest `testDebugUnitTest` report, including 28 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
 - **Backend:** 18 Jest suites, 213 tests plus 5 Firestore emulator cases
 
 See `docs/TEST_COVERAGE.md` for detailed breakdown, including Kover tasks (`koverHtmlReportDebug`, `koverXmlReportDebug`, `koverVerifyDebug`) and the `:macrobenchmark` startup benchmark module (run locally with `:macrobenchmark:connectedBenchmarkAndroidTest`; CI assembles only).

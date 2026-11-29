@@ -1036,6 +1036,11 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.QuizPracticeWrong to "Practicar las incorrectas",
     UiTextKey.QuizPracticeNoCoins to "Ronda de práctica: no se dan monedas.",
     UiTextKey.LearningSheetStartQuiz to "Empezar el quiz",
+    UiTextKey.LearningCardCountTemplate to "{count} traducciones",
+    UiTextKey.LearningCardWaitOther to "Se está generando otra hoja. Espera, por favor.",
+    UiTextKey.LearningCardReadyFirst to "Listo para generar tu primera hoja.",
+    UiTextKey.LearningCardReadyRegen to "Hay suficientes traducciones nuevas para una hoja nueva.",
+    UiTextKey.LearningCardOpenSheet to "Abrir hoja",
 
     // Extended Error Messages
 )

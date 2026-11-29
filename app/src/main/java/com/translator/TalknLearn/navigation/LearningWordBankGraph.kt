@@ -6,7 +6,6 @@ import androidx.navigation.NavGraphBuilder
 import com.translator.TalknLearn.core.composableRequireLogin
 import com.translator.TalknLearn.core.composableRequireLoginWithArgs
 import com.translator.TalknLearn.model.ui.AppLanguageState
-import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.screens.learning.LearningScreen
 import com.translator.TalknLearn.screens.learning.LearningSheetScreen
 import com.translator.TalknLearn.screens.learning.LearningViewModel
@@ -22,8 +21,6 @@ internal fun NavGraphBuilder.learningWordBankGraph(
     navController: NavController,
     navigateToLogin: () -> Unit,
     appLanguageState: AppLanguageState,
-    updateAppLanguage: (String, Map<UiTextKey, String>) -> Unit,
-    uiLanguages: List<Pair<String, String>>,
     learningViewModel: LearningViewModel,
     wordBankViewModel: WordBankViewModel,
     customWordsViewModel: CustomWordsViewModel,
@@ -33,17 +30,8 @@ internal fun NavGraphBuilder.learningWordBankGraph(
         onNeedLogin = navigateToLogin
     ) {
         LearningScreen(
-            uiLanguages = uiLanguages,
             appLanguageState = appLanguageState,
-            onUpdateAppLanguage = updateAppLanguage,
-            onBack = {
-                if (!navController.navigateUp()) {
-                    navController.navigate(AppScreen.Home.route) {
-                        popUpTo(AppScreen.Home.route) { inclusive = false }
-                        launchSingleTop = true
-                    }
-                }
-            },
+            onBack = { navController.navigateUpOrHome() },
             viewModel = learningViewModel,
             onOpenSheet = { primary, target ->
                 navController.navigate(AppScreen.LearningSheet.routeFor(primary, target)) {
@@ -117,5 +105,15 @@ internal fun NavGraphBuilder.learningWordBankGraph(
             appLanguageState = appLanguageState,
             onBack = { navController.popBackStack() }
         )
+    }
+}
+
+/** Goes back, or to Home when there is nothing to go back to (e.g. the Learn tab root). */
+private fun NavController.navigateUpOrHome() {
+    if (!navigateUp()) {
+        navigate(AppScreen.Home.route) {
+            popUpTo(AppScreen.Home.route) { inclusive = false }
+            launchSingleTop = true
+        }
     }
 }

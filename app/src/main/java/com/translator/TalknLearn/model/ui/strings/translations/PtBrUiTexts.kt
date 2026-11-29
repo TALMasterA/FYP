@@ -1034,6 +1034,11 @@ val PtBrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.QuizPracticeWrong to "Praticar as erradas",
     UiTextKey.QuizPracticeNoCoins to "Rodada de prática: nenhuma moeda é dada.",
     UiTextKey.LearningSheetStartQuiz to "Começar o quiz",
+    UiTextKey.LearningCardCountTemplate to "{count} traduções",
+    UiTextKey.LearningCardWaitOther to "Outra folha está sendo gerada. Aguarde.",
+    UiTextKey.LearningCardReadyFirst to "Pronto para gerar sua primeira folha.",
+    UiTextKey.LearningCardReadyRegen to "Há traduções novas suficientes para uma nova folha.",
+    UiTextKey.LearningCardOpenSheet to "Abrir folha",
 
     // Extended Error Messages
 )

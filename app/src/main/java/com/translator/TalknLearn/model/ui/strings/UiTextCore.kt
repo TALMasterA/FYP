@@ -949,6 +949,11 @@ enum class UiTextKey {
     QuizPracticeWrong,
     QuizPracticeNoCoins,
     LearningSheetStartQuiz,
+    LearningCardCountTemplate,
+    LearningCardWaitOther,
+    LearningCardReadyFirst,
+    LearningCardReadyRegen,
+    LearningCardOpenSheet,
 
     // --- Extended Error Messages (localized) ---
 }

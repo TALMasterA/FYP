@@ -1040,6 +1040,11 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.QuizPracticeWrong to "Revoir les erreurs",
     UiTextKey.QuizPracticeNoCoins to "Manche d'entraînement : aucune pièce n'est donnée.",
     UiTextKey.LearningSheetStartQuiz to "Commencer le quiz",
+    UiTextKey.LearningCardCountTemplate to "{count} traductions",
+    UiTextKey.LearningCardWaitOther to "Une autre fiche est en cours de création. Patiente.",
+    UiTextKey.LearningCardReadyFirst to "Prêt à créer ta première fiche.",
+    UiTextKey.LearningCardReadyRegen to "Assez de nouvelles traductions pour une nouvelle fiche.",
+    UiTextKey.LearningCardOpenSheet to "Ouvrir la fiche",
 
     // Extended Error Messages
 )

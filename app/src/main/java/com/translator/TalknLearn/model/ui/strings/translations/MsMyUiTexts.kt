@@ -1034,6 +1034,11 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.QuizPracticeWrong to "Latih jawapan salah",
     UiTextKey.QuizPracticeNoCoins to "Pusingan latihan: tiada syiling diberi.",
     UiTextKey.LearningSheetStartQuiz to "Mula kuiz",
+    UiTextKey.LearningCardCountTemplate to "{count} terjemahan",
+    UiTextKey.LearningCardWaitOther to "Helaian lain sedang dijana. Sila tunggu.",
+    UiTextKey.LearningCardReadyFirst to "Sedia untuk menjana helaian pertama anda.",
+    UiTextKey.LearningCardReadyRegen to "Cukup terjemahan baharu untuk helaian baharu.",
+    UiTextKey.LearningCardOpenSheet to "Buka helaian",
 
     // Extended Error Messages
 )

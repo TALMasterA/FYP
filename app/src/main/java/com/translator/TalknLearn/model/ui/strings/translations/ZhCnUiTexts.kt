@@ -1026,6 +1026,11 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.QuizPracticeWrong to "练习答错的题目",
     UiTextKey.QuizPracticeNoCoins to "练习回合：不会获得金币。",
     UiTextKey.LearningSheetStartQuiz to "开始测验",
+    UiTextKey.LearningCardCountTemplate to "{count} 条翻译",
+    UiTextKey.LearningCardWaitOther to "正在生成另一份学习表，请稍候。",
+    UiTextKey.LearningCardReadyFirst to "可以生成你的第一份学习表。",
+    UiTextKey.LearningCardReadyRegen to "新翻译已足够生成新的学习表。",
+    UiTextKey.LearningCardOpenSheet to "打开学习表",
 
     // Extended Error Messages
 )

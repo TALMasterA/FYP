@@ -1026,6 +1026,11 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.QuizPracticeWrong to "틀린 문제 연습",
     UiTextKey.QuizPracticeNoCoins to "연습 라운드: 코인이 지급되지 않습니다.",
     UiTextKey.LearningSheetStartQuiz to "퀴즈 시작",
+    UiTextKey.LearningCardCountTemplate to "번역 {count}개",
+    UiTextKey.LearningCardWaitOther to "다른 시트를 생성하고 있습니다. 잠시 기다려 주세요.",
+    UiTextKey.LearningCardReadyFirst to "첫 번째 시트를 생성할 수 있습니다.",
+    UiTextKey.LearningCardReadyRegen to "새 시트를 만들 만큼 새 번역이 있습니다.",
+    UiTextKey.LearningCardOpenSheet to "시트 열기",
 
     // Extended Error Messages
 )

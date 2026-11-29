@@ -377,8 +377,10 @@ FYP/
 │       │       │   ├── onboarding/
 │       │       │   │   └── OnboardingScreen.kt
 │       │       │   ├── learning/
+│       │       │   │   ├── LearnHub.kt                     ← Pure Learn hub card rules: status, records needed, progress (shared with the sheet screen)
+│       │       │   │   ├── LearnHubCard.kt                 ← One language card: count, reason line, Open sheet / Generate / Regenerate / Cancel
 │       │       │   │   ├── LearningModels.kt
-│       │       │   │   ├── LearningScreen.kt
+│       │       │   │   ├── LearningScreen.kt               ← Learn hub: top bar, confirm and info dialogs, stateless LearnHubList
 │       │       │   │   ├── LearningSheetScreen.kt
 │       │       │   │   ├── LearningSheetViewModel.kt
 │       │       │   │   ├── LearningViewModel.kt
@@ -665,6 +667,7 @@ FYP/
 │       │   │   ├── home/
 │       │   │   │   └── HomeScreenLogicTest.kt             ← Home dashboard rules
 │       │   │   ├── learning/
+│       │   │   │   ├── LearnHubTest.kt                    ← Learn hub card status, records needed and progress
 │       │   │   │   ├── LearningModelsTest.kt              ← Learning data model tests
 │       │   │   │   ├── LearningSheetViewModelTest.kt      ← Learning sheet ViewModel tests (answer lock, practice round)
 │       │   │   │   ├── LearningViewModelTest.kt
@@ -703,6 +706,7 @@ FYP/
 │       │   │   ├── ComponentKitScreenshotTest.kt          ← Roborazzi screenshots: tab-root and detail scaffolds, ChoiceCard, ErrorStateView, error snackbar, settings list
 │       │   │   ├── FavoritesScreenshotTest.kt             ← Roborazzi screenshots: Favorites phrasebook (light + dark)
 │       │   │   ├── HomeScreenshotTest.kt                  ← Roborazzi screenshots: Home dashboard, signed in (light + dark) and guest
+│       │   │   ├── LearnHubScreenshotTest.kt              ← Roborazzi screenshots: Learn hub cards, generating (light + dark) and idle
 │       │   │   ├── NavigationShellScreenshotTest.kt       ← Roborazzi screenshots: bottom bar, signed in and guest (light + dark)
 │       │   │   ├── ScreenshotSupport.kt                   ← ScreenshotTheme, English language state, fixed SampleData
 │       │   │   └── TranslateScreenshotTest.kt             ← Roborazzi screenshots: Translate result (light + dark) and recent list
@@ -720,7 +724,7 @@ FYP/
 │       │       ├── ErrorMessageMapperKeyTest.kt
 │       │       └── ErrorMessageMapperTest.kt
 │       ├── test/resources/robolectric.properties     ← Robolectric SDK 35, plain Application, Pixel 7 screen
-│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (25 images)
+│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (28 images)
 │       │
 │       └── androidTest/java/com/translator/TalknLearn/        ← Instrumented (on-device) UI tests
 │           ├── HiltTestRunner.kt                    ← Custom test runner wiring Hilt into instrumented tests

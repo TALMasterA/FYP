@@ -1026,6 +1026,11 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.QuizPracticeWrong to "間違えた問題を練習",
     UiTextKey.QuizPracticeNoCoins to "練習ラウンド：コインはもらえません。",
     UiTextKey.LearningSheetStartQuiz to "クイズを始める",
+    UiTextKey.LearningCardCountTemplate to "翻訳 {count} 件",
+    UiTextKey.LearningCardWaitOther to "別のシートを生成中です。お待ちください。",
+    UiTextKey.LearningCardReadyFirst to "最初のシートを生成できます。",
+    UiTextKey.LearningCardReadyRegen to "新しいシートに十分な翻訳があります。",
+    UiTextKey.LearningCardOpenSheet to "シートを開く",
 
     // Extended Error Messages
 )

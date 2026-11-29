@@ -1031,6 +1031,11 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.QuizPracticeWrong to "ฝึกข้อที่ตอบผิด",
     UiTextKey.QuizPracticeNoCoins to "รอบฝึก: ไม่ได้รับเหรียญ",
     UiTextKey.LearningSheetStartQuiz to "เริ่มแบบทดสอบ",
+    UiTextKey.LearningCardCountTemplate to "{count} คำแปล",
+    UiTextKey.LearningCardWaitOther to "กำลังสร้างชีตอื่นอยู่ โปรดรอสักครู่",
+    UiTextKey.LearningCardReadyFirst to "พร้อมสร้างชีตแรกของคุณแล้ว",
+    UiTextKey.LearningCardReadyRegen to "มีคำแปลใหม่พอสำหรับชีตใหม่แล้ว",
+    UiTextKey.LearningCardOpenSheet to "เปิดชีต",
 
     // Extended Error Messages
 )

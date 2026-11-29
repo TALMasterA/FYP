@@ -19,7 +19,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | 1 | Correctness fixes, no new look | Done |
 | 2 | Design system: mockup approval, theme, component kit, navigation shell | Done |
 | 3 | Home dashboard and translation tools | Done |
-| 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | Part 1 (learning sheet and quiz feedback) in review |
+| 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | Parts 1–2 (learning sheet, quiz feedback, Learn hub cards) in review |
 | 5 | Social: chat, friends, sharing | Not started |
 | 6 | Settings, account, onboarding, accessibility pass, docs | Not started |
 
@@ -261,7 +261,18 @@ One PR for the phase; each part is a commit.
 
 **Deferred:** `StatTile` and `ProgressRing` come with the streak and stats (part 4), so no component is unused.
 
-**Next parts:** 2 — Learn hub cards and the reason Generate is off ("N more translations needed"); 3 — spaced-repetition review (SM-2); 4 — streak, daily goal and stats; 5 — word bank filters and one list.
+**Part 2 — Learn hub cards (in review):**
+- **One card per language** (`screens/learning/LearnHubCard.kt`): the language name, its translation count, a status line and one main action. With a sheet, the main action is "Open sheet" and Regenerate is the second button; without one, it is Generate. While generating, the second button is Cancel.
+- **The card says why Generate is off:** "Generating…", "Another sheet is being generated. Please wait.", or "N more translations needed" with a progress bar toward the next sheet. When it is on, it says "Ready to generate your first sheet" or "Enough new translations for a new sheet". The status line is a live region, so TalkBack reads changes.
+- **The rules are a pure function**, `learnCardState()` in `LearnHub.kt`, with `LearnCardStatus` (Loading, Generating, WaitingForOther, NeedMoreRecords, Ready). The list is a stateless `LearnHubList`, so screenshot tests can show it.
+- `LearningScreen` was rewritten around these (372 → about 250 lines). A dialog that could never open was removed, and the unused `uiLanguages` and `onUpdateAppLanguage` parameters were removed from the screen and from `learningWordBankGraph`.
+- 5 new keys in all 17 languages. Tests: `LearnHubTest` (14) replaces 6 tests that checked a copy of the rule inside the test file. 3 new screenshots (`learn_hub_light`, `learn_hub_dark`, `learn_hub_idle_light`). 14 stale Detekt baseline entries were removed and none were added.
+
+**Decision — the hub and the sheet screen share one rule.** `hasEnoughNewRecords` and `recordsNeededFor` live in `LearnHub.kt` and both screens call them, so the hub can never say "Ready" when the sheet screen would block Regenerate.
+
+**Decision — "N more needed" counts from the saved count.** It is `saved + 5 − now`. If the user deleted history after the last sheet, the number is larger than 5 and tells the truth, instead of a message that never goes away.
+
+**Next parts:** 3 — spaced-repetition review (SM-2); 4 — streak, daily goal and stats; 5 — word bank filters and one list.
 
 ## Later (needs a backend deploy or paid calls)
 
