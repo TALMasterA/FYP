@@ -1002,6 +1002,15 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeSeeAll to "Xem tất cả",
     UiTextKey.HomeQuickActionsTitle to "Bắt đầu dịch",
     UiTextKey.HomeGuestTitle to "Đăng nhập để dùng thêm",
+    UiTextKey.TranslateSwapLanguages to "Đổi ngôn ngữ",
+    UiTextKey.TranslateShare to "Chia sẻ",
+    UiTextKey.TranslateSaveFavorite to "Lưu vào yêu thích",
+    UiTextKey.TranslateAddToWords to "Thêm vào từ của tôi",
+    UiTextKey.TranslateCopied to "Đã sao chép",
+    UiTextKey.TranslateSavedFavorite to "Đã lưu vào yêu thích",
+    UiTextKey.TranslateAlreadyFavorite to "Đã có trong yêu thích",
+    UiTextKey.TranslateAddedToWords to "Đã thêm vào từ của tôi",
+    UiTextKey.TranslateFavoritesFull to "Mục yêu thích đã đầy. Hãy xóa một mục để lưu mục khác.",
 
     // Extended Error Messages
 )

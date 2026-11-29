@@ -56,7 +56,7 @@ Phase 1 is split into five PRs so each one stays small enough to review.
 - **Keyboard:** `adjustResize` plus the IME inset in `StandardScreenScaffold`, so the keyboard no longer covers Chat, Login or word inputs.
 - **First launch** uses the device language when the app has texts for it (`data/ui/DeviceLocaleMatcher.kt`). The choice is not saved, so it follows the device until the user picks a language.
 
-**Decision — the mic has no real Stop.** Azure's `recognizeOnceAsync()` stops by itself at the end of speech and has no safe cancel call. Closing the native recognizer mid-call cannot be tested without a device. So instead of a disabled Stop icon, the button now shows a clear "Listening… speak now" state. A real start/stop toggle comes with continuous recognition in Phase 3.
+**Decision — the mic has no real Stop.** Azure's `recognizeOnceAsync()` stops by itself at the end of speech and has no safe cancel call. Closing the native recognizer mid-call cannot be tested without a device. So instead of a disabled Stop icon, the button now shows a clear "Listening… speak now" state. A real start/stop toggle was planned for Phase 3; it was dropped there (see the Phase 3 part 2 decision).
 
 **Decision — Detekt allows PascalCase `@Composable` names** (`FunctionNaming.ignoreAnnotated: ['Composable']` in `config/detekt/detekt.yml`). This is the Compose naming rule. Without it, every new composable is a Detekt issue.
 
@@ -196,6 +196,33 @@ One PR for the phase; each part is a commit.
 **Decision — action tiles stay tappable for guests,** like the locked bottom-bar tabs. The login-only routes send a guest to sign in.
 
 **Decision — logout stays in Home's top bar until Phase 6,** which moves it into the Settings regroup. `AuthViewModel` is still used on Home only for that.
+
+**Part 2 — translation tools (in review):**
+- **Language bar** (`LanguageBar`): "From" and "To" pickers with an icon-only swap button between them. Swap is off while the source is "Detect language", because a detected language has no fixed code to move.
+- **The pair is remembered on this device** (`data/settings/TranslateLanguageStore.kt`, DataStore). On open, `resolveTranslateLanguages` keeps each saved side only if it is still supported and the target is not the same as the source.
+- **Typed input is first-class** (`SourceTextEditor`): a clear button, and Copy and Speak icons. Translation runs only on the Translate button, never while typing, so the number of Azure calls does not grow.
+- **Result card** (`TranslationResultCard`): selectable text; Copy (snackbar "Copied"), Speak and Share (the Android share sheet) as icons; "Save to favorites" and "Add to my words" as chips. The chips are off while the source language is still unknown or a save runs.
+- **Recent translations** (`RecentTranslationsSection`): the 5 newest, shown while there is no result. A tap shows the pair again with its languages.
+- **`TranslateToolsViewModel`** (new) holds the saved pair, the recent list and the two save actions. It reuses the shared history listener, so it adds no Firestore listener; saving reads Firestore only when a chip is tapped.
+- **Screen code split:** `TranslateScreenState.kt` holds the language rules (`TranslateLanguageSelection`), the image-capture steps (`ImageCaptureHost`) and the button wiring (`translateBodyActions`), so `SpeechRecognitionScreen` is short and the rules are unit-tested.
+- The unused `uiLanguages` and `onUpdateAppLanguage` parameters of `SpeechRecognitionScreen` and 7 old components (pickers, result box, button rows) were removed. `QuickTranslateLogicTest` was deleted: its 9 tests only checked local variables.
+- 9 new keys in all 17 languages. Tests: `TranslateToolsTest` (9), `TranslateLanguageSelectionTest` (7), `TranslateToolsViewModelTest` (14), and 3 screenshots (`translate_result_light`, `translate_result_dark`, `translate_recent_light`).
+
+**Decision — the language pair lives in DataStore, not Firestore.** It is a device preference, not account data; ADR 0003 names "last selected language pair" as allowed DataStore state. It costs no Firestore reads or writes.
+
+**Decision — a recent item is shown again without a new call.** The pair is already in history, so a tap fills the input and result from the record: no Azure call and no new history record.
+
+**Decision — "Add to my words" uses the Custom words rules.** The same `sanitizeInput`, `validateCustomWordInput` (100 characters) and `wordExists` check as the Custom words screen, so both paths store the same shape of word. "Save to favorites" checks for a duplicate and the 20-item limit (`UserSettings.MAX_FAVORITE_RECORDS`) before it writes.
+
+**Decision — a separate `TranslateToolsViewModel`.** `SpeechViewModel` already has the speech, translate, OCR and continuous flows. The new tools only need auth, history, Favorites, custom words and DataStore, so they are a separate ViewModel and the tested speech flow stays as it was. `SpeechViewModel` gains only `showTranslation`.
+
+**Decision — the mic stays one-shot.** Azure's `recognizeOnceAsync()` still has no safe cancel call (see the Phase 1 decision). Long speech already has a home in Live Conversation, which uses continuous recognition. The mic start/stop toggle is dropped from this phase.
+
+**Deferred:**
+- "Send to friend" moves to Phase 5, which already plans it with `ShareWordUseCase` and `FriendSelectorDialog`.
+- Auto-translate after speech (a setting) and the Favorites phrasebook (note editing, a `LazyColumn`) are part 3.
+
+**Decision — stale Detekt baseline entries were removed.** The baseline was regenerated; the diff only deletes entries (288 lines) for code that no longer exists, and adds none.
 
 ## Later (needs a backend deploy or paid calls)
 

@@ -918,6 +918,17 @@ enum class UiTextKey {
     HomeQuickActionsTitle,
     HomeGuestTitle,
 
+    // --- Phase 3: Translate tools ---
+    TranslateSwapLanguages,
+    TranslateShare,
+    TranslateSaveFavorite,
+    TranslateAddToWords,
+    TranslateCopied,
+    TranslateSavedFavorite,
+    TranslateAlreadyFavorite,
+    TranslateAddedToWords,
+    TranslateFavoritesFull,
+
     // --- Extended Error Messages (localized) ---
 }
 

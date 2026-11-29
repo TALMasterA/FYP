@@ -996,6 +996,15 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeSeeAll to "すべて表示",
     UiTextKey.HomeQuickActionsTitle to "翻訳をはじめる",
     UiTextKey.HomeGuestTitle to "ログインしてもっと使う",
+    UiTextKey.TranslateSwapLanguages to "言語を入れ替え",
+    UiTextKey.TranslateShare to "共有",
+    UiTextKey.TranslateSaveFavorite to "お気に入りに保存",
+    UiTextKey.TranslateAddToWords to "マイ単語に追加",
+    UiTextKey.TranslateCopied to "コピーしました",
+    UiTextKey.TranslateSavedFavorite to "お気に入りに保存しました",
+    UiTextKey.TranslateAlreadyFavorite to "すでにお気に入りにあります",
+    UiTextKey.TranslateAddedToWords to "マイ単語に追加しました",
+    UiTextKey.TranslateFavoritesFull to "お気に入りがいっぱいです。1つ削除してから保存してください。",
 
     // Extended Error Messages
 )

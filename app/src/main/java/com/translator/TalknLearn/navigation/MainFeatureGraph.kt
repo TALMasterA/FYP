@@ -53,9 +53,7 @@ internal fun NavGraphBuilder.mainFeatureGraph(
         onNeedLogin = navigateToLogin
     ) {
         SpeechRecognitionScreen(
-            uiLanguages = uiLanguages,
             appLanguageState = appLanguageState,
-            onUpdateAppLanguage = updateAppLanguage,
             onBack = { navController.popBackStack() },
             onOpenConversation = {
                 navController.navigate(AppScreen.Continuous.route) { launchSingleTop = true }

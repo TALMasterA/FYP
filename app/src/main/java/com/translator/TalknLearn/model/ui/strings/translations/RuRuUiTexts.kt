@@ -1001,6 +1001,15 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeSeeAll to "Показать все",
     UiTextKey.HomeQuickActionsTitle to "Начать перевод",
     UiTextKey.HomeGuestTitle to "Войдите, чтобы открыть больше",
+    UiTextKey.TranslateSwapLanguages to "Поменять языки",
+    UiTextKey.TranslateShare to "Поделиться",
+    UiTextKey.TranslateSaveFavorite to "В избранное",
+    UiTextKey.TranslateAddToWords to "Добавить в мои слова",
+    UiTextKey.TranslateCopied to "Скопировано",
+    UiTextKey.TranslateSavedFavorite to "Добавлено в избранное",
+    UiTextKey.TranslateAlreadyFavorite to "Уже в избранном",
+    UiTextKey.TranslateAddedToWords to "Добавлено в мои слова",
+    UiTextKey.TranslateFavoritesFull to "Избранное заполнено. Удалите одну запись, чтобы сохранить новую.",
 
     // Extended Error Messages
 )

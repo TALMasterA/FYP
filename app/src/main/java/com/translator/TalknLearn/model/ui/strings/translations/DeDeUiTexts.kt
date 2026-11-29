@@ -1016,6 +1016,15 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeSeeAll to "Alle anzeigen",
     UiTextKey.HomeQuickActionsTitle to "Übersetzen",
     UiTextKey.HomeGuestTitle to "Melde dich an für mehr",
+    UiTextKey.TranslateSwapLanguages to "Sprachen tauschen",
+    UiTextKey.TranslateShare to "Teilen",
+    UiTextKey.TranslateSaveFavorite to "Zu Favoriten hinzufügen",
+    UiTextKey.TranslateAddToWords to "Zu meinen Wörtern hinzufügen",
+    UiTextKey.TranslateCopied to "Kopiert",
+    UiTextKey.TranslateSavedFavorite to "Zu Favoriten hinzugefügt",
+    UiTextKey.TranslateAlreadyFavorite to "Bereits in deinen Favoriten",
+    UiTextKey.TranslateAddedToWords to "Zu meinen Wörtern hinzugefügt",
+    UiTextKey.TranslateFavoritesFull to "Favoriten sind voll. Entferne einen, um einen neuen zu speichern.",
 
     // Extended Error Messages
 )

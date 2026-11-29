@@ -996,6 +996,15 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeSeeAll to "查看全部",
     UiTextKey.HomeQuickActionsTitle to "开始翻译",
     UiTextKey.HomeGuestTitle to "登录解锁更多功能",
+    UiTextKey.TranslateSwapLanguages to "互换语言",
+    UiTextKey.TranslateShare to "分享",
+    UiTextKey.TranslateSaveFavorite to "加入收藏",
+    UiTextKey.TranslateAddToWords to "加入我的词汇",
+    UiTextKey.TranslateCopied to "已复制",
+    UiTextKey.TranslateSavedFavorite to "已加入收藏",
+    UiTextKey.TranslateAlreadyFavorite to "已在收藏中",
+    UiTextKey.TranslateAddedToWords to "已加入我的词汇",
+    UiTextKey.TranslateFavoritesFull to "收藏已满，请先删除一项再保存。",
 
     // Extended Error Messages
 )

@@ -1009,6 +1009,15 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeSeeAll to "Tingnan lahat",
     UiTextKey.HomeQuickActionsTitle to "Magsimulang magsalin",
     UiTextKey.HomeGuestTitle to "Mag-log in para sa higit pa",
+    UiTextKey.TranslateSwapLanguages to "Pagpalitin ang mga wika",
+    UiTextKey.TranslateShare to "Ibahagi",
+    UiTextKey.TranslateSaveFavorite to "I-save sa mga paborito",
+    UiTextKey.TranslateAddToWords to "Idagdag sa aking mga salita",
+    UiTextKey.TranslateCopied to "Nakopya",
+    UiTextKey.TranslateSavedFavorite to "Na-save sa mga paborito",
+    UiTextKey.TranslateAlreadyFavorite to "Nasa mga paborito mo na",
+    UiTextKey.TranslateAddedToWords to "Naidagdag sa aking mga salita",
+    UiTextKey.TranslateFavoritesFull to "Puno na ang mga paborito. Mag-alis ng isa para makapag-save ng bago.",
 
     // Extended Error Messages
 )

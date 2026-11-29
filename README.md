@@ -29,8 +29,9 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
   - Phase 2d: the navigation shell. One splash (the OS splash, no extra 1.8 s wait), onboarding once per major version, fade-through and slide transitions, and a bottom bar where guest-locked tabs show a lock and offer sign-in.
 - **In progress (in review, one PR for Phase 3):**
   - Phase 3 part 1: the Home dashboard. A greeting or a guest sign-in card, three quick-action tiles, and the 3 newest translations. `HomeViewModel` uses only data the app already loads (no new Firestore reads).
+  - Phase 3 part 2: translation tools. A language bar with an icon swap (the pair is remembered on the device), a typed-input editor, a result card with Copy, Speak, Share, "Save to favorites" and "Add to my words", and the 5 most recent translations.
 - **Next:**
-  - Phase 3 part 2: translation tools (language bar with swap, typed input, copy, share and save actions).
+  - Phase 3 part 3: auto-translate after speech (a setting) and the Favorites phrasebook (note editing, one scrolling list).
 - **Known problems** (each one is tracked in the roadmap):
   - Some English text still bypasses the 17-language system: the speech, translation and OCR error mappers, and error details that come straight from a service (for example the AI server's message).
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
@@ -281,7 +282,7 @@ gh pr checkout "PR number"
 ## 🧪 Testing
 
 **Coverage:**
-- **Android:** 202 test suites, 2,529 unit tests (from the latest `testDebugUnitTest` report, including 7 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
+- **Android:** 210 test suites, 2,586 unit tests (from the latest `testDebugUnitTest` report, including 20 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
 - **Backend:** 18 Jest suites, 213 tests plus 5 Firestore emulator cases
 
 See `docs/TEST_COVERAGE.md` for detailed breakdown, including Kover tasks (`koverHtmlReportDebug`, `koverXmlReportDebug`, `koverVerifyDebug`) and the `:macrobenchmark` startup benchmark module (run locally with `:macrobenchmark:connectedBenchmarkAndroidTest`; CI assembles only).

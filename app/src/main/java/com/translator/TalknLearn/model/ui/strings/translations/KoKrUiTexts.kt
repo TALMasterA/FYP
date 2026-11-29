@@ -996,6 +996,15 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeSeeAll to "모두 보기",
     UiTextKey.HomeQuickActionsTitle to "번역 시작하기",
     UiTextKey.HomeGuestTitle to "로그인하고 더 많은 기능 사용하기",
+    UiTextKey.TranslateSwapLanguages to "언어 바꾸기",
+    UiTextKey.TranslateShare to "공유",
+    UiTextKey.TranslateSaveFavorite to "즐겨찾기에 저장",
+    UiTextKey.TranslateAddToWords to "내 단어에 추가",
+    UiTextKey.TranslateCopied to "복사됨",
+    UiTextKey.TranslateSavedFavorite to "즐겨찾기에 저장됨",
+    UiTextKey.TranslateAlreadyFavorite to "이미 즐겨찾기에 있습니다",
+    UiTextKey.TranslateAddedToWords to "내 단어에 추가됨",
+    UiTextKey.TranslateFavoritesFull to "즐겨찾기가 가득 찼습니다. 하나를 삭제한 후 저장하세요.",
 
     // Extended Error Messages
 )

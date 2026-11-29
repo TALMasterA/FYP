@@ -1002,6 +1002,15 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeSeeAll to "Lihat semua",
     UiTextKey.HomeQuickActionsTitle to "Mulai menerjemahkan",
     UiTextKey.HomeGuestTitle to "Masuk untuk fitur lainnya",
+    UiTextKey.TranslateSwapLanguages to "Tukar bahasa",
+    UiTextKey.TranslateShare to "Bagikan",
+    UiTextKey.TranslateSaveFavorite to "Simpan ke favorit",
+    UiTextKey.TranslateAddToWords to "Tambahkan ke kata saya",
+    UiTextKey.TranslateCopied to "Disalin",
+    UiTextKey.TranslateSavedFavorite to "Disimpan ke favorit",
+    UiTextKey.TranslateAlreadyFavorite to "Sudah ada di favorit Anda",
+    UiTextKey.TranslateAddedToWords to "Ditambahkan ke kata saya",
+    UiTextKey.TranslateFavoritesFull to "Favorit penuh. Hapus satu untuk menyimpan yang lain.",
 
     // Extended Error Messages
 )

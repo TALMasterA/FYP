@@ -460,6 +460,18 @@ class SpeechViewModel @Inject constructor(
         speechState = speechState.copy(recognizedText = text)
     }
 
+    /**
+     * Shows a saved translation again (a tap on a recent item). No Azure call
+     * and no new history record: the pair is already in history.
+     */
+    fun showTranslation(sourceText: String, translatedText: String) {
+        speechState = speechState.copy(
+            recognizedText = sourceText,
+            translatedText = translatedText,
+            statusMessage = null,
+        )
+    }
+
     fun swapTexts() {
         val recognized = speechState.recognizedText
         val translated = speechState.translatedText
@@ -544,9 +556,6 @@ class SpeechViewModel @Inject constructor(
         }
     }
 
-    private fun StatusText.isDetectedStatus(): Boolean =
-        key == UiTextKey.SpeechStatusDetected || key == UiTextKey.SpeechStatusDetectedConfidence
-
     private fun speakOriginalWithResolvedLanguage(languageCode: String) {
         val voiceName = sharedSettings.settings.value.voiceSettings[languageCode]
         ttsController.speak(text = recognizedText, languageCode = languageCode, isTranslation = false, voiceName = voiceName)
@@ -572,3 +581,7 @@ class SpeechViewModel @Inject constructor(
         private const val OCR_STATUS_CLEAR_MS = 2000L
     }
 }
+
+/** True for the "Detected: …" status labels, which clear on their own timer. */
+private fun StatusText.isDetectedStatus(): Boolean =
+    key == UiTextKey.SpeechStatusDetected || key == UiTextKey.SpeechStatusDetectedConfidence

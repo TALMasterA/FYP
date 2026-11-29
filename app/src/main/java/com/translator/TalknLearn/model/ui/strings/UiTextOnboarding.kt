@@ -616,5 +616,25 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     // HomeGuestTitle
     "Sign in to get more",
 
+    // --- Phase 3: Translate tools ---
+    // TranslateSwapLanguages
+    "Swap languages",
+    // TranslateShare
+    "Share",
+    // TranslateSaveFavorite
+    "Save to favorites",
+    // TranslateAddToWords
+    "Add to my words",
+    // TranslateCopied
+    "Copied",
+    // TranslateSavedFavorite
+    "Saved to favorites",
+    // TranslateAlreadyFavorite
+    "Already in your favorites",
+    // TranslateAddedToWords
+    "Added to my words",
+    // TranslateFavoritesFull
+    "Favorites are full. Remove one to save another.",
+
     // --- Extended Error Messages (localized) ---
 )

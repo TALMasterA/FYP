@@ -1004,6 +1004,15 @@ val PtBrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeSeeAll to "Ver tudo",
     UiTextKey.HomeQuickActionsTitle to "Comece a traduzir",
     UiTextKey.HomeGuestTitle to "Entre para ter mais",
+    UiTextKey.TranslateSwapLanguages to "Trocar idiomas",
+    UiTextKey.TranslateShare to "Compartilhar",
+    UiTextKey.TranslateSaveFavorite to "Salvar nos favoritos",
+    UiTextKey.TranslateAddToWords to "Adicionar às minhas palavras",
+    UiTextKey.TranslateCopied to "Copiado",
+    UiTextKey.TranslateSavedFavorite to "Salvo nos favoritos",
+    UiTextKey.TranslateAlreadyFavorite to "Já está nos seus favoritos",
+    UiTextKey.TranslateAddedToWords to "Adicionado às minhas palavras",
+    UiTextKey.TranslateFavoritesFull to "Os favoritos estão cheios. Remova um para salvar outro.",
 
     // Extended Error Messages
 )

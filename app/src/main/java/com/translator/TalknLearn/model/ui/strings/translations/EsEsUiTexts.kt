@@ -1006,6 +1006,15 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeSeeAll to "Ver todo",
     UiTextKey.HomeQuickActionsTitle to "Empieza a traducir",
     UiTextKey.HomeGuestTitle to "Inicia sesión para más",
+    UiTextKey.TranslateSwapLanguages to "Intercambiar idiomas",
+    UiTextKey.TranslateShare to "Compartir",
+    UiTextKey.TranslateSaveFavorite to "Guardar en favoritos",
+    UiTextKey.TranslateAddToWords to "Añadir a mis palabras",
+    UiTextKey.TranslateCopied to "Copiado",
+    UiTextKey.TranslateSavedFavorite to "Guardado en favoritos",
+    UiTextKey.TranslateAlreadyFavorite to "Ya está en tus favoritos",
+    UiTextKey.TranslateAddedToWords to "Añadido a mis palabras",
+    UiTextKey.TranslateFavoritesFull to "Favoritos está lleno. Quita uno para guardar otro.",
 
     // Extended Error Messages
 )

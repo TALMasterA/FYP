@@ -1001,6 +1001,15 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeSeeAll to "ดูทั้งหมด",
     UiTextKey.HomeQuickActionsTitle to "เริ่มแปล",
     UiTextKey.HomeGuestTitle to "เข้าสู่ระบบเพื่อใช้งานเพิ่มเติม",
+    UiTextKey.TranslateSwapLanguages to "สลับภาษา",
+    UiTextKey.TranslateShare to "แชร์",
+    UiTextKey.TranslateSaveFavorite to "บันทึกในรายการโปรด",
+    UiTextKey.TranslateAddToWords to "เพิ่มในคำศัพท์ของฉัน",
+    UiTextKey.TranslateCopied to "คัดลอกแล้ว",
+    UiTextKey.TranslateSavedFavorite to "บันทึกในรายการโปรดแล้ว",
+    UiTextKey.TranslateAlreadyFavorite to "อยู่ในรายการโปรดแล้ว",
+    UiTextKey.TranslateAddedToWords to "เพิ่มในคำศัพท์ของฉันแล้ว",
+    UiTextKey.TranslateFavoritesFull to "รายการโปรดเต็มแล้ว ลบหนึ่งรายการเพื่อบันทึกรายการใหม่",
 
     // Extended Error Messages
 )

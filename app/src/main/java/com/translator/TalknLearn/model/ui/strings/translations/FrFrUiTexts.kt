@@ -1010,6 +1010,15 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeSeeAll to "Tout voir",
     UiTextKey.HomeQuickActionsTitle to "Commencer à traduire",
     UiTextKey.HomeGuestTitle to "Connectez-vous pour plus",
+    UiTextKey.TranslateSwapLanguages to "Inverser les langues",
+    UiTextKey.TranslateShare to "Partager",
+    UiTextKey.TranslateSaveFavorite to "Ajouter aux favoris",
+    UiTextKey.TranslateAddToWords to "Ajouter à mes mots",
+    UiTextKey.TranslateCopied to "Copié",
+    UiTextKey.TranslateSavedFavorite to "Ajouté aux favoris",
+    UiTextKey.TranslateAlreadyFavorite to "Déjà dans vos favoris",
+    UiTextKey.TranslateAddedToWords to "Ajouté à mes mots",
+    UiTextKey.TranslateFavoritesFull to "Les favoris sont pleins. Supprimez-en un pour en ajouter un autre.",
 
     // Extended Error Messages
 )

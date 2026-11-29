@@ -1004,6 +1004,15 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeSeeAll to "Vedi tutto",
     UiTextKey.HomeQuickActionsTitle to "Inizia a tradurre",
     UiTextKey.HomeGuestTitle to "Accedi per avere di più",
+    UiTextKey.TranslateSwapLanguages to "Inverti lingue",
+    UiTextKey.TranslateShare to "Condividi",
+    UiTextKey.TranslateSaveFavorite to "Salva nei preferiti",
+    UiTextKey.TranslateAddToWords to "Aggiungi alle mie parole",
+    UiTextKey.TranslateCopied to "Copiato",
+    UiTextKey.TranslateSavedFavorite to "Salvato nei preferiti",
+    UiTextKey.TranslateAlreadyFavorite to "Già nei tuoi preferiti",
+    UiTextKey.TranslateAddedToWords to "Aggiunto alle mie parole",
+    UiTextKey.TranslateFavoritesFull to "I preferiti sono pieni. Rimuovine uno per salvarne un altro.",
 
     // Extended Error Messages
 )

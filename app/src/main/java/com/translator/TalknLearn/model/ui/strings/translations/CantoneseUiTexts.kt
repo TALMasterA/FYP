@@ -996,6 +996,15 @@ val CantoneseUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeSeeAll to "睇晒",
     UiTextKey.HomeQuickActionsTitle to "開始翻譯",
     UiTextKey.HomeGuestTitle to "登入解鎖更多功能",
+    UiTextKey.TranslateSwapLanguages to "對調語言",
+    UiTextKey.TranslateShare to "分享",
+    UiTextKey.TranslateSaveFavorite to "加入收藏",
+    UiTextKey.TranslateAddToWords to "加入我的詞彙",
+    UiTextKey.TranslateCopied to "已複製",
+    UiTextKey.TranslateSavedFavorite to "已加入收藏",
+    UiTextKey.TranslateAlreadyFavorite to "已經喺收藏入面",
+    UiTextKey.TranslateAddedToWords to "已加入我的詞彙",
+    UiTextKey.TranslateFavoritesFull to "收藏已滿，請先刪除一項再儲存。",
 
     // Extended Error Messages
 )

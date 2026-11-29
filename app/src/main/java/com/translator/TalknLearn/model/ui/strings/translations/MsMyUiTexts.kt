@@ -1004,6 +1004,15 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HomeSeeAll to "Lihat semua",
     UiTextKey.HomeQuickActionsTitle to "Mula menterjemah",
     UiTextKey.HomeGuestTitle to "Log masuk untuk lebih banyak",
+    UiTextKey.TranslateSwapLanguages to "Tukar bahasa",
+    UiTextKey.TranslateShare to "Kongsi",
+    UiTextKey.TranslateSaveFavorite to "Simpan ke kegemaran",
+    UiTextKey.TranslateAddToWords to "Tambah ke perkataan saya",
+    UiTextKey.TranslateCopied to "Disalin",
+    UiTextKey.TranslateSavedFavorite to "Disimpan ke kegemaran",
+    UiTextKey.TranslateAlreadyFavorite to "Sudah ada dalam kegemaran anda",
+    UiTextKey.TranslateAddedToWords to "Ditambah ke perkataan saya",
+    UiTextKey.TranslateFavoritesFull to "Kegemaran penuh. Buang satu untuk menyimpan yang lain.",
 
     // Extended Error Messages
 )
