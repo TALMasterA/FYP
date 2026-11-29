@@ -604,5 +604,17 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     // NavSignInAction
     "Sign in",
 
+    // --- Phase 3: Home dashboard ---
+    // HomeRecentTitle
+    "Recent translations",
+    // HomeRecentEmpty
+    "Your latest translations will show here.",
+    // HomeSeeAll
+    "See all",
+    // HomeQuickActionsTitle
+    "Start translating",
+    // HomeGuestTitle
+    "Sign in to get more",
+
     // --- Extended Error Messages (localized) ---
 )

@@ -1011,6 +1011,11 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "Version: {version}",
     UiTextKey.NavSignInToUse to "Melde dich an, um {feature} zu nutzen.",
     UiTextKey.NavSignInAction to "Anmelden",
+    UiTextKey.HomeRecentTitle to "Letzte Übersetzungen",
+    UiTextKey.HomeRecentEmpty to "Deine neuesten Übersetzungen erscheinen hier.",
+    UiTextKey.HomeSeeAll to "Alle anzeigen",
+    UiTextKey.HomeQuickActionsTitle to "Übersetzen",
+    UiTextKey.HomeGuestTitle to "Melde dich an für mehr",
 
     // Extended Error Messages
 )

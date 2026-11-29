@@ -997,6 +997,11 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "Versi: {version}",
     UiTextKey.NavSignInToUse to "Masuk untuk menggunakan {feature}.",
     UiTextKey.NavSignInAction to "Masuk",
+    UiTextKey.HomeRecentTitle to "Terjemahan terbaru",
+    UiTextKey.HomeRecentEmpty to "Terjemahan terbaru Anda akan muncul di sini.",
+    UiTextKey.HomeSeeAll to "Lihat semua",
+    UiTextKey.HomeQuickActionsTitle to "Mulai menerjemahkan",
+    UiTextKey.HomeGuestTitle to "Masuk untuk fitur lainnya",
 
     // Extended Error Messages
 )

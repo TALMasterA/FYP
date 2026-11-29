@@ -996,6 +996,11 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "เวอร์ชัน: {version}",
     UiTextKey.NavSignInToUse to "เข้าสู่ระบบเพื่อใช้ {feature}",
     UiTextKey.NavSignInAction to "เข้าสู่ระบบ",
+    UiTextKey.HomeRecentTitle to "คำแปลล่าสุด",
+    UiTextKey.HomeRecentEmpty to "คำแปลล่าสุดของคุณจะแสดงที่นี่",
+    UiTextKey.HomeSeeAll to "ดูทั้งหมด",
+    UiTextKey.HomeQuickActionsTitle to "เริ่มแปล",
+    UiTextKey.HomeGuestTitle to "เข้าสู่ระบบเพื่อใช้งานเพิ่มเติม",
 
     // Extended Error Messages
 )

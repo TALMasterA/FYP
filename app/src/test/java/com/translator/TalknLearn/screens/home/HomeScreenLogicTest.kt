@@ -1,77 +1,79 @@
 package com.translator.TalknLearn.screens.home
 
+import com.google.firebase.Timestamp
+import com.translator.TalknLearn.model.TranslationRecord
+import com.translator.TalknLearn.model.user.AuthState
+import com.translator.TalknLearn.model.user.User
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
-import org.junit.Assert.*
 
-/**
- * Tests for home screen app logic.
- * 
- * Requirements:
- * - Login button visible when not logged in
- * - Can view info (!) icon
- * - Caution message shown
- * - Can only change language (call API) once when not logged in
- * - Quick Translate has 3 buttons that require login
- */
+/** Rules behind the Home dashboard (Phase 3). */
 class HomeScreenLogicTest {
 
-    @Test
-    fun `home screen shows login button when not logged in`() {
-        val isLoggedIn = false
-        val showLoginButton = !isLoggedIn
+    private fun record(id: String, seconds: Long, source: String = "hello", target: String = "你好") =
+        TranslationRecord(id = id, sourceText = source, targetText = target, timestamp = Timestamp(seconds, 0))
 
-        assertTrue("Login button should be visible when not logged in", showLoginButton)
+    private val loggedIn = AuthState.LoggedIn(User(uid = "u1", email = "amy@example.com"))
+
+    @Test
+    fun `recent translations are the newest three`() {
+        val records = listOf(record("a", 10), record("b", 40), record("c", 20), record("d", 30))
+        assertEquals(listOf("b", "d", "c"), recentTranslations(records).map { it.id })
     }
 
     @Test
-    fun `home screen hides login button when logged in`() {
-        val isLoggedIn = true
-        val showLoginButton = !isLoggedIn
-
-        assertFalse("Login button should be hidden when logged in", showLoginButton)
+    fun `recent translations skip records without text`() {
+        val records = listOf(record("empty", 50, target = " "), record("ok", 10))
+        assertEquals(listOf("ok"), recentTranslations(records).map { it.id })
     }
 
     @Test
-    fun `info icon is always available`() {
-        val isInfoAvailable = true
-        assertTrue("Info icon should always be available", isInfoAvailable)
+    fun `guests never see history`() {
+        val state = buildHomeUiState(AuthState.LoggedOut, listOf(record("a", 1)))
+        assertFalse(state.isLoggedIn)
+        assertTrue(state.recentTranslations.isEmpty())
     }
 
     @Test
-    fun `caution message is shown on home screen`() {
-        val showCautionMessage = true
-        assertTrue("Caution message should be shown", showCautionMessage)
+    fun `signed-in users see their recent history`() {
+        val state = buildHomeUiState(loggedIn, listOf(record("a", 1)))
+        assertTrue(state.isLoggedIn)
+        assertEquals(listOf("a"), state.recentTranslations.map { it.id })
     }
 
     @Test
-    fun `guest can change language once via API`() {
-        var languageChangeCount = 0
-        val maxGuestChanges = 1
-
-        // First change allowed
-        languageChangeCount++
-        assertTrue(languageChangeCount <= maxGuestChanges)
-
-        // Second change blocked
-        languageChangeCount++
-        assertFalse(languageChangeCount <= maxGuestChanges)
+    fun `loading state is not signed in`() {
+        assertFalse(HomeUiState().isLoggedIn)
     }
 
     @Test
-    fun `quick translate has 3 buttons requiring login`() {
-        val loginRequiredButtons = listOf("quick_translate", "ocr_photo", "microphone")
-        assertEquals(3, loginRequiredButtons.size)
+    fun `display name prefers the username`() {
+        assertEquals("amy_l", homeDisplayName("amy_l", "amy@example.com"))
     }
 
     @Test
-    fun `quick translate buttons disabled when not logged in`() {
-        val isLoggedIn = false
-        assertFalse("Quick translate buttons should be disabled when not logged in", isLoggedIn)
+    fun `display name falls back to the email prefix`() {
+        assertEquals("amy", homeDisplayName(" ", "amy@example.com"))
+        assertEquals("amy", homeDisplayName(null, "amy@example.com"))
     }
 
     @Test
-    fun `quick translate buttons enabled when logged in`() {
-        val isLoggedIn = true
-        assertTrue("Quick translate buttons should be enabled when logged in", isLoggedIn)
+    fun `no display name without username or email`() {
+        assertNull(homeDisplayName(null, null))
+        assertNull(homeDisplayName(null, "@example.com"))
+    }
+
+    @Test
+    fun `preview keeps short text on one line`() {
+        assertEquals("good morning", homePreview("  good\n morning "))
+    }
+
+    @Test
+    fun `preview cuts long text with an ellipsis`() {
+        val preview = homePreview("a".repeat(100), maxChars = 10)
+        assertEquals("aaaaaaaaaa…", preview)
     }
 }

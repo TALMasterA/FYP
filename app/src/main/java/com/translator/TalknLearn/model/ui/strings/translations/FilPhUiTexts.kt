@@ -1004,6 +1004,11 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "Bersyon: {version}",
     UiTextKey.NavSignInToUse to "Mag-log in para magamit ang {feature}.",
     UiTextKey.NavSignInAction to "Mag-log in",
+    UiTextKey.HomeRecentTitle to "Mga kamakailang salin",
+    UiTextKey.HomeRecentEmpty to "Dito lalabas ang iyong pinakabagong mga salin.",
+    UiTextKey.HomeSeeAll to "Tingnan lahat",
+    UiTextKey.HomeQuickActionsTitle to "Magsimulang magsalin",
+    UiTextKey.HomeGuestTitle to "Mag-log in para sa higit pa",
 
     // Extended Error Messages
 )

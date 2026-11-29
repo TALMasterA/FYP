@@ -911,6 +911,13 @@ enum class UiTextKey {
     NavSignInToUse,
     NavSignInAction,
 
+    // --- Phase 3: Home dashboard ---
+    HomeRecentTitle,
+    HomeRecentEmpty,
+    HomeSeeAll,
+    HomeQuickActionsTitle,
+    HomeGuestTitle,
+
     // --- Extended Error Messages (localized) ---
 }
 

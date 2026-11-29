@@ -991,6 +991,11 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "版本：{version}",
     UiTextKey.NavSignInToUse to "登录后才能使用{feature}。",
     UiTextKey.NavSignInAction to "登录",
+    UiTextKey.HomeRecentTitle to "最近翻译",
+    UiTextKey.HomeRecentEmpty to "你最新的翻译会显示在这里。",
+    UiTextKey.HomeSeeAll to "查看全部",
+    UiTextKey.HomeQuickActionsTitle to "开始翻译",
+    UiTextKey.HomeGuestTitle to "登录解锁更多功能",
 
     // Extended Error Messages
 )

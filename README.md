@@ -25,11 +25,12 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
   - Phase 2a: the redesign mockup, approved.
   - Phase 2b: the theme. Every colour role is built from the palette seed (MaterialKolor, ADR 0007), so all 11 palettes pass WCAG contrast in light and dark mode. New shape, size and motion tokens; Startup and Quiz results use theme colours.
   - Phase 2c part 1: the component kit starts. One app-wide snackbar host (with an error style), a large collapsing title on the tab screens, `ChoiceCard` for quiz options (radio semantics, 48 dp) and `ErrorStateView` with Retry.
-- **In progress (in review, one PR for the rest of Phase 2):**
   - Phase 2c part 2: section headers and list rows (`SectionHeader`, `ListRow`, `SettingsRow`) in Settings, Notification settings and Help; theme modes as radio cards.
   - Phase 2d: the navigation shell. One splash (the OS splash, no extra 1.8 s wait), onboarding once per major version, fade-through and slide transitions, and a bottom bar where guest-locked tabs show a lock and offer sign-in.
+- **In progress (in review, one PR for Phase 3):**
+  - Phase 3 part 1: the Home dashboard. A greeting or a guest sign-in card, three quick-action tiles, and the 3 newest translations. `HomeViewModel` uses only data the app already loads (no new Firestore reads).
 - **Next:**
-  - Phase 3: Home dashboard and translation tools.
+  - Phase 3 part 2: translation tools (language bar with swap, typed input, copy, share and save actions).
 - **Known problems** (each one is tracked in the roadmap):
   - Some English text still bypasses the 17-language system: the speech, translation and OCR error mappers, and error details that come straight from a service (for example the AI server's message).
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.

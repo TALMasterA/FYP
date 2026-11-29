@@ -991,6 +991,11 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "버전: {version}",
     UiTextKey.NavSignInToUse to "{feature} 기능을 사용하려면 로그인하세요.",
     UiTextKey.NavSignInAction to "로그인",
+    UiTextKey.HomeRecentTitle to "최근 번역",
+    UiTextKey.HomeRecentEmpty to "최근 번역이 여기에 표시됩니다.",
+    UiTextKey.HomeSeeAll to "모두 보기",
+    UiTextKey.HomeQuickActionsTitle to "번역 시작하기",
+    UiTextKey.HomeGuestTitle to "로그인하고 더 많은 기능 사용하기",
 
     // Extended Error Messages
 )

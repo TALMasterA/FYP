@@ -997,6 +997,11 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "Phiên bản: {version}",
     UiTextKey.NavSignInToUse to "Đăng nhập để dùng {feature}.",
     UiTextKey.NavSignInAction to "Đăng nhập",
+    UiTextKey.HomeRecentTitle to "Bản dịch gần đây",
+    UiTextKey.HomeRecentEmpty to "Các bản dịch mới nhất của bạn sẽ hiện ở đây.",
+    UiTextKey.HomeSeeAll to "Xem tất cả",
+    UiTextKey.HomeQuickActionsTitle to "Bắt đầu dịch",
+    UiTextKey.HomeGuestTitle to "Đăng nhập để dùng thêm",
 
     // Extended Error Messages
 )

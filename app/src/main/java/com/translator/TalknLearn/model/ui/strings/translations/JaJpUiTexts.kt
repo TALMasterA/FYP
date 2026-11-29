@@ -991,6 +991,11 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "バージョン：{version}",
     UiTextKey.NavSignInToUse to "{feature}を使うにはログインしてください。",
     UiTextKey.NavSignInAction to "ログイン",
+    UiTextKey.HomeRecentTitle to "最近の翻訳",
+    UiTextKey.HomeRecentEmpty to "最新の翻訳がここに表示されます。",
+    UiTextKey.HomeSeeAll to "すべて表示",
+    UiTextKey.HomeQuickActionsTitle to "翻訳をはじめる",
+    UiTextKey.HomeGuestTitle to "ログインしてもっと使う",
 
     // Extended Error Messages
 )

@@ -368,7 +368,9 @@ FYP/
 │       │       │   │   ├── HistorySessionGrouping.kt
 │       │       │   │   └── HistoryViewModel.kt
 │       │       │   ├── home/
-│       │       │   │   └── HomeScreen.kt
+│       │       │   │   ├── HomeDashboard.kt                ← HomeUiState and pure Home rules (recent records, display name, preview)
+│       │       │   │   ├── HomeScreen.kt                   ← Home dashboard: greeting / guest card, quick actions, recent translations
+│       │       │   │   └── HomeViewModel.kt                ← Combines auth state + shared history; no Firestore reads of its own
 │       │       │   ├── onboarding/
 │       │       │   │   └── OnboardingScreen.kt
 │       │       │   ├── learning/
@@ -651,7 +653,7 @@ FYP/
 │       │   │   │   ├── HistoryUiStateTest.kt
 │       │   │   │   └── HistoryViewModelTest.kt
 │       │   │   ├── home/
-│       │   │   │   └── HomeScreenLogicTest.kt
+│       │   │   │   └── HomeScreenLogicTest.kt             ← Home dashboard rules
 │       │   │   ├── learning/
 │       │   │   │   ├── LearningModelsTest.kt              ← Learning data model tests
 │       │   │   │   ├── LearningSheetViewModelTest.kt      ← Learning sheet ViewModel tests
@@ -686,6 +688,7 @@ FYP/
 │       │   ├── screenshots/
 │       │   │   ├── BaselineScreenshotTest.kt              ← Roborazzi screenshots: Onboarding, Quiz taking/results (light + dark)
 │       │   │   ├── ComponentKitScreenshotTest.kt          ← Roborazzi screenshots: tab-root and detail scaffolds, ChoiceCard, ErrorStateView, error snackbar, settings list
+│       │   │   ├── HomeScreenshotTest.kt                  ← Roborazzi screenshots: Home dashboard, signed in (light + dark) and guest
 │       │   │   ├── NavigationShellScreenshotTest.kt       ← Roborazzi screenshots: bottom bar, signed in and guest (light + dark)
 │       │   │   └── ScreenshotSupport.kt                   ← ScreenshotTheme, English language state, fixed SampleData
 │       │   ├── ui/
@@ -701,7 +704,7 @@ FYP/
 │       │       ├── ErrorMessageMapperKeyTest.kt
 │       │       └── ErrorMessageMapperTest.kt
 │       ├── test/resources/robolectric.properties     ← Robolectric SDK 35, plain Application, Pixel 7 screen
-│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (14 images)
+│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (17 images)
 │       │
 │       └── androidTest/java/com/translator/TalknLearn/        ← Instrumented (on-device) UI tests
 │           ├── HiltTestRunner.kt                    ← Custom test runner wiring Hilt into instrumented tests
