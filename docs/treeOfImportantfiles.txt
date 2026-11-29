@@ -424,9 +424,11 @@ FYP/
 │       │           │   ├── FriendSelectorDialog.kt
 │       │           │   └── LoadingSkeletons.kt
 │       │           └── theme/
-│       │               ├── Color.kt
 │       │               ├── ColorPalette.kt
 │       │               ├── Dimens.kt
+│       │               ├── ExtendedColors.kt                   ← Brand and success colour roles (ADR 0007)
+│       │               ├── SeedColorScheme.kt                  ← Builds every M3 colour role from the palette seed (ADR 0007)
+│       │               ├── Shape.kt
 │       │               ├── Theme.kt
 │       │               ├── ThemeHelper.kt
 │       │               └── Type.kt

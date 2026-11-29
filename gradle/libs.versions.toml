@@ -41,6 +41,8 @@ uiautomator = "2.3.0"
 androidxTestRunner = "1.6.2"
 roborazzi = "1.43.0"
 robolectric = "4.16"
+# 2.0.0 is the newest release built with Kotlin 2.0.x (the project uses 2.0.21). See ADR 0007.
+materialkolorUtils = "2.0.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -105,6 +107,7 @@ androidx-test-runner = { group = "androidx.test", name = "runner", version.ref =
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 roborazzi = { group = "io.github.takahirom.roborazzi", name = "roborazzi", version.ref = "roborazzi" }
 roborazzi-compose = { group = "io.github.takahirom.roborazzi", name = "roborazzi-compose", version.ref = "roborazzi" }
+materialkolor-utilities = { group = "com.materialkolor", name = "material-color-utilities", version.ref = "materialkolorUtils" }
 detekt-formatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }
 
 [plugins]

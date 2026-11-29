@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -38,17 +39,14 @@ import com.translator.TalknLearn.model.ui.AppLanguageState
 import com.translator.TalknLearn.model.ui.UiTextKey
 import kotlinx.coroutines.delay
 
-private val BgColor  = Color(0xFFFAFAFA)
-private val NavyBlue = Color(0xFF1565C0)
-private val LightBlue = Color(0xFF42A5F5)
-private val SkyBlue  = Color(0xFF29B6F6)
-private val Gold     = Color(0xFFFFD700)
-
 /**
  * Compose startup / splash screen shown immediately after the OS splash screen.
  * Replicates the full design (text, accent elements, decorations) that the
  * Android SplashScreen API cannot display on its own.
  * Automatically navigates away after [DISPLAY_DURATION_MS] ms.
+ *
+ * Colours come from the theme (ADR 0007), so the screen follows the chosen
+ * palette and dark mode instead of always showing a fixed light design.
  */
 @Composable
 fun StartupScreen(appLanguageState: AppLanguageState, onFinished: () -> Unit) {
@@ -59,11 +57,12 @@ fun StartupScreen(appLanguageState: AppLanguageState, onFinished: () -> Unit) {
     }
 
     val statusBarPadding = WindowInsets.statusBars.asPaddingValues()
+    val colors = MaterialTheme.colorScheme
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(BgColor)
+            .background(colors.surface)
     ) {
         // ── Top navy accent bar (below status bar) ─────────────────────────
         Box(
@@ -71,7 +70,7 @@ fun StartupScreen(appLanguageState: AppLanguageState, onFinished: () -> Unit) {
                 .fillMaxWidth()
                 .padding(top = statusBarPadding.calculateTopPadding())
                 .height(8.dp)
-                .background(NavyBlue)
+                .background(colors.primary)
                 .align(Alignment.TopStart)
         )
 
@@ -81,7 +80,7 @@ fun StartupScreen(appLanguageState: AppLanguageState, onFinished: () -> Unit) {
                 .padding(start = 40.dp, top = 100.dp + statusBarPadding.calculateTopPadding())
                 .size(20.dp)
                 .clip(CircleShape)
-                .background(SkyBlue.copy(alpha = 0.2f))
+                .background(colors.primaryContainer.copy(alpha = 0.4f))
                 .align(Alignment.TopStart)
         )
 
@@ -91,7 +90,7 @@ fun StartupScreen(appLanguageState: AppLanguageState, onFinished: () -> Unit) {
                 .padding(end = 104.dp, top = 192.dp + statusBarPadding.calculateTopPadding())
                 .size(10.dp)
                 .rotate(45f)
-                .background(Gold)
+                .background(colors.tertiary)
                 .align(Alignment.TopEnd)
         )
 
@@ -102,7 +101,7 @@ fun StartupScreen(appLanguageState: AppLanguageState, onFinished: () -> Unit) {
                 .offset(x = 50.dp)
                 .size(100.dp)
                 .clip(CircleShape)
-                .background(NavyBlue.copy(alpha = 0.05f))
+                .background(colors.primary.copy(alpha = 0.06f))
                 .align(Alignment.BottomEnd)
         )
 
@@ -125,9 +124,9 @@ fun StartupScreen(appLanguageState: AppLanguageState, onFinished: () -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(Modifier.size(8.dp).clip(CircleShape).background(LightBlue))
-                Box(Modifier.size(8.dp).clip(CircleShape).background(NavyBlue))
-                Box(Modifier.size(8.dp).clip(CircleShape).background(SkyBlue))
+                Box(Modifier.size(8.dp).clip(CircleShape).background(colors.primaryContainer))
+                Box(Modifier.size(8.dp).clip(CircleShape).background(colors.primary))
+                Box(Modifier.size(8.dp).clip(CircleShape).background(colors.tertiary))
             }
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -137,7 +136,7 @@ fun StartupScreen(appLanguageState: AppLanguageState, onFinished: () -> Unit) {
                     .width(180.dp)
                     .height(6.dp)
                     .clip(RoundedCornerShape(3.dp))
-                    .background(NavyBlue)
+                    .background(colors.primary)
             )
         }
     }
@@ -169,7 +168,7 @@ private fun StartupBranding(t: (UiTextKey) -> String, modifier: Modifier = Modif
             text = t(UiTextKey.HomeTitle),
             fontSize = 36.sp,
             fontWeight = FontWeight.ExtraBold,
-            color = NavyBlue,
+            color = MaterialTheme.colorScheme.primary,
             textAlign = TextAlign.Center
         )
 
@@ -179,7 +178,7 @@ private fun StartupBranding(t: (UiTextKey) -> String, modifier: Modifier = Modif
             text = t(UiTextKey.StartupTagline),
             fontSize = 16.sp,
             fontWeight = FontWeight.Normal,
-            color = LightBlue,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
         )
 
