@@ -23,10 +23,11 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
   - Phase 1 part 4: localization of the Settings, Shop, Profile, Login and Feedback messages, and a key-based `ErrorMessageMapper.mapKey` (58 new keys in all 17 languages).
   - Phase 1 part 5: localization of Learning, learning sheets and quiz, Word bank, custom words, Favorites, the `EmptyStateView` titles, Help and Startup (48 new keys in all 17 languages).
   - Phase 2a: the redesign mockup, approved.
-- **In progress (in review):**
   - Phase 2b: the theme. Every colour role is built from the palette seed (MaterialKolor, ADR 0007), so all 11 palettes pass WCAG contrast in light and dark mode. New shape, size and motion tokens; Startup and Quiz results use theme colours.
+- **In progress (in review):**
+  - Phase 2c part 1: the component kit starts. One app-wide snackbar host (with an error style), a large collapsing title on the tab screens, `ChoiceCard` for quiz options (radio semantics, 48 dp) and `ErrorStateView` with Retry.
 - **Next:**
-  - Phase 2c: the component kit. Phase 2d: the navigation shell.
+  - Phase 2c part 2: section headers and list rows for Settings and Help. Phase 2d: the navigation shell.
 - **Known problems** (each one is tracked in the roadmap):
   - Some English text still bypasses the 17-language system: the speech, translation and OCR error mappers, and error details that come straight from a service (for example the AI server's message).
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.

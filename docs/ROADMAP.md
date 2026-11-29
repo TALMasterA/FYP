@@ -17,7 +17,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | --- | --- | --- |
 | 0 | Agent docs (AGENTS.md), roadmap, screenshot tests, baseline screenshots | Done |
 | 1 | Correctness fixes, no new look | Done |
-| 2 | Design system: mockup approval, theme, component kit, navigation shell | 2a mockup approved; 2b theme in review; 2c, 2d not started |
+| 2 | Design system: mockup approval, theme, component kit, navigation shell | 2a, 2b done; 2c part 1 (component kit) in review; 2c part 2 and 2d not started |
 | 3 | Home dashboard and translation tools | Not started |
 | 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | Not started |
 | 5 | Social: chat, friends, sharing | Not started |
@@ -124,7 +124,7 @@ Phase 2 is split into four parts.
 
 **2a (done):** a clickable HTML mockup of the key screens (Home, Translate, Learn, Review, Quiz, Chat, Settings). The user approved it before any Compose work.
 
-**2b (in review) — theme:**
+**2b (done, PR 87) — theme:**
 - **Seed colour scheme** (`ui/theme/SeedColorScheme.kt`): every Material 3 colour role, for all 11 palettes in light and dark mode, is built from the palette seed with MaterialKolor ([ADR 0007](adr/0007-materialkolor-seed-color-scheme.md)). This fixes the palettes that failed WCAG contrast and adds the missing `surfaceContainer*` roles.
 - **Extra roles** (`ui/theme/ExtendedColors.kt`): `brandContainer` (the exact seed colour, for one hero card) and `success` (a calm green for right answers). Quiz results now use them: the score card is the brand card, and right and wrong answers are green and red cards.
 - **Tokens:** `Shape.kt` (Material `Shapes`), and `Dimens.kt` gains `AppSizes`, `AppMotion` and the 16 dp screen gutter. Theme changes cross-fade over `AppMotion.themeChangeMillis`.
@@ -136,7 +136,24 @@ Phase 2 is split into four parts.
 
 **Decision — wallpaper colour keeps priority** for the default palette on Android 12+, as before. `brandContainer` then follows the wallpaper's `primary`.
 
-**2c (next) — component kit**, and **2d — navigation shell**, as in the plan.
+**2c — component kit.** Split into parts so each piece arrives with the screen that uses it (AGENTS.md §7: no unused code).
+
+**2c part 1 (in review):**
+- **One snackbar host** (`ui/components/AppSnackbar.kt`). `AppNavigation` owns it and provides it as `LocalAppSnackbarHostState`. `showAppSnackbar(message, isError)` shows errors in the error colours, and `AppSnackbarEffect` shows a ViewModel message and clears it afterwards. Word bank and Learning sheet (share and custom-word messages) and Chat and Friends now use it. This fixes the Word bank messages that were drawn under the word list. `StandardScreenScaffold` loses its `snackbarHost` parameter.
+- **Top bar** (`core/ui/CommonUi.kt`). Tab roots (`hasBottomNav = true`) get a large title that collapses on scroll and no back arrow. Other screens keep the back arrow, and the bar takes a tinted colour when content scrolls under it.
+- **`ChoiceCard`** (`ui/components/ChoiceCard.kt`): quiz options are radio buttons for TalkBack ("selected, 1 of 4"), at least 48 dp high, with a radio dot and a border so the choice does not depend on colour alone.
+- **`ErrorStateView`** (`ui/components/StateView.kt`): the shared "could not load" view with Retry. History uses it in place of its error card. Word bank uses it in place of its icon-and-text error, which now gains a Retry button.
+- Tested by `ComponentKitTest` (2 tests) and `ComponentKitScreenshotTest` (4 screenshots).
+
+**Decision — the ViewModel message is cleared after the snackbar closes, not before.** The effect is keyed on the message. Clearing it first would restart the effect and close the snackbar at once.
+
+**Decision — no snackbar for errors that fill the screen.** A load failure keeps its place in the layout (`ErrorStateView`); the snackbar is for the result of an action.
+
+**Decision — tab roots ignore `onBack`.** On the five tab screens the bottom nav is how you leave, as in the approved mockup. System back still works.
+
+**Deferred so no component is unused:** `SectionHeader`, `ListRow` and `SettingsRow` come in 2c part 2 with the Settings and Help screens. `StatTile` and `ProgressRing` come with the Home dashboard (Phase 3). `LoadingButton` comes with Login (Phase 6). Right and wrong states for `ChoiceCard` come with quiz feedback (Phase 4).
+
+**2d — navigation shell**, as in the plan.
 
 ## Later (needs a backend deploy or paid calls)
 

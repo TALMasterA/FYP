@@ -1,7 +1,6 @@
 package com.translator.TalknLearn.screens.learning
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -10,8 +9,6 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,12 +19,11 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -51,8 +47,8 @@ import com.translator.TalknLearn.core.rememberTranslator
 import com.translator.TalknLearn.model.ui.AppLanguageState
 import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.ui.components.AiModelAttribution
+import com.translator.TalknLearn.ui.components.ChoiceCard
 import com.translator.TalknLearn.ui.theme.AppCorners
-import com.translator.TalknLearn.ui.theme.AppElevation
 import com.translator.TalknLearn.ui.theme.AppSpacing
 
 @Composable
@@ -171,7 +167,9 @@ fun QuizTakingScreen(
                     LazyColumn(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = AppSpacing.large),
+                            .padding(horizontal = AppSpacing.large)
+                            // The options are one radio group for TalkBack.
+                            .selectableGroup(),
                         verticalArrangement = Arrangement.spacedBy(AppSpacing.large),
                         contentPadding = androidx.compose.foundation.layout.PaddingValues(
                             bottom = 80.dp
@@ -196,13 +194,11 @@ fun QuizTakingScreen(
                         }
 
                         itemsIndexed(question.options, key = { index, _ -> "${question.id}_option_$index" }) { index, option ->
-                            QuestionOptionButton(
-                                option = option,
-                                isSelected = attempt.answers.find { it.questionId == question.id }
+                            ChoiceCard(
+                                text = option,
+                                selected = attempt.answers.find { it.questionId == question.id }
                                     ?.selectedOptionIndex == index,
-                                isCorrect = null,
                                 onClick = { onAnswerSelected(question.id, index) },
-                                appLanguageState = appLanguageState
                             )
                         }
                     }
@@ -265,82 +261,6 @@ fun QuizTakingScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = t(UiTextKey.QuizNextButton),
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun QuestionOptionButton(
-    option: String,
-    isSelected: Boolean,
-    isCorrect: Boolean?,
-    onClick: () -> Unit,
-    appLanguageState: AppLanguageState,
-) {
-    val t = rememberTranslator(appLanguageState)
-    val backgroundColor = when {
-        isCorrect == true -> MaterialTheme.colorScheme.primaryContainer
-        isCorrect == false -> MaterialTheme.colorScheme.errorContainer
-        isSelected -> MaterialTheme.colorScheme.secondaryContainer
-        else -> MaterialTheme.colorScheme.surface
-    }
-
-    val borderColor = when {
-        isCorrect == true -> MaterialTheme.colorScheme.primary
-        isCorrect == false -> MaterialTheme.colorScheme.error
-        isSelected -> MaterialTheme.colorScheme.secondary
-        else -> MaterialTheme.colorScheme.outline
-    }
-
-    val borderWidth = if (isSelected || isCorrect != null) 2.dp else 1.dp
-
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(enabled = isCorrect == null) { onClick() }
-            .animateContentSize()
-            .border(borderWidth, borderColor, RoundedCornerShape(AppCorners.medium)),
-        shape = RoundedCornerShape(AppCorners.medium),
-        colors = CardDefaults.cardColors(containerColor = backgroundColor),
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = if (isSelected) AppElevation.medium else AppElevation.none
-        )
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(AppSpacing.large),
-            horizontalArrangement = Arrangement.spacedBy(AppSpacing.medium),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                option,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                modifier = Modifier.weight(1f),
-                color = when {
-                    isCorrect == true -> MaterialTheme.colorScheme.onPrimaryContainer
-                    isCorrect == false -> MaterialTheme.colorScheme.onErrorContainer
-                    isSelected -> MaterialTheme.colorScheme.onSecondaryContainer
-                    else -> MaterialTheme.colorScheme.onSurface
-                }
-            )
-
-            if (isCorrect == true) {
-                Icon(
-                    Icons.Default.CheckCircle,
-                    contentDescription = t(UiTextKey.QuizSubmitButton),
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(AppSpacing.extraSmall)
-                )
-            } else if (isCorrect == false) {
-                Icon(
-                    Icons.Default.Close,
-                    contentDescription = t(UiTextKey.QuizSubmitButton),
-                    tint = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.padding(AppSpacing.extraSmall)
                 )
             }
         }

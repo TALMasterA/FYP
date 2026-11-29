@@ -15,14 +15,35 @@ import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.People
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -33,31 +54,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.People
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Text
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
@@ -77,6 +78,9 @@ import com.translator.TalknLearn.screens.learning.LearningViewModel
 import com.translator.TalknLearn.screens.onboarding.isOnboardingComplete
 import com.translator.TalknLearn.screens.settings.SettingsViewModel
 import com.translator.TalknLearn.screens.wordbank.WordBankViewModel
+import com.translator.TalknLearn.ui.components.AppSnackbarHost
+import com.translator.TalknLearn.ui.components.LocalAppSnackbarHostState
+import com.translator.TalknLearn.ui.components.showAppSnackbar
 import com.translator.TalknLearn.ui.theme.FYPTheme
 import com.translator.TalknLearn.ui.theme.ThemeHelper
 import com.translator.TalknLearn.ui.theme.Typography as AppTypography
@@ -203,18 +207,18 @@ fun AppNavigation() {
     // Observe network connectivity for offline indicator
     val isConnected by rememberConnectivityState()
 
-    // Snackbar state for generation banners
+    // The one snackbar host for the app: generation banners here, and every
+    // screen through LocalAppSnackbarHostState (ui/components/AppSnackbar.kt).
     val snackbarHostState = remember { SnackbarHostState() }
 
     // Observe generation completion events and show banners
     val sheetDone = learningUiState.sheetGenerationCompleted
     LaunchedEffect(sheetDone) {
         if (sheetDone != null) {
-            val result = snackbarHostState.showSnackbar(
+            val result = snackbarHostState.showAppSnackbar(
                 message = appLanguageState.uiTexts[com.translator.TalknLearn.model.ui.UiTextKey.GenerationBannerSheet]
                     ?: "Learning sheet ready! Tap to open.",
                 actionLabel = appLanguageState.uiTexts[com.translator.TalknLearn.model.ui.UiTextKey.ActionOpen] ?: "Open",
-                duration = SnackbarDuration.Long
             )
             learningViewModel.consumeSheetGenerationCompleted()
             if (result == SnackbarResult.ActionPerformed) {
@@ -230,11 +234,10 @@ fun AppNavigation() {
     val quizDone = learningUiState.quizGenerationCompleted
     LaunchedEffect(quizDone) {
         if (quizDone != null) {
-            val result = snackbarHostState.showSnackbar(
+            val result = snackbarHostState.showAppSnackbar(
                 message = appLanguageState.uiTexts[com.translator.TalknLearn.model.ui.UiTextKey.GenerationBannerQuiz]
                     ?: "Quiz ready! Tap to start.",
                 actionLabel = appLanguageState.uiTexts[com.translator.TalknLearn.model.ui.UiTextKey.ActionOpen] ?: "Open",
-                duration = SnackbarDuration.Long
             )
             learningViewModel.consumeQuizGenerationCompleted()
             if (result == SnackbarResult.ActionPerformed) {
@@ -250,11 +253,10 @@ fun AppNavigation() {
     val wordBankDone = wordBankUiState.wordBankGenerationCompleted
     LaunchedEffect(wordBankDone) {
         if (wordBankDone != null) {
-            val result = snackbarHostState.showSnackbar(
+            val result = snackbarHostState.showAppSnackbar(
                 message = appLanguageState.uiTexts[com.translator.TalknLearn.model.ui.UiTextKey.GenerationBannerWordBank]
                     ?: "Word bank ready! Tap to view.",
                 actionLabel = appLanguageState.uiTexts[com.translator.TalknLearn.model.ui.UiTextKey.ActionOpen] ?: "Open",
-                duration = SnackbarDuration.Long
             )
             wordBankViewModel.consumeWordBankGenerationCompleted()
             if (result == SnackbarResult.ActionPerformed) {
@@ -279,7 +281,8 @@ fun AppNavigation() {
             LocalFontSizeScale provides fontSizeScale,
             LocalAppLanguageState provides appLanguageState,
             LocalUiLanguages provides uiLanguages,
-            LocalUpdateAppLanguage provides updateAppLanguage
+            LocalUpdateAppLanguage provides updateAppLanguage,
+            LocalAppSnackbarHostState provides snackbarHostState
         ) {
             FYPTheme(darkTheme = darkTheme, colorPaletteId = colorPaletteId, typography = scaledTypography) {
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -299,7 +302,19 @@ fun AppNavigation() {
                 Scaffold(
                     containerColor = MaterialTheme.colorScheme.background,
                     contentWindowInsets = WindowInsets(0),
-                    snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+                    snackbarHost = {
+                        // Content screens draw under the system bars (edge to edge),
+                        // so lift the snackbar above them and the keyboard. Tab
+                        // screens already have it above the bottom bar.
+                        AppSnackbarHost(
+                            hostState = snackbarHostState,
+                            modifier = if (showBottomNav) {
+                                Modifier
+                            } else {
+                                Modifier.windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))
+                            },
+                        )
+                    },
                     bottomBar = {
                         if (showBottomNav) {
                             NavigationBar(

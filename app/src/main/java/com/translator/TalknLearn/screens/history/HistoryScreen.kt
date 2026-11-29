@@ -32,6 +32,7 @@ import com.translator.TalknLearn.model.TranslationRecord
 import com.translator.TalknLearn.model.ui.AppLanguageState
 import com.translator.TalknLearn.model.ui.BaseUiTexts
 import com.translator.TalknLearn.model.ui.UiTextKey
+import com.translator.TalknLearn.ui.components.ErrorStateView
 import com.translator.TalknLearn.ui.components.TranslationCardSkeleton
 import com.translator.TalknLearn.ui.theme.AppSpacing
 import kotlinx.coroutines.delay
@@ -408,29 +409,15 @@ fun HistoryScreen(
                         }
                     }
 
-                    uiState.hasError -> Card(
+                    uiState.hasError -> ErrorStateView(
+                        message = uiState.errorKey?.let(t) ?: uiState.error.orEmpty(),
+                        retryLabel = t(UiTextKey.ErrorRetryButton),
+                        onRetry = { viewModel.retryLoad() },
+                        // Scrollable so pull-to-refresh also works on the error.
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(AppSpacing.small),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.errorContainer
-                        )
-                    ) {
-                        Column(modifier = Modifier.padding(AppSpacing.large)) {
-                            Text(
-                                text = uiState.errorKey?.let(t) ?: uiState.error.orEmpty(),
-                                color = MaterialTheme.colorScheme.onErrorContainer,
-                                style = MaterialTheme.typography.bodyMedium
-                            )
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Button(
-                                onClick = { viewModel.retryLoad() },
-                                modifier = Modifier.align(Alignment.End)
-                            ) {
-                                Text(t(UiTextKey.ErrorRetryButton))
-                            }
-                        }
-                    }
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState()),
+                    )
 
                     selectedTab == 0 -> {
                         Column(modifier = Modifier.fillMaxSize()) {

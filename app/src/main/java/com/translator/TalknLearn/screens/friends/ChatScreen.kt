@@ -29,6 +29,8 @@ import com.translator.TalknLearn.model.friends.FriendMessage
 import com.translator.TalknLearn.model.ui.AppLanguageState
 import com.translator.TalknLearn.model.ui.BaseUiTexts
 import com.translator.TalknLearn.model.ui.UiTextKey
+import com.translator.TalknLearn.ui.components.LocalAppSnackbarHostState
+import com.translator.TalknLearn.ui.components.showAppSnackbar
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -63,7 +65,8 @@ fun ChatScreen(
     var showTranslateDialog by remember { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
     var showClearDialog by remember { mutableStateOf(false) }
-    val snackbarHostState = remember { SnackbarHostState() }
+    // The app-wide host (ui/components/AppSnackbar.kt), not a local one.
+    val snackbarHostState = LocalAppSnackbarHostState.current
 
     // Auto-scroll to bottom when new messages arrive
     LaunchedEffect(uiState.messages.size) {
@@ -75,7 +78,7 @@ fun ChatScreen(
     // Show clear success snackbar
     LaunchedEffect(uiState.clearSuccess) {
         if (uiState.clearSuccess) {
-            snackbarHostState.showSnackbar(t(UiTextKey.ChatClearConversationSuccess))
+            snackbarHostState.showAppSnackbar(t(UiTextKey.ChatClearConversationSuccess))
             viewModel.dismissClearSuccess()
         }
     }
@@ -217,7 +220,6 @@ fun ChatScreen(
         title = t(UiTextKey.ChatTitle).replace("{username}", uiState.friendUsername),
         onBack = onBack,
         backContentDescription = t(UiTextKey.NavBack),
-        snackbarHost = { SnackbarHost(snackbarHostState) },
         actions = {
             // Profile info icon — tapping opens the friend's profile dialog
             IconButton(onClick = { showProfileDialog = true }) {

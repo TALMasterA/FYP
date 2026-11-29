@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
@@ -21,6 +20,8 @@ import com.translator.TalknLearn.domain.learning.GenerationEligibility
 import com.translator.TalknLearn.model.ui.AppLanguageState
 import com.translator.TalknLearn.model.ui.BaseUiTexts
 import com.translator.TalknLearn.model.ui.UiTextKey
+import com.translator.TalknLearn.ui.components.AppSnackbarEffect
+import com.translator.TalknLearn.ui.components.ErrorStateView
 import com.translator.TalknLearn.ui.components.FriendSelectorDialog
 import com.translator.TalknLearn.ui.components.WordBankItemSkeleton
 import kotlinx.coroutines.delay
@@ -54,6 +55,12 @@ fun WordBankScreen(
             viewModel.clearError()
         }
     }
+
+    // Feedback goes to the app-wide snackbar host, so the detail view can no
+    // longer cover it. Custom word errors: validation, duplicates, translation.
+    AppSnackbarEffect(customWordsState.error?.resolve(t), isError = true) { customWordsViewModel.clearError() }
+    AppSnackbarEffect(uiState.shareSuccessKey?.let(t)) { viewModel.clearShareMessages() }
+    AppSnackbarEffect(uiState.shareError?.resolve(t), isError = true) { viewModel.clearShareMessages() }
 
     val selectedLanguage = uiState.selectedLanguageCode
     val currentWordBank = uiState.currentWordBank
@@ -128,25 +135,12 @@ fun WordBankScreen(
                     }
                 }
                 uiState.error != null && selectedLanguage == null && !uiState.isCustomWordBankSelected && !uiState.isGenerating -> {
-                    Column(
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .padding(16.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Error,
-                            contentDescription = null,
-                            modifier = Modifier.size(48.dp),
-                            tint = MaterialTheme.colorScheme.error
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = uiState.error?.resolve(t).orEmpty(),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.error
-                        )
-                    }
+                    ErrorStateView(
+                        message = uiState.error?.resolve(t).orEmpty(),
+                        retryLabel = t(UiTextKey.ErrorRetryButton),
+                        onRetry = { viewModel.refreshLanguageCounts() },
+                        modifier = Modifier.align(Alignment.Center),
+                    )
                 }
                 uiState.isCustomWordBankSelected -> {
                     // Show custom word bank view (data from CustomWordsViewModel)
@@ -184,20 +178,6 @@ fun WordBankScreen(
                         uiLanguageNameFor = uiLanguageNameFor,
                         t = t
                     )
-                    // Custom word errors (validation, duplicates, translation) were set but never shown before.
-                    customWordsState.error?.let { err ->
-                        LaunchedEffect(err) {
-                            delay(UiConstants.ERROR_AUTO_DISMISS_MS)
-                            customWordsViewModel.clearError()
-                        }
-                        Snackbar(
-                            modifier = Modifier
-                                .align(Alignment.BottomCenter)
-                                .padding(16.dp),
-                            containerColor = MaterialTheme.colorScheme.errorContainer,
-                            contentColor = MaterialTheme.colorScheme.onErrorContainer
-                        ) { Text(err.resolve(t)) }
-                    }
                 }
                 selectedLanguage != null -> {
                     val canRegen = viewModel.canRegenerate(selectedLanguage)
@@ -222,32 +202,6 @@ fun WordBankScreen(
                             },
                             onDismiss = { viewModel.setPendingShareWord(null) }
                         )
-                    }
-
-                    // Share feedback
-                    uiState.shareSuccessKey?.let { successKey ->
-                        LaunchedEffect(successKey) {
-                            kotlinx.coroutines.delay(3000)
-                            viewModel.clearShareMessages()
-                        }
-                        Snackbar(
-                            modifier = Modifier
-                                .align(Alignment.BottomCenter)
-                                .padding(16.dp)
-                        ) { Text(t(successKey)) }
-                    }
-                    uiState.shareError?.let { err ->
-                        LaunchedEffect(err) {
-                            kotlinx.coroutines.delay(3000)
-                            viewModel.clearShareMessages()
-                        }
-                        Snackbar(
-                            modifier = Modifier
-                                .align(Alignment.BottomCenter)
-                                .padding(16.dp),
-                            containerColor = MaterialTheme.colorScheme.errorContainer,
-                            contentColor = MaterialTheme.colorScheme.onErrorContainer
-                        ) { Text(err.resolve(t)) }
                     }
 
                     WordBankDetailView(

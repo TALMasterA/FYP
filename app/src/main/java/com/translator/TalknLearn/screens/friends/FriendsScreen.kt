@@ -29,6 +29,8 @@ import com.translator.TalknLearn.screens.friends.components.FriendRequestCard
 import com.translator.TalknLearn.screens.friends.components.OutgoingRequestCard
 import com.translator.TalknLearn.screens.friends.components.SearchUsersDialog
 import com.translator.TalknLearn.ui.components.EmptyStateView
+import com.translator.TalknLearn.ui.components.LocalAppSnackbarHostState
+import com.translator.TalknLearn.ui.components.showAppSnackbar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,14 +83,14 @@ fun FriendsScreen(
         }
     }
 
-    val snackbarHostState = remember { SnackbarHostState() }
+    // The app-wide host (ui/components/AppSnackbar.kt), not a local one.
+    val snackbarHostState = LocalAppSnackbarHostState.current
 
     // Show notification when new friend requests arrive
     LaunchedEffect(uiState.newRequestCount) {
         if (uiState.newRequestCount > 0) {
-            snackbarHostState.showSnackbar(
-                message = t(UiTextKey.FriendsNewRequestsTemplate).replace("{count}", "${uiState.newRequestCount}"),
-                duration = SnackbarDuration.Short
+            snackbarHostState.showAppSnackbar(
+                message = t(UiTextKey.FriendsNewRequestsTemplate).replace("{count}", "${uiState.newRequestCount}")
             )
             viewModel.clearNewRequestCount()
         }
@@ -225,8 +227,7 @@ fun FriendsScreen(
                     tint = MaterialTheme.colorScheme.primary
                 )
             }
-        },
-        snackbarHost = { SnackbarHost(snackbarHostState) }
+        }
     ) { padding ->
         PullToRefreshBox(
             isRefreshing = isRefreshing,
