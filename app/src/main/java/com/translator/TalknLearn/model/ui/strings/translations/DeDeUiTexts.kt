@@ -1108,6 +1108,11 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ChatHideOriginal to "Original ausblenden",
     UiTextKey.ChatJumpToLatest to "Zu den neuesten Nachrichten",
     UiTextKey.ChatEmptyHint to "Tipp: Tippe auf „Übersetzen“, um die Nachrichten deines Freundes in deiner Sprache zu lesen.",
+    UiTextKey.ShareNewLabel to "Neu",
+    UiTextKey.ShareAddToMyWords to "Zu meinen Wörtern",
+    UiTextKey.FriendsSearchHint to "Personen per Benutzername finden",
+    UiTextKey.FriendsMoreOptions to "Weitere Optionen für {username}",
+    UiTextKey.FriendsRemoveSelectedTemplate to "Entfernen ({count})",
 
     // Extended Error Messages
 )

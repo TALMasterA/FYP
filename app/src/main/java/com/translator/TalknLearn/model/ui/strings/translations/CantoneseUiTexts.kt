@@ -1088,6 +1088,11 @@ val CantoneseUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ChatHideOriginal to "隱藏原文",
     UiTextKey.ChatJumpToLatest to "去最新訊息",
     UiTextKey.ChatEmptyHint to "提示：撳「翻譯」就可以用你嘅語言睇朋友嘅訊息。",
+    UiTextKey.ShareNewLabel to "新",
+    UiTextKey.ShareAddToMyWords to "加入我嘅生字",
+    UiTextKey.FriendsSearchHint to "用用戶名搵人",
+    UiTextKey.FriendsMoreOptions to "{username} 嘅更多選項",
+    UiTextKey.FriendsRemoveSelectedTemplate to "移除（{count}）",
 
     // Extended Error Messages
 )

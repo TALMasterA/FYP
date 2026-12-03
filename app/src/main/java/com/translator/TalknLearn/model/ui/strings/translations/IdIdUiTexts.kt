@@ -1094,6 +1094,11 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ChatHideOriginal to "Sembunyikan asli",
     UiTextKey.ChatJumpToLatest to "Ke pesan terbaru",
     UiTextKey.ChatEmptyHint to "Tips: ketuk Terjemahkan untuk membaca pesan temanmu dalam bahasamu.",
+    UiTextKey.ShareNewLabel to "Baru",
+    UiTextKey.ShareAddToMyWords to "Tambahkan ke kata saya",
+    UiTextKey.FriendsSearchHint to "Cari orang berdasarkan nama pengguna",
+    UiTextKey.FriendsMoreOptions to "Opsi lain untuk {username}",
+    UiTextKey.FriendsRemoveSelectedTemplate to "Hapus ({count})",
 
     // Extended Error Messages
 )

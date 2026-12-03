@@ -1096,6 +1096,11 @@ val PtBrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ChatHideOriginal to "Ocultar original",
     UiTextKey.ChatJumpToLatest to "Ir para as mensagens mais recentes",
     UiTextKey.ChatEmptyHint to "Dica: toque em Traduzir para ler as mensagens do seu amigo no seu idioma.",
+    UiTextKey.ShareNewLabel to "Novo",
+    UiTextKey.ShareAddToMyWords to "Adicionar às minhas palavras",
+    UiTextKey.FriendsSearchHint to "Encontrar pessoas pelo nome de usuário",
+    UiTextKey.FriendsMoreOptions to "Mais opções para {username}",
+    UiTextKey.FriendsRemoveSelectedTemplate to "Remover ({count})",
 
     // Extended Error Messages
 )

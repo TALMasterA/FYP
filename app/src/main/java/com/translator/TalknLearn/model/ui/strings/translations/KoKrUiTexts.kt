@@ -1088,6 +1088,11 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ChatHideOriginal to "원문 숨기기",
     UiTextKey.ChatJumpToLatest to "최신 메시지로 이동",
     UiTextKey.ChatEmptyHint to "팁: 번역을 누르면 친구의 메시지를 내 언어로 읽을 수 있어요.",
+    UiTextKey.ShareNewLabel to "새 항목",
+    UiTextKey.ShareAddToMyWords to "내 단어에 추가",
+    UiTextKey.FriendsSearchHint to "사용자 이름으로 사람 찾기",
+    UiTextKey.FriendsMoreOptions to "{username}님에 대한 더보기",
+    UiTextKey.FriendsRemoveSelectedTemplate to "삭제 ({count})",
 
     // Extended Error Messages
 )

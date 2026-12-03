@@ -1101,6 +1101,11 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ChatHideOriginal to "Itago ang orihinal",
     UiTextKey.ChatJumpToLatest to "Pumunta sa pinakabagong mensahe",
     UiTextKey.ChatEmptyHint to "Tip: i-tap ang Isalin para mabasa ang mga mensahe ng kaibigan mo sa iyong wika.",
+    UiTextKey.ShareNewLabel to "Bago",
+    UiTextKey.ShareAddToMyWords to "Idagdag sa mga salita ko",
+    UiTextKey.FriendsSearchHint to "Maghanap ng tao ayon sa username",
+    UiTextKey.FriendsMoreOptions to "Iba pang opsyon para kay {username}",
+    UiTextKey.FriendsRemoveSelectedTemplate to "Alisin ({count})",
 
     // Extended Error Messages
 )

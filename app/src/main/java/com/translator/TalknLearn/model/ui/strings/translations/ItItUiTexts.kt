@@ -1096,6 +1096,11 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ChatHideOriginal to "Nascondi originale",
     UiTextKey.ChatJumpToLatest to "Vai ai messaggi più recenti",
     UiTextKey.ChatEmptyHint to "Suggerimento: tocca Traduci per leggere i messaggi del tuo amico nella tua lingua.",
+    UiTextKey.ShareNewLabel to "Nuovo",
+    UiTextKey.ShareAddToMyWords to "Aggiungi alle mie parole",
+    UiTextKey.FriendsSearchHint to "Trova persone per nome utente",
+    UiTextKey.FriendsMoreOptions to "Altre opzioni per {username}",
+    UiTextKey.FriendsRemoveSelectedTemplate to "Rimuovi ({count})",
 
     // Extended Error Messages
 )

@@ -59,19 +59,6 @@
     <ID>ArgumentListWrapping:FriendsChatGraph.kt$( backStackEntry.arguments?.getString("itemId").orEmpty(), Charsets.UTF_8.name() )</ID>
     <ID>ArgumentListWrapping:FriendsObserveUseCasesTest.kt$FriendsObserveUseCasesTest$(messageId = "m1", chatId = "u1_u2", senderId = "u1", content = "old", createdAt = oldTimestamp)</ID>
     <ID>ArgumentListWrapping:FriendsObserveUseCasesTest.kt$FriendsObserveUseCasesTest$(messageId = "m2", chatId = "u1_u2", senderId = "u1", content = "new", createdAt = newTimestamp)</ID>
-    <ID>ArgumentListWrapping:FriendsScreen.kt$("{count}", "${uiState.friends.size}")</ID>
-    <ID>ArgumentListWrapping:FriendsScreen.kt$("{count}", "${uiState.incomingRequests.size}")</ID>
-    <ID>ArgumentListWrapping:FriendsScreen.kt$("{count}", "${uiState.outgoingRequests.size}")</ID>
-    <ID>ArgumentListWrapping:FriendsScreen.kt$(16.dp)</ID>
-    <ID>ArgumentListWrapping:FriendsScreen.kt$(Icons.Default.ClearAll, contentDescription = null, modifier = Modifier.size(16.dp))</ID>
-    <ID>ArgumentListWrapping:FriendsScreen.kt$(Icons.Default.DoneAll, contentDescription = null, modifier = Modifier.size(16.dp))</ID>
-    <ID>ArgumentListWrapping:FriendsScreen.kt$(UiTextKey.FriendsAcceptAllButton)</ID>
-    <ID>ArgumentListWrapping:FriendsScreen.kt$(UiTextKey.FriendsRejectAllButton)</ID>
-    <ID>ArgumentListWrapping:FriendsScreen.kt$(UiTextKey.FriendsRequestsSection)</ID>
-    <ID>ArgumentListWrapping:FriendsScreen.kt$(UiTextKey.FriendsSectionTitle)</ID>
-    <ID>ArgumentListWrapping:FriendsScreen.kt$(UiTextKey.FriendsSentRequestsSection)</ID>
-    <ID>ArgumentListWrapping:FriendsScreen.kt$(t(UiTextKey.FriendsAcceptAllButton), style = MaterialTheme.typography.labelSmall)</ID>
-    <ID>ArgumentListWrapping:FriendsScreen.kt$(t(UiTextKey.FriendsRejectAllButton), style = MaterialTheme.typography.labelSmall)</ID>
     <ID>ArgumentListWrapping:FriendsViewModelTest.kt$FriendsViewModelTest$("Friend1")</ID>
     <ID>ArgumentListWrapping:FriendsViewModelTest.kt$FriendsViewModelTest$("f1")</ID>
     <ID>ArgumentListWrapping:FriendsViewModelTest.kt$FriendsViewModelTest$("user1")</ID>
@@ -120,18 +107,6 @@
     <ID>ArgumentListWrapping:SharedHistoryLogicTest.kt$SharedHistoryLogicTest$(id = "3", sourceLang = "zh-TW", targetLang = "ja-JP", sourceText = "你好", targetText = "こんにちは")</ID>
     <ID>ArgumentListWrapping:SharedHistoryLogicTest.kt$SharedHistoryLogicTest$(id = "4", sourceLang = "fr-FR", targetLang = "en-US", sourceText = "Bonjour", targetText = "Hello")</ID>
     <ID>ArgumentListWrapping:SharedHistoryLogicTest.kt$SharedHistoryLogicTest$(id = "5", sourceLang = "en-US", targetLang = "ko-KR", sourceText = "Hello", targetText = "안녕하세요")</ID>
-    <ID>ArgumentListWrapping:SharedInboxScreen.kt$("{count}", "${uiState.newItemCount}")</ID>
-    <ID>ArgumentListWrapping:SharedInboxScreen.kt$(18.dp)</ID>
-    <ID>ArgumentListWrapping:SharedInboxScreen.kt$(Icons.Default.Check, contentDescription = t(UiTextKey.ShareAcceptButton), modifier = Modifier.size(18.dp))</ID>
-    <ID>ArgumentListWrapping:SharedInboxScreen.kt$(Icons.Default.Close, contentDescription = t(UiTextKey.ShareDismissButton), modifier = Modifier.size(18.dp))</ID>
-    <ID>ArgumentListWrapping:SharedInboxScreen.kt$(Icons.Default.Delete, contentDescription = t(UiTextKey.ShareDeleteButton), modifier = Modifier.size(18.dp))</ID>
-    <ID>ArgumentListWrapping:SharedInboxScreen.kt$(Icons.Default.Visibility, contentDescription = t(UiTextKey.ShareViewButton), modifier = Modifier.size(18.dp))</ID>
-    <ID>ArgumentListWrapping:SharedInboxScreen.kt$(UiTextKey.ShareAcceptButton)</ID>
-    <ID>ArgumentListWrapping:SharedInboxScreen.kt$(UiTextKey.ShareDeleteButton)</ID>
-    <ID>ArgumentListWrapping:SharedInboxScreen.kt$(UiTextKey.ShareDismissButton)</ID>
-    <ID>ArgumentListWrapping:SharedInboxScreen.kt$(UiTextKey.ShareNewItemsTemplate)</ID>
-    <ID>ArgumentListWrapping:SharedInboxScreen.kt$(UiTextKey.ShareViewButton)</ID>
-    <ID>ArgumentListWrapping:SharedInboxScreen.kt$(colonIdx + 2, arrow)</ID>
     <ID>ArgumentListWrapping:SharedSettingsDataSourceLogicTest.kt$SharedSettingsDataSourceLogicTest$("UNUSED_PARAMETER")</ID>
     <ID>ArgumentListWrapping:SharingRepositoryLogicTest.kt$SharingRepositoryLogicTest$( "a" to 1, "b" to "two", "fullContent" to "body", "c" to true )</ID>
     <ID>ArgumentListWrapping:ShopScreen.kt$(UserSettings.MAX_HISTORY_LIMIT)</ID>
@@ -169,7 +144,6 @@
     <ID>CyclomaticComplexMethod:FirestoreLearningSheetsRepository.kt$FirestoreLearningSheetsRepository$override suspend fun getBatchSheetMetadata( uid: UserId, primary: LanguageCode, targets: List&lt;String&gt; ): Map&lt;String, SheetMetadata&gt;</ID>
     <ID>CyclomaticComplexMethod:FirestoreProfileHelper.kt$FirestoreProfileHelper$suspend fun updatePublicProfile( userId: UserId, updates: Map&lt;String, Any&gt; ): Result&lt;Unit&gt;</ID>
     <ID>CyclomaticComplexMethod:FirestoreUserSettingsRepository.kt$FirestoreUserSettingsRepository$@Suppress("UNCHECKED_CAST") private fun parseSettings(snap: com.google.firebase.firestore.DocumentSnapshot?): UserSettings</ID>
-    <ID>CyclomaticComplexMethod:FriendsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FriendsScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, onOpenChat: (friendId: String, friendUsername: String) -&gt; Unit = { _, _ -&gt; }, onOpenSharedInbox: () -&gt; Unit = {}, onOpenBlockedUsers: () -&gt; Unit = {}, onOpenNotifSettings: () -&gt; Unit = {}, onNavigateToProfile: () -&gt; Unit = {}, // NOTE: hasUnseenSharedItems / unseenSharedItemsCount / unseenFriendRequestCount are // intentionally NOT parameters here. They are read directly from the ViewModel so // the screen always reflects live StateFlow values and recomposes correctly. // Passing them as plain Boolean/Int from the NavGraph lambda causes stale values // because non-@Composable graph functions do not participate in Compose snapshot reads. @Suppress("UNUSED_PARAMETER") hasUnseenSharedItems: Boolean = false, @Suppress("UNUSED_PARAMETER") unseenSharedItemsCount: Int = 0, @Suppress("UNUSED_PARAMETER") hasUnreadMessages: Boolean = false, @Suppress("UNUSED_PARAMETER") unseenFriendRequestCount: Int = 0, viewModel: FriendsViewModel = hiltViewModel() )</ID>
     <ID>CyclomaticComplexMethod:HistoryContinuousSessionBubbles.kt$@Composable fun HistoryContinuousSessionBubbles( records: List&lt;TranslationRecord&gt;, speakerAName: String, speakerBName: String, speakingRecordId: String?, speakingType: String?, isTtsRunning: Boolean, ttsStatus: String, onSpeakOriginal: (TranslationRecord) -&gt; Unit, onSpeakTranslation: (TranslationRecord) -&gt; Unit, onDelete: (TranslationRecord) -&gt; Unit, onToggleFavorite: (TranslationRecord) -&gt; Unit, favoritedTexts: Set&lt;String&gt;, addingFavoriteId: String?, deleteLabel: String, modifier: Modifier = Modifier, )</ID>
     <ID>CyclomaticComplexMethod:HistoryScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HistoryScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, onOpenFavorites: () -&gt; Unit = {}, )</ID>
     <ID>CyclomaticComplexMethod:LearningViewModel.kt$LearningViewModel$private fun refreshSheetMetaForClusters()</ID>
@@ -179,7 +153,6 @@
     <ID>CyclomaticComplexMethod:QuizParser.kt$QuizParser$private fun parseJsonQuiz(raw: String): List&lt;QuizQuestion&gt;?</ID>
     <ID>CyclomaticComplexMethod:QuizScreen.kt$@Composable fun QuizScreen( appLanguageState: AppLanguageState, primaryCode: String, targetCode: String, onBack: () -&gt; Unit, learningViewModel: LearningViewModel, viewModel: LearningSheetViewModel = hiltViewModel(), )</ID>
     <ID>CyclomaticComplexMethod:SettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SettingsScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, onOpenResetPassword: () -&gt; Unit = {}, onOpenProfile: () -&gt; Unit = {}, onOpenMyProfile: () -&gt; Unit = {}, onOpenShop: () -&gt; Unit = {}, onOpenFeedback: () -&gt; Unit = {}, viewModel: SettingsViewModel = hiltViewModel() )</ID>
-    <ID>CyclomaticComplexMethod:SharedInboxScreen.kt$@Composable private fun SharedItemCard( item: SharedItem, t: (UiTextKey) -&gt; String, isNew: Boolean = false, onAccept: () -&gt; Unit, onDismiss: () -&gt; Unit, onDelete: () -&gt; Unit = {}, onViewMaterial: () -&gt; Unit = {}, isProcessing: Boolean )</ID>
     <ID>CyclomaticComplexMethod:SharedMaterialDetailScreen.kt$@Composable fun SharedMaterialDetailScreen( itemId: String, appLanguageState: AppLanguageState, onBack: () -&gt; Unit, detailViewModel: SharedMaterialDetailViewModel = hiltViewModel() )</ID>
     <ID>CyclomaticComplexMethod:WordBankGenerationDelegate.kt$WordBankGenerationDelegate$internal suspend fun parseWordBankResponse(content: String): List&lt;WordBankItem&gt;</ID>
     <ID>CyclomaticComplexMethod:WordBankScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun WordBankScreen( viewModel: WordBankViewModel, customWordsViewModel: CustomWordsViewModel, appLanguageState: AppLanguageState, onBack: () -&gt; Unit )</ID>
@@ -367,9 +340,6 @@
     <ID>Indentation:FirebaseTranslationRepositoryTest.kt$FirebaseTranslationRepositoryTest$ </ID>
     <ID>Indentation:FirestoreQuizRepository.kt$FirestoreQuizRepository$ </ID>
     <ID>Indentation:FrFrUiTexts.kt$ </ID>
-    <ID>Indentation:FriendCard.kt$ </ID>
-    <ID>Indentation:FriendRequestCards.kt$ </ID>
-    <ID>Indentation:FriendsScreen.kt$ </ID>
     <ID>Indentation:HistoryScreen.kt$ </ID>
     <ID>Indentation:HistoryUiStateTest.kt$HistoryUiStateTest$ </ID>
     <ID>Indentation:IdIdUiTexts.kt$ </ID>
@@ -387,7 +357,6 @@
     <ID>Indentation:QuizScreen.kt$ </ID>
     <ID>Indentation:RuRuUiTexts.kt$ </ID>
     <ID>Indentation:SettingsViewModel.kt$SettingsViewModel$ </ID>
-    <ID>Indentation:SharedInboxScreen.kt$ </ID>
     <ID>Indentation:ShopCoinLogicTest.kt$ShopCoinLogicTest$ </ID>
     <ID>Indentation:ThThUiTexts.kt$ </ID>
     <ID>Indentation:UiLanguageStateController.kt$ </ID>
@@ -472,7 +441,6 @@
     <ID>LongMethod:CustomWordBankView.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun AddCustomWordFullDialog( onDismiss: () -&gt; Unit, onConfirm: (original: String, translated: String, pronunciation: String, example: String, sourceLang: String, targetLang: String) -&gt; Unit, onTranslate: (text: String, sourceLang: String, targetLang: String, onResult: (String) -&gt; Unit) -&gt; Unit, isTranslating: Boolean, supportedLanguages: List&lt;String&gt;, uiLanguageNameFor: (String) -&gt; String, t: (UiTextKey) -&gt; String )</ID>
     <ID>LongMethod:FeedbackScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FeedbackScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, viewModel: FeedbackViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:FirestoreChatRepository.kt$FirestoreChatRepository$private suspend fun updateChatMetadata( chatId: String, fromUserId: UserId, toUserId: UserId, lastMessageContent: String )</ID>
-    <ID>LongMethod:FriendCard.kt$@Composable fun FriendCard( friend: FriendRelation, unreadCount: Int = 0, unreadMessagesText: String = "New messages", onClick: () -&gt; Unit, sendMessageText: String = "Send message", isDeleteMode: Boolean = false, isSelected: Boolean = false, onToggleSelect: () -&gt; Unit = {}, blockButtonText: String = "Block", onBlock: () -&gt; Unit = {} )</ID>
     <ID>LongMethod:FriendSelectorDialog.kt$@Composable fun FriendSelectorDialog( friends: List&lt;FriendRelation&gt;, isLoading: Boolean, t: (UiTextKey) -&gt; String, onFriendSelected: (UserId) -&gt; Unit, onDismiss: () -&gt; Unit, onSaveToSelf: (() -&gt; Unit)? = null )</ID>
     <ID>LongMethod:FriendsChatGraph.kt$internal fun NavGraphBuilder.friendsChatGraph( navController: NavController, navigateToLogin: () -&gt; Unit, appLanguageState: AppLanguageState, hasUnseenSharedItems: Boolean, unseenSharedItemsCount: Int, hasUnreadMessages: Boolean, unseenFriendRequestCount: Int, )</ID>
     <ID>LongMethod:FriendsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FriendsScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, onOpenChat: (friendId: String, friendUsername: String) -&gt; Unit = { _, _ -&gt; }, onOpenSharedInbox: () -&gt; Unit = {}, onOpenBlockedUsers: () -&gt; Unit = {}, onOpenNotifSettings: () -&gt; Unit = {}, onNavigateToProfile: () -&gt; Unit = {}, // NOTE: hasUnseenSharedItems / unseenSharedItemsCount / unseenFriendRequestCount are // intentionally NOT parameters here. They are read directly from the ViewModel so // the screen always reflects live StateFlow values and recomposes correctly. // Passing them as plain Boolean/Int from the NavGraph lambda causes stale values // because non-@Composable graph functions do not participate in Compose snapshot reads. @Suppress("UNUSED_PARAMETER") hasUnseenSharedItems: Boolean = false, @Suppress("UNUSED_PARAMETER") unseenSharedItemsCount: Int = 0, @Suppress("UNUSED_PARAMETER") hasUnreadMessages: Boolean = false, @Suppress("UNUSED_PARAMETER") unseenFriendRequestCount: Int = 0, viewModel: FriendsViewModel = hiltViewModel() )</ID>
@@ -488,7 +456,6 @@
     <ID>LongMethod:QuizScreen.kt$@Composable fun QuizScreen( appLanguageState: AppLanguageState, primaryCode: String, targetCode: String, onBack: () -&gt; Unit, learningViewModel: LearningViewModel, viewModel: LearningSheetViewModel = hiltViewModel(), )</ID>
     <ID>LongMethod:ResetPasswordScreen.kt$@Composable fun ResetPasswordScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, viewModel: AuthViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:SettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SettingsScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, onOpenResetPassword: () -&gt; Unit = {}, onOpenProfile: () -&gt; Unit = {}, onOpenMyProfile: () -&gt; Unit = {}, onOpenShop: () -&gt; Unit = {}, onOpenFeedback: () -&gt; Unit = {}, viewModel: SettingsViewModel = hiltViewModel() )</ID>
-    <ID>LongMethod:SharedInboxScreen.kt$@Composable private fun SharedItemCard( item: SharedItem, t: (UiTextKey) -&gt; String, isNew: Boolean = false, onAccept: () -&gt; Unit, onDismiss: () -&gt; Unit, onDelete: () -&gt; Unit = {}, onViewMaterial: () -&gt; Unit = {}, isProcessing: Boolean )</ID>
     <ID>LongMethod:SharedInboxScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SharedInboxScreen( viewModel: SharedInboxViewModel = hiltViewModel(), appLanguageState: AppLanguageState, onBack: () -&gt; Unit, onViewMaterial: (itemId: String) -&gt; Unit = {} )</ID>
     <ID>LongMethod:SharedMaterialDetailScreen.kt$@Composable fun SharedMaterialDetailScreen( itemId: String, appLanguageState: AppLanguageState, onBack: () -&gt; Unit, detailViewModel: SharedMaterialDetailViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:ShopScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ShopScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, viewModel: ShopViewModel = hiltViewModel() )</ID>
@@ -504,7 +471,6 @@
     <ID>LongParameterList:CustomWordBankView.kt$( customWords: List&lt;WordBankItem&gt;, isSpeaking: Boolean, speakingItemId: String?, speakingType: SpeakingType?, isTranslating: Boolean, onSpeakWord: (WordBankItem, SpeakingType) -&gt; Unit, onDeleteWord: (WordBankItem) -&gt; Unit, onUpdateWordLanguage: (WordBankItem, String) -&gt; Unit, onAddWord: (original: String, translated: String, pronunciation: String, example: String, sourceLang: String, targetLang: String) -&gt; Unit, onTranslate: (text: String, sourceLang: String, targetLang: String, onResult: (String) -&gt; Unit) -&gt; Unit, supportedLanguages: List&lt;String&gt;, uiLanguageNameFor: (String) -&gt; String, t: (UiTextKey) -&gt; String )</ID>
     <ID>LongParameterList:CustomWordBankView.kt$( word: WordBankItem, isSpeaking: Boolean, speakingType: SpeakingType?, onSpeakOriginal: () -&gt; Unit, onSpeakTranslated: () -&gt; Unit, onDelete: () -&gt; Unit, onUpdateWordLanguage: (String) -&gt; Unit, supportedLanguages: List&lt;String&gt;, uiLanguageNameFor: (String) -&gt; String, t: (UiTextKey) -&gt; String )</ID>
     <ID>LongParameterList:FirestoreCustomWordsRepository.kt$FirestoreCustomWordsRepository$( userId: String, wordId: String, originalWord: String, translatedWord: String, pronunciation: String, example: String, sourceLang: String, targetLang: String )</ID>
-    <ID>LongParameterList:FriendCard.kt$( friend: FriendRelation, unreadCount: Int = 0, unreadMessagesText: String = "New messages", onClick: () -&gt; Unit, sendMessageText: String = "Send message", isDeleteMode: Boolean = false, isSelected: Boolean = false, onToggleSelect: () -&gt; Unit = {}, blockButtonText: String = "Block", onBlock: () -&gt; Unit = {} )</ID>
     <ID>LongParameterList:FriendsScreen.kt$( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, onOpenChat: (friendId: String, friendUsername: String) -&gt; Unit = { _, _ -&gt; }, onOpenSharedInbox: () -&gt; Unit = {}, onOpenBlockedUsers: () -&gt; Unit = {}, onOpenNotifSettings: () -&gt; Unit = {}, onNavigateToProfile: () -&gt; Unit = {}, // NOTE: hasUnseenSharedItems / unseenSharedItemsCount / unseenFriendRequestCount are // intentionally NOT parameters here. They are read directly from the ViewModel so // the screen always reflects live StateFlow values and recomposes correctly. // Passing them as plain Boolean/Int from the NavGraph lambda causes stale values // because non-@Composable graph functions do not participate in Compose snapshot reads. @Suppress("UNUSED_PARAMETER") hasUnseenSharedItems: Boolean = false, @Suppress("UNUSED_PARAMETER") unseenSharedItemsCount: Int = 0, @Suppress("UNUSED_PARAMETER") hasUnreadMessages: Boolean = false, @Suppress("UNUSED_PARAMETER") unseenFriendRequestCount: Int = 0, viewModel: FriendsViewModel = hiltViewModel() )</ID>
     <ID>LongParameterList:HistoryContinuousSessionBubbles.kt$( records: List&lt;TranslationRecord&gt;, speakerAName: String, speakerBName: String, speakingRecordId: String?, speakingType: String?, isTtsRunning: Boolean, ttsStatus: String, onSpeakOriginal: (TranslationRecord) -&gt; Unit, onSpeakTranslation: (TranslationRecord) -&gt; Unit, onDelete: (TranslationRecord) -&gt; Unit, onToggleFavorite: (TranslationRecord) -&gt; Unit, favoritedTexts: Set&lt;String&gt;, addingFavoriteId: String?, deleteLabel: String, modifier: Modifier = Modifier, )</ID>
     <ID>LongParameterList:HistoryContinuousTab.kt$( sessions: List&lt;HistorySessionUi&gt;, selectedSessionId: String?, sessionNames: Map&lt;String, String&gt;, noSessionsText: String, openLabel: String, nameLabel: String, deleteLabel: String, sessionTitleTemplate: String, itemsCountTemplate: String, onOpenSession: (String) -&gt; Unit, onRequestRename: (String) -&gt; Unit, onRequestDelete: (String) -&gt; Unit, onFavouriteSession: (String, List&lt;com.translator.TalknLearn.model.TranslationRecord&gt;) -&gt; Unit = { _, _ -&gt; }, onUnfavouriteSession: (String, List&lt;com.translator.TalknLearn.model.TranslationRecord&gt;) -&gt; Unit = { _, _ -&gt; }, isSessionFavourited: (List&lt;com.translator.TalknLearn.model.TranslationRecord&gt;) -&gt; Boolean = { false }, favouritingSessionId: String? = null, modifier: Modifier = Modifier, )</ID>
@@ -519,7 +485,6 @@
     <ID>LongParameterList:SearchUsersDialog.kt$( user: PublicUserProfile, onSendRequest: (String) -&gt; Unit, requestStatus: RequestStatus, addButtonText: String, noteLabel: String = "Request Note (optional)", notePlaceholder: String = "Add a short note...", statusAlreadyFriends: String = "Already friends", statusRequestSent: String = "Request sent — awaiting reply", statusRequestReceived: String = "This user sent you a request" )</ID>
     <ID>LongParameterList:SettingsScreen.kt$( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, onOpenResetPassword: () -&gt; Unit = {}, onOpenProfile: () -&gt; Unit = {}, onOpenMyProfile: () -&gt; Unit = {}, onOpenShop: () -&gt; Unit = {}, onOpenFeedback: () -&gt; Unit = {}, viewModel: SettingsViewModel = hiltViewModel() )</ID>
     <ID>LongParameterList:ShareWordUseCase.kt$ShareWordUseCase$( fromUserId: UserId, fromUsername: String, toUserId: UserId, sourceText: String, targetText: String, sourceLang: String, targetLang: String, notes: String = "" )</ID>
-    <ID>LongParameterList:SharedInboxScreen.kt$( item: SharedItem, t: (UiTextKey) -&gt; String, isNew: Boolean = false, onAccept: () -&gt; Unit, onDismiss: () -&gt; Unit, onDelete: () -&gt; Unit = {}, onViewMaterial: () -&gt; Unit = {}, isProcessing: Boolean )</ID>
     <ID>LongParameterList:SpeechViewModel.kt$SpeechViewModel$( mode: String, sourceText: String, targetText: String, sourceLang: String, targetLang: String, sessionId: String = "", speaker: String? = null, direction: String? = null, sequence: Long? = null, )</ID>
     <ID>LongParameterList:WordBankItemCard.kt$( word: WordBankItem, isSpeaking: Boolean, speakingType: SpeakingType?, onSpeakOriginal: () -&gt; Unit, onSpeakTranslated: () -&gt; Unit, onSpeakExample: () -&gt; Unit, onDelete: () -&gt; Unit, onShare: (() -&gt; Unit)? = null, t: (UiTextKey) -&gt; String )</ID>
     <ID>LoopWithTooManyJumpStatements:QuizParser.kt$QuizParser$for</ID>
@@ -610,12 +575,6 @@
     <ID>MaxLineLength:FrFrUiTexts.kt$UiTextKey.ShopHistoryExpandedMessage to "Votre limite d'historique est maintenant de {limit} entrées ! Vous pouvez voir plus de traductions !"</ID>
     <ID>MaxLineLength:FrFrUiTexts.kt$UiTextKey.SpeechInstructions to "Appuyez sur le micro pour démarrer la reconnaissance vocale, puis appuyez sur traduire. Si la détection automatique ne se met pas à jour après un changement de texte ou de langue, appuyez sur actualiser en haut à droite."</ID>
     <ID>MaxLineLength:FrFrUiTexts.kt$UiTextKey.WordBankRegenInfoMessage to "Pour mettre à jour la banque de mots :\n\n• Première génération : à tout moment\n• Mise à jour : au moins 20 enregistrements de plus\n\nLe bouton devient bleu quand il y en a assez. S'il est gris, continuez à traduire !\n\n💡 Astuce : si le nombre ne se met pas à jour, redémarrez l'app."</ID>
-    <ID>MaxLineLength:FriendsScreen.kt$Icon(Icons.Default.ClearAll, contentDescription = null, modifier = Modifier.size(16.dp))</ID>
-    <ID>MaxLineLength:FriendsScreen.kt$Icon(Icons.Default.DoneAll, contentDescription = null, modifier = Modifier.size(16.dp))</ID>
-    <ID>MaxLineLength:FriendsScreen.kt$Text(t(UiTextKey.FriendsAcceptAllButton), style = MaterialTheme.typography.labelSmall)</ID>
-    <ID>MaxLineLength:FriendsScreen.kt$Text(t(UiTextKey.FriendsRejectAllButton), style = MaterialTheme.typography.labelSmall)</ID>
-    <ID>MaxLineLength:FriendsScreen.kt$text = t(UiTextKey.FriendsRequestsSection).replace("{count}", "${uiState.incomingRequests.size}")</ID>
-    <ID>MaxLineLength:FriendsScreen.kt$text = t(UiTextKey.FriendsSentRequestsSection).replace("{count}", "${uiState.outgoingRequests.size}")</ID>
     <ID>MaxLineLength:IdIdUiTexts.kt$UiTextKey.AccountDeleteConfirmMessage to "Semua data akan dihapus permanen: riwayat, bank kata, materi belajar, pengaturan. Masukkan kata sandi untuk konfirmasi."</ID>
     <ID>MaxLineLength:IdIdUiTexts.kt$UiTextKey.AuthRegisterRules</ID>
     <ID>MaxLineLength:IdIdUiTexts.kt$UiTextKey.ChatClearConversationMessage to "Sembunyikan semua pesan dari percakapan ini? Akan tetap tersembunyi saat dibuka kembali. Orang lain tidak terpengaruh."</ID>
@@ -678,7 +637,6 @@
     <ID>MaxLineLength:RuRuUiTexts.kt$UiTextKey.SpeechInstructions to "Нажмите микрофон для распознавания речи. Если автоопределение не обновляется после смены, нажмите обновить вверху справа"</ID>
     <ID>MaxLineLength:RuRuUiTexts.kt$UiTextKey.WordBankRegenInfoMessage to "Обновление словаря:\n\n• Первый раз: в любой момент\n• Обновление: нужно 20 дополнительных записей\n\nКнопка станет зелёной, когда будет готово. Если серая, делайте больше переводов!\n\n💡 Совет: Если счётчик не обновляется, перезапустите приложение"</ID>
     <ID>MaxLineLength:ShareLearningMaterialUseCaseTest.kt$RecordingSharingRepository$override suspend fun shareWord(fromUserId: UserId, fromUsername: String, toUserId: UserId, wordData: Map&lt;String, Any&gt;)</ID>
-    <ID>MaxLineLength:SharedInboxScreen.kt$Icon(Icons.Default.Visibility, contentDescription = t(UiTextKey.ShareViewButton), modifier = Modifier.size(18.dp))</ID>
     <ID>MaxLineLength:ShopScreen.kt$(uiState.currentHistoryLimit + UserSettings.HISTORY_EXPANSION_INCREMENT).coerceAtMost(UserSettings.MAX_HISTORY_LIMIT).toString()</ID>
     <ID>MaxLineLength:ThThUiTexts.kt$UiTextKey.LearningRegenInfoMessage to "สร้างสื่อการเรียนใหม่:\n\n• ครั้งแรก: เมื่อไหร่ก็ได้\n• สร้างใหม่: ต้องมี 5 รายการเพิ่ม\n\nปุ่มจะเปลี่ยนเขียวเมื่อพร้อม ถ้าเทา แปลเพิ่มอีก!\n\n💡 เคล็ดลับ: หากจำนวนไม่อัพเดท เปิดแอปใหม่"</ID>
     <ID>MaxLineLength:ThThUiTexts.kt$UiTextKey.LearningSheetWhatIsThisDesc to "สื่อการเรียนสร้างจากประวัติแปล ประกอบด้วยคำศัพท์ คำจำกัดความ ตัวอย่าง และหมายเหตุไวยากรณ์ ทดสอบความรู้ด้วยแบบทดสอบ!"</ID>
@@ -709,7 +667,6 @@
     <ID>MaximumLineLength:EsEsUiTexts.kt$ </ID>
     <ID>MaximumLineLength:FilPhUiTexts.kt$ </ID>
     <ID>MaximumLineLength:FrFrUiTexts.kt$ </ID>
-    <ID>MaximumLineLength:FriendsScreen.kt$ </ID>
     <ID>MaximumLineLength:IdIdUiTexts.kt$ </ID>
     <ID>MaximumLineLength:ItItUiTexts.kt$ </ID>
     <ID>MaximumLineLength:JaJpUiTexts.kt$ </ID>
@@ -721,7 +678,6 @@
     <ID>MaximumLineLength:QuizDialogs.kt$ </ID>
     <ID>MaximumLineLength:RuRuUiTexts.kt$ </ID>
     <ID>MaximumLineLength:ShareLearningMaterialUseCaseTest.kt$RecordingSharingRepository$ </ID>
-    <ID>MaximumLineLength:SharedInboxScreen.kt$ </ID>
     <ID>MaximumLineLength:ShopScreen.kt$ </ID>
     <ID>MaximumLineLength:ThThUiTexts.kt$ </ID>
     <ID>MaximumLineLength:UiTextLearning.kt$ </ID>
@@ -745,13 +701,7 @@
     <ID>MultiLineIfElse:FirestoreQuizRepository.kt$FirestoreQuizRepository$minOf(current.lowestScore, attempt.totalScore)</ID>
     <ID>MultiLineIfElse:FirestoreQuizRepository.kt$FirestoreQuizRepository$null</ID>
     <ID>MultiLineIfElse:FirestoreQuizRepository.kt$FirestoreQuizRepository$return false</ID>
-    <ID>MultiLineIfElse:FriendCard.kt$MaterialTheme.colorScheme.onSurfaceVariant</ID>
-    <ID>MultiLineIfElse:FriendCard.kt$MaterialTheme.colorScheme.primary</ID>
-    <ID>MultiLineIfElse:FriendRequestCards.kt$"To: ${request.toUserId.take(12)}…"</ID>
-    <ID>MultiLineIfElse:FriendRequestCards.kt$request.toUsername</ID>
     <ID>MultiLineIfElse:FriendSearchDelegate.kt$FriendSearchDelegate$null</ID>
-    <ID>MultiLineIfElse:FriendsScreen.kt$MaterialTheme.colorScheme.error</ID>
-    <ID>MultiLineIfElse:FriendsScreen.kt$MaterialTheme.colorScheme.onSurface</ID>
     <ID>MultiLineIfElse:HistoryContinuousTab.kt$onFavouriteSession(sid, records)</ID>
     <ID>MultiLineIfElse:HistoryContinuousTab.kt$onUnfavouriteSession(sid, records)</ID>
     <ID>MultiLineIfElse:HistoryScreen.kt$"${uiLanguageNameFor(code)} (${languageCounts[code] ?: 0})"</ID>
@@ -776,7 +726,6 @@
     <ID>MultiLineIfElse:SharedFriendsDataSource.kt$SharedFriendsDataSource$return</ID>
     <ID>MultiLineIfElse:SharedFriendsLogicTest.kt$SharedFriendsLogicTest$rel</ID>
     <ID>MultiLineIfElse:SharedFriendsLogicTest.kt$SharedFriendsLogicTest$rel.copy(friendUsername = newName)</ID>
-    <ID>MultiLineIfElse:SharedInboxScreen.kt$rawTitle</ID>
     <ID>MultiLineIfElse:UiLanguageStateController.kt$emptyMap()</ID>
     <ID>MultiLineIfElse:UiLanguageStateController.kt$hardcodedUiTexts[selected] ?: emptyMap()</ID>
     <ID>MultiLineIfElse:WordBankCacheDataStore.kt$WordBankCacheDataStore$WordBankCacheData()</ID>
@@ -902,7 +851,6 @@
     <ID>NoConsecutiveBlankLines:SessionManagementLogicTest.kt$ </ID>
     <ID>NoConsecutiveBlankLines:SetAutoThemeEnabledUseCase.kt$ </ID>
     <ID>NoConsecutiveBlankLines:SharedHistoryDataSourceExtendedLogicTest.kt$ </ID>
-    <ID>NoConsecutiveBlankLines:SharedInboxScreen.kt$ </ID>
     <ID>NoConsecutiveBlankLines:SharedInboxViewModel.kt$ </ID>
     <ID>NoConsecutiveBlankLines:SharedMaterialDetailScreen.kt$ </ID>
     <ID>NoConsecutiveBlankLines:SharedMaterialDetailViewModel.kt$ </ID>
@@ -921,7 +869,6 @@
     <ID>NoEmptyFirstLineInMethodBlock:CommonUi.kt$ </ID>
     <ID>NoEmptyFirstLineInMethodBlock:ContinuousConversationScreen.kt$ </ID>
     <ID>NoEmptyFirstLineInMethodBlock:FirebaseTranslationRepositoryTest.kt$FirebaseTranslationRepositoryTest$ </ID>
-    <ID>NoEmptyFirstLineInMethodBlock:FriendsScreen.kt$ </ID>
     <ID>NoEmptyFirstLineInMethodBlock:ShopScreen.kt$ </ID>
     <ID>NoEmptyFirstLineInMethodBlock:WordBankLanguageSelection.kt$ </ID>
     <ID>NoMultipleSpaces:AzureLanguageConfig.kt$LanguageDisplayNames$ </ID>
@@ -1083,12 +1030,8 @@
     <ID>NoWildcardImports:FirestoreHistoryRepositoryLogicTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:FirestoreQuizRepository.kt$import com.translator.TalknLearn.model.*</ID>
     <ID>NoWildcardImports:FontSizeUtilsTest.kt$import org.junit.Assert.*</ID>
-    <ID>NoWildcardImports:FriendCard.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>NoWildcardImports:FriendCard.kt$import androidx.compose.material3.*</ID>
     <ID>NoWildcardImports:FriendMessageExtendedTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:FriendRelationTest.kt$import org.junit.Assert.*</ID>
-    <ID>NoWildcardImports:FriendRequestCards.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>NoWildcardImports:FriendRequestCards.kt$import androidx.compose.material3.*</ID>
     <ID>NoWildcardImports:FriendRequestTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:FriendSelectorDialog.kt$import androidx.compose.foundation.layout.*</ID>
     <ID>NoWildcardImports:FriendSelectorDialog.kt$import androidx.compose.material3.*</ID>
@@ -1099,10 +1042,6 @@
     <ID>NoWildcardImports:FriendsFlowIntegrationTest.kt$import org.mockito.kotlin.*</ID>
     <ID>NoWildcardImports:FriendsObserveUseCasesTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:FriendsRepositoryLogicTest.kt$import org.junit.Assert.*</ID>
-    <ID>NoWildcardImports:FriendsScreen.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>NoWildcardImports:FriendsScreen.kt$import androidx.compose.material.icons.filled.*</ID>
-    <ID>NoWildcardImports:FriendsScreen.kt$import androidx.compose.material3.*</ID>
-    <ID>NoWildcardImports:FriendsScreen.kt$import androidx.compose.runtime.*</ID>
     <ID>NoWildcardImports:FriendsViewModel.kt$import com.translator.TalknLearn.domain.friends.*</ID>
     <ID>NoWildcardImports:FriendsViewModelBadgeSettingsTest.kt$import com.translator.TalknLearn.domain.friends.*</ID>
     <ID>NoWildcardImports:FriendsViewModelBadgeSettingsTest.kt$import org.junit.Assert.*</ID>
@@ -1216,10 +1155,6 @@
     <ID>NoWildcardImports:SharedHistoryDataSource.kt$import kotlinx.coroutines.flow.*</ID>
     <ID>NoWildcardImports:SharedHistoryDataSourceExtendedLogicTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:SharedHistoryLogicTest.kt$import org.junit.Assert.*</ID>
-    <ID>NoWildcardImports:SharedInboxScreen.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>NoWildcardImports:SharedInboxScreen.kt$import androidx.compose.material.icons.filled.*</ID>
-    <ID>NoWildcardImports:SharedInboxScreen.kt$import androidx.compose.material3.*</ID>
-    <ID>NoWildcardImports:SharedInboxScreen.kt$import androidx.compose.runtime.*</ID>
     <ID>NoWildcardImports:SharedInboxViewModelTest.kt$import kotlinx.coroutines.test.*</ID>
     <ID>NoWildcardImports:SharedInboxViewModelTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:SharedInboxViewModelTest.kt$import org.mockito.kotlin.*</ID>
@@ -1509,12 +1444,8 @@
     <ID>WildcardImport:FirestoreHistoryRepositoryLogicTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:FirestoreQuizRepository.kt$import com.translator.TalknLearn.model.*</ID>
     <ID>WildcardImport:FontSizeUtilsTest.kt$import org.junit.Assert.*</ID>
-    <ID>WildcardImport:FriendCard.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>WildcardImport:FriendCard.kt$import androidx.compose.material3.*</ID>
     <ID>WildcardImport:FriendMessageExtendedTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:FriendRelationTest.kt$import org.junit.Assert.*</ID>
-    <ID>WildcardImport:FriendRequestCards.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>WildcardImport:FriendRequestCards.kt$import androidx.compose.material3.*</ID>
     <ID>WildcardImport:FriendRequestTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:FriendSelectorDialog.kt$import androidx.compose.foundation.layout.*</ID>
     <ID>WildcardImport:FriendSelectorDialog.kt$import androidx.compose.material3.*</ID>
@@ -1525,10 +1456,6 @@
     <ID>WildcardImport:FriendsFlowIntegrationTest.kt$import org.mockito.kotlin.*</ID>
     <ID>WildcardImport:FriendsObserveUseCasesTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:FriendsRepositoryLogicTest.kt$import org.junit.Assert.*</ID>
-    <ID>WildcardImport:FriendsScreen.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>WildcardImport:FriendsScreen.kt$import androidx.compose.material.icons.filled.*</ID>
-    <ID>WildcardImport:FriendsScreen.kt$import androidx.compose.material3.*</ID>
-    <ID>WildcardImport:FriendsScreen.kt$import androidx.compose.runtime.*</ID>
     <ID>WildcardImport:FriendsViewModel.kt$import com.translator.TalknLearn.domain.friends.*</ID>
     <ID>WildcardImport:FriendsViewModelBadgeSettingsTest.kt$import com.translator.TalknLearn.domain.friends.*</ID>
     <ID>WildcardImport:FriendsViewModelBadgeSettingsTest.kt$import org.junit.Assert.*</ID>
@@ -1642,10 +1569,6 @@
     <ID>WildcardImport:SharedHistoryDataSource.kt$import kotlinx.coroutines.flow.*</ID>
     <ID>WildcardImport:SharedHistoryDataSourceExtendedLogicTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:SharedHistoryLogicTest.kt$import org.junit.Assert.*</ID>
-    <ID>WildcardImport:SharedInboxScreen.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>WildcardImport:SharedInboxScreen.kt$import androidx.compose.material.icons.filled.*</ID>
-    <ID>WildcardImport:SharedInboxScreen.kt$import androidx.compose.material3.*</ID>
-    <ID>WildcardImport:SharedInboxScreen.kt$import androidx.compose.runtime.*</ID>
     <ID>WildcardImport:SharedInboxViewModelTest.kt$import kotlinx.coroutines.test.*</ID>
     <ID>WildcardImport:SharedInboxViewModelTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:SharedInboxViewModelTest.kt$import org.mockito.kotlin.*</ID>

@@ -1093,6 +1093,11 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ChatHideOriginal to "ซ่อนต้นฉบับ",
     UiTextKey.ChatJumpToLatest to "ไปที่ข้อความล่าสุด",
     UiTextKey.ChatEmptyHint to "เคล็ดลับ: แตะ แปล เพื่ออ่านข้อความของเพื่อนเป็นภาษาของคุณ",
+    UiTextKey.ShareNewLabel to "ใหม่",
+    UiTextKey.ShareAddToMyWords to "เพิ่มในคำศัพท์ของฉัน",
+    UiTextKey.FriendsSearchHint to "ค้นหาผู้คนด้วยชื่อผู้ใช้",
+    UiTextKey.FriendsMoreOptions to "ตัวเลือกเพิ่มเติมสำหรับ {username}",
+    UiTextKey.FriendsRemoveSelectedTemplate to "ลบ ({count})",
 
     // Extended Error Messages
 )

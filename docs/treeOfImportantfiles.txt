@@ -360,16 +360,17 @@ FYP/
 │       │       │   │   ├── FriendListDelegate.kt          ← Delete mode & friend-list refresh (extracted)
 │       │       │   │   ├── FriendRequestDelegate.kt       ← Friend request send/accept/reject/batch (extracted)
 │       │       │   │   ├── FriendSearchDelegate.kt        ← Search logic (extracted)
+│       │       │   │   ├── FriendsComponents.kt           ← Stateless friends list: search pill, grouped rows, requests, sent, friends
 │       │       │   │   ├── FriendsScreen.kt               ← Top-level screen + tab scaffolding
 │       │       │   │   ├── FriendsViewModel.kt            ← Thin ViewModel delegating to 4 delegate classes
 │       │       │   │   ├── components/                    ← Extracted composables
-│       │       │   │   │   ├── FriendCard.kt
-│       │       │   │   │   ├── FriendRequestCards.kt
 │       │       │   │   │   └── SearchUsersDialog.kt
 │       │       │   │   ├── MyProfileScreen.kt
 │       │       │   │   ├── MyProfileViewModel.kt
+│       │       │   │   ├── SharedInboxComponents.kt       ← Stateless shared inbox list and cards with previews
 │       │       │   │   ├── SharedInboxScreen.kt
 │       │       │   │   ├── SharedInboxViewModel.kt
+│       │       │   │   ├── SharedItemPreview.kt           ← Pure rules: word / sheet preview, language pair, Markdown excerpt
 │       │       │   │   ├── SharedMaterialDetailScreen.kt
 │       │       │   │   └── SharedMaterialDetailViewModel.kt
 │       │       │   ├── help/
@@ -690,6 +691,7 @@ FYP/
 │       │   │   │   ├── FriendsViewModelTest.kt
 │       │   │   │   ├── MyProfileViewModelTest.kt          ← My profile ViewModel tests
 │       │   │   │   ├── SharedInboxViewModelTest.kt
+│       │   │   │   ├── SharedItemPreviewTest.kt           ← Word and sheet previews, excerpt, language pair
 │       │   │   │   └── SharedMaterialDetailViewModelTest.kt ← Shared material detail tests
 │       │   │   ├── history/
 │       │   │   │   ├── HistoryScreenLogicTest.kt
@@ -744,11 +746,13 @@ FYP/
 │       │   │   ├── ChatScreenshotTest.kt                  ← Roborazzi screenshots: Chat (light + dark) and translated with an original open
 │       │   │   ├── ComponentKitScreenshotTest.kt          ← Roborazzi screenshots: tab-root and detail scaffolds, ChoiceCard, ErrorStateView, error snackbar, settings list
 │       │   │   ├── FavoritesScreenshotTest.kt             ← Roborazzi screenshots: Favorites phrasebook (light + dark)
+│       │   │   ├── FriendsScreenshotTest.kt               ← Roborazzi screenshots: Friends list (light) and delete mode (dark)
 │       │   │   ├── HomeScreenshotTest.kt                  ← Roborazzi screenshots: Home dashboard with Today card, signed in (light + dark) and guest
 │       │   │   ├── LearnHubScreenshotTest.kt              ← Roborazzi screenshots: Learn hub cards, generating (light + dark) and idle
 │       │   │   ├── NavigationShellScreenshotTest.kt       ← Roborazzi screenshots: bottom bar, signed in and guest (light + dark)
 │       │   │   ├── ReviewScreenshotTest.kt                ← Roborazzi screenshots: Review card front, back (light + dark), summary
 │       │   │   ├── ScreenshotSupport.kt                   ← ScreenshotTheme, English language state, fixed SampleData
+│       │   │   ├── SharedInboxScreenshotTest.kt           ← Roborazzi screenshots: Shared inbox cards with previews (light + dark)
 │       │   │   ├── StatsScreenshotTest.kt                 ← Roborazzi screenshots: Stats screen (light + dark) and no quiz yet
 │       │   │   ├── TranslateScreenshotTest.kt             ← Roborazzi screenshots: Translate result (light + dark) and recent list
 │       │   │   └── WordBankScreenshotTest.kt              ← Roborazzi screenshots: Word bank list (light + dark) and filtered with Refresh off
@@ -766,7 +770,7 @@ FYP/
 │       │       ├── ErrorMessageMapperKeyTest.kt
 │       │       └── ErrorMessageMapperTest.kt
 │       ├── test/resources/robolectric.properties     ← Robolectric SDK 35, plain Application, Pixel 7 screen
-│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (41 images)
+│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (45 images)
 │       │
 │       └── androidTest/java/com/translator/TalknLearn/        ← Instrumented (on-device) UI tests
 │           ├── HiltTestRunner.kt                    ← Custom test runner wiring Hilt into instrumented tests

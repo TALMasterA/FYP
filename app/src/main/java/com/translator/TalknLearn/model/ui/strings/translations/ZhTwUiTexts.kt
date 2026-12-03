@@ -1088,6 +1088,11 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ChatHideOriginal to "隱藏原文",
     UiTextKey.ChatJumpToLatest to "前往最新訊息",
     UiTextKey.ChatEmptyHint to "提示：點選「翻譯」即可用你的語言閱讀好友的訊息。",
+    UiTextKey.ShareNewLabel to "新",
+    UiTextKey.ShareAddToMyWords to "加入我的單字",
+    UiTextKey.FriendsSearchHint to "依使用者名稱尋找",
+    UiTextKey.FriendsMoreOptions to "{username} 的更多選項",
+    UiTextKey.FriendsRemoveSelectedTemplate to "移除（{count}）",
 
     // Extended Error Messages
 )

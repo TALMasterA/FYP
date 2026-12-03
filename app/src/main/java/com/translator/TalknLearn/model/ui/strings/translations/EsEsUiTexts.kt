@@ -1098,6 +1098,11 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ChatHideOriginal to "Ocultar original",
     UiTextKey.ChatJumpToLatest to "Ir a los mensajes más recientes",
     UiTextKey.ChatEmptyHint to "Consejo: toca Traducir para leer los mensajes de tu amigo en tu idioma.",
+    UiTextKey.ShareNewLabel to "Nuevo",
+    UiTextKey.ShareAddToMyWords to "Añadir a mis palabras",
+    UiTextKey.FriendsSearchHint to "Buscar personas por nombre de usuario",
+    UiTextKey.FriendsMoreOptions to "Más opciones para {username}",
+    UiTextKey.FriendsRemoveSelectedTemplate to "Eliminar ({count})",
 
     // Extended Error Messages
 )

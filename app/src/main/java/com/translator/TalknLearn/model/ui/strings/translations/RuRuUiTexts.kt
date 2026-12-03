@@ -1093,6 +1093,11 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ChatHideOriginal to "Скрыть оригинал",
     UiTextKey.ChatJumpToLatest to "К последним сообщениям",
     UiTextKey.ChatEmptyHint to "Совет: нажмите «Перевести», чтобы читать сообщения друга на своём языке.",
+    UiTextKey.ShareNewLabel to "Новое",
+    UiTextKey.ShareAddToMyWords to "Добавить в мои слова",
+    UiTextKey.FriendsSearchHint to "Найти людей по имени пользователя",
+    UiTextKey.FriendsMoreOptions to "Другие действия для {username}",
+    UiTextKey.FriendsRemoveSelectedTemplate to "Удалить ({count})",
 
     // Extended Error Messages
 )

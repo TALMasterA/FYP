@@ -1011,6 +1011,11 @@ enum class UiTextKey {
     ChatHideOriginal,
     ChatJumpToLatest,
     ChatEmptyHint,
+    ShareNewLabel,
+    ShareAddToMyWords,
+    FriendsSearchHint,
+    FriendsMoreOptions,
+    FriendsRemoveSelectedTemplate,
 
     // --- Extended Error Messages (localized) ---
 }

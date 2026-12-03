@@ -807,6 +807,16 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "Go to latest messages",
     // ChatEmptyHint
     "Tip: tap Translate to read your friend's messages in your language.",
+    // ShareNewLabel
+    "New",
+    // ShareAddToMyWords
+    "Add to my words",
+    // FriendsSearchHint
+    "Find people by username",
+    // FriendsMoreOptions
+    "More options for {username}",
+    // FriendsRemoveSelectedTemplate
+    "Remove ({count})",
 
     // --- Extended Error Messages (localized) ---
 )

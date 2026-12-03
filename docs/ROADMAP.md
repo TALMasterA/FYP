@@ -20,7 +20,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | 2 | Design system: mockup approval, theme, component kit, navigation shell | Done |
 | 3 | Home dashboard and translation tools | Done |
 | 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | All 5 parts in review (one PR with Phase 5) |
-| 5 | Social: chat, friends, sharing | Part 1 (chat) in review; parts 2–3 next |
+| 5 | Social: chat, friends, sharing | Parts 1–2 (chat, friends and inbox) in review; part 3 next |
 | 6 | Settings, account, onboarding, accessibility pass, docs | Not started |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
@@ -343,7 +343,23 @@ Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes 
 
 **Decision — the input stays enabled while sending.** Disabling it took focus away and closed the keyboard after each message. The Send button still blocks a second send.
 
-**Next:** part 2 (friends list and shared inbox redesign), then part 3 ("Send to friend" from Translate and History).
+**Part 2 — friends list and shared inbox redesign (in review):**
+- **Friends.** One scrolling list: a "Find people by username" pill opens search; the shared inbox row shows a count; then Requests (with a "New" pill, Accept All / Reject All, and per-row Reject / Accept), Sent (Pending, Cancel request) and Friends. Each friend row shows "{count} unread" and has a "More" menu with Block. Delete mode shows checkboxes and "Remove ({count})".
+- **Shared inbox.** Each card has an initial avatar, "From: user", the type and time ("9:31 AM" today, else the day label from the chat), a "New" pill, and a preview: a word shows source → target with the languages; a sheet shows its languages and the first lines without Markdown. Words have Dismiss and "Add to my words"; sheets have Delete and View.
+- The bodies are stateless `FriendsContent` (`FriendsComponents.kt`) and `SharedInboxList` (`SharedInboxComponents.kt`); preview rules are pure in `SharedItemPreview.kt`. The old `FriendCard.kt` and `FriendRequestCards.kt` were removed.
+- 5 new keys in all 17 languages. Tests: `SharedItemPreviewTest` (6) and 4 screenshots (`shared_inbox_light`, `shared_inbox_dark`, `friends_light`, `friends_delete_dark`). 77 stale Detekt baseline entries were removed and none were added.
+
+**Decision — "username needed" stays in the list.** It is found by its key (`FriendsMsgNeedUsername`) and shown as a card with a Profile button, because the user must act on it. Every other message is a snackbar on the app-wide host.
+
+**Decision — Block moved into a "More" menu.** It is rare and cannot be undone from this screen, so it should not sit next to the row's main tap target (open chat).
+
+**Decision — each row is its own lazy item.** Grouped look comes from per-row shapes (`GroupedRow`: big corners only on the first and last row), not from one card holding all rows, so long friend lists still load lazily.
+
+**Decision — previews are built from saved data only.** Markdown is stripped from the sheet excerpt and the languages are read from the sheet title; no extra Firestore reads or AI calls.
+
+**Decision — Cancel in the "remove friends" dialog keeps delete mode.** Before, it also left delete mode and lost the selection.
+
+**Next:** part 3 ("Send to friend" from Translate and History).
 
 ## Later (needs a backend deploy or paid calls)
 

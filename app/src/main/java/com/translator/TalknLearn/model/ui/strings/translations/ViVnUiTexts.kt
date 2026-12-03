@@ -1094,6 +1094,11 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ChatHideOriginal to "Ẩn bản gốc",
     UiTextKey.ChatJumpToLatest to "Đến tin nhắn mới nhất",
     UiTextKey.ChatEmptyHint to "Mẹo: nhấn Dịch để đọc tin nhắn của bạn bè bằng ngôn ngữ của bạn.",
+    UiTextKey.ShareNewLabel to "Mới",
+    UiTextKey.ShareAddToMyWords to "Thêm vào từ của tôi",
+    UiTextKey.FriendsSearchHint to "Tìm người theo tên người dùng",
+    UiTextKey.FriendsMoreOptions to "Tùy chọn khác cho {username}",
+    UiTextKey.FriendsRemoveSelectedTemplate to "Xóa ({count})",
 
     // Extended Error Messages
 )

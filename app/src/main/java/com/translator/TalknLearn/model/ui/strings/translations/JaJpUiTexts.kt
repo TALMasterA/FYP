@@ -1088,6 +1088,11 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ChatHideOriginal to "原文を隠す",
     UiTextKey.ChatJumpToLatest to "最新のメッセージへ",
     UiTextKey.ChatEmptyHint to "ヒント：「翻訳」をタップすると、友達のメッセージをあなたの言語で読めます。",
+    UiTextKey.ShareNewLabel to "新着",
+    UiTextKey.ShareAddToMyWords to "単語帳に追加",
+    UiTextKey.FriendsSearchHint to "ユーザー名で検索",
+    UiTextKey.FriendsMoreOptions to "{username} のその他のオプション",
+    UiTextKey.FriendsRemoveSelectedTemplate to "削除（{count}）",
 
     // Extended Error Messages
 )
