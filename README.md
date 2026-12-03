@@ -32,8 +32,8 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
   - Phase 5: social. Chat with day headers, grouped bubbles and "Show original"; a redesigned friends list and shared inbox with previews; "Send to friend" from Translate and History.
 - **In progress (in review, one PR for Phase 6):**
   - Phase 6 part 1: Settings regrouped into Account, Appearance, Learning, Notifications and About. Guests can change the app language, theme and text size (saved on the device). Logout moved from Home to Settings, and the daily goal moved from Stats to Settings. The text-size preview is no longer scaled twice.
+  - Phase 6 part 2: Login polish. Errors show under the field they are about and stay until you edit it; keyboard Next / Done; autofill for password managers; a loading button; a Google sign-in button with the "G" mark.
 - **Next:**
-  - Phase 6 part 2: Login polish (field errors, keyboard actions, autofill, a loading button, a Google sign-in button).
   - Phase 6 part 3: Onboarding with a language picker and permission explanations; a coin explainer in the Shop.
   - Phase 6 part 4: accessibility pass and final docs.
 - **Known problems** (each one is tracked in the roadmap):
@@ -286,7 +286,7 @@ gh pr checkout "PR number"
 ## 🧪 Testing
 
 **Coverage:**
-- **Android:** 236 test suites, 2,770 unit tests (from the latest `testDebugUnitTest` report, including 50 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
+- **Android:** 236 test suites, 2,761 unit tests (from the latest `testDebugUnitTest` report, including 55 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
 - **Backend:** 18 Jest suites, 213 tests plus 5 Firestore emulator cases
 
 See `docs/TEST_COVERAGE.md` for detailed breakdown, including Kover tasks (`koverHtmlReportDebug`, `koverXmlReportDebug`, `koverVerifyDebug`) and the `:macrobenchmark` startup benchmark module (run locally with `:macrobenchmark:connectedBenchmarkAndroidTest`; CI assembles only).

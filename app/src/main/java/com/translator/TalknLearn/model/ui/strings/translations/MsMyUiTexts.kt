@@ -1107,6 +1107,9 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppearanceTitle to "Paparan",
     UiTextKey.SettingsLearningTitle to "Pembelajaran",
     UiTextKey.SettingsAppearanceGuestDesc to "Disimpan pada peranti ini sahaja. Log masuk untuk menyimpannya dalam akaun anda.",
+    UiTextKey.A11yShowPassword to "Tunjukkan kata laluan",
+    UiTextKey.A11yHidePassword to "Sembunyikan kata laluan",
+    UiTextKey.A11yLoading to "Memuatkan",
 
     // Extended Error Messages
 )

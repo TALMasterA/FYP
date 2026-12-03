@@ -1105,6 +1105,9 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppearanceTitle to "Tampilan",
     UiTextKey.SettingsLearningTitle to "Belajar",
     UiTextKey.SettingsAppearanceGuestDesc to "Hanya disimpan di perangkat ini. Masuk untuk menyimpannya di akun Anda.",
+    UiTextKey.A11yShowPassword to "Tampilkan kata sandi",
+    UiTextKey.A11yHidePassword to "Sembunyikan kata sandi",
+    UiTextKey.A11yLoading to "Memuat",
 
     // Extended Error Messages
 )

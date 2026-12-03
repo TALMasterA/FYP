@@ -1119,6 +1119,9 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppearanceTitle to "Darstellung",
     UiTextKey.SettingsLearningTitle to "Lernen",
     UiTextKey.SettingsAppearanceGuestDesc to "Nur auf diesem Gerät gespeichert. Melde dich an, um sie in deinem Konto zu behalten.",
+    UiTextKey.A11yShowPassword to "Passwort anzeigen",
+    UiTextKey.A11yHidePassword to "Passwort verbergen",
+    UiTextKey.A11yLoading to "Wird geladen",
 
     // Extended Error Messages
 )

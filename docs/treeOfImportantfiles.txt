@@ -81,6 +81,7 @@ FYP/
 │       │   │   ├── data_extraction_rules.xml           ← §2.14 cloud-backup + device-transfer excludes
 │       │   │   └── network_security_config.xml         ← §2.8 cleartext disabled, system trust anchors only
 │       │   ├── res/values-night/colors.xml              ← dark splash background
+│       │   ├── res/drawable/ic_google_logo.xml          ← Google "G" mark (fixed brand colours) for the sign-in button
 │       │   └── java/com/translator/TalknLearn/
 │       │       ├── navigation/                          ← Navigation routes & composables
 │       │       │   ├── AppNavigation.kt                 ← composable nav graph (starts on Home or Onboarding)
@@ -409,7 +410,9 @@ FYP/
 │       │       │   │   └── QuizTakingScreen.kt
 │       │       │   ├── login/
 │       │       │   │   ├── AuthViewModel.kt
-│       │       │   │   ├── LoginScreen.kt
+│       │       │   │   ├── LoginContent.kt                 ← Stateless Login / Register form: field errors, autofill, LoadingButton, Google button
+│       │       │   │   ├── LoginForm.kt                    ← Form state + saver (no passwords) and pure rules: error field, Register checks, clear-on-edit
+│       │       │   │   ├── LoginScreen.kt                  ← View model, Google sign-in launcher, form state
 │       │       │   │   └── ResetPasswordScreen.kt
 │       │       │   ├── review/
 │       │       │   │   ├── ReviewCard.kt                   ← Flip flashcard (front / back) and the session summary
@@ -466,6 +469,7 @@ FYP/
 │       │           │   ├── EmptyStateView.kt
 │       │           │   ├── FriendSelectorDialog.kt
 │       │           │   ├── ListRows.kt                         ← SectionHeader, ListGroup, ListRow, SettingsRow (Settings, Notifications)
+│       │           │   ├── LoadingButton.kt                    ← Button that shows a spinner (same size) and "Loading" to TalkBack
 │       │           │   ├── LoadingSkeletons.kt
 │       │           │   ├── MarkdownBlock.kt                    ← In-house Markdown parser: blocks and inline bold/italic/code/links (learning sheets)
 │       │           │   ├── MarkdownText.kt                     ← Draws parsed Markdown blocks with the M3 type scale
@@ -714,8 +718,7 @@ FYP/
 │       │   │   │   └── QuizFeedbackTest.kt                ← Quiz feedback, practice round and score band rules
 │       │   │   ├── login/
 │       │   │   │   ├── AuthViewModelTest.kt
-│       │   │   │   ├── LoginScreenLogicTest.kt
-│       │   │   │   └── LoginScreenRulesTest.kt
+│       │   │   │   └── LoginScreenLogicTest.kt            ← LoginForm rules + Google client id lookup
 │       │   │   ├── onboarding/
 │       │   │   │   └── OnboardingLogicTest.kt             ← First-launch + major-version re-show tests
 │       │   │   ├── review/
@@ -757,6 +760,7 @@ FYP/
 │       │   │   ├── HistoryScreenshotTest.kt               ← Roborazzi screenshots: History list with Send and favorite icons (light + dark)
 │       │   │   ├── HomeScreenshotTest.kt                  ← Roborazzi screenshots: Home dashboard with Today card, signed in (light + dark) and guest
 │       │   │   ├── LearnHubScreenshotTest.kt              ← Roborazzi screenshots: Learn hub cards, generating (light + dark) and idle
+│       │   │   ├── LoginScreenshotTest.kt                 ← Roborazzi screenshots: Login (light + dark), field error, general error + loading, Register mismatch
 │       │   │   ├── NavigationShellScreenshotTest.kt       ← Roborazzi screenshots: bottom bar, signed in and guest (light + dark)
 │       │   │   ├── ReviewScreenshotTest.kt                ← Roborazzi screenshots: Review card front, back (light + dark), summary
 │       │   │   ├── ScreenshotSupport.kt                   ← ScreenshotTheme, English language state, fixed SampleData

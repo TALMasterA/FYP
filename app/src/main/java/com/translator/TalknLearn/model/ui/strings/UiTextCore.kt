@@ -1022,6 +1022,9 @@ enum class UiTextKey {
     SettingsAppearanceTitle,
     SettingsLearningTitle,
     SettingsAppearanceGuestDesc,
+    A11yShowPassword,
+    A11yHidePassword,
+    A11yLoading,
 
     // --- Extended Error Messages (localized) ---
 }

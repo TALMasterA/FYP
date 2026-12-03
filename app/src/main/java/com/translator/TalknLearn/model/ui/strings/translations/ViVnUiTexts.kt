@@ -1105,6 +1105,9 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppearanceTitle to "Giao diện",
     UiTextKey.SettingsLearningTitle to "Học tập",
     UiTextKey.SettingsAppearanceGuestDesc to "Chỉ lưu trên thiết bị này. Đăng nhập để lưu vào tài khoản của bạn.",
+    UiTextKey.A11yShowPassword to "Hiện mật khẩu",
+    UiTextKey.A11yHidePassword to "Ẩn mật khẩu",
+    UiTextKey.A11yLoading to "Đang tải",
 
     // Extended Error Messages
 )

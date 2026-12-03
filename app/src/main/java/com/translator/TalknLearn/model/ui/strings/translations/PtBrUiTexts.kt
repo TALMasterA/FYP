@@ -1107,6 +1107,9 @@ val PtBrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppearanceTitle to "Aparência",
     UiTextKey.SettingsLearningTitle to "Aprendizado",
     UiTextKey.SettingsAppearanceGuestDesc to "Salvo apenas neste dispositivo. Entre para manter na sua conta.",
+    UiTextKey.A11yShowPassword to "Mostrar senha",
+    UiTextKey.A11yHidePassword to "Ocultar senha",
+    UiTextKey.A11yLoading to "Carregando",
 
     // Extended Error Messages
 )

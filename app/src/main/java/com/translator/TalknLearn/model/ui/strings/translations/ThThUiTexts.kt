@@ -1104,6 +1104,9 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppearanceTitle to "รูปลักษณ์",
     UiTextKey.SettingsLearningTitle to "การเรียนรู้",
     UiTextKey.SettingsAppearanceGuestDesc to "บันทึกไว้ในอุปกรณ์นี้เท่านั้น ลงชื่อเข้าใช้เพื่อเก็บไว้ในบัญชีของคุณ",
+    UiTextKey.A11yShowPassword to "แสดงรหัสผ่าน",
+    UiTextKey.A11yHidePassword to "ซ่อนรหัสผ่าน",
+    UiTextKey.A11yLoading to "กำลังโหลด",
 
     // Extended Error Messages
 )

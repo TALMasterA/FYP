@@ -1109,6 +1109,9 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppearanceTitle to "Apariencia",
     UiTextKey.SettingsLearningTitle to "Aprendizaje",
     UiTextKey.SettingsAppearanceGuestDesc to "Solo se guarda en este dispositivo. Inicia sesión para conservarlo en tu cuenta.",
+    UiTextKey.A11yShowPassword to "Mostrar contraseña",
+    UiTextKey.A11yHidePassword to "Ocultar contraseña",
+    UiTextKey.A11yLoading to "Cargando",
 
     // Extended Error Messages
 )

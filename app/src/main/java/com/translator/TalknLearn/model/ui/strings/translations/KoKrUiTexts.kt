@@ -1099,6 +1099,9 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppearanceTitle to "화면 표시",
     UiTextKey.SettingsLearningTitle to "학습",
     UiTextKey.SettingsAppearanceGuestDesc to "이 기기에만 저장됩니다. 로그인하면 계정에 보관할 수 있습니다.",
+    UiTextKey.A11yShowPassword to "비밀번호 표시",
+    UiTextKey.A11yHidePassword to "비밀번호 숨기기",
+    UiTextKey.A11yLoading to "로드 중",
 
     // Extended Error Messages
 )

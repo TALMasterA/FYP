@@ -1099,6 +1099,9 @@ val CantoneseUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppearanceTitle to "外觀",
     UiTextKey.SettingsLearningTitle to "學習",
     UiTextKey.SettingsAppearanceGuestDesc to "只會儲存喺呢部裝置。登入就可以保存喺你嘅帳戶。",
+    UiTextKey.A11yShowPassword to "顯示密碼",
+    UiTextKey.A11yHidePassword to "隱藏密碼",
+    UiTextKey.A11yLoading to "載入緊",
 
     // Extended Error Messages
 )

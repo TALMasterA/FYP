@@ -829,6 +829,12 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "Learning",
     // SettingsAppearanceGuestDesc
     "Saved on this device only. Sign in to keep them in your account.",
+    // A11yShowPassword
+    "Show password",
+    // A11yHidePassword
+    "Hide password",
+    // A11yLoading
+    "Loading",
 
     // --- Extended Error Messages (localized) ---
 )

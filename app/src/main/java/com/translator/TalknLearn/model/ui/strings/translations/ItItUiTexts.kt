@@ -1107,6 +1107,9 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppearanceTitle to "Aspetto",
     UiTextKey.SettingsLearningTitle to "Apprendimento",
     UiTextKey.SettingsAppearanceGuestDesc to "Salvato solo su questo dispositivo. Accedi per conservarlo nel tuo account.",
+    UiTextKey.A11yShowPassword to "Mostra password",
+    UiTextKey.A11yHidePassword to "Nascondi password",
+    UiTextKey.A11yLoading to "Caricamento",
 
     // Extended Error Messages
 )

@@ -1099,6 +1099,9 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppearanceTitle to "外観",
     UiTextKey.SettingsLearningTitle to "学習",
     UiTextKey.SettingsAppearanceGuestDesc to "この端末にのみ保存されます。ログインするとアカウントに保存できます。",
+    UiTextKey.A11yShowPassword to "パスワードを表示",
+    UiTextKey.A11yHidePassword to "パスワードを隠す",
+    UiTextKey.A11yLoading to "読み込み中",
 
     // Extended Error Messages
 )

@@ -1112,6 +1112,9 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppearanceTitle to "Hitsura",
     UiTextKey.SettingsLearningTitle to "Pag-aaral",
     UiTextKey.SettingsAppearanceGuestDesc to "Sa device na ito lang naka-save. Mag-sign in para manatili ito sa iyong account.",
+    UiTextKey.A11yShowPassword to "Ipakita ang password",
+    UiTextKey.A11yHidePassword to "Itago ang password",
+    UiTextKey.A11yLoading to "Naglo-load",
 
     // Extended Error Messages
 )

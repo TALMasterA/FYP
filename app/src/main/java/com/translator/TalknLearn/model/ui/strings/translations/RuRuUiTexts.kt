@@ -1104,6 +1104,9 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppearanceTitle to "Внешний вид",
     UiTextKey.SettingsLearningTitle to "Обучение",
     UiTextKey.SettingsAppearanceGuestDesc to "Сохраняется только на этом устройстве. Войдите, чтобы хранить это в аккаунте.",
+    UiTextKey.A11yShowPassword to "Показать пароль",
+    UiTextKey.A11yHidePassword to "Скрыть пароль",
+    UiTextKey.A11yLoading to "Загрузка",
 
     // Extended Error Messages
 )

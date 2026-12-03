@@ -1113,6 +1113,9 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppearanceTitle to "Apparence",
     UiTextKey.SettingsLearningTitle to "Apprentissage",
     UiTextKey.SettingsAppearanceGuestDesc to "Enregistré uniquement sur cet appareil. Connectez-vous pour le garder dans votre compte.",
+    UiTextKey.A11yShowPassword to "Afficher le mot de passe",
+    UiTextKey.A11yHidePassword to "Masquer le mot de passe",
+    UiTextKey.A11yLoading to "Chargement",
 
     // Extended Error Messages
 )

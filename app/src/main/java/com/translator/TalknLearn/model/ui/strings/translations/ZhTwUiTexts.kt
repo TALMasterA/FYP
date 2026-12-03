@@ -1099,6 +1099,9 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppearanceTitle to "外觀",
     UiTextKey.SettingsLearningTitle to "學習",
     UiTextKey.SettingsAppearanceGuestDesc to "僅儲存在此裝置上。登入後可保存在你的帳戶中。",
+    UiTextKey.A11yShowPassword to "顯示密碼",
+    UiTextKey.A11yHidePassword to "隱藏密碼",
+    UiTextKey.A11yLoading to "載入中",
 
     // Extended Error Messages
 )

@@ -151,7 +151,7 @@ Phase 2 is split into four parts.
 
 **Decision — tab roots ignore `onBack`.** On the five tab screens the bottom nav is how you leave, as in the approved mockup. System back still works.
 
-**Deferred so no component is unused:** `StatTile` and `ProgressRing` came with the streak, daily goal and stats (Phase 4 part 4, done). `LoadingButton` comes with Login (Phase 6). Right and wrong states for `ChoiceCard` come with quiz feedback (Phase 4).
+**Deferred so no component is unused:** `StatTile` and `ProgressRing` came with the streak, daily goal and stats (Phase 4 part 4, done). `LoadingButton` came with Login (Phase 6 part 2, done). Right and wrong states for `ChoiceCard` come with quiz feedback (Phase 4).
 
 **2c part 2 (done):**
 - **List rows** (`ui/components/ListRows.kt`): `SectionHeader` (title and optional description, a TalkBack heading), `ListGroup` (a rounded `surfaceContainerLow` block), `ListRow` (icon, headline, optional supporting text, chevron; the whole row is a button) and `SettingsRow` (the whole row toggles a switch; TalkBack reads one "switch, on/off" node).
@@ -392,6 +392,22 @@ Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes 
 **Decision — Settings links to Notification settings.** That screen was only reachable from Friends.
 
 **Decision — the app version is passed in as data** (`SettingsOptions.appVersion`), so the screenshots do not change on every version bump.
+
+**Part 2 — Login polish (in review):**
+- **Errors under their field.** An email error shows under the email field, a password error under the password field and a mismatch under the confirm field (`isError` + `supportingText`, read by TalkBack as soon as it appears). Other errors (too many tries, Google, sign-up disabled) stay in a card above the form. The mapping is the pure `loginFieldFor` in `LoginForm.kt`.
+- **Errors no longer vanish after 3 seconds.** An error stays until the user edits the field it is about, switches mode or submits again (`errorClearedByEdit`). A general error goes on any text edit; showing the password does not clear it.
+- **Keyboard:** every field is `singleLine`; email has an email keyboard with auto-correct off and **Next**; the last field has **Done**, which submits and hides the keyboard.
+- **Autofill:** the fields tell the system autofill service (a password manager) what they hold: email, password, or a new password on Register. Uses the Compose 1.7 `AutofillNode` API.
+- **`LoadingButton`** (`ui/components/LoadingButton.kt`): the Login button shows a spinner while signing in and keeps its size; TalkBack hears "Loading".
+- **Google button:** the colour "G" mark, theme surface colours and an outline, at least 48 dp tall. The mark dims when the button is off.
+- **Show / hide password** icons now say "Show password" / "Hide password" (they read the field label before), and the icon shows the action, not the current state.
+- **Rotation:** the email and the mode survive rotation and process death; the passwords never go into saved state.
+- **Code split:** `LoginForm.kt` (form state and pure rules), `LoginContent.kt` (stateless form for screenshots) and `LoginScreen.kt` (view model, Google launcher). Test tags are unchanged, so `LoginScreenSmokeTest` still applies.
+- 3 new keys in all 17 languages (`A11yShowPassword`, `A11yHidePassword`, `A11yLoading`). Tests: `LoginScreenLogicTest` was rewritten (17 tests of the real rules; its old tests only checked local variables), `LoginScreenRulesTest` was deleted for the same reason, and 5 screenshots (`login_light`, `login_dark`, `login_field_error`, `login_general_error_loading`, `login_register_mismatch`). 23 stale Detekt baseline entries for the old Login files were removed and none were added.
+
+**Decision — no auto-dismiss on Login errors.** A 3-second error is gone before a TalkBack user hears it or a slow reader finishes it. Clearing on edit is the Material pattern for form errors. Other screens keep `UiConstants.ERROR_AUTO_DISMISS_MS` for now.
+
+**Decision — the Google mark is a vector asset with its own colours.** Google's branding rules ask for the four-colour "G"; it is the one place the app draws fixed colours instead of `MaterialTheme.colorScheme`.
 
 ## Later (needs a backend deploy or paid calls)
 
