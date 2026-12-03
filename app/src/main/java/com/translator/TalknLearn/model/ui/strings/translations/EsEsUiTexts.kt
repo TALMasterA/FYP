@@ -1093,6 +1093,11 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankLevelAdvanced to "Avanzado",
     UiTextKey.WordBankShowingTemplate to "{shown} de {total} palabras",
     UiTextKey.WordBankClearFilters to "Quitar filtros",
+    UiTextKey.ChatDateToday to "Hoy",
+    UiTextKey.ChatDateYesterday to "Ayer",
+    UiTextKey.ChatHideOriginal to "Ocultar original",
+    UiTextKey.ChatJumpToLatest to "Ir a los mensajes más recientes",
+    UiTextKey.ChatEmptyHint to "Consejo: toca Traducir para leer los mensajes de tu amigo en tu idioma.",
 
     // Extended Error Messages
 )

@@ -1097,6 +1097,11 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankLevelAdvanced to "Avancé",
     UiTextKey.WordBankShowingTemplate to "{shown} mots sur {total}",
     UiTextKey.WordBankClearFilters to "Effacer les filtres",
+    UiTextKey.ChatDateToday to "Aujourd'hui",
+    UiTextKey.ChatDateYesterday to "Hier",
+    UiTextKey.ChatHideOriginal to "Masquer l'original",
+    UiTextKey.ChatJumpToLatest to "Aller aux derniers messages",
+    UiTextKey.ChatEmptyHint to "Astuce : appuyez sur Traduire pour lire les messages de votre ami dans votre langue.",
 
     // Extended Error Messages
 )

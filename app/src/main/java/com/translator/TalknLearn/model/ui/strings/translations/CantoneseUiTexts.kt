@@ -1083,6 +1083,11 @@ val CantoneseUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankLevelAdvanced to "高級",
     UiTextKey.WordBankShowingTemplate to "{total} 個生字入面顯示緊 {shown} 個",
     UiTextKey.WordBankClearFilters to "清除篩選",
+    UiTextKey.ChatDateToday to "今日",
+    UiTextKey.ChatDateYesterday to "尋日",
+    UiTextKey.ChatHideOriginal to "隱藏原文",
+    UiTextKey.ChatJumpToLatest to "去最新訊息",
+    UiTextKey.ChatEmptyHint to "提示：撳「翻譯」就可以用你嘅語言睇朋友嘅訊息。",
 
     // Extended Error Messages
 )

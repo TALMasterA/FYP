@@ -1088,6 +1088,11 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankLevelAdvanced to "ขั้นสูง",
     UiTextKey.WordBankShowingTemplate to "{shown} จาก {total} คำ",
     UiTextKey.WordBankClearFilters to "ล้างตัวกรอง",
+    UiTextKey.ChatDateToday to "วันนี้",
+    UiTextKey.ChatDateYesterday to "เมื่อวาน",
+    UiTextKey.ChatHideOriginal to "ซ่อนต้นฉบับ",
+    UiTextKey.ChatJumpToLatest to "ไปที่ข้อความล่าสุด",
+    UiTextKey.ChatEmptyHint to "เคล็ดลับ: แตะ แปล เพื่ออ่านข้อความของเพื่อนเป็นภาษาของคุณ",
 
     // Extended Error Messages
 )

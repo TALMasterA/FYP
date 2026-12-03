@@ -1089,6 +1089,11 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankLevelAdvanced to "Lanjutan",
     UiTextKey.WordBankShowingTemplate to "{shown} dari {total} kata",
     UiTextKey.WordBankClearFilters to "Hapus filter",
+    UiTextKey.ChatDateToday to "Hari ini",
+    UiTextKey.ChatDateYesterday to "Kemarin",
+    UiTextKey.ChatHideOriginal to "Sembunyikan asli",
+    UiTextKey.ChatJumpToLatest to "Ke pesan terbaru",
+    UiTextKey.ChatEmptyHint to "Tips: ketuk Terjemahkan untuk membaca pesan temanmu dalam bahasamu.",
 
     // Extended Error Messages
 )

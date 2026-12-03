@@ -1,6 +1,7 @@
 package com.translator.TalknLearn.screens.friends
 
 import androidx.lifecycle.SavedStateHandle
+import com.google.firebase.Timestamp
 import com.translator.TalknLearn.core.security.FakePersistentRateLimiter
 import com.translator.TalknLearn.data.friends.ChatRepository
 import com.translator.TalknLearn.data.friends.FriendsRepository
@@ -12,6 +13,7 @@ import com.translator.TalknLearn.domain.friends.ObserveMessagesUseCase
 import com.translator.TalknLearn.domain.friends.SendMessageUseCase
 import com.translator.TalknLearn.domain.friends.TranslateAllMessagesUseCase
 import com.translator.TalknLearn.model.UserId
+import com.translator.TalknLearn.model.friends.FriendMessage
 import com.translator.TalknLearn.model.friends.PublicUserProfile
 import com.translator.TalknLearn.model.ui.english
 import com.translator.TalknLearn.model.user.AuthState
@@ -382,18 +384,64 @@ class ChatViewModelTest {
         assertEquals("Hello world", vm.uiState.value.messageText)
     }
 
-    // ── clearTranslation ────────────────────────────────────────────
+    // ── clearTranslationError ───────────────────────────────────────
 
     @Test
-    fun `clearTranslation resets translation state`() = runTest {
+    fun `clearTranslationError keeps the translation shown`() = runTest {
         val vm = buildViewModel()
         vm.toggleTranslation()
-        assertTrue(vm.uiState.value.showTranslation)
 
-        vm.clearTranslation()
-        assertFalse(vm.uiState.value.showTranslation)
-        assertTrue(vm.uiState.value.translatedMessages.isEmpty())
+        vm.clearTranslationError()
+
+        assertNull(vm.uiState.value.translationError)
+        assertTrue(vm.uiState.value.showTranslation)
     }
+
+    // ── Phase 5: input and older pages ─────────────────────────────
+
+    @Test
+    fun `sendMessage failure puts the text back in the field`() = runTest {
+        whenever(sendMessageUseCase.invoke("chat_friend1_user1", UserId("user1"), UserId(friendId), "Hello!", ""))
+            .thenReturn(Result.failure(RuntimeException("Network error")))
+        val vm = buildViewModel()
+        authStateFlow.value = AuthState.LoggedIn(testUser)
+
+        vm.onMessageTextChange("Hello!")
+        vm.sendMessage()
+
+        assertEquals("Hello!", vm.uiState.value.messageText)
+    }
+
+    @Test
+    fun `a new live message keeps the older pages already loaded`() = runTest {
+        val live = MutableStateFlow((30..54).map { message("m$it", it.toLong()) })
+        // Raw values, not matchers: matchers box the inline UserId class and miss.
+        whenever(observeMessagesUseCase.invoke(UserId("user1"), UserId(friendId), null)).thenReturn(live)
+        whenever(chatRepository.loadOlderMessages("chat_friend1_user1", message("m30", 30).createdAt, 25L))
+            .thenReturn((5..29).map { message("m$it", it.toLong(), content = "a &amp; b") })
+        val vm = buildViewModel()
+        authStateFlow.value = AuthState.LoggedIn(testUser)
+
+        vm.loadOlderMessages()
+        assertEquals(50, vm.uiState.value.messages.size)
+        assertEquals("a & b", vm.uiState.value.messages.first().content)
+
+        // The live window moves on by one message: m30 leaves it, m55 joins.
+        live.value = (31..55).map { message("m$it", it.toLong()) }
+
+        val ids = vm.uiState.value.messages.map { it.messageId }
+        assertEquals(51, ids.size)
+        assertEquals("m5", ids.first())
+        assertEquals("m55", ids.last())
+        assertTrue(vm.uiState.value.hasMoreMessages)
+    }
+
+    private fun message(id: String, seconds: Long, content: String = "hi") = FriendMessage(
+        messageId = id,
+        senderId = friendId,
+        content = content,
+        createdAt = Timestamp(1_700_000_000L + seconds, 0),
+    )
 
     // ── loadOlderMessages ──────────────────────────────────────────────
 

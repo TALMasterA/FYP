@@ -1088,6 +1088,11 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankLevelAdvanced to "Продвинутый",
     UiTextKey.WordBankShowingTemplate to "Слов: {shown} из {total}",
     UiTextKey.WordBankClearFilters to "Сбросить фильтры",
+    UiTextKey.ChatDateToday to "Сегодня",
+    UiTextKey.ChatDateYesterday to "Вчера",
+    UiTextKey.ChatHideOriginal to "Скрыть оригинал",
+    UiTextKey.ChatJumpToLatest to "К последним сообщениям",
+    UiTextKey.ChatEmptyHint to "Совет: нажмите «Перевести», чтобы читать сообщения друга на своём языке.",
 
     // Extended Error Messages
 )

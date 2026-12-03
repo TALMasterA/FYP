@@ -1091,6 +1091,11 @@ val PtBrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankLevelAdvanced to "Avançado",
     UiTextKey.WordBankShowingTemplate to "{shown} de {total} palavras",
     UiTextKey.WordBankClearFilters to "Limpar filtros",
+    UiTextKey.ChatDateToday to "Hoje",
+    UiTextKey.ChatDateYesterday to "Ontem",
+    UiTextKey.ChatHideOriginal to "Ocultar original",
+    UiTextKey.ChatJumpToLatest to "Ir para as mensagens mais recentes",
+    UiTextKey.ChatEmptyHint to "Dica: toque em Traduzir para ler as mensagens do seu amigo no seu idioma.",
 
     // Extended Error Messages
 )

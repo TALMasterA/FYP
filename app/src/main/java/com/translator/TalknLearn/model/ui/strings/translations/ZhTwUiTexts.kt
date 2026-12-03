@@ -1083,6 +1083,11 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankLevelAdvanced to "高級",
     UiTextKey.WordBankShowingTemplate to "{total} 個單字中的 {shown} 個",
     UiTextKey.WordBankClearFilters to "清除篩選",
+    UiTextKey.ChatDateToday to "今天",
+    UiTextKey.ChatDateYesterday to "昨天",
+    UiTextKey.ChatHideOriginal to "隱藏原文",
+    UiTextKey.ChatJumpToLatest to "前往最新訊息",
+    UiTextKey.ChatEmptyHint to "提示：點選「翻譯」即可用你的語言閱讀好友的訊息。",
 
     // Extended Error Messages
 )

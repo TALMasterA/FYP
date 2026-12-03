@@ -1006,6 +1006,11 @@ enum class UiTextKey {
     WordBankLevelAdvanced,
     WordBankShowingTemplate,
     WordBankClearFilters,
+    ChatDateToday,
+    ChatDateYesterday,
+    ChatHideOriginal,
+    ChatJumpToLatest,
+    ChatEmptyHint,
 
     // --- Extended Error Messages (localized) ---
 }

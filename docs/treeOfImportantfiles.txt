@@ -353,7 +353,9 @@ FYP/
 │       │       │   ├── friends/
 │       │       │   │   ├── BlockedUsersScreen.kt
 │       │       │   │   ├── BlockUserDelegate.kt           ← Block/unblock logic (extracted from FriendsViewModel)
+│       │       │   │   ├── ChatComponents.kt              ← Stateless chat body: day headers, grouped bubbles, original toggle, input
 │       │       │   │   ├── ChatScreen.kt
+│       │       │   │   ├── ChatTimeline.kt                ← Pure rules: day headers, bubble groups, day labels, page merge
 │       │       │   │   ├── ChatViewModel.kt
 │       │       │   │   ├── FriendListDelegate.kt          ← Delete mode & friend-list refresh (extracted)
 │       │       │   │   ├── FriendRequestDelegate.kt       ← Friend request send/accept/reject/batch (extracted)
@@ -682,6 +684,7 @@ FYP/
 │       │   │   ├── feedback/
 │       │   │   │   └── FeedbackViewModelTest.kt
 │       │   │   ├── friends/
+│       │   │   │   ├── ChatTimelineTest.kt                ← Day headers, grouping, day labels, merging pages
 │       │   │   │   ├── ChatViewModelTest.kt
 │       │   │   │   ├── FriendsViewModelBadgeSettingsTest.kt ← Badge notification settings tests
 │       │   │   │   ├── FriendsViewModelTest.kt
@@ -738,6 +741,7 @@ FYP/
 │       │   │       └── WordBankViewModelTest.kt
 │       │   ├── screenshots/
 │       │   │   ├── BaselineScreenshotTest.kt              ← Roborazzi screenshots: Onboarding, Quiz taking/results, learning sheet (light + dark), wrong-answer feedback
+│       │   │   ├── ChatScreenshotTest.kt                  ← Roborazzi screenshots: Chat (light + dark) and translated with an original open
 │       │   │   ├── ComponentKitScreenshotTest.kt          ← Roborazzi screenshots: tab-root and detail scaffolds, ChoiceCard, ErrorStateView, error snackbar, settings list
 │       │   │   ├── FavoritesScreenshotTest.kt             ← Roborazzi screenshots: Favorites phrasebook (light + dark)
 │       │   │   ├── HomeScreenshotTest.kt                  ← Roborazzi screenshots: Home dashboard with Today card, signed in (light + dark) and guest
@@ -762,7 +766,7 @@ FYP/
 │       │       ├── ErrorMessageMapperKeyTest.kt
 │       │       └── ErrorMessageMapperTest.kt
 │       ├── test/resources/robolectric.properties     ← Robolectric SDK 35, plain Application, Pixel 7 screen
-│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (38 images)
+│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (41 images)
 │       │
 │       └── androidTest/java/com/translator/TalknLearn/        ← Instrumented (on-device) UI tests
 │           ├── HiltTestRunner.kt                    ← Custom test runner wiring Hilt into instrumented tests

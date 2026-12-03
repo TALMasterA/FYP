@@ -1089,6 +1089,11 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankLevelAdvanced to "Nâng cao",
     UiTextKey.WordBankShowingTemplate to "{shown}/{total} từ",
     UiTextKey.WordBankClearFilters to "Xóa bộ lọc",
+    UiTextKey.ChatDateToday to "Hôm nay",
+    UiTextKey.ChatDateYesterday to "Hôm qua",
+    UiTextKey.ChatHideOriginal to "Ẩn bản gốc",
+    UiTextKey.ChatJumpToLatest to "Đến tin nhắn mới nhất",
+    UiTextKey.ChatEmptyHint to "Mẹo: nhấn Dịch để đọc tin nhắn của bạn bè bằng ngôn ngữ của bạn.",
 
     // Extended Error Messages
 )

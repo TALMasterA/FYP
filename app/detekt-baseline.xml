@@ -12,8 +12,6 @@
     <ID>ArgumentListWrapping:AzureSpeechRepository.kt$AzureSpeechRepository$(IllegalArgumentException("At least one candidate language is required"))</ID>
     <ID>ArgumentListWrapping:AzureSpeechRepository.kt$AzureSpeechRepository$(SPEECH_OPERATION_TIMEOUT_SECONDS, TimeUnit.SECONDS)</ID>
     <ID>ArgumentListWrapping:AzureSpeechRepository.kt$AzureSpeechRepository$(result)</ID>
-    <ID>ArgumentListWrapping:ChatScreen.kt$(UiTextKey.ChatBlockedCannotSend)</ID>
-    <ID>ArgumentListWrapping:ChatScreen.kt$(UiTextKey.ChatInputPlaceholder)</ID>
     <ID>ArgumentListWrapping:ChatViewModelTest.kt$ChatViewModelTest$("chat_friend1_user1")</ID>
     <ID>ArgumentListWrapping:ChatViewModelTest.kt$ChatViewModelTest$("user1")</ID>
     <ID>ArgumentListWrapping:ChatViewModelTest.kt$ChatViewModelTest$(Result.success(Unit))</ID>
@@ -164,7 +162,6 @@
     <ID>ComplexCondition:SharedFriendsDataSource.kt$SharedFriendsDataSource$userId == currentUserId &amp;&amp; friendsJob?.isActive == true &amp;&amp; requestsJob?.isActive == true &amp;&amp; inboxJob?.isActive == true</ID>
     <ID>ComplexCondition:WordBankShareDelegate.kt$WordBankShareDelegate$word.originalWord.isBlank() || word.translatedWord.isBlank() || sourceLang.isBlank() || targetLang.isBlank()</ID>
     <ID>CyclomaticComplexMethod:AppNavigation.kt$@Composable fun AppNavigation(onStartDestinationReady: () -&gt; Unit = {})</ID>
-    <ID>CyclomaticComplexMethod:ChatScreen.kt$@Composable fun ChatScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, viewModel: ChatViewModel = hiltViewModel() )</ID>
     <ID>CyclomaticComplexMethod:CustomWordsViewModel.kt$CustomWordsViewModel$private fun normalizeLanguageCode(code: String): String</ID>
     <ID>CyclomaticComplexMethod:FcmNotificationService.kt$FcmNotificationService$override fun onMessageReceived(remoteMessage: RemoteMessage)</ID>
     <ID>CyclomaticComplexMethod:FirestoreFeedbackRepository.kt$FirestoreFeedbackRepository$override suspend fun submitFeedback(message: String)</ID>
@@ -357,7 +354,6 @@
     <ID>Indentation:AzureLanguageConfig.kt$LanguageDisplayNames$ </ID>
     <ID>Indentation:AzureSpeechRepository.kt$AzureSpeechRepository$ </ID>
     <ID>Indentation:CantoneseUiTexts.kt$ </ID>
-    <ID>Indentation:ChatScreen.kt$ </ID>
     <ID>Indentation:ChatViewModel.kt$ChatViewModel$ </ID>
     <ID>Indentation:CustomWordBankView.kt$ </ID>
     <ID>Indentation:DeDeUiTexts.kt$ </ID>
@@ -734,7 +730,6 @@
     <ID>MaximumLineLength:ViVnUiTexts.kt$ </ID>
     <ID>MaximumLineLength:ZhCnUiTexts.kt$ </ID>
     <ID>MaximumLineLength:ZhTwUiTexts.kt$ </ID>
-    <ID>MultiLineIfElse:ChatScreen.kt$null</ID>
     <ID>MultiLineIfElse:ColorPaletteSelector.kt$androidx.compose.foundation.BorderStroke( 2.dp, MaterialTheme.colorScheme.primary )</ID>
     <ID>MultiLineIfElse:ColorPaletteSelector.kt$null</ID>
     <ID>MultiLineIfElse:ContinuousConversationComponents.kt$ButtonDefaults.buttonColors()</ID>
@@ -985,7 +980,6 @@
     <ID>NoTrailingSpaces:AppNavigationRulesTest.kt$AppNavigationRulesTest$ </ID>
     <ID>NoTrailingSpaces:CacheInterceptor.kt$CacheInterceptor$ </ID>
     <ID>NoTrailingSpaces:ChatRepository.kt$ChatRepository$ </ID>
-    <ID>NoTrailingSpaces:ChatScreen.kt$ </ID>
     <ID>NoTrailingSpaces:DismissSharedItemUseCase.kt$DismissSharedItemUseCase$ </ID>
     <ID>NoTrailingSpaces:FYPApplication.kt$FYPApplication$ </ID>
     <ID>NoTrailingSpaces:FirestoreQuizRepository.kt$FirestoreQuizRepository$ </ID>
@@ -1035,9 +1029,6 @@
     <ID>NoWildcardImports:CancelFriendRequestUseCaseTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:ChatMetadataTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:ChatRepositoryLogicTest.kt$import org.junit.Assert.*</ID>
-    <ID>NoWildcardImports:ChatScreen.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>NoWildcardImports:ChatScreen.kt$import androidx.compose.material3.*</ID>
-    <ID>NoWildcardImports:ChatScreen.kt$import androidx.compose.runtime.*</ID>
     <ID>NoWildcardImports:ChatViewModelTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:ChatViewModelTest.kt$import org.mockito.kotlin.*</ID>
     <ID>NoWildcardImports:CloudClientLogicTest.kt$import org.junit.Assert.*</ID>
@@ -1464,9 +1455,6 @@
     <ID>WildcardImport:CancelFriendRequestUseCaseTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:ChatMetadataTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:ChatRepositoryLogicTest.kt$import org.junit.Assert.*</ID>
-    <ID>WildcardImport:ChatScreen.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>WildcardImport:ChatScreen.kt$import androidx.compose.material3.*</ID>
-    <ID>WildcardImport:ChatScreen.kt$import androidx.compose.runtime.*</ID>
     <ID>WildcardImport:ChatViewModelTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:ChatViewModelTest.kt$import org.mockito.kotlin.*</ID>
     <ID>WildcardImport:CloudClientLogicTest.kt$import org.junit.Assert.*</ID>

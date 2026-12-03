@@ -1091,6 +1091,11 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankLevelAdvanced to "Avanzato",
     UiTextKey.WordBankShowingTemplate to "{shown} di {total} parole",
     UiTextKey.WordBankClearFilters to "Rimuovi filtri",
+    UiTextKey.ChatDateToday to "Oggi",
+    UiTextKey.ChatDateYesterday to "Ieri",
+    UiTextKey.ChatHideOriginal to "Nascondi originale",
+    UiTextKey.ChatJumpToLatest to "Vai ai messaggi più recenti",
+    UiTextKey.ChatEmptyHint to "Suggerimento: tocca Traduci per leggere i messaggi del tuo amico nella tua lingua.",
 
     // Extended Error Messages
 )

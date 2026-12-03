@@ -1083,6 +1083,11 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankLevelAdvanced to "上級",
     UiTextKey.WordBankShowingTemplate to "{total} 語中 {shown} 語",
     UiTextKey.WordBankClearFilters to "絞り込みを解除",
+    UiTextKey.ChatDateToday to "今日",
+    UiTextKey.ChatDateYesterday to "昨日",
+    UiTextKey.ChatHideOriginal to "原文を隠す",
+    UiTextKey.ChatJumpToLatest to "最新のメッセージへ",
+    UiTextKey.ChatEmptyHint to "ヒント：「翻訳」をタップすると、友達のメッセージをあなたの言語で読めます。",
 
     // Extended Error Messages
 )

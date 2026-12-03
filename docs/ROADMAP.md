@@ -19,8 +19,8 @@ the FYP was graded. Keep the status table up to date in every PR.
 | 1 | Correctness fixes, no new look | Done |
 | 2 | Design system: mockup approval, theme, component kit, navigation shell | Done |
 | 3 | Home dashboard and translation tools | Done |
-| 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | All 5 parts in review (one PR) |
-| 5 | Social: chat, friends, sharing | Not started |
+| 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | All 5 parts in review (one PR with Phase 5) |
+| 5 | Social: chat, friends, sharing | Part 1 (chat) in review; parts 2–3 next |
 | 6 | Settings, account, onboarding, accessibility pass, docs | Not started |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
@@ -322,7 +322,28 @@ One PR for the phase; each part is a commit.
 
 **Decision — known levels are translated, categories are not.** The prompt asks for the three levels in English, so they map to keys. Categories are free text from the AI and are shown as written.
 
-**Phase 4 is complete** once this PR is merged. **Next:** Phase 5 — social (chat, friends, sharing).
+**Phase 4 is complete** once this PR is merged.
+
+## Phase 5 — Social
+
+Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes on one branch.
+
+**Part 1 — chat redesign (in review):**
+- **Day headers.** A pill before the first message of each day: "Today", "Yesterday", or the date in the app language (`DateFormat.getBestDateTimePattern`, with the year only when it is not this year). The old English-only "Yesterday" text is gone.
+- **Grouped bubbles.** Messages from the same sender on the same day, at most 5 minutes apart, form a group: small gaps, a 4 dp corner where bubbles join, and the time only on the last bubble. Mine use `primaryContainer`, the friend's `surfaceContainerHigh`.
+- **Original next to the translation.** A translated message shows "Show original" / "Hide original" under it, and its footer says "Translated · 9:31 AM". The open originals are kept across rotation (`rememberSaveable`).
+- **Input.** The field stays enabled while a message is sending, so the keyboard and focus stay. It is cleared at once; if sending fails, the text comes back. The keyboard Send key sends.
+- **Scrolling.** A "Go to latest" button shows when the user scrolls up. A new message scrolls down only if the user is at the bottom or sent it.
+- **Pure rules** in `screens/friends/ChatTimeline.kt` (`buildChatTimeline`, `chatDayLabel`, `mergeChatMessages`). The body is a stateless `ChatContent` in `ChatComponents.kt`, so screenshot tests can show it.
+- 5 new keys in all 17 languages. Tests: `ChatTimelineTest` (7), 2 new `ChatViewModelTest` tests (the text comes back after a failed send; older pages stay after a new live message), and 3 screenshots (`chat_light`, `chat_dark`, `chat_translated_light`). 12 stale Detekt baseline entries were removed and none were added.
+
+**Decision — the list uses `reverseLayout`.** Index 0 is the newest message at the bottom. Loading older messages adds items at the far end, so the visible messages do not move. The old code scrolled to the bottom on every size change, which threw the user down after "load older".
+
+**Decision — older pages and the live window are merged by message ID.** The live listener shows only the newest 50 messages. Before, a new message replaced the whole list, so the pages loaded with "load older" disappeared, and the message pushed out of the 50 was lost. Now the ViewModel keeps the older pages, folds the previous live window into them, and merges (the live copy wins).
+
+**Decision — the input stays enabled while sending.** Disabling it took focus away and closed the keyboard after each message. The Send button still blocks a second send.
+
+**Next:** part 2 (friends list and shared inbox redesign), then part 3 ("Send to friend" from Translate and History).
 
 ## Later (needs a backend deploy or paid calls)
 

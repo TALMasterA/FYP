@@ -1096,6 +1096,11 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankLevelAdvanced to "Mataas",
     UiTextKey.WordBankShowingTemplate to "{shown} sa {total} na salita",
     UiTextKey.WordBankClearFilters to "I-clear ang mga filter",
+    UiTextKey.ChatDateToday to "Ngayon",
+    UiTextKey.ChatDateYesterday to "Kahapon",
+    UiTextKey.ChatHideOriginal to "Itago ang orihinal",
+    UiTextKey.ChatJumpToLatest to "Pumunta sa pinakabagong mensahe",
+    UiTextKey.ChatEmptyHint to "Tip: i-tap ang Isalin para mabasa ang mga mensahe ng kaibigan mo sa iyong wika.",
 
     // Extended Error Messages
 )

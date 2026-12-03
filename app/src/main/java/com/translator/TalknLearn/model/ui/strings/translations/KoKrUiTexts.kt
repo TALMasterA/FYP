@@ -1083,6 +1083,11 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankLevelAdvanced to "고급",
     UiTextKey.WordBankShowingTemplate to "{total}개 중 {shown}개 단어",
     UiTextKey.WordBankClearFilters to "필터 지우기",
+    UiTextKey.ChatDateToday to "오늘",
+    UiTextKey.ChatDateYesterday to "어제",
+    UiTextKey.ChatHideOriginal to "원문 숨기기",
+    UiTextKey.ChatJumpToLatest to "최신 메시지로 이동",
+    UiTextKey.ChatEmptyHint to "팁: 번역을 누르면 친구의 메시지를 내 언어로 읽을 수 있어요.",
 
     // Extended Error Messages
 )

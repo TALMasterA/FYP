@@ -1091,6 +1091,11 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankLevelAdvanced to "Lanjutan",
     UiTextKey.WordBankShowingTemplate to "{shown} daripada {total} perkataan",
     UiTextKey.WordBankClearFilters to "Kosongkan penapis",
+    UiTextKey.ChatDateToday to "Hari ini",
+    UiTextKey.ChatDateYesterday to "Semalam",
+    UiTextKey.ChatHideOriginal to "Sembunyi asal",
+    UiTextKey.ChatJumpToLatest to "Pergi ke mesej terkini",
+    UiTextKey.ChatEmptyHint to "Petua: ketik Terjemah untuk membaca mesej rakan anda dalam bahasa anda.",
 
     // Extended Error Messages
 )

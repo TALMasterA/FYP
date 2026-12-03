@@ -1103,6 +1103,11 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.WordBankLevelAdvanced to "Fortgeschritten",
     UiTextKey.WordBankShowingTemplate to "{shown} von {total} Wörtern",
     UiTextKey.WordBankClearFilters to "Filter löschen",
+    UiTextKey.ChatDateToday to "Heute",
+    UiTextKey.ChatDateYesterday to "Gestern",
+    UiTextKey.ChatHideOriginal to "Original ausblenden",
+    UiTextKey.ChatJumpToLatest to "Zu den neuesten Nachrichten",
+    UiTextKey.ChatEmptyHint to "Tipp: Tippe auf „Übersetzen“, um die Nachrichten deines Freundes in deiner Sprache zu lesen.",
 
     // Extended Error Messages
 )

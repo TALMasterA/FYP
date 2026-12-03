@@ -797,6 +797,16 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "{shown} of {total} words",
     // WordBankClearFilters
     "Clear filters",
+    // ChatDateToday
+    "Today",
+    // ChatDateYesterday
+    "Yesterday",
+    // ChatHideOriginal
+    "Hide Original",
+    // ChatJumpToLatest
+    "Go to latest messages",
+    // ChatEmptyHint
+    "Tip: tap Translate to read your friend's messages in your language.",
 
     // --- Extended Error Messages (localized) ---
 )
