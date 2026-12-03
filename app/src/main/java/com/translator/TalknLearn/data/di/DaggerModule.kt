@@ -7,60 +7,64 @@
 package com.translator.TalknLearn.data.di
 
 import android.content.Context
-import com.translator.TalknLearn.data.cloud.LanguageDetectionCache
-import com.translator.TalknLearn.data.cloud.TranslationCache
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.functions.FirebaseFunctions
+import com.translator.TalknLearn.core.security.SecureStorage
 import com.translator.TalknLearn.data.clients.CloudSpeechTokenClient
 import com.translator.TalknLearn.data.clients.CloudTranslatorClient
-import com.translator.TalknLearn.core.security.SecureStorage
+import com.translator.TalknLearn.data.cloud.CloudAccountDeletionClient
+import com.translator.TalknLearn.data.cloud.CloudGenAiClient
+import com.translator.TalknLearn.data.cloud.LanguageDetectionCache
+import com.translator.TalknLearn.data.cloud.TranslationCache
+import com.translator.TalknLearn.data.feedback.FirestoreFeedbackRepository
 import com.translator.TalknLearn.data.friends.FriendRequestRateLimiter
 import com.translator.TalknLearn.data.friends.SharedPreferencesFriendRequestRateLimiter
-import com.translator.TalknLearn.data.user.FirebaseAuthRepository
-import com.translator.TalknLearn.data.user.FirestoreFavoritesRepository
-import com.translator.TalknLearn.data.user.FirestoreProfileRepository
+import com.translator.TalknLearn.data.history.FirestoreHistoryRepository
+import com.translator.TalknLearn.data.learning.FirestoreLearningSheetsRepository
+import com.translator.TalknLearn.data.learning.FirestoreQuizRepository
+import com.translator.TalknLearn.data.learning.LearningContentRepositoryImpl
+import com.translator.TalknLearn.data.learning.QuizGenerationRepositoryImpl
+import com.translator.TalknLearn.data.progress.FirestoreLearningProgressRepository
 import com.translator.TalknLearn.data.repositories.AzureSpeechRepository
 import com.translator.TalknLearn.data.repositories.FirebaseTranslationRepository
 import com.translator.TalknLearn.data.repositories.SpeechRepository
 import com.translator.TalknLearn.data.repositories.TranslationRepository
+import com.translator.TalknLearn.data.review.FirestoreReviewRepository
+import com.translator.TalknLearn.data.settings.UserSettingsRepository
+import com.translator.TalknLearn.data.user.FirebaseAuthRepository
+import com.translator.TalknLearn.data.user.FirestoreFavoritesRepository
+import com.translator.TalknLearn.data.user.FirestoreProfileRepository
+import com.translator.TalknLearn.data.wordbank.FirestoreCustomWordsRepository
+import com.translator.TalknLearn.data.wordbank.FirestoreWordBankRepository
+import com.translator.TalknLearn.data.wordbank.WordBankGenerationRepository
+import com.translator.TalknLearn.domain.feedback.FeedbackRepository
+import com.translator.TalknLearn.domain.history.HistoryRepository
+import com.translator.TalknLearn.domain.learning.GenerateLearningMaterialsUseCase
+import com.translator.TalknLearn.domain.learning.GenerateQuizUseCase
+import com.translator.TalknLearn.domain.learning.LearningContentRepository
+import com.translator.TalknLearn.domain.learning.LearningProgressRepository
+import com.translator.TalknLearn.domain.learning.LearningSheetsRepository
+import com.translator.TalknLearn.domain.learning.QuizGenerationRepository
+import com.translator.TalknLearn.domain.learning.QuizRepository
+import com.translator.TalknLearn.domain.learning.ReviewRepository
+import com.translator.TalknLearn.domain.settings.SetVoiceForLanguageUseCase
 import com.translator.TalknLearn.domain.speech.DetectLanguageUseCase
 import com.translator.TalknLearn.domain.speech.RecognizeFromMicUseCase
 import com.translator.TalknLearn.domain.speech.RecognizeWithAutoDetectUseCase
 import com.translator.TalknLearn.domain.speech.SpeakTextUseCase
 import com.translator.TalknLearn.domain.speech.StartContinuousConversationUseCase
 import com.translator.TalknLearn.domain.speech.TranslateTextUseCase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.functions.FirebaseFunctions
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import javax.inject.Singleton
-import com.translator.TalknLearn.data.cloud.CloudGenAiClient
-import com.translator.TalknLearn.data.cloud.CloudAccountDeletionClient
-import com.translator.TalknLearn.data.learning.LearningContentRepositoryImpl
-import com.translator.TalknLearn.data.learning.FirestoreLearningSheetsRepository
-import com.translator.TalknLearn.data.learning.FirestoreQuizRepository
-import com.translator.TalknLearn.data.history.FirestoreHistoryRepository
-import com.translator.TalknLearn.domain.history.HistoryRepository
-import com.translator.TalknLearn.domain.learning.GenerateLearningMaterialsUseCase
-import com.translator.TalknLearn.domain.learning.GenerateQuizUseCase
-import com.translator.TalknLearn.domain.learning.LearningContentRepository
-import com.translator.TalknLearn.domain.learning.LearningSheetsRepository
-import com.translator.TalknLearn.domain.learning.QuizRepository
-import com.translator.TalknLearn.domain.learning.QuizGenerationRepository
-import com.translator.TalknLearn.data.learning.QuizGenerationRepositoryImpl
-import com.translator.TalknLearn.data.wordbank.FirestoreCustomWordsRepository
-import com.translator.TalknLearn.data.wordbank.WordBankGenerationRepository
-import com.translator.TalknLearn.data.wordbank.FirestoreWordBankRepository
-import com.translator.TalknLearn.data.settings.UserSettingsRepository
-import com.translator.TalknLearn.domain.settings.SetVoiceForLanguageUseCase
-import com.translator.TalknLearn.domain.feedback.FeedbackRepository
-import com.translator.TalknLearn.data.feedback.FirestoreFeedbackRepository
 import okhttp3.Cache
 import okhttp3.OkHttpClient
 import java.io.File
 import java.util.concurrent.TimeUnit
+import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -244,6 +248,16 @@ object AppModule {
         cloudQuizClient: com.translator.TalknLearn.data.cloud.CloudQuizClient
     ): QuizRepository =
         FirestoreQuizRepository(db, cloudQuizClient)
+
+    @Provides
+    @Singleton
+    fun provideReviewRepository(db: FirebaseFirestore): ReviewRepository =
+        FirestoreReviewRepository(db)
+
+    @Provides
+    @Singleton
+    fun provideLearningProgressRepository(db: FirebaseFirestore): LearningProgressRepository =
+        FirestoreLearningProgressRepository(db)
 
     @Provides
     @Singleton

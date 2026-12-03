@@ -16,8 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.translator.TalknLearn.core.LanguageDropdownField
-import com.translator.TalknLearn.core.PaginationRow
-import com.translator.TalknLearn.core.pageCount
 import com.translator.TalknLearn.core.performance.rememberDebouncedValue
 import com.translator.TalknLearn.core.performance.rememberMemoized
 import com.translator.TalknLearn.model.ui.UiTextKey
@@ -55,9 +53,6 @@ fun CustomWordBankView(
     t: (UiTextKey) -> String
 ) {
     var showAddDialog by remember { mutableStateOf(false) }
-    var currentPage by remember { mutableIntStateOf(0) }
-    val pageSize = 10
-
     // Filter state
     var filterKeyword by remember { mutableStateOf("") }
     val debouncedFilter = rememberDebouncedValue(filterKeyword, 300L)
@@ -73,17 +68,6 @@ fun CustomWordBankView(
                 word.category.contains(kw, ignoreCase = true)
             }
         }
-    }
-
-    // Paginate
-    val totalPages = pageCount(filteredWords.size, pageSize)
-    val paginatedWords = rememberMemoized(filteredWords, currentPage) { filtered, page ->
-        filtered.drop(page * pageSize).take(pageSize)
-    }
-
-    // Reset page when filter changes
-    LaunchedEffect(debouncedFilter) {
-        currentPage = 0
     }
 
     if (showAddDialog) {
@@ -219,7 +203,7 @@ fun CustomWordBankView(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(paginatedWords, key = { it.id }) { word ->
+                items(filteredWords, key = { it.id }) { word ->
                     CustomWordCard(
                         word = word,
                         isSpeaking = isSpeaking && speakingItemId == word.id,
@@ -233,20 +217,6 @@ fun CustomWordBankView(
                         t = t
                     )
                 }
-            }
-
-            // Pagination
-            if (totalPages > 1) {
-                PaginationRow(
-                    page = currentPage,
-                    totalPages = totalPages,
-                    prevLabel = t(UiTextKey.PaginationPrevLabel),
-                    nextLabel = t(UiTextKey.PaginationNextLabel),
-                    pageLabelTemplate = t(UiTextKey.PaginationPageLabelTemplate),
-                    onPrev = { if (currentPage > 0) currentPage-- },
-                    onNext = { if (currentPage < totalPages - 1) currentPage++ },
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).padding(bottom = 8.dp)
-                )
             }
         }
     }

@@ -98,6 +98,12 @@ class ChatViewModel @Inject constructor(
     private var markReadJob: Job? = null
     private var currentUserId: UserId? = null
     private var isChatScreenActive: Boolean = false
+
+    /** Pages loaded by scrolling up; the live listener only covers the newest messages. */
+    private var olderMessages: List<FriendMessage> = emptyList()
+
+    /** The latest snapshot from the live listener. */
+    private var liveMessages: List<FriendMessage> = emptyList()
     private val friendId: UserId
     private val friendUsername: String
 
@@ -161,6 +167,8 @@ class ChatViewModel @Inject constructor(
                         profileLoadJob?.cancel()
                         markReadJob?.cancel()
                         currentUserId = null
+                        olderMessages = emptyList()
+                        liveMessages = emptyList()
                         _uiState.value = ChatUiState(
                             isLoading = false,
                             friendUsername = friendUsername
@@ -197,8 +205,13 @@ class ChatViewModel @Inject constructor(
                     // written by the pre-§2.7 sanitizeInput which HTML-encoded
                     // free-text content. Decode at the read boundary so
                     // Compose `Text` renders the original characters.
-                    val decoded = messages.map { it.copy(content = decodeLegacyHtml(it.content)) }
-                    updateUiState { it.copy(messages = decoded, isLoading = false) }
+                    // Once older pages are loaded, a message that leaves the live
+                    // window (because a new one arrived) must stay, or a gap opens.
+                    if (olderMessages.isNotEmpty()) olderMessages = mergeChatMessages(olderMessages, liveMessages)
+                    liveMessages = messages.map { it.copy(content = decodeLegacyHtml(it.content)) }
+                    // Keep the older pages the user scrolled up to load.
+                    val merged = mergeChatMessages(olderMessages, liveMessages)
+                    updateUiState { it.copy(messages = merged, isLoading = false) }
                     // Debounce mark-as-read so rapid message updates don't trigger
                     // redundant Firestore writes
                     if (isChatScreenActive) {
@@ -350,7 +363,10 @@ class ChatViewModel @Inject constructor(
         val sanitizedMessage = sanitizeInput(messageText)
 
         viewModelScope.launch {
-            updateUiState { it.copy(isSending = true, error = null) }
+            // Clear the field at once, so the user can type the next message
+            // while this one is sent. A failure puts the text back.
+            updateUiState { it.copy(isSending = true, error = null, messageText = "") }
+            savedStateHandle["draft_message"] = ""
             val chatId = chatRepository.generateChatId(userId, friendId)
             val senderUsername = sharedFriendsDataSource.getCachedUsername(userId.value).orEmpty()
             val result = sendMessageUseCase(
@@ -362,16 +378,18 @@ class ChatViewModel @Inject constructor(
             )
             result.fold(
                 onSuccess = {
-                    updateUiState { it.copy(messageText = "", isSending = false) }
-                    savedStateHandle["draft_message"] = ""
+                    updateUiState { it.copy(isSending = false) }
                 },
                 onFailure = { error ->
                     updateUiState {
                         it.copy(
                             error = ErrorMessages.statusFromException(error, UiTextKey.ChatMsgSendFailed),
-                            isSending = false
+                            isSending = false,
+                            // Restore the text, unless the user already typed something new.
+                            messageText = it.messageText.ifBlank { messageText }
                         )
                     }
+                    savedStateHandle["draft_message"] = _uiState.value.messageText
                 }
             )
         }
@@ -394,18 +412,18 @@ class ChatViewModel @Inject constructor(
         viewModelScope.launch {
             updateUiState { it.copy(isLoadingOlder = true) }
             try {
-                val olderMessages = chatRepository.loadOlderMessages(
+                val page = chatRepository.loadOlderMessages(
                     chatId = chatId,
                     beforeTimestamp = oldest.createdAt,
                     limit = 25
-                )
+                ).map { it.copy(content = decodeLegacyHtml(it.content)) }
+                olderMessages = mergeChatMessages(page, olderMessages)
+                val merged = mergeChatMessages(olderMessages, liveMessages)
                 updateUiState { state ->
-                    val merged = (olderMessages + state.messages)
-                        .distinctBy { it.messageId }
                     state.copy(
                         messages = merged,
                         isLoadingOlder = false,
-                        hasMoreMessages = olderMessages.size >= 25
+                        hasMoreMessages = page.size >= 25
                     )
                 }
             } catch (_: Exception) {
@@ -490,6 +508,8 @@ class ChatViewModel @Inject constructor(
 
         // Stop observing and clear local state
         messagesJob?.cancel()
+        olderMessages = emptyList()
+        liveMessages = emptyList()
         updateUiState {
             it.copy(
                 messages = emptyList(),
@@ -514,14 +534,9 @@ class ChatViewModel @Inject constructor(
         updateUiState { it.copy(showTranslation = !it.showTranslation) }
     }
 
-    fun clearTranslation() {
-        updateUiState {
-            it.copy(
-                translatedMessages = emptyMap(),
-                showTranslation = false,
-                translationError = null
-            )
-        }
+    /** Called after the translation error snackbar closes; keeps the translations already made. */
+    fun clearTranslationError() {
+        updateUiState { it.copy(translationError = null) }
     }
 
     override fun onCleared() {

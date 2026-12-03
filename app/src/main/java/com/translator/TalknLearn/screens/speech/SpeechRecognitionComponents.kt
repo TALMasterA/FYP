@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.ContentCopy
@@ -162,11 +163,12 @@ data class TranslationResultActions(
     val onShare: () -> Unit = {},
     val onSaveFavorite: () -> Unit = {},
     val onAddToWords: () -> Unit = {},
+    val onSendToFriend: () -> Unit = {},
 )
 
 /**
- * The translation, with Copy, Speak and Share as icons and the two "keep it"
- * actions as labelled chips. [canSave] is false while the source language is
+ * The translation, with Copy, Speak and Share as icons and the "keep it"
+ * actions (Save, Add to my words, Send to friend) as labelled chips. [canSave] is false while the source language is
  * still unknown or a save is running.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -210,6 +212,12 @@ fun TranslationResultCard(
                     enabled = canSave,
                     label = { Text(t(UiTextKey.TranslateAddToWords)) },
                     leadingIcon = { Icon(Icons.Filled.LibraryAdd, contentDescription = null) },
+                )
+                AssistChip(
+                    onClick = actions.onSendToFriend,
+                    enabled = canSave,
+                    label = { Text(t(UiTextKey.ShareSendToFriend)) },
+                    leadingIcon = { Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null) },
                 )
             }
         }

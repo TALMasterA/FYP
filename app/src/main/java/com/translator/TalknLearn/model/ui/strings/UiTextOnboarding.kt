@@ -649,6 +649,178 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "Could not save the note. Please try again.",
     // FavoritesFilterAll
     "All",
+    // QuizFeedbackCorrect
+    "Correct!",
+    // QuizFeedbackWrong
+    "Not quite",
+    // QuizStateCorrectAnswer
+    "Correct answer",
+    // QuizStateWrongAnswer
+    "Wrong answer",
+    // QuizUnansweredTitle
+    "Some questions have no answer",
+    // QuizUnansweredMessage
+    "{count} questions have no answer. They will count as wrong.",
+    // QuizSubmitAnyway
+    "Submit anyway",
+    // QuizGoToUnanswered
+    "Answer them",
+    // QuizResultExcellent
+    "Excellent work!",
+    // QuizResultGood
+    "Good effort!",
+    // QuizResultKeepPractising
+    "Keep practising!",
+    // QuizPracticeWrong
+    "Practice wrong answers",
+    // QuizPracticeNoCoins
+    "Practice round: no coins are given.",
+    // LearningSheetStartQuiz
+    "Start quiz",
+    // LearningCardCountTemplate
+    "{count} translations",
+    // LearningCardWaitOther
+    "Another sheet is being generated. Please wait.",
+    // LearningCardReadyFirst
+    "Ready to generate your first sheet.",
+    // LearningCardReadyRegen
+    "Enough new translations for a new sheet.",
+    // LearningCardOpenSheet
+    "Open sheet",
+    // ReviewTitle
+    "Review",
+    // ReviewShowAnswer
+    "Show answer",
+    // ReviewGradeAgain
+    "Again",
+    // ReviewGradeHard
+    "Hard",
+    // ReviewGradeGood
+    "Good",
+    // ReviewGradeEasy
+    "Easy",
+    // ReviewIntervalDaysTemplate
+    "{days}d",
+    // ReviewProgressTemplate
+    "{current} / {total}",
+    // ReviewNewBadge
+    "New",
+    // ReviewTapToFlip
+    "Tap the card to see the answer",
+    // ReviewListen
+    "Listen",
+    // ReviewEmptyTitle
+    "No words to review yet",
+    // ReviewEmptyMessage
+    "Generate a word bank or add your own words first.",
+    // ReviewOpenWordBank
+    "Open word bank",
+    // ReviewCaughtUpTitle
+    "All caught up!",
+    // ReviewCaughtUpTomorrow
+    "Come back tomorrow for your next review.",
+    // ReviewCaughtUpTemplate
+    "Your next review is in {days} days.",
+    // ReviewFinishedTitle
+    "Session complete",
+    // ReviewFinishedTemplate
+    "Cards reviewed: {count}",
+    // ReviewLoadError
+    "Could not load your words. Check your connection and try again.",
+    // ReviewDoneButton
+    "Done",
+    // LearningCardReview
+    "Review words",
+    // ReviewAnswerLabel
+    "Meaning",
+    // ReviewGradePrompt
+    "How well did you remember it?",
+    // StatsTitle
+    "Your progress",
+    // StatsCurrentStreak
+    "Current streak",
+    // StatsBestStreak
+    "Best streak",
+    // StatsToday
+    "Today",
+    // StatsDaysUnit
+    "days",
+    // StatsDailyGoalTitle
+    "Daily goal",
+    // StatsDailyGoalHint
+    "Each translation, review card and quiz answer counts as 1.",
+    // StatsWeekTitle
+    "Last 7 days",
+    // StatsWeekSummaryTemplate
+    "{count} actions in the last 7 days",
+    // StatsCalendarTitle
+    "Last 12 weeks",
+    // StatsCalendarSummaryTemplate
+    "Active on {count} of the last 84 days",
+    // StatsCalendarLess
+    "Less",
+    // StatsCalendarMore
+    "More",
+    // StatsQuizTitle
+    "Quiz scores",
+    // StatsQuizEmpty
+    "Finish a quiz to see your scores here.",
+    // StatsQuizSummaryTemplate
+    "Latest score {latest}%, average {average}%",
+    // StatsLanguagesTitle
+    "Translations by language",
+    // StatsLanguagesEmpty
+    "No translations yet.",
+    // HomeTodayTitle
+    "Today's goal",
+    // HomeGoalTemplate
+    "{done} of {goal} done",
+    // HomeGoalReached
+    "Goal reached. Well done!",
+    // HomeStreakTemplate
+    "Day streak: {days}",
+    // HomeSeeProgress
+    "See your progress",
+    // WordBankSearchHint
+    "Search words",
+    // WordBankClearSearch
+    "Clear search",
+    // WordBankFilterAll
+    "All",
+    // WordBankLevelBeginner
+    "Beginner",
+    // WordBankLevelIntermediate
+    "Intermediate",
+    // WordBankLevelAdvanced
+    "Advanced",
+    // WordBankShowingTemplate
+    "{shown} of {total} words",
+    // WordBankClearFilters
+    "Clear filters",
+    // ChatDateToday
+    "Today",
+    // ChatDateYesterday
+    "Yesterday",
+    // ChatHideOriginal
+    "Hide Original",
+    // ChatJumpToLatest
+    "Go to latest messages",
+    // ChatEmptyHint
+    "Tip: tap Translate to read your friend's messages in your language.",
+    // ShareNewLabel
+    "New",
+    // ShareAddToMyWords
+    "Add to my words",
+    // FriendsSearchHint
+    "Find people by username",
+    // FriendsMoreOptions
+    "More options for {username}",
+    // FriendsRemoveSelectedTemplate
+    "Remove ({count})",
+    // ShareSendToFriend
+    "Send to friend",
+    // ShareSentTemplate
+    "Sent to {username}",
 
     // --- Extended Error Messages (localized) ---
 )

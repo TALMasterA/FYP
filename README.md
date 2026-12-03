@@ -27,12 +27,18 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
   - Phase 2c part 1: the component kit starts. One app-wide snackbar host (with an error style), a large collapsing title on the tab screens, `ChoiceCard` for quiz options (radio semantics, 48 dp) and `ErrorStateView` with Retry.
   - Phase 2c part 2: section headers and list rows (`SectionHeader`, `ListRow`, `SettingsRow`) in Settings, Notification settings and Help; theme modes as radio cards.
   - Phase 2d: the navigation shell. One splash (the OS splash, no extra 1.8 s wait), onboarding once per major version, fade-through and slide transitions, and a bottom bar where guest-locked tabs show a lock and offer sign-in.
-- **In progress (in review, one PR for Phase 3):**
-  - Phase 3 part 1: the Home dashboard. A greeting or a guest sign-in card, three quick-action tiles, and the 3 newest translations. `HomeViewModel` uses only data the app already loads (no new Firestore reads).
-  - Phase 3 part 2: translation tools. A language bar with an icon swap (the pair is remembered on the device), a typed-input editor, a result card with Copy, Speak, Share, "Save to favorites" and "Add to my words", and the 5 most recent translations.
-  - Phase 3 part 3: a "Translate after speaking" switch (on by default, saved on the device) and the Favorites phrasebook (one scrolling list, language-pair chips, note editing).
+  - Phase 3: the Home dashboard (greeting or guest card, quick actions, 3 newest translations), translation tools (language bar with swap, typed input, result actions, recent list), "Translate after speaking", and the Favorites phrasebook with notes.
+- **In progress (in review, one PR for Phases 4 and 5):**
+  - Phase 4 part 1: learning sheets shown as formatted Markdown with a sticky "Start quiz" bar; quiz answers lock and show right or wrong with the explanation; a warning before submitting with unanswered questions; results with a score message, tick/cross icons and "Practice wrong answers" (no coins, not saved).
+  - Phase 4 part 2: Learn hub cards, one per language, with the count, one main action and the reason Generate is off ("3 more translations needed" with a progress bar).
+  - Phase 4 part 3: spaced-repetition review. "Review words" on each Learn hub card opens flip flashcards from the word bank and custom words, with Again / Hard / Good / Easy (SM-2), text-to-speech and a session summary. Review state is saved per language pair in `user_stats` (no backend change).
+  - Phase 4 part 4: streak and daily goal. Home shows today's goal as a ring with the day streak; tapping it opens the new Stats screen (streak tiles, daily goal picker, last 7 days, a 12-week calendar, quiz scores and translations by language, all drawn with Canvas). Each translation, review card and real quiz answer counts as 1. Saved in `user_stats/learning_progress` (no backend change).
+  - Phase 4 part 5: word bank search and filter chips (level and category) pinned above one scrolling list (no pages), and one Generate button that says how many more translations Refresh needs.
+  - Phase 5 part 1: chat redesign. Day headers ("Today", "Yesterday", or the date in the app language), bubbles grouped by sender within 5 minutes with the time only on the last one, "Show original" under each translated message, a "Go to latest" button, focus kept in the input after sending, and no jump to the bottom when older messages load.
+  - Phase 5 part 2: friends list and shared inbox redesign. Friends has a search pill, grouped rows, a "New" pill on requests, Accept / Reject buttons, unread counts on friends, and Block in a "More" menu. Shared inbox cards show who sent it, when, and a preview (the word and its translation, or the first lines of a sheet without Markdown).
+  - Phase 5 part 3: "Send to friend" from Translate (a chip under the result) and History (a Send icon on each record). It opens the friend picker and sends the translation as a word to the friend's shared inbox, where they can add it to their words; a snackbar says "Sent to {username}".
 - **Next:**
-  - Phase 4: the learning loop (Learn hub, quiz feedback, spaced-repetition review, streak and daily goal, stats).
+  - Phase 6 (Settings, account, onboarding, accessibility pass, docs) starts after the Phase 4 + 5 PR is merged.
 - **Known problems** (each one is tracked in the roadmap):
   - Some English text still bypasses the 17-language system: the speech, translation and OCR error mappers, and error details that come straight from a service (for example the AI server's message).
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
@@ -283,7 +289,7 @@ gh pr checkout "PR number"
 ## 🧪 Testing
 
 **Coverage:**
-- **Android:** 212 test suites, 2,601 unit tests (from the latest `testDebugUnitTest` report, including 22 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
+- **Android:** 234 test suites, 2,758 unit tests (from the latest `testDebugUnitTest` report, including 47 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
 - **Backend:** 18 Jest suites, 213 tests plus 5 Firestore emulator cases
 
 See `docs/TEST_COVERAGE.md` for detailed breakdown, including Kover tasks (`koverHtmlReportDebug`, `koverXmlReportDebug`, `koverVerifyDebug`) and the `:macrobenchmark` startup benchmark module (run locally with `:macrobenchmark:connectedBenchmarkAndroidTest`; CI assembles only).

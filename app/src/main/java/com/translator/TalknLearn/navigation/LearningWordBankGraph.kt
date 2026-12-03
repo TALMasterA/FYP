@@ -6,11 +6,11 @@ import androidx.navigation.NavGraphBuilder
 import com.translator.TalknLearn.core.composableRequireLogin
 import com.translator.TalknLearn.core.composableRequireLoginWithArgs
 import com.translator.TalknLearn.model.ui.AppLanguageState
-import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.screens.learning.LearningScreen
 import com.translator.TalknLearn.screens.learning.LearningSheetScreen
 import com.translator.TalknLearn.screens.learning.LearningViewModel
 import com.translator.TalknLearn.screens.learning.QuizScreen
+import com.translator.TalknLearn.screens.review.ReviewScreen
 import com.translator.TalknLearn.screens.wordbank.CustomWordsViewModel
 import com.translator.TalknLearn.screens.wordbank.WordBankScreen
 import com.translator.TalknLearn.screens.wordbank.WordBankViewModel
@@ -22,8 +22,6 @@ internal fun NavGraphBuilder.learningWordBankGraph(
     navController: NavController,
     navigateToLogin: () -> Unit,
     appLanguageState: AppLanguageState,
-    updateAppLanguage: (String, Map<UiTextKey, String>) -> Unit,
-    uiLanguages: List<Pair<String, String>>,
     learningViewModel: LearningViewModel,
     wordBankViewModel: WordBankViewModel,
     customWordsViewModel: CustomWordsViewModel,
@@ -33,17 +31,8 @@ internal fun NavGraphBuilder.learningWordBankGraph(
         onNeedLogin = navigateToLogin
     ) {
         LearningScreen(
-            uiLanguages = uiLanguages,
             appLanguageState = appLanguageState,
-            onUpdateAppLanguage = updateAppLanguage,
-            onBack = {
-                if (!navController.navigateUp()) {
-                    navController.navigate(AppScreen.Home.route) {
-                        popUpTo(AppScreen.Home.route) { inclusive = false }
-                        launchSingleTop = true
-                    }
-                }
-            },
+            onBack = { navController.navigateUpOrHome() },
             viewModel = learningViewModel,
             onOpenSheet = { primary, target ->
                 navController.navigate(AppScreen.LearningSheet.routeFor(primary, target)) {
@@ -52,7 +41,10 @@ internal fun NavGraphBuilder.learningWordBankGraph(
             },
             onOpenWordBank = {
                 navController.navigate(AppScreen.WordBank.route) { launchSingleTop = true }
-            }
+            },
+            onReview = { primary, target ->
+                navController.navigate(AppScreen.Review.routeFor(primary, target)) { launchSingleTop = true }
+            },
         )
     }
 
@@ -71,9 +63,7 @@ internal fun NavGraphBuilder.learningWordBankGraph(
         }
 
         LearningSheetScreen(
-            uiLanguages = uiLanguages,
             appLanguageState = appLanguageState,
-            onUpdateAppLanguage = updateAppLanguage,
             primaryCode = primaryCode,
             targetCode = targetCode,
             onBack = { navController.popBackStack() },
@@ -109,6 +99,8 @@ internal fun NavGraphBuilder.learningWordBankGraph(
         )
     }
 
+    reviewDestination(navController, navigateToLogin, appLanguageState)
+
     composableRequireLogin(
         route = AppScreen.WordBank.route,
         onNeedLogin = navigateToLogin
@@ -119,5 +111,42 @@ internal fun NavGraphBuilder.learningWordBankGraph(
             appLanguageState = appLanguageState,
             onBack = { navController.popBackStack() }
         )
+    }
+}
+
+/** Flashcard review for one language pair; the codes come from the route. */
+private fun NavGraphBuilder.reviewDestination(
+    navController: NavController,
+    navigateToLogin: () -> Unit,
+    appLanguageState: AppLanguageState,
+) {
+    composableRequireLoginWithArgs(
+        route = AppScreen.Review.route,
+        argNames = listOf("primaryCode", "targetCode"),
+        onNeedLogin = navigateToLogin
+    ) { backStackEntry ->
+        val args = backStackEntry.arguments
+        if (args?.getString("primaryCode").isNullOrBlank() || args?.getString("targetCode").isNullOrBlank()) {
+            LaunchedEffect(Unit) { navController.popBackStack() }
+            return@composableRequireLoginWithArgs
+        }
+        // The ViewModel reads both codes from the route through SavedStateHandle.
+        ReviewScreen(
+            appLanguageState = appLanguageState,
+            onBack = { navController.popBackStack() },
+            onOpenWordBank = {
+                navController.navigate(AppScreen.WordBank.route) { launchSingleTop = true }
+            },
+        )
+    }
+}
+
+/** Goes back, or to Home when there is nothing to go back to (e.g. the Learn tab root). */
+private fun NavController.navigateUpOrHome() {
+    if (!navigateUp()) {
+        navigate(AppScreen.Home.route) {
+            popUpTo(AppScreen.Home.route) { inclusive = false }
+            launchSingleTop = true
+        }
     }
 }

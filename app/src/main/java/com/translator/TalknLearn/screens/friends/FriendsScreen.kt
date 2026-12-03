@@ -1,34 +1,39 @@
 package com.translator.TalknLearn.screens.friends
 
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
-import androidx.compose.material3.*
+import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.translator.TalknLearn.core.StandardScreenScaffold
 import com.translator.TalknLearn.core.performance.ThrottledLaunchedEffect
-import com.translator.TalknLearn.core.performance.generateStableKeys
 import com.translator.TalknLearn.core.rememberUiTextFunctions
 import com.translator.TalknLearn.model.ui.AppLanguageState
 import com.translator.TalknLearn.model.ui.BaseUiTexts
 import com.translator.TalknLearn.model.ui.UiTextKey
-import com.translator.TalknLearn.screens.friends.components.FriendCard
-import com.translator.TalknLearn.screens.friends.components.FriendRequestCard
-import com.translator.TalknLearn.screens.friends.components.OutgoingRequestCard
 import com.translator.TalknLearn.screens.friends.components.SearchUsersDialog
-import com.translator.TalknLearn.ui.components.EmptyStateView
+import com.translator.TalknLearn.ui.components.AppSnackbarEffect
 import com.translator.TalknLearn.ui.components.LocalAppSnackbarHostState
 import com.translator.TalknLearn.ui.components.showAppSnackbar
 
@@ -96,13 +101,13 @@ fun FriendsScreen(
         }
     }
 
-    // Auto-dismiss error/success messages after 3 seconds
-    LaunchedEffect(uiState.error, uiState.successMessage) {
-        if (uiState.error != null || uiState.successMessage != null) {
-            kotlinx.coroutines.delay(3000)
-            viewModel.clearMessages()
-        }
-    }
+    // Messages after an action go to the app-wide snackbar host. The
+    // "username needed" error stays in the list as a card with a Profile button.
+    AppSnackbarEffect(uiState.successMessage?.resolve(t)) { viewModel.clearMessages() }
+    AppSnackbarEffect(
+        uiState.error?.takeIf { it.key != UiTextKey.FriendsMsgNeedUsername }?.resolve(t),
+        isError = true,
+    ) { viewModel.clearMessages() }
 
     // Info dialog
     if (showInfoDialog) {
@@ -159,10 +164,8 @@ fun FriendsScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = {
-                    showDeleteConfirmDialog = false
-                    viewModel.exitDeleteMode()
-                }) {
+                // Closes the dialog only; the user stays in delete mode with the same selection.
+                TextButton(onClick = { showDeleteConfirmDialog = false }) {
                     Text(t(UiTextKey.FriendsCancelButton))
                 }
             }
@@ -236,296 +239,37 @@ fun FriendsScreen(
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            Column(modifier = Modifier.fillMaxSize()) {
-
-                // Error/Success messages
-                uiState.error?.resolve(t)?.let { error ->
-                    val isUsernameError = !uiState.currentUserHasUsername &&
-                        error.contains("username", ignoreCase = true)
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)
-                    ) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Text(
-                                text = error,
-                                color = MaterialTheme.colorScheme.onErrorContainer
-                            )
-                            if (isUsernameError) {
-                                Spacer(modifier = Modifier.height(8.dp))
-                                Button(
-                                    onClick = {
-                                        viewModel.clearMessages()
-                                        onNavigateToProfile()
-                                    },
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = MaterialTheme.colorScheme.primary
-                                    )
-                                ) {
-                                    Icon(
-                                        Icons.Default.Person,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Text(t(UiTextKey.ProfileTitle))
-                                }
-                            }
-                        }
-                    }
-                }
-
-                uiState.successMessage?.resolve(t)?.let { message ->
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
-                    ) {
-                        Text(
-                            text = message,
-                            modifier = Modifier.padding(16.dp),
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                    }
-                }
-
-                // Action row: Add Friends + icon buttons
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Button(onClick = {
-                        if (viewModel.requireUsernameForAddFriends()) {
-                            showSearchDialog = true
-                        }
-                    }) {
-                        Icon(Icons.Default.Search, contentDescription = t(UiTextKey.FriendsSearchTitle))
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(t(UiTextKey.FriendsAddButton))
-                    }
-
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-
-                        // Delete friends icon button
-                        IconButton(onClick = {
-                            when {
-                                !uiState.isDeleteMode -> viewModel.toggleDeleteMode()
-                                uiState.selectedFriendIds.isNotEmpty() -> showDeleteConfirmDialog = true
-                                else -> viewModel.exitDeleteMode()
-                            }
-                        }) {
-                            Icon(
-                                if (uiState.isDeleteMode) Icons.Default.DeleteForever else Icons.Default.PersonRemove,
-                                contentDescription = t(UiTextKey.FriendsDeleteModeButton),
-                                tint = if (uiState.isDeleteMode) MaterialTheme.colorScheme.error
-                                       else MaterialTheme.colorScheme.onSurface
-                            )
-                        }
-
-                        // Shared Inbox button with count badge
-                        IconButton(onClick = onOpenSharedInbox) {
-                            BadgedBox(
-                                badge = {
-                                    if (liveHasUnseenSharedItems) {
-                                        Badge(containerColor = MaterialTheme.colorScheme.error) {
-                                            if (liveUnseenSharedItemsCount > 0) {
-                                                Text("$liveUnseenSharedItemsCount")
-                                            }
-                                        }
-                                    }
-                                }
-                            ) {
-                                Icon(
-                                    Icons.Default.Inbox,
-                                    contentDescription = t(UiTextKey.ShareInboxTitle)
-                                )
-                            }
-                        }
-                    }
-                }
-
-                // Content area
-                Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                    when {
-                        uiState.isLoading -> {
-                            CircularProgressIndicator(
-                                modifier = Modifier
-                                    .padding(32.dp)
-                                    .align(Alignment.TopCenter)
-                            )
-                        }
-                        uiState.friends.isEmpty() && uiState.incomingRequests.isEmpty() && uiState.outgoingRequests.isEmpty() -> {
-                            // Informative empty state
-                            EmptyStateView(
-                                icon = Icons.Default.People,
-                                title = t(UiTextKey.FriendsEmptyTitle),
-                                message = t(UiTextKey.FriendsEmptyMessage),
-                                modifier = Modifier.align(Alignment.Center),
-                                actionLabel = t(UiTextKey.FriendsAddButton),
-                                onActionClick = {
-                                    if (viewModel.requireUsernameForAddFriends()) {
-                                        showSearchDialog = true
-                                    }
-                                }
-                            )
-                        }
-                        else -> {
-                            LazyColumn(
-                                modifier = Modifier.fillMaxSize(),
-                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
-                            ) {
-                                // Friend requests section
-                                if (uiState.incomingRequests.isNotEmpty()) {
-                                    item {
-                                        Row(
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            modifier = Modifier.padding(vertical = 8.dp)
-                                        ) {
-                                            Text(
-                                                text = t(UiTextKey.FriendsRequestsSection).replace("{count}", "${uiState.incomingRequests.size}"),
-                                                style = MaterialTheme.typography.titleMedium,
-                                                fontWeight = FontWeight.Bold
-                                            )
-                                            if (liveUnseenFriendRequestCount > 0) {
-                                                Spacer(modifier = Modifier.width(8.dp))
-                                                Badge(
-                                                    containerColor = MaterialTheme.colorScheme.error,
-                                                    contentColor = MaterialTheme.colorScheme.onError
-                                                ) {
-                                                    Text("$liveUnseenFriendRequestCount")
-                                                }
-                                            }
-                                            Spacer(modifier = Modifier.weight(1f))
-                                            // Show batch progress or action buttons
-                                            if (uiState.batchProgress != null) {
-                                                val batchProgress = uiState.batchProgress ?: ""
-                                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                                    CircularProgressIndicator(
-                                                        modifier = Modifier.size(16.dp),
-                                                        strokeWidth = 2.dp
-                                                    )
-                                                    Spacer(modifier = Modifier.width(8.dp))
-                                                    Text(
-                                                        text = batchProgress,
-                                                        style = MaterialTheme.typography.labelSmall,
-                                                        color = MaterialTheme.colorScheme.primary
-                                                    )
-                                                    TextButton(
-                                                        onClick = { viewModel.cancelBatchOperation() },
-                                                        contentPadding = PaddingValues(horizontal = 8.dp)
-                                                    ) {
-                                                        Text(
-                                                            text = t(UiTextKey.ActionCancel),
-                                                            style = MaterialTheme.typography.labelSmall
-                                                        )
-                                                    }
-                                                }
-                                            } else if (uiState.incomingRequests.size > 1) {
-                                                // FIX 3.3: Bulk action buttons for friend requests
-                                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                                    TextButton(
-                                                        onClick = { viewModel.acceptAllRequests() },
-                                                        contentPadding = PaddingValues(horizontal = 8.dp)
-                                                    ) {
-                                                        Icon(Icons.Default.DoneAll, contentDescription = null, modifier = Modifier.size(16.dp))
-                                                        Spacer(modifier = Modifier.width(4.dp))
-                                                        Text(t(UiTextKey.FriendsAcceptAllButton), style = MaterialTheme.typography.labelSmall)
-                                                    }
-                                                    TextButton(
-                                                        onClick = { viewModel.rejectAllRequests() },
-                                                        contentPadding = PaddingValues(horizontal = 8.dp)
-                                                    ) {
-                                                        Icon(Icons.Default.ClearAll, contentDescription = null, modifier = Modifier.size(16.dp))
-                                                        Spacer(modifier = Modifier.width(4.dp))
-                                                        Text(t(UiTextKey.FriendsRejectAllButton), style = MaterialTheme.typography.labelSmall)
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                    items(uiState.incomingRequests, key = { it.requestId }) { request ->
-                                        FriendRequestCard(
-                                            request = request,
-                                            onAccept = { viewModel.acceptFriendRequest(request.requestId) },
-                                            onReject = { viewModel.rejectFriendRequest(request.requestId) },
-                                            acceptText = t(UiTextKey.FriendsAcceptButton),
-                                            rejectText = t(UiTextKey.FriendsRejectButton)
-                                        )
-                                    }
-                                    item { HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp)) }
-                                }
-
-                                // Outgoing (Sent) requests section
-                                if (uiState.outgoingRequests.isNotEmpty()) {
-                                    item {
-                                        Text(
-                                            text = t(UiTextKey.FriendsSentRequestsSection).replace("{count}", "${uiState.outgoingRequests.size}"),
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.padding(vertical = 8.dp)
-                                        )
-                                    }
-                                    items(uiState.outgoingRequests, key = { it.requestId }) { request ->
-                                        OutgoingRequestCard(
-                                            request = request,
-                                            onCancel = { viewModel.cancelFriendRequest(request.requestId) },
-                                            pendingText = t(UiTextKey.FriendsPendingStatus),
-                                            cancelText = t(UiTextKey.FriendsCancelRequestButton)
-                                        )
-                                    }
-                                    item { HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp)) }
-                                }
-
-                                // Friends section
-                                if (uiState.friends.isNotEmpty()) {
-                                    // Pre-compute stable keys for friends list performance
-                                    val friendKeys = generateStableKeys(uiState.friends) { it.friendId }
-                                    item {
-                                        Text(
-                                            text = t(UiTextKey.FriendsSectionTitle).replace("{count}", "${uiState.friends.size}"),
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.padding(vertical = 8.dp)
-                                        )
-                                    }
-                                    items(uiState.friends, key = { friendKeys[it] ?: it.friendId }) { friend ->
-                                        FriendCard(
-                                            friend = friend,
-                                            unreadCount = uiState.unreadCountPerFriend[friend.friendId] ?: 0,
-                                            unreadMessagesText = t(UiTextKey.AccessibilityNewMessages),
-                                            onClick = {
-                                                if (uiState.isDeleteMode) {
-                                                    viewModel.toggleFriendSelection(friend.friendId)
-                                                } else {
-                                                    onOpenChat(friend.friendId, friend.friendUsername)
-                                                }
-                                            },
-                                            sendMessageText = t(UiTextKey.FriendsUnreadMessageDesc),
-                                            isDeleteMode = uiState.isDeleteMode,
-                                            isSelected = uiState.selectedFriendIds.contains(friend.friendId),
-                                            onToggleSelect = { viewModel.toggleFriendSelection(friend.friendId) },
-                                            blockButtonText = t(UiTextKey.BlockUserButton),
-                                            onBlock = {
-                                                blockTargetId = friend.friendId
-                                                blockTargetUsername = friend.friendUsername
-                                            }
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-                } // end Box
-            } // end Column
-        } // end PullToRefreshBox
-    } // end StandardScreenScaffold
+            FriendsContent(
+                state = uiState,
+                badges = FriendsBadges(
+                    newSharedItems = if (liveHasUnseenSharedItems) liveUnseenSharedItemsCount else 0,
+                    newRequests = liveUnseenFriendRequestCount,
+                ),
+                actions = FriendsActions(
+                    onSearch = { if (viewModel.requireUsernameForAddFriends()) showSearchDialog = true },
+                    onOpenInbox = onOpenSharedInbox,
+                    onOpenProfile = {
+                        viewModel.clearMessages()
+                        onNavigateToProfile()
+                    },
+                    onOpenChat = { onOpenChat(it.friendId, it.friendUsername) },
+                    onAccept = viewModel::acceptFriendRequest,
+                    onReject = viewModel::rejectFriendRequest,
+                    onAcceptAll = viewModel::acceptAllRequests,
+                    onRejectAll = viewModel::rejectAllRequests,
+                    onCancelBatch = viewModel::cancelBatchOperation,
+                    onCancelRequest = viewModel::cancelFriendRequest,
+                    onEnterDeleteMode = viewModel::toggleDeleteMode,
+                    onExitDeleteMode = viewModel::exitDeleteMode,
+                    onToggleSelect = viewModel::toggleFriendSelection,
+                    onRemoveSelected = { showDeleteConfirmDialog = true },
+                    onBlock = {
+                        blockTargetId = it.friendId
+                        blockTargetUsername = it.friendUsername
+                    },
+                ),
+                t = t,
+            )
+        }
+    }
 }

@@ -39,15 +39,6 @@ val WordBankFavoritesScreenTexts: List<String> = listOf(
     // WordBankDifficulty
     "Difficulty:",
 
-    // WordBankFilterCategory
-    "Category",
-
-    // WordBankFilterCategoryAll
-    "All Categories",
-
-    // WordBankFilterDifficultyLabel
-    "Difficulty Level:",
-
     // WordBankFilterNoResults
     "No words match your filter",
 

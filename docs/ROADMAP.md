@@ -18,9 +18,9 @@ the FYP was graded. Keep the status table up to date in every PR.
 | 0 | Agent docs (AGENTS.md), roadmap, screenshot tests, baseline screenshots | Done |
 | 1 | Correctness fixes, no new look | Done |
 | 2 | Design system: mockup approval, theme, component kit, navigation shell | Done |
-| 3 | Home dashboard and translation tools | Part 1 (Home dashboard) in review |
-| 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | Not started |
-| 5 | Social: chat, friends, sharing | Not started |
+| 3 | Home dashboard and translation tools | Done |
+| 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | All 5 parts in review (one PR with Phase 5) |
+| 5 | Social: chat, friends, sharing | All 3 parts in review (one PR with Phase 4) |
 | 6 | Settings, account, onboarding, accessibility pass, docs | Not started |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
@@ -151,7 +151,7 @@ Phase 2 is split into four parts.
 
 **Decision — tab roots ignore `onBack`.** On the five tab screens the bottom nav is how you leave, as in the approved mockup. System back still works.
 
-**Deferred so no component is unused:** `StatTile` and `ProgressRing` come with the streak, daily goal and stats (Phase 4; see the Phase 3 decision below). `LoadingButton` comes with Login (Phase 6). Right and wrong states for `ChoiceCard` come with quiz feedback (Phase 4).
+**Deferred so no component is unused:** `StatTile` and `ProgressRing` came with the streak, daily goal and stats (Phase 4 part 4, done). `LoadingButton` comes with Login (Phase 6). Right and wrong states for `ChoiceCard` come with quiz feedback (Phase 4).
 
 **2c part 2 (done):**
 - **List rows** (`ui/components/ListRows.kt`): `SectionHeader` (title and optional description, a TalkBack heading), `ListGroup` (a rounded `surfaceContainerLow` block), `ListRow` (icon, headline, optional supporting text, chevron; the whole row is a button) and `SettingsRow` (the whole row toggles a switch; TalkBack reads one "switch, on/off" node).
@@ -181,7 +181,7 @@ Phase 2 is split into four parts.
 
 One PR for the phase; each part is a commit.
 
-**Part 1 — Home dashboard (in review):**
+**Part 1 — Home dashboard (done):**
 - **`HomeViewModel`** (new) combines two flows the app already has: the auth state and the shared history listener that `AppViewModel` starts on login. Home adds **no Firestore reads or listeners**. The rules (newest 3 records, guests never see history, display-name fallback, one-line previews) are pure functions in `screens/home/HomeDashboard.kt`.
 - **Layout:** a greeting (signed in) or a sign-in card (guest); "Start translating" with three tonal action tiles (Quick Translate, Live Conversation, Learning) of equal height; "Recent translations" with the 3 newest records and "See all" (opens History), or a short empty message.
 - **The app-language dropdown left Home.** It is still in Settings, Login, Reset password and Help.
@@ -189,7 +189,7 @@ One PR for the phase; each part is a commit.
 - The help icon's TalkBack label is now "Help" (it said "Home").
 - 5 new keys in all 17 languages. `HomeScreenLogicTest` was rewritten: its 8 old tests only checked local variables; the 10 new ones test the real rules. 3 new screenshots (`home_light`, `home_dark`, `home_guest_light`).
 
-**Decision — no streak ring on Home yet.** The streak and daily goal are computed in Phase 4. A ring with no data behind it would be fake, so `StatTile` and `ProgressRing` come with Phase 4 and Home gets the ring then.
+**Decision — no streak ring on Home yet.** The streak and daily goal are computed in Phase 4. A ring with no data behind it would be fake, so `StatTile` and `ProgressRing` come with Phase 4 and Home gets the ring then. (Done in Phase 4 part 4.)
 
 **Decision — no word of the day yet.** The word bank cache on the device keeps only metadata, so a word of the day would need a new Firestore read. It comes with the Phase 4 review data, which already loads the words.
 
@@ -197,7 +197,7 @@ One PR for the phase; each part is a commit.
 
 **Decision — logout stays in Home's top bar until Phase 6,** which moves it into the Settings regroup. `AuthViewModel` is still used on Home only for that.
 
-**Part 2 — translation tools (in review):**
+**Part 2 — translation tools (done):**
 - **Language bar** (`LanguageBar`): "From" and "To" pickers with an icon-only swap button between them. Swap is off while the source is "Detect language", because a detected language has no fixed code to move.
 - **The pair is remembered on this device** (`data/settings/TranslatePreferencesStore.kt`, DataStore; it was `TranslateLanguageStore` until part 3). On open, `resolveTranslateLanguages` keeps each saved side only if it is still supported and the target is not the same as the source.
 - **Typed input is first-class** (`SourceTextEditor`): a clear button, and Copy and Speak icons. Translation runs only on the Translate button, never while typing, so the number of Azure calls does not grow.
@@ -224,7 +224,7 @@ One PR for the phase; each part is a commit.
 
 **Decision — stale Detekt baseline entries were removed.** The baseline was regenerated; the diff only deletes entries (288 lines) for code that no longer exists, and adds none.
 
-**Part 3 — auto-translate and the Favorites phrasebook (in review):**
+**Part 3 — auto-translate and the Favorites phrasebook (done):**
 - **"Translate after speaking"** switch on the Translate screen (`AutoTranslateSwitch`), on by default. When on, a signed-in user's mic result is translated at once; guests still need the Translate button, as before. The switch is saved on the device in `TranslatePreferencesStore` (renamed from `TranslateLanguageStore`, DataStore file `translate_preferences`).
 - `SpeechViewModel.recognize` and `recognizeWithAutoDetect` take an optional `onRecognized` callback. It runs only for a non-blank result, and for auto-detect only after the detected language is reported, so the translation uses the right source language.
 - **Favorites is a phrasebook.** One scrolling list (the 10-per-page paging and `PaginationRow` are gone from this screen; "Load more" is the last list item). Chips filter by language pair ("All" plus each pair) when there is more than one pair. Each card shows the note as a tappable block, or an "Add note" button.
@@ -239,6 +239,140 @@ One PR for the phase; each part is a commit.
 **Decision — no Firestore rules change for notes.** The generic owner-write rule already covers `users/{uid}/favorites`, so writing the `note` field needs no backend deploy.
 
 **Decision — the pair filter works on the loaded favorites.** The ViewModel loads up to 20 at first and more with "Load more"; filtering locally adds no Firestore query or index.
+
+## Phase 4 — Learning loop
+
+One PR for the phase; each part is a commit.
+
+**Part 1 — learning sheet and quiz feedback (in review):**
+- **The learning sheet is formatted Markdown.** `ui/components/MarkdownBlock.kt` splits the AI text into blocks (headings, bullets with nesting, numbered items, quotes, dividers, table rows, paragraphs) and styles inline `**bold**`, `*italic*`, `` `code` `` and `[links](url)` (shown as text). `MarkdownText` draws the blocks. Unclosed markers, `snake_case` and `\*` stay as typed.
+- **A sticky "Start quiz" bar** stays at the bottom while the sheet scrolls. The regenerate rules moved into `sheetRegenState` (a pure function) and the body into a stateless `LearningSheetBody`, so screenshot tests can show it. The unused `uiLanguages` and `onUpdateAppLanguage` parameters were removed.
+- **Quiz answers lock and show feedback.** The first tap on an option locks the question: the right option is marked correct, a wrong pick is marked wrong (icon and text, not colour alone), and a card shows "Correct!" or "Not quite", the right answer and the explanation. A screen-reader live region reads it out. Haptics: confirm for right, reject for wrong.
+- **Submit warns about unanswered questions** ("Answer them" or "Submit anyway").
+- **The question index survives rotation** (`rememberSaveable`), and `QuizScreen` loads the quiz only when the quiz version changes (`loadQuizIfNeeded`), which also removes a second Firestore read on open.
+- **Results:** a score band message (80% and up, 50% and up, below) with a small spring animation, each answer marked with a tick or cross icon, and **"Practice wrong answers"** when something was missed.
+- 14 new keys in all 17 languages. Tests: `MarkdownTest` (10), `QuizFeedbackTest` (7), 5 new `LearningSheetViewModelTest` tests (lock, practice round, practice reset, `loadQuizIfNeeded`), and 3 new screenshots (`learning_sheet_light`, `learning_sheet_dark`, `quiz_wrong_answer_light`). The 4 quiz baselines were re-recorded. 19 stale Detekt baseline entries were removed and none were added.
+
+**Decision — an in-house Markdown renderer, no library.** The AI sheets use a small, known part of Markdown. About 200 lines of tested code avoid a new dependency and keep full control of the M3 styles.
+
+**Decision — answers lock after the first choice.** The right answer is shown at once, so changing a choice afterwards would make every score perfect. Scoring, the first-attempt coin rule and the anti-cheat checks are unchanged.
+
+**Decision — practice rounds are scored on the device only.** A practice round has only the missed questions. It is never saved to Firestore, earns no coins, and adds no stats or events, so it cannot be used to farm coins.
+
+**Deferred:** `StatTile` and `ProgressRing` come with the streak and stats (part 4, done), so no component is unused.
+
+**Part 2 — Learn hub cards (in review):**
+- **One card per language** (`screens/learning/LearnHubCard.kt`): the language name, its translation count, a status line and one main action. With a sheet, the main action is "Open sheet" and Regenerate is the second button; without one, it is Generate. While generating, the second button is Cancel.
+- **The card says why Generate is off:** "Generating…", "Another sheet is being generated. Please wait.", or "N more translations needed" with a progress bar toward the next sheet. When it is on, it says "Ready to generate your first sheet" or "Enough new translations for a new sheet". The status line is a live region, so TalkBack reads changes.
+- **The rules are a pure function**, `learnCardState()` in `LearnHub.kt`, with `LearnCardStatus` (Loading, Generating, WaitingForOther, NeedMoreRecords, Ready). The list is a stateless `LearnHubList`, so screenshot tests can show it.
+- `LearningScreen` was rewritten around these (372 → about 250 lines). A dialog that could never open was removed, and the unused `uiLanguages` and `onUpdateAppLanguage` parameters were removed from the screen and from `learningWordBankGraph`.
+- 5 new keys in all 17 languages. Tests: `LearnHubTest` (14) replaces 6 tests that checked a copy of the rule inside the test file. 3 new screenshots (`learn_hub_light`, `learn_hub_dark`, `learn_hub_idle_light`). 14 stale Detekt baseline entries were removed and none were added.
+
+**Decision — the hub and the sheet screen share one rule.** `hasEnoughNewRecords` and `recordsNeededFor` live in `LearnHub.kt` and both screens call them, so the hub can never say "Ready" when the sheet screen would block Regenerate.
+
+**Decision — "N more needed" counts from the saved count.** It is `saved + 5 − now`. If the user deleted history after the last sheet, the number is larger than 5 and tells the truth, instead of a message that never goes away.
+
+**Part 3 — spaced-repetition review (in review):**
+- **"Review words"** on each Learn hub card opens `review/{primary}/{target}` (`screens/review/`).
+- **The deck** is the pair's word bank plus the custom words for that pair, in either direction (`buildReviewDeck`). The front is always the target-language word; duplicates (same front) are shown once.
+- **The card flips** with a 3D turn (tap the card or "Show answer"). The back shows the pronunciation, the meaning and the example. The speaker button reads the front with the user's chosen voice (`SpeakTextUseCase`).
+- **Again / Hard / Good / Easy** each show the days until the card comes back. Again puts the card back at the end of the session. The summary shows how often each grade was used.
+- **Empty states:** no words (with "Open word bank"), all caught up (with the days until the next card), and a load error with Retry.
+- **Scheduler:** `domain/learning/ReviewScheduler.kt`, a pure SM-2 function, plus `pickSession` (due cards first, most overdue first, then up to 10 new; 20 cards at most).
+- **Storage:** `FirestoreReviewRepository`, one document per pair in `user_stats` (ADR 0008).
+- 24 new keys in all 17 languages. Tests: `ReviewSchedulerTest` (15), `ReviewDeckTest` (7), `ReviewViewModelTest` (13), `FirestoreReviewRepositoryTest` (5), 1 route test, and 4 new screenshots (`review_front_light`, `review_back_light`, `review_back_dark`, `review_summary_light`). The 3 Learn hub baselines were re-recorded. No Detekt baseline entries were added.
+
+**Decision — SM-2, client-only, one document per pair (ADR 0008).** No backend deploy and no cost; the Firestore cache makes it work offline.
+
+**Decision — Hard and Easy always differ from Good.** Classic SM-2 gives the same interval to every passing grade on the first two reviews. Here Hard is 60% of Good and Easy is at least one day more (×1.3), so the buttons mean something from the first card.
+
+**Decision — grades are saved at once, without waiting.** Each grade is a merge-write of one map entry. Leaving mid-session keeps every card already graded.
+
+**Decision — cleanup never runs on a failed read.** Saved cards for deleted words are removed only for a source that loaded words. An empty custom-words list (which is also what a failed read returns) never removes custom-word cards.
+
+**Part 4 — streak, daily goal and stats (in review):**
+- **What counts:** each translation, each review card graded and each real quiz answer counts as 1. Practice rounds do not count. The goal is 10 by default; the user can pick 5, 10, 20 or 30 on the Stats screen.
+- **The maths** is pure (`domain/learning/LearningProgress.kt`, `LearningStreak`): the current streak, the best streak, today's count, the last 7 days and the last 84 days.
+- **Storage:** `FirestoreLearningProgressRepository` (`data/progress/`), one document `user_stats/learning_progress` with `dailyGoal` and a `days` map (ADR 0008 follow-up). Review and the quiz call `recordActivity`, a merge-write of `FieldValue.increment` that does not wait for the server.
+- **Home** shows a Today card once progress has loaded: a `ProgressRing` with "6/10", "6 of 10 done" (or "Goal reached"), the day streak and "See your progress". Tapping it opens Stats.
+- **Stats** (`screens/stats/`, route `stats`, login only): 3 `StatTile`s (current streak, best streak, today), the goal chips, a 7-day bar chart with a dashed goal line, a 12-week calendar with a legend, a quiz score line (last 10 attempts) and the top 5 languages by translation count (from the cached counts, 1 read; the primary language is left out, as on the Learn hub).
+- **Charts** are drawn with Compose `Canvas`, no library. Each chart gives TalkBack a one-line text summary instead of its shapes.
+- 23 new keys in all 17 languages. Tests: `LearningStreakTest` (10), `FirestoreLearningProgressRepositoryTest` (4), `StatsLogicTest` (7), 4 Home logic tests, 1 test each in the Review and quiz ViewModel tests, 1 route test, and 3 new screenshots (`stats_light`, `stats_dark`, `stats_empty_light`); the 2 signed-in Home baselines were re-recorded. No Detekt baseline entries were added.
+
+**Decision — translations are counted from history, not written again.** The translate path stays unchanged and pays no extra write. Known limit: only loaded records count (the history view limit), so the best streak can miss old days that had only translations.
+
+**Decision — a streak that ended yesterday is still current.** Otherwise the streak would show 0 every morning until the first action.
+
+**Decision — the daily goal is picked on the Stats screen for now.** Settings is regrouped in Phase 6; the goal moves into its Learning group then.
+
+**Decision — day labels are the day of the month.** Numbers need no translation, so the chart is right in all 17 languages without date-format code.
+
+**Part 5 — word bank filters and one list (in review):**
+- **Search and filter chips on the screen**, not in a dialog. A search field (word, translation or example, ignoring case; 300 ms debounce) and one chip row: "All", the levels (Beginner, Intermediate, Advanced, then any other level the AI wrote) and the categories. Tapping a selected chip clears it.
+- **The search and chips stay pinned** at the top while the words scroll (`stickyHeader`). With a filter on, a line says "2 of 4 words" (a live region) with "Clear filters"; with no match it says so.
+- **One list, no pages.** The word bank and the custom words are each one `LazyColumn`; the 10-per-page `PaginationRow` was removed from both. Cards animate when the filter changes (`animateItem`).
+- **One Generate button.** The header had a big button and a second small icon for the same action, inside an expand/collapse section. Now there is one button (Generate the first time, Refresh after), Cancel while generating, and "12 more translations needed" with a progress bar when Refresh is off.
+- **The rules are pure** (`screens/wordbank/WordBankFilter.kt`): `WordBankFilter.matches`, `wordCategories`, `wordDifficulties`, `difficultyLabel` and `wordBankGenerateState`. `WordBankDetailView` is stateless (state in, actions out), so screenshot tests can show it.
+- **The filter is kept per language** across rotation and process death (`rememberSaveable` with a `Saver`).
+- 8 new keys in all 17 languages; the 3 keys only the old filter dialog used (`WordBankFilterCategory`, `WordBankFilterCategoryAll`, `WordBankFilterDifficultyLabel`) were removed from all 17. Tests: `WordBankFilterTest` (11) and 3 new screenshots (`word_bank_light`, `word_bank_dark`, `word_bank_filtered_light`). 29 stale Detekt baseline entries were removed and none were added.
+
+**Decision — chips on the screen, not a filter dialog.** The user sees what is filtered and changes it with one tap. The dialog hid the active filter behind an icon.
+
+**Decision — the first word bank shows no "needed" line.** The first generation is always allowed (`GenerationEligibility`), so a count would be wrong. The count shows only for Refresh.
+
+**Decision — known levels are translated, categories are not.** The prompt asks for the three levels in English, so they map to keys. Categories are free text from the AI and are shown as written.
+
+**Phase 4 is complete** once this PR is merged.
+
+## Phase 5 — Social
+
+Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes on one branch.
+
+**Part 1 — chat redesign (in review):**
+- **Day headers.** A pill before the first message of each day: "Today", "Yesterday", or the date in the app language (`DateFormat.getBestDateTimePattern`, with the year only when it is not this year). The old English-only "Yesterday" text is gone.
+- **Grouped bubbles.** Messages from the same sender on the same day, at most 5 minutes apart, form a group: small gaps, a 4 dp corner where bubbles join, and the time only on the last bubble. Mine use `primaryContainer`, the friend's `surfaceContainerHigh`.
+- **Original next to the translation.** A translated message shows "Show original" / "Hide original" under it, and its footer says "Translated · 9:31 AM". The open originals are kept across rotation (`rememberSaveable`).
+- **Input.** The field stays enabled while a message is sending, so the keyboard and focus stay. It is cleared at once; if sending fails, the text comes back. The keyboard Send key sends.
+- **Scrolling.** A "Go to latest" button shows when the user scrolls up. A new message scrolls down only if the user is at the bottom or sent it.
+- **Pure rules** in `screens/friends/ChatTimeline.kt` (`buildChatTimeline`, `chatDayLabel`, `mergeChatMessages`). The body is a stateless `ChatContent` in `ChatComponents.kt`, so screenshot tests can show it.
+- 5 new keys in all 17 languages. Tests: `ChatTimelineTest` (7), 2 new `ChatViewModelTest` tests (the text comes back after a failed send; older pages stay after a new live message), and 3 screenshots (`chat_light`, `chat_dark`, `chat_translated_light`). 12 stale Detekt baseline entries were removed and none were added.
+
+**Decision — the list uses `reverseLayout`.** Index 0 is the newest message at the bottom. Loading older messages adds items at the far end, so the visible messages do not move. The old code scrolled to the bottom on every size change, which threw the user down after "load older".
+
+**Decision — older pages and the live window are merged by message ID.** The live listener shows only the newest 50 messages. Before, a new message replaced the whole list, so the pages loaded with "load older" disappeared, and the message pushed out of the 50 was lost. Now the ViewModel keeps the older pages, folds the previous live window into them, and merges (the live copy wins).
+
+**Decision — the input stays enabled while sending.** Disabling it took focus away and closed the keyboard after each message. The Send button still blocks a second send.
+
+**Part 2 — friends list and shared inbox redesign (in review):**
+- **Friends.** One scrolling list: a "Find people by username" pill opens search; the shared inbox row shows a count; then Requests (with a "New" pill, Accept All / Reject All, and per-row Reject / Accept), Sent (Pending, Cancel request) and Friends. Each friend row shows "{count} unread" and has a "More" menu with Block. Delete mode shows checkboxes and "Remove ({count})".
+- **Shared inbox.** Each card has an initial avatar, "From: user", the type and time ("9:31 AM" today, else the day label from the chat), a "New" pill, and a preview: a word shows source → target with the languages; a sheet shows its languages and the first lines without Markdown. Words have Dismiss and "Add to my words"; sheets have Delete and View.
+- The bodies are stateless `FriendsContent` (`FriendsComponents.kt`) and `SharedInboxList` (`SharedInboxComponents.kt`); preview rules are pure in `SharedItemPreview.kt`. The old `FriendCard.kt` and `FriendRequestCards.kt` were removed.
+- 5 new keys in all 17 languages. Tests: `SharedItemPreviewTest` (6) and 4 screenshots (`shared_inbox_light`, `shared_inbox_dark`, `friends_light`, `friends_delete_dark`). 77 stale Detekt baseline entries were removed and none were added.
+
+**Decision — "username needed" stays in the list.** It is found by its key (`FriendsMsgNeedUsername`) and shown as a card with a Profile button, because the user must act on it. Every other message is a snackbar on the app-wide host.
+
+**Decision — Block moved into a "More" menu.** It is rare and cannot be undone from this screen, so it should not sit next to the row's main tap target (open chat).
+
+**Decision — each row is its own lazy item.** Grouped look comes from per-row shapes (`GroupedRow`: big corners only on the first and last row), not from one card holding all rows, so long friend lists still load lazily.
+
+**Decision — previews are built from saved data only.** Markdown is stripped from the sheet excerpt and the languages are read from the sheet title; no extra Firestore reads or AI calls.
+
+**Decision — Cancel in the "remove friends" dialog keeps delete mode.** Before, it also left delete mode and lost the selection.
+
+**Part 3 — "Send to friend" from Translate and History (in review):**
+- **Translate.** A "Send to friend" chip under the result, next to "Save to favorites" and "Add to my words". It is enabled when Save is (a known source language, not saving).
+- **History.** Each record in the list and in a conversation session has a Send icon next to the favorite heart.
+- Both open the existing `FriendSelectorDialog`. Picking a friend sends the translation as a word item (`ShareWordUseCase`); the snackbar says "Sent to {username}", or the error.
+- The History record cards now share one header and one button row (`HistoryRecordParts.kt`), with their callbacks and state in `HistoryRecordActions` and `HistoryRecordState`. The unused paging parameters of the History list were removed.
+- 2 new keys in all 17 languages. Tests: `SendToFriendViewModelTest` (6), 1 new `TranslateToolsTest` test, and 2 screenshots (`history_list_light`, `history_list_dark`); the Translate result screenshots were re-recorded with the new chip. 14 stale Detekt baseline entries were removed and none were added.
+
+**Decision — one small shared `SendToFriendViewModel` plus `SendToFriendHost`.** Translate and History each get the same picker and snackbar. The large `SpeechViewModel`, `TranslateToolsViewModel` and `HistoryViewModel` (and their tests) stay unchanged.
+
+**Decision — send as a word item, reusing `ShareWordUseCase`.** The friend gets it in the shared inbox with "Add to my words", and the Firestore rules (mutual friends, no block) already cover it. No backend change.
+
+**Decision — the friend list comes from the app-wide listener** (`SharedFriendsDataSource`). Sending is one write; no new listener or read.
+
+**Decision — guests and incomplete items are ignored.** The picker opens only for a signed-in user with both texts and both languages; a second tap while sending does nothing.
 
 ## Later (needs a backend deploy or paid calls)
 

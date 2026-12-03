@@ -202,6 +202,7 @@ internal fun translateBodyActions(
     supported: List<String>,
     capture: ImageCaptureState,
     platform: TranslatePlatform,
+    sendToFriend: (TranslationToSave) -> Unit,
 ): TranslateBodyActions {
     val onDetected: (String) -> Unit = { languages.detected = it }
     fun currentTranslation() = languages.knownSource?.let {
@@ -247,6 +248,7 @@ internal fun translateBodyActions(
             onShare = { platform.share(viewModel.recognizedText, viewModel.translatedText) },
             onSaveFavorite = { currentTranslation()?.let(tools::saveFavorite) },
             onAddToWords = { currentTranslation()?.let(tools::addToMyWords) },
+            onSendToFriend = { currentTranslation()?.let(sendToFriend) },
         ),
         onOpenRecent = { record ->
             languages.openRecent(record, supported)

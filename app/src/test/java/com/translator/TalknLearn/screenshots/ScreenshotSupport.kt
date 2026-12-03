@@ -79,4 +79,26 @@ internal object SampleData {
         totalScore = 2,
         percentage = 66.7f,
     )
+
+    /** The first question answered wrong, so the feedback card shows the right answer. */
+    val quizWrongFirst = quizInProgress.copy(
+        answers = listOf(QuizAnswer(questionId = "q1", selectedOptionIndex = 1, isCorrect = false)),
+    )
+
+    /** A short sheet in the Markdown shape the AI writes. */
+    val learningSheetMarkdown = """
+        # Japanese study sheet
+        ## Key words
+        - **水** (*mizu*): water
+        - **ありがとう** (*arigatou*): thank you
+          - Polite form: `ありがとうございます`
+        ## Grammar tip
+        1. Put the verb at the end.
+        2. Use **は** to mark the topic.
+        > Practise each word out loud three times.
+        | Word | Meaning |
+        |------|---------|
+        | 水 | water |
+        | 本 | book |
+    """.trimIndent()
 }

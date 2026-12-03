@@ -57,6 +57,17 @@ class AppScreenRoutesExtendedTest {
         assertEquals("quiz/en-US/zh-TW", route)
     }
 
+    @Test
+    fun `Review routeFor constructs correct path`() {
+        assertEquals("review/en-US/ja-JP", AppScreen.Review.routeFor("en-US", "ja-JP"))
+        assertEquals("review/{primaryCode}/{targetCode}", AppScreen.Review.route)
+    }
+
+    @Test
+    fun `Stats route is a plain path`() {
+        assertEquals("stats", AppScreen.Stats.route)
+    }
+
     // ── Static routes ───────────────────────────────────────────────
 
     @Test
@@ -83,6 +94,7 @@ class AppScreenRoutesExtendedTest {
             AppScreen.BlockedUsers.route,
             AppScreen.Onboarding.route,
             AppScreen.NotificationSettings.route,
+            AppScreen.Stats.route,
         )
 
         assertEquals("All static routes should be unique", routes.size, routes.toSet().size)

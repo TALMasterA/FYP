@@ -5,6 +5,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.google.firebase.Timestamp
+import com.translator.TalknLearn.domain.learning.LearningSummary
 import com.translator.TalknLearn.model.TranslationRecord
 import com.translator.TalknLearn.model.ui.BaseUiTexts
 import com.translator.TalknLearn.model.user.AuthState
@@ -18,7 +19,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.GraphicsMode
 
-/** The Phase 3 Home dashboard: signed in (light and dark) and as a guest. */
+/** The Home dashboard: signed in with today's goal (light and dark) and as a guest. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class HomeScreenshotTest {
@@ -33,6 +34,7 @@ class HomeScreenshotTest {
             sample("2", "Thank you very much", "どうもありがとうございます", seconds = 20),
             sample("3", "How much is this?", "これはいくらですか", seconds = 10),
         ),
+        summary = LearningSummary(todayCount = 6, dailyGoal = 10, currentStreak = 4, bestStreak = 9),
     )
 
     private fun sample(id: String, source: String, target: String, seconds: Long) =

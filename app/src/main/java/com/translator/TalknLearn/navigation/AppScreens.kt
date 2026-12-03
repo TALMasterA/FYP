@@ -27,6 +27,7 @@ sealed class AppScreen(val route: String) {
     object BlockedUsers : AppScreen("blocked_users")
     object Onboarding : AppScreen("onboarding")
     object NotificationSettings : AppScreen("notification_settings")
+    object Stats : AppScreen("stats")
 
     object SharedMaterialDetail : AppScreen("shared_material_detail/{itemId}") {
         fun routeFor(itemId: String) =
@@ -46,5 +47,10 @@ sealed class AppScreen(val route: String) {
     object Quiz : AppScreen("quiz/{primaryCode}/{targetCode}") {
         fun routeFor(primaryCode: String, targetCode: String) =
             "quiz/$primaryCode/$targetCode"
+    }
+
+    object Review : AppScreen("review/{primaryCode}/{targetCode}") {
+        fun routeFor(primaryCode: String, targetCode: String) =
+            "review/$primaryCode/$targetCode"
     }
 }

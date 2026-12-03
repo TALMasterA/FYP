@@ -1,6 +1,7 @@
 package com.translator.TalknLearn.screens.home
 
 import com.google.firebase.Timestamp
+import com.translator.TalknLearn.domain.learning.LearningProgress
 import com.translator.TalknLearn.model.TranslationRecord
 import com.translator.TalknLearn.model.user.AuthState
 import com.translator.TalknLearn.model.user.User
@@ -9,6 +10,8 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.LocalDate
+import java.time.ZoneId
 
 /** Rules behind the Home dashboard (Phase 3). */
 class HomeScreenLogicTest {
@@ -75,5 +78,38 @@ class HomeScreenLogicTest {
     fun `preview cuts long text with an ellipsis`() {
         val preview = homePreview("a".repeat(100), maxChars = 10)
         assertEquals("aaaaaaaaaa…", preview)
+    }
+
+    // ── Today's goal and streak (Phase 4 part 4) ─────────────────────
+
+    @Test
+    fun `no summary until the progress has loaded`() {
+        assertNull(buildHomeUiState(loggedIn, listOf(record("a", 1)), progress = null).summary)
+    }
+
+    @Test
+    fun `guests never get a summary`() {
+        assertNull(buildHomeUiState(AuthState.LoggedOut, emptyList(), progress = LearningProgress()).summary)
+    }
+
+    @Test
+    fun `summary counts saved activity and today's translations`() {
+        val today = LocalDate.of(2026, 11, 29)
+        val todayDay = today.toEpochDay()
+        val noon = today.atTime(12, 0).atZone(ZoneId.systemDefault()).toEpochSecond()
+        val progress = LearningProgress(dailyGoal = 5, activity = mapOf(todayDay to 2, todayDay - 1 to 4))
+
+        val summary = buildHomeUiState(loggedIn, listOf(record("a", noon)), progress, todayDay).summary!!
+
+        assertEquals(3, summary.todayCount)
+        assertEquals(5, summary.dailyGoal)
+        assertEquals(2, summary.currentStreak)
+    }
+
+    @Test
+    fun `translation days use the local date of each record`() {
+        val day = LocalDate.of(2026, 1, 2)
+        val seconds = day.atTime(23, 30).atZone(ZoneId.systemDefault()).toEpochSecond()
+        assertEquals(listOf(day.toEpochDay()), translationDays(listOf(record("a", seconds))))
     }
 }

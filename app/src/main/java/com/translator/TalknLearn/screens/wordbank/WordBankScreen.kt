@@ -9,6 +9,7 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -180,26 +181,18 @@ fun WordBankScreen(
                     )
                 }
                 selectedLanguage != null -> {
-                    val canRegen = viewModel.canRegenerate(selectedLanguage)
-                    val newRecordCount = viewModel.getNewRecordCount(selectedLanguage)
-                    val currentHistoryCount = viewModel.getCurrentHistoryCount(selectedLanguage)
-
-                    // Filter and pagination state
-                    var filterKeyword by remember { mutableStateOf("") }
-                    var filterCategory by remember { mutableStateOf("") }
-                    var filterDifficulty by remember { mutableStateOf("") }
-                    var wordBankPage by remember { mutableIntStateOf(0) }
-                    val pageSize = 10
+                    // One filter per language; it survives rotation and resets when the language changes.
+                    var filter by rememberSaveable(selectedLanguage, stateSaver = WordBankFilter.Saver) {
+                        mutableStateOf(WordBankFilter())
+                    }
 
                     // Share: show friend selector when a word is pending share
-                    if (uiState.pendingShareWord != null) {
+                    uiState.pendingShareWord?.let { pendingWord ->
                         FriendSelectorDialog(
                             friends = uiState.friends,
                             isLoading = uiState.isSharing,
                             t = t,
-                            onFriendSelected = { friendId ->
-                                viewModel.shareWord(uiState.pendingShareWord!!, friendId)
-                            },
+                            onFriendSelected = { friendId -> viewModel.shareWord(pendingWord, friendId) },
                             onDismiss = { viewModel.setPendingShareWord(null) }
                         )
                     }
@@ -207,33 +200,31 @@ fun WordBankScreen(
                     WordBankDetailView(
                         languageName = uiLanguageNameFor(selectedLanguage),
                         wordBank = currentWordBank,
-                        isGenerating = uiState.isGenerating,
-                        canRegenerate = canRegen,
-                        newRecordCount = newRecordCount,
-                        minRecordsForRegen = GenerationEligibility.MIN_RECORDS_FOR_REGEN,
-                        currentHistoryCount = currentHistoryCount,
-                        isSpeaking = uiState.isSpeaking,
-                        speakingItemId = uiState.speakingItemId,
-                        speakingType = uiState.speakingType,
-                        error = uiState.error?.resolve(t),
-                        onGenerate = { viewModel.generateWordBank(selectedLanguage) },
-                        onCancel = { viewModel.cancelGeneration() },
-                        onSpeakWord = { word, type -> viewModel.speakWord(word, type) },
-                        onSpeakExample = { word -> viewModel.speakExample(word) },
-                        onDeleteWord = { word ->
-                            viewModel.deleteWordFromBank(word.id, selectedLanguage)
-                        },
-                        onShareWord = { word -> viewModel.setPendingShareWord(word) },
+                        generate = wordBankGenerateState(
+                            hasWordBank = currentWordBank != null,
+                            isGenerating = uiState.isGenerating,
+                            canRegenerate = viewModel.canRegenerate(selectedLanguage),
+                            newRecordCount = viewModel.getNewRecordCount(selectedLanguage),
+                            currentHistoryCount = viewModel.getCurrentHistoryCount(selectedLanguage),
+                            minRecords = GenerationEligibility.MIN_RECORDS_FOR_REGEN,
+                            error = uiState.error?.resolve(t),
+                        ),
+                        speaking = WordBankSpeaking(
+                            isSpeaking = uiState.isSpeaking,
+                            itemId = uiState.speakingItemId,
+                            type = uiState.speakingType,
+                        ),
+                        filter = filter,
+                        actions = WordBankDetailActions(
+                            onGenerate = { viewModel.generateWordBank(selectedLanguage) },
+                            onCancel = { viewModel.cancelGeneration() },
+                            onFilterChange = { filter = it },
+                            onSpeakWord = { word, type -> viewModel.speakWord(word, type) },
+                            onSpeakExample = { word -> viewModel.speakExample(word) },
+                            onDeleteWord = { word -> viewModel.deleteWordFromBank(word.id, selectedLanguage) },
+                            onShareWord = { word -> viewModel.setPendingShareWord(word) },
+                        ),
                         t = t,
-                        filterKeyword = filterKeyword,
-                        onFilterKeywordChange = { filterKeyword = it },
-                        filterCategory = filterCategory,
-                        onFilterCategoryChange = { filterCategory = it },
-                        filterDifficulty = filterDifficulty,
-                        onFilterDifficultyChange = { filterDifficulty = it },
-                        currentPage = wordBankPage,
-                        onPageChange = { wordBankPage = it },
-                        pageSize = pageSize
                     )
                 }
                 else -> {

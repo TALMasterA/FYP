@@ -8,9 +8,10 @@ import org.junit.Test
  *
  * Tests:
  * 1. Cluster display filtering logic
- * 2. Generation button state based on counts
- * 3. Regeneration eligibility UI calculations
- * 4. Sheet and quiz metadata state
+ * 2. Quiz generation state
+ * 3. Sheet and quiz metadata state
+ *
+ * The Generate button rules are tested for real in [LearnHubTest].
  */
 class LearningScreenLogicTest {
 
@@ -62,70 +63,6 @@ class LearningScreenLogicTest {
 
         assertEquals(1, clusters.size)
         assertEquals("ja", clusters[0].languageCode)
-    }
-
-    // ── Generation Button State ──────────────────────────────────────
-
-    @Test
-    fun `generate button disabled when count is zero`() {
-        val canGenerate = computeCanGenerate(
-            countNow = 0,
-            lastCount = null,
-            isGenerating = false
-        )
-        assertFalse(canGenerate)
-    }
-
-    @Test
-    fun `generate button enabled for first generation`() {
-        val canGenerate = computeCanGenerate(
-            countNow = 25,
-            lastCount = null,
-            isGenerating = false
-        )
-        assertTrue(canGenerate)
-    }
-
-    @Test
-    fun `generate button disabled when already generating`() {
-        val canGenerate = computeCanGenerate(
-            countNow = 25,
-            lastCount = null,
-            isGenerating = true
-        )
-        assertFalse(canGenerate)
-    }
-
-    @Test
-    fun `generate button disabled when count unchanged`() {
-        val canGenerate = computeCanGenerate(
-            countNow = 25,
-            lastCount = 25,
-            isGenerating = false
-        )
-        assertFalse(canGenerate)
-    }
-
-    @Test
-    fun `generate button enabled when enough new records added`() {
-        // MIN_RECORDS_FOR_LEARNING_SHEET = 5
-        val canGenerate = computeCanGenerate(
-            countNow = 30,  // 5 more than lastCount
-            lastCount = 25,
-            isGenerating = false
-        )
-        assertTrue(canGenerate)
-    }
-
-    @Test
-    fun `generate button disabled when fewer than threshold added`() {
-        // MIN_RECORDS_FOR_LEARNING_SHEET = 5
-        val canGenerate = computeCanGenerate(
-            countNow = 29,  // only 4 more than lastCount
-            lastCount = 25,
-            isGenerating = false
-        )
-        assertFalse(canGenerate)
     }
 
     // ── Quiz Generation State ────────────────────────────────────────
@@ -241,26 +178,6 @@ class LearningScreenLogicTest {
             .filter { (code, _) -> code.isNotBlank() }
             .map { (code, count) -> LanguageClusterUi(code, count) }
             .sortedWith(compareByDescending<LanguageClusterUi> { it.count }.thenBy { it.languageCode })
-    }
-
-    /**
-     * Compute whether generation can proceed, mimicking ViewModel logic.
-     */
-    private fun computeCanGenerate(
-        countNow: Int,
-        lastCount: Int?,
-        isGenerating: Boolean
-    ): Boolean {
-        if (countNow == 0) return false
-        if (isGenerating) return false
-        if (lastCount != null && lastCount == countNow) return false
-
-        // First generation always allowed
-        if (lastCount == null) return true
-
-        // Anti-cheat: must have added MIN_RECORDS_FOR_LEARNING_SHEET
-        val minRecords = 5 // GenerationEligibility.MIN_RECORDS_FOR_LEARNING_SHEET
-        return (countNow - lastCount) >= minRecords
     }
 
     /**

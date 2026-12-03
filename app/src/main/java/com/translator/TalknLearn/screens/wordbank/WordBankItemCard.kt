@@ -269,7 +269,7 @@ fun WordBankItemCard(
                                 fontWeight = FontWeight.SemiBold
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            DifficultyBadge(difficulty = word.difficulty)
+                            DifficultyBadge(difficulty = word.difficulty, label = difficultyLabel(word.difficulty, t))
                         }
                     }
 
@@ -304,12 +304,12 @@ fun WordBankItemCard(
 }
 
 @Composable
-private fun DifficultyBadge(difficulty: String) {
-    val (color, text) = when (difficulty.lowercase()) {
-        "beginner" -> MaterialTheme.colorScheme.tertiary to difficulty
-        "intermediate" -> MaterialTheme.colorScheme.secondary to difficulty
-        "advanced" -> MaterialTheme.colorScheme.error to difficulty
-        else -> MaterialTheme.colorScheme.outline to difficulty
+private fun DifficultyBadge(difficulty: String, label: String) {
+    val color = when (difficulty.trim().lowercase()) {
+        "beginner" -> MaterialTheme.colorScheme.tertiary
+        "intermediate" -> MaterialTheme.colorScheme.secondary
+        "advanced" -> MaterialTheme.colorScheme.error
+        else -> MaterialTheme.colorScheme.outline
     }
 
     Surface(
@@ -317,7 +317,7 @@ private fun DifficultyBadge(difficulty: String) {
         color = color.copy(alpha = 0.2f)
     ) {
         Text(
-            text = text.replaceFirstChar { it.uppercase() },
+            text = label,
             style = MaterialTheme.typography.labelSmall,
             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
             color = color
