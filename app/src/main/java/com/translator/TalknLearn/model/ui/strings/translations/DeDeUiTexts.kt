@@ -1115,6 +1115,10 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "Entfernen ({count})",
     UiTextKey.ShareSendToFriend to "An Freund senden",
     UiTextKey.ShareSentTemplate to "An {username} gesendet",
+    UiTextKey.SettingsAccountTitle to "Konto",
+    UiTextKey.SettingsAppearanceTitle to "Darstellung",
+    UiTextKey.SettingsLearningTitle to "Lernen",
+    UiTextKey.SettingsAppearanceGuestDesc to "Nur auf diesem Gerät gespeichert. Melde dich an, um sie in deinem Konto zu behalten.",
 
     // Extended Error Messages
 )

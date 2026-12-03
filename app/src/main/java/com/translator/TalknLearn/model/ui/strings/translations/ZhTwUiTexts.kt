@@ -1095,6 +1095,10 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "移除（{count}）",
     UiTextKey.ShareSendToFriend to "傳送給好友",
     UiTextKey.ShareSentTemplate to "已傳送給 {username}",
+    UiTextKey.SettingsAccountTitle to "帳戶",
+    UiTextKey.SettingsAppearanceTitle to "外觀",
+    UiTextKey.SettingsLearningTitle to "學習",
+    UiTextKey.SettingsAppearanceGuestDesc to "僅儲存在此裝置上。登入後可保存在你的帳戶中。",
 
     // Extended Error Messages
 )

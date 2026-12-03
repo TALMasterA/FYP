@@ -1101,6 +1101,10 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "Xóa ({count})",
     UiTextKey.ShareSendToFriend to "Gửi cho bạn bè",
     UiTextKey.ShareSentTemplate to "Đã gửi cho {username}",
+    UiTextKey.SettingsAccountTitle to "Tài khoản",
+    UiTextKey.SettingsAppearanceTitle to "Giao diện",
+    UiTextKey.SettingsLearningTitle to "Học tập",
+    UiTextKey.SettingsAppearanceGuestDesc to "Chỉ lưu trên thiết bị này. Đăng nhập để lưu vào tài khoản của bạn.",
 
     // Extended Error Messages
 )

@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -20,7 +18,6 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -32,7 +29,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.translator.TalknLearn.core.StandardScreenScaffold
 import com.translator.TalknLearn.core.rememberUiTextFunctions
-import com.translator.TalknLearn.domain.learning.LearningProgress
 import com.translator.TalknLearn.domain.learning.LearningStreak
 import com.translator.TalknLearn.domain.learning.LearningSummary
 import com.translator.TalknLearn.model.ui.AppLanguageState
@@ -46,7 +42,7 @@ import java.time.LocalDate
 /**
  * The Stats screen: streaks, today's goal, the last 7 days, a 12-week
  * calendar, quiz scores and translations by language. The daily goal is
- * picked here until the Settings regroup (Phase 6).
+ * picked in Settings (Learning section).
  */
 @Composable
 fun StatsScreen(
@@ -67,7 +63,6 @@ fun StatsScreen(
             state = state,
             t = t,
             nameFor = uiLanguageNameFor,
-            onSelectGoal = viewModel::setDailyGoal,
             modifier = Modifier.padding(innerPadding),
         )
     }
@@ -79,7 +74,6 @@ internal fun StatsContent(
     state: StatsUiState,
     t: (UiTextKey) -> String,
     nameFor: (String) -> String,
-    onSelectGoal: (Int) -> Unit,
     modifier: Modifier = Modifier,
     today: Long = LocalDate.now().toEpochDay(),
 ) {
@@ -98,7 +92,6 @@ internal fun StatsContent(
         verticalArrangement = Arrangement.spacedBy(AppSpacing.xxLarge),
     ) {
         StreakTiles(summary = summary, t = t)
-        GoalPicker(goal = summary.dailyGoal, t = t, onSelectGoal = onSelectGoal)
         ChartSection(title = t(UiTextKey.StatsWeekTitle)) {
             WeekBarChart(
                 values = summary.lastWeek,
@@ -158,23 +151,6 @@ private fun StreakTiles(summary: LearningSummary, t: (UiTextKey) -> String) {
             icon = Icons.Filled.CheckCircle,
             modifier = tileModifier,
         )
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun GoalPicker(goal: Int, t: (UiTextKey) -> String, onSelectGoal: (Int) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.small)) {
-        SectionHeader(title = t(UiTextKey.StatsDailyGoalTitle), description = t(UiTextKey.StatsDailyGoalHint))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(AppSpacing.small)) {
-            LearningProgress.GOAL_OPTIONS.forEach { option ->
-                FilterChip(
-                    selected = option == goal,
-                    onClick = { onSelectGoal(option) },
-                    label = { Text(option.toString()) },
-                )
-            }
-        }
     }
 }
 

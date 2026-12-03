@@ -1103,6 +1103,10 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "Alih keluar ({count})",
     UiTextKey.ShareSendToFriend to "Hantar kepada rakan",
     UiTextKey.ShareSentTemplate to "Dihantar kepada {username}",
+    UiTextKey.SettingsAccountTitle to "Akaun",
+    UiTextKey.SettingsAppearanceTitle to "Paparan",
+    UiTextKey.SettingsLearningTitle to "Pembelajaran",
+    UiTextKey.SettingsAppearanceGuestDesc to "Disimpan pada peranti ini sahaja. Log masuk untuk menyimpannya dalam akaun anda.",
 
     // Extended Error Messages
 )

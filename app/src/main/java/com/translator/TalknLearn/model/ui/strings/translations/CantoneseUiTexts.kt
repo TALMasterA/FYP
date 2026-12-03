@@ -1095,6 +1095,10 @@ val CantoneseUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "移除（{count}）",
     UiTextKey.ShareSendToFriend to "傳送畀朋友",
     UiTextKey.ShareSentTemplate to "已傳送畀 {username}",
+    UiTextKey.SettingsAccountTitle to "帳戶",
+    UiTextKey.SettingsAppearanceTitle to "外觀",
+    UiTextKey.SettingsLearningTitle to "學習",
+    UiTextKey.SettingsAppearanceGuestDesc to "只會儲存喺呢部裝置。登入就可以保存喺你嘅帳戶。",
 
     // Extended Error Messages
 )

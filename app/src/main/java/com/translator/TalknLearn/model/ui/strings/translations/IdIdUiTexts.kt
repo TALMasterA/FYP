@@ -1101,6 +1101,10 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "Hapus ({count})",
     UiTextKey.ShareSendToFriend to "Kirim ke teman",
     UiTextKey.ShareSentTemplate to "Terkirim ke {username}",
+    UiTextKey.SettingsAccountTitle to "Akun",
+    UiTextKey.SettingsAppearanceTitle to "Tampilan",
+    UiTextKey.SettingsLearningTitle to "Belajar",
+    UiTextKey.SettingsAppearanceGuestDesc to "Hanya disimpan di perangkat ini. Masuk untuk menyimpannya di akun Anda.",
 
     // Extended Error Messages
 )

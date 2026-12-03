@@ -1018,6 +1018,10 @@ enum class UiTextKey {
     FriendsRemoveSelectedTemplate,
     ShareSendToFriend,
     ShareSentTemplate,
+    SettingsAccountTitle,
+    SettingsAppearanceTitle,
+    SettingsLearningTitle,
+    SettingsAppearanceGuestDesc,
 
     // --- Extended Error Messages (localized) ---
 }

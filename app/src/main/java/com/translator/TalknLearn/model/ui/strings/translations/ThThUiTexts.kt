@@ -1100,6 +1100,10 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "ลบ ({count})",
     UiTextKey.ShareSendToFriend to "ส่งให้เพื่อน",
     UiTextKey.ShareSentTemplate to "ส่งให้ {username} แล้ว",
+    UiTextKey.SettingsAccountTitle to "บัญชี",
+    UiTextKey.SettingsAppearanceTitle to "รูปลักษณ์",
+    UiTextKey.SettingsLearningTitle to "การเรียนรู้",
+    UiTextKey.SettingsAppearanceGuestDesc to "บันทึกไว้ในอุปกรณ์นี้เท่านั้น ลงชื่อเข้าใช้เพื่อเก็บไว้ในบัญชีของคุณ",
 
     // Extended Error Messages
 )

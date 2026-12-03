@@ -1103,6 +1103,10 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "Rimuovi ({count})",
     UiTextKey.ShareSendToFriend to "Invia a un amico",
     UiTextKey.ShareSentTemplate to "Inviato a {username}",
+    UiTextKey.SettingsAccountTitle to "Account",
+    UiTextKey.SettingsAppearanceTitle to "Aspetto",
+    UiTextKey.SettingsLearningTitle to "Apprendimento",
+    UiTextKey.SettingsAppearanceGuestDesc to "Salvato solo su questo dispositivo. Accedi per conservarlo nel tuo account.",
 
     // Extended Error Messages
 )

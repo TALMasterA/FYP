@@ -7,8 +7,11 @@ import com.translator.TalknLearn.core.AppLogger
 import com.translator.TalknLearn.core.FcmNotificationService
 import com.translator.TalknLearn.core.validateScale
 import com.translator.TalknLearn.data.friends.FriendsRepository
+import com.translator.TalknLearn.data.settings.GuestAppearanceStore
 import com.translator.TalknLearn.data.settings.SharedSettingsDataSource
 import com.translator.TalknLearn.data.user.FirebaseAuthRepository
+import com.translator.TalknLearn.domain.learning.LearningProgress
+import com.translator.TalknLearn.domain.learning.LearningProgressRepository
 import com.translator.TalknLearn.domain.learning.QuizRepository
 import com.translator.TalknLearn.domain.settings.SetAutoThemeEnabledUseCase
 import com.translator.TalknLearn.domain.settings.SetFontSizeScaleUseCase
@@ -28,6 +31,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -40,6 +44,8 @@ data class SettingsUiState(
     val coinStats: UserCoinStats = UserCoinStats(),
     val primaryLanguageCooldownDays: Int? = null,
     val primaryLanguageCooldownHours: Int? = null,
+    /** Today's goal from `user_stats/learning_progress`; set in the Learning section. */
+    val dailyGoal: Int = LearningProgress.DEFAULT_DAILY_GOAL,
 )
 
 /**
@@ -49,6 +55,9 @@ data class SettingsUiState(
  * notifications, colour palette) and coin balance. Delegates writes
  * to individual use-case classes and observes [SharedSettingsDataSource]
  * for real-time updates. Handles the 30-day primary-language cooldown.
+ *
+ * Guests have no Firestore settings, so their theme and text size are read
+ * from and written to [GuestAppearanceStore] on the device instead.
  */
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
@@ -62,7 +71,9 @@ class SettingsViewModel @Inject constructor(
     private val setVoiceForLanguage: SetVoiceForLanguageUseCase,
     private val setAutoThemeEnabled: SetAutoThemeEnabledUseCase,
     private val setNotificationPref: SetNotificationPrefUseCase,
-    private val quizRepo: QuizRepository
+    private val quizRepo: QuizRepository,
+    private val guestAppearance: GuestAppearanceStore,
+    private val progressRepository: LearningProgressRepository,
 ) : AndroidViewModel(application) {
 
     companion object {
@@ -81,6 +92,7 @@ class SettingsViewModel @Inject constructor(
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
 
     private var settingsJob: Job? = null
+    private var progressJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -88,23 +100,42 @@ class SettingsViewModel @Inject constructor(
                 when (auth) {
                     is AuthState.LoggedIn -> start(auth.user.uid)
                     AuthState.Loading -> {
-                        settingsJob?.cancel()
+                        stopJobs()
                         _uiState.value = SettingsUiState(isLoading = true)
                     }
-                    AuthState.LoggedOut -> {
-                        settingsJob?.cancel()
-                        _uiState.value = SettingsUiState(
-                            isLoading = false,
-                            errorKey = UiTextKey.SettingsNotLoggedInWarning
-                        )
-                    }
+                    AuthState.LoggedOut -> startGuest()
                 }
             }
         }
     }
 
-    private fun start(uid: String) {
+    private fun stopJobs() {
         settingsJob?.cancel()
+        progressJob?.cancel()
+    }
+
+    /** Guests: no account settings, only the theme and text size saved on this device. */
+    private fun startGuest() {
+        stopJobs()
+        _uiState.value = SettingsUiState(
+            isLoading = false,
+            errorKey = UiTextKey.SettingsNotLoggedInWarning
+        )
+        settingsJob = viewModelScope.launch {
+            guestAppearance.appearance.collect { look ->
+                _uiState.value = _uiState.value.copy(
+                    settings = UserSettings(
+                        themeMode = look.themeMode,
+                        autoThemeEnabled = look.autoThemeEnabled,
+                        fontSizeScale = look.fontSizeScale,
+                    )
+                )
+            }
+        }
+    }
+
+    private fun start(uid: String) {
+        stopJobs()
         _uiState.value = _uiState.value.copy(
             isLoading = true,
             errorKey = null,
@@ -123,6 +154,11 @@ class SettingsViewModel @Inject constructor(
                 )
                 syncNotificationPrefsToCache(s)
             }
+        }
+        progressJob = viewModelScope.launch {
+            progressRepository.observe(UserId(uid))
+                .catch { e -> AppLogger.e("SettingsViewModel", "Failed to observe the daily goal", e) }
+                .collect { progress -> _uiState.value = _uiState.value.copy(dailyGoal = progress.dailyGoal) }
         }
 
         // Subscribe to real-time coin stats once per login (avoids re-fetching on every navigation)
@@ -183,12 +219,11 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun updateFontSizeScale(scale: Float) {
+        val validated = validateScale(scale)
         val uid = _uiState.value.uid ?: run {
-            _uiState.value = _uiState.value.copy(errorKey = UiTextKey.SettingsNotLoggedInWarning)
+            viewModelScope.launch { guestAppearance.saveFontSizeScale(validated) }
             return
         }
-
-        val validated = validateScale(scale)
 
         viewModelScope.launch {
             runCatching { setFontSizeScale(UserId(uid), validated) }
@@ -210,7 +245,7 @@ class SettingsViewModel @Inject constructor(
 
     fun updateThemeMode(newMode: String) {
         val uid = _uiState.value.uid ?: run {
-            _uiState.value = _uiState.value.copy(errorKey = UiTextKey.SettingsNotLoggedInWarning)
+            viewModelScope.launch { guestAppearance.saveThemeMode(newMode) }
             return
         }
 
@@ -297,13 +332,21 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    /** Saves a new daily goal. Home and Stats update from the same listener. */
+    fun updateDailyGoal(goal: Int) {
+        val uid = _uiState.value.uid ?: return
+        if (goal <= 0) return
+        progressRepository.setDailyGoal(UserId(uid), goal)
+        _uiState.value = _uiState.value.copy(dailyGoal = goal)
+    }
+
     fun clearError() {
         _uiState.value = _uiState.value.copy(errorKey = null)
     }
 
     override fun onCleared() {
         super.onCleared()
-        settingsJob?.cancel()
+        stopJobs()
     }
 
     /**

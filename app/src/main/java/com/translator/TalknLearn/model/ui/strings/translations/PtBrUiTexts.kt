@@ -1103,6 +1103,10 @@ val PtBrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "Remover ({count})",
     UiTextKey.ShareSendToFriend to "Enviar para um amigo",
     UiTextKey.ShareSentTemplate to "Enviado para {username}",
+    UiTextKey.SettingsAccountTitle to "Conta",
+    UiTextKey.SettingsAppearanceTitle to "Aparência",
+    UiTextKey.SettingsLearningTitle to "Aprendizado",
+    UiTextKey.SettingsAppearanceGuestDesc to "Salvo apenas neste dispositivo. Entre para manter na sua conta.",
 
     // Extended Error Messages
 )

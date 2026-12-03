@@ -1105,6 +1105,10 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "Eliminar ({count})",
     UiTextKey.ShareSendToFriend to "Enviar a un amigo",
     UiTextKey.ShareSentTemplate to "Enviado a {username}",
+    UiTextKey.SettingsAccountTitle to "Cuenta",
+    UiTextKey.SettingsAppearanceTitle to "Apariencia",
+    UiTextKey.SettingsLearningTitle to "Aprendizaje",
+    UiTextKey.SettingsAppearanceGuestDesc to "Solo se guarda en este dispositivo. Inicia sesión para conservarlo en tu cuenta.",
 
     // Extended Error Messages
 )

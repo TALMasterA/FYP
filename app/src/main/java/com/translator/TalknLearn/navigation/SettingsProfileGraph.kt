@@ -1,5 +1,6 @@
 package com.translator.TalknLearn
 
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
@@ -8,8 +9,10 @@ import com.translator.TalknLearn.model.ui.AppLanguageState
 import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.screens.favorites.FavoritesScreen
 import com.translator.TalknLearn.screens.feedback.FeedbackScreen
+import com.translator.TalknLearn.screens.login.AuthViewModel
 import com.translator.TalknLearn.screens.settings.NotificationSettingsScreen
 import com.translator.TalknLearn.screens.settings.ProfileScreen
+import com.translator.TalknLearn.screens.settings.SettingsActions
 import com.translator.TalknLearn.screens.settings.SettingsScreen
 import com.translator.TalknLearn.screens.settings.SettingsViewModel
 import com.translator.TalknLearn.screens.settings.ShopScreen
@@ -27,16 +30,24 @@ internal fun NavGraphBuilder.settingsProfileGraph(
     settingsViewModel: SettingsViewModel,
 ) {
     composable(AppScreen.Settings.route) {
+        // Logout lives in Settings (Account section) since Phase 6.
+        val authViewModel: AuthViewModel = hiltViewModel()
+        val open: (String) -> Unit = { route -> navController.navigate(route) { launchSingleTop = true } }
         SettingsScreen(
             uiLanguages = uiLanguages,
             appLanguageState = appLanguageState,
             onUpdateAppLanguage = updateAppLanguage,
             onBack = { navController.popBackStack() },
-            onOpenResetPassword = { navController.navigate(AppScreen.ResetPassword.route) { launchSingleTop = true } },
-            onOpenProfile = { navController.navigate(AppScreen.Profile.route) { launchSingleTop = true } },
-            onOpenMyProfile = { navController.navigate(AppScreen.MyProfile.route) { launchSingleTop = true } },
-            onOpenShop = { navController.navigate(AppScreen.Shop.route) { launchSingleTop = true } },
-            onOpenFeedback = { navController.navigate(AppScreen.Feedback.route) { launchSingleTop = true } },
+            actions = SettingsActions(
+                onOpenLogin = navigateToLogin,
+                onOpenProfile = { open(AppScreen.Profile.route) },
+                onOpenMyProfile = { open(AppScreen.MyProfile.route) },
+                onOpenShop = { open(AppScreen.Shop.route) },
+                onOpenResetPassword = { open(AppScreen.ResetPassword.route) },
+                onOpenNotifications = { open(AppScreen.NotificationSettings.route) },
+                onOpenFeedback = { open(AppScreen.Feedback.route) },
+                onLogout = authViewModel::logout,
+            ),
             viewModel = settingsViewModel
         )
     }

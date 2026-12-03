@@ -1095,6 +1095,10 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "삭제 ({count})",
     UiTextKey.ShareSendToFriend to "친구에게 보내기",
     UiTextKey.ShareSentTemplate to "{username}님에게 보냈습니다",
+    UiTextKey.SettingsAccountTitle to "계정",
+    UiTextKey.SettingsAppearanceTitle to "화면 표시",
+    UiTextKey.SettingsLearningTitle to "학습",
+    UiTextKey.SettingsAppearanceGuestDesc to "이 기기에만 저장됩니다. 로그인하면 계정에 보관할 수 있습니다.",
 
     // Extended Error Messages
 )

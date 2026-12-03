@@ -1100,6 +1100,10 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "Удалить ({count})",
     UiTextKey.ShareSendToFriend to "Отправить другу",
     UiTextKey.ShareSentTemplate to "Отправлено: {username}",
+    UiTextKey.SettingsAccountTitle to "Аккаунт",
+    UiTextKey.SettingsAppearanceTitle to "Внешний вид",
+    UiTextKey.SettingsLearningTitle to "Обучение",
+    UiTextKey.SettingsAppearanceGuestDesc to "Сохраняется только на этом устройстве. Войдите, чтобы хранить это в аккаунте.",
 
     // Extended Error Messages
 )

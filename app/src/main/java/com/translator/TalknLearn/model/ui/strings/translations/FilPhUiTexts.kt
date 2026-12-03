@@ -1108,6 +1108,10 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "Alisin ({count})",
     UiTextKey.ShareSendToFriend to "Ipadala sa kaibigan",
     UiTextKey.ShareSentTemplate to "Naipadala kay {username}",
+    UiTextKey.SettingsAccountTitle to "Account",
+    UiTextKey.SettingsAppearanceTitle to "Hitsura",
+    UiTextKey.SettingsLearningTitle to "Pag-aaral",
+    UiTextKey.SettingsAppearanceGuestDesc to "Sa device na ito lang naka-save. Mag-sign in para manatili ito sa iyong account.",
 
     // Extended Error Messages
 )

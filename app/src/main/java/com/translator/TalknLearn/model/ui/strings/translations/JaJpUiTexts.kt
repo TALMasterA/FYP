@@ -1095,6 +1095,10 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "削除（{count}）",
     UiTextKey.ShareSendToFriend to "友達に送る",
     UiTextKey.ShareSentTemplate to "{username} に送信しました",
+    UiTextKey.SettingsAccountTitle to "アカウント",
+    UiTextKey.SettingsAppearanceTitle to "外観",
+    UiTextKey.SettingsLearningTitle to "学習",
+    UiTextKey.SettingsAppearanceGuestDesc to "この端末にのみ保存されます。ログインするとアカウントに保存できます。",
 
     // Extended Error Messages
 )

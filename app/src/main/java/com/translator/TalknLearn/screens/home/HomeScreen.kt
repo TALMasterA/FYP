@@ -19,9 +19,7 @@ import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.School
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -31,9 +29,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -52,7 +47,6 @@ import com.translator.TalknLearn.model.ui.AppLanguageState
 import com.translator.TalknLearn.model.ui.BaseUiTexts
 import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.model.user.AuthState
-import com.translator.TalknLearn.screens.login.AuthViewModel
 import com.translator.TalknLearn.ui.components.ListGroup
 import com.translator.TalknLearn.ui.components.ListRow
 import com.translator.TalknLearn.ui.components.ProgressRing
@@ -90,23 +84,9 @@ fun HomeScreen(
 ) {
     val homeViewModel: HomeViewModel = hiltViewModel()
     val state by homeViewModel.uiState.collectAsStateWithLifecycle()
-    // Logout still lives on Home until the Settings regroup (Phase 6).
-    val authViewModel: AuthViewModel = hiltViewModel()
 
     val (uiText, _) = rememberUiTextFunctions(appLanguageState)
     val t: (UiTextKey) -> String = { key -> uiText(key, BaseUiTexts[key.ordinal]) }
-
-    var showLogoutDialog by remember { mutableStateOf(false) }
-    if (showLogoutDialog) {
-        LogoutDialog(
-            t = t,
-            onConfirm = {
-                authViewModel.logout()
-                showLogoutDialog = false
-            },
-            onDismiss = { showLogoutDialog = false },
-        )
-    }
 
     val displayName = homeDisplayName(currentUsername, (state.authState as? AuthState.LoggedIn)?.user?.email)
 
@@ -118,7 +98,6 @@ fun HomeScreen(
             when (state.authState) {
                 is AuthState.LoggedIn -> {
                     TextButton(onClick = actions.onOpenHistory) { Text(t(UiTextKey.NavHistory)) }
-                    TextButton(onClick = { showLogoutDialog = true }) { Text(t(UiTextKey.NavLogout)) }
                 }
                 AuthState.Loading -> {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
@@ -378,29 +357,4 @@ private fun RecentTranslations(
             }
         }
     }
-}
-
-@Composable
-private fun LogoutDialog(t: (UiTextKey) -> String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(t(UiTextKey.DialogLogoutTitle)) },
-        text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                Text(t(UiTextKey.DialogLogoutMessage))
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = onConfirm,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError,
-                ),
-            ) { Text(t(UiTextKey.NavLogout)) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(t(UiTextKey.ActionCancel)) }
-        },
-    )
 }

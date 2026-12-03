@@ -203,6 +203,7 @@ FYP/
 │       │       │   │   └── FirestoreReviewRepository.kt     ← Review cards in user_stats/reviews_{primary}__{target} (one map field)
 │       │       │   ├── settings/
 │       │       │   │   ├── FirestoreUserSettingsRepository.kt
+│       │       │   │   ├── GuestAppearanceStore.kt            ← A guest's theme and text size (DataStore, device only)
 │       │       │   │   ├── SharedSettingsDataSource.kt
 │       │       │   │   ├── TranslatePreferencesStore.kt       ← Translate screen's language pair and auto-translate switch (DataStore, device only)
 │       │       │   │   └── UserSettingsRepository.kt
@@ -420,7 +421,8 @@ FYP/
 │       │       │   │   ├── NotificationSettingsScreen.kt
 │       │       │   │   ├── ProfileScreen.kt
 │       │       │   │   ├── ProfileViewModel.kt
-│       │       │   │   ├── SettingsScreen.kt
+│       │       │   │   ├── SettingsScreen.kt                  ← Settings wrapper: view model, dialogs (primary language, cooldown, info, logout)
+│       │       │   │   ├── SettingsSections.kt                ← Stateless SettingsContent: Account, Appearance, Learning, Notifications, About
 │       │       │   │   ├── SettingsViewModel.kt
 │       │       │   │   ├── ShopScreen.kt
 │       │       │   │   ├── ShopViewModel.kt
@@ -720,6 +722,7 @@ FYP/
 │       │   │   │   ├── ReviewDeckTest.kt                  ← Deck building: card sides per direction, skips, duplicates
 │       │   │   │   └── ReviewViewModelTest.kt             ← Session flow, Again re-queue, caught up, prune, errors, speech
 │       │   │   ├── settings/
+│       │   │   │   ├── FontScaleSliderTest.kt             ← Text-size slider steps and percent label
 │       │   │   │   ├── HistoryLimitExpansionTest.kt
 │       │   │   │   ├── ProfileViewModelTest.kt
 │       │   │   │   ├── SettingsLogicTest.kt
@@ -757,6 +760,7 @@ FYP/
 │       │   │   ├── NavigationShellScreenshotTest.kt       ← Roborazzi screenshots: bottom bar, signed in and guest (light + dark)
 │       │   │   ├── ReviewScreenshotTest.kt                ← Roborazzi screenshots: Review card front, back (light + dark), summary
 │       │   │   ├── ScreenshotSupport.kt                   ← ScreenshotTheme, English language state, fixed SampleData
+│       │   │   ├── SettingsScreenshotTest.kt              ← Roborazzi screenshots: Settings sections (light + dark) and guest
 │       │   │   ├── SharedInboxScreenshotTest.kt           ← Roborazzi screenshots: Shared inbox cards with previews (light + dark)
 │       │   │   ├── StatsScreenshotTest.kt                 ← Roborazzi screenshots: Stats screen (light + dark) and no quiz yet
 │       │   │   ├── TranslateScreenshotTest.kt             ← Roborazzi screenshots: Translate result (light + dark) and recent list

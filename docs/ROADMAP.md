@@ -19,9 +19,9 @@ the FYP was graded. Keep the status table up to date in every PR.
 | 1 | Correctness fixes, no new look | Done |
 | 2 | Design system: mockup approval, theme, component kit, navigation shell | Done |
 | 3 | Home dashboard and translation tools | Done |
-| 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | All 5 parts in review (one PR with Phase 5) |
-| 5 | Social: chat, friends, sharing | All 3 parts in review (one PR with Phase 4) |
-| 6 | Settings, account, onboarding, accessibility pass, docs | Not started |
+| 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | Done |
+| 5 | Social: chat, friends, sharing | Done |
+| 6 | Settings, account, onboarding, accessibility pass, docs | Part 1 (Settings regroup) in review |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -373,6 +373,25 @@ Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes 
 **Decision — the friend list comes from the app-wide listener** (`SharedFriendsDataSource`). Sending is one write; no new listener or read.
 
 **Decision — guests and incomplete items are ignored.** The picker opens only for a signed-in user with both texts and both languages; a second tap while sending does nothing.
+
+## Phase 6 — Settings, account, onboarding, accessibility, docs
+
+**Part 1 — Settings regroup (in review):**
+- **Five sections:** Account (Profile, My profile, Shop, Reset password, Logout), Appearance (app language, theme, text size, colour palettes), Learning (primary language, daily goal, voices), Notifications (opens Notification settings) and About (Feedback, Tester feedback in debug builds, the app version).
+- **Guests** see a sign-in card, then Appearance and About. They can change the app language, theme and text size; these are saved on the device.
+- **Logout moved here** from Home's top bar. It is the last Account row, in the error colour, and still asks first. `HomeScreen` no longer uses `AuthViewModel`.
+- **Daily goal moved here** from the Stats screen (chips 5 / 10 / 20 / 30, a selectable group).
+- **Text size fix.** The preview was scaled twice (the app theme is already scaled, and the preview multiplied it again). It now scales the base type scale once. The slider has 7 stops (80% to 150%), says the percent to TalkBack, and the end labels show 80% and 150%.
+- The body is a stateless `SettingsContent` in `SettingsSections.kt`, so screenshot tests can show it. Its callbacks are grouped in `SettingsActions` (navigation) and `SettingsChanges` (setting changes).
+- 4 new keys in all 17 languages. Tests: 7 new `SettingsViewModelTest` tests, `FontScaleSliderTest` (2) and 3 screenshots (`settings_light`, `settings_dark`, `settings_guest_light`); the Stats screenshots were re-recorded without the goal picker. 4 stale Detekt baseline entries were removed and none were added.
+
+**Decision — a guest's theme and text size are kept in DataStore** (`GuestAppearanceStore`). Guests have no Firestore settings document. This is local, non-authoritative state, which ADR 0003 allows in DataStore. After sign-in the account's values win; the guest values are not copied up.
+
+**Decision — colour palettes need an account.** Palettes are unlocked with coins, which belong to an account, so guests do not get the palette row. Signed-in users get a row that opens the Shop.
+
+**Decision — Settings links to Notification settings.** That screen was only reachable from Friends.
+
+**Decision — the app version is passed in as data** (`SettingsOptions.appVersion`), so the screenshots do not change on every version bump.
 
 ## Later (needs a backend deploy or paid calls)
 

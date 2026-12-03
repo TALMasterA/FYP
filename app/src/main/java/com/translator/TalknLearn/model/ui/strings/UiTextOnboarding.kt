@@ -821,6 +821,14 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "Send to friend",
     // ShareSentTemplate
     "Sent to {username}",
+    // SettingsAccountTitle
+    "Account",
+    // SettingsAppearanceTitle
+    "Appearance",
+    // SettingsLearningTitle
+    "Learning",
+    // SettingsAppearanceGuestDesc
+    "Saved on this device only. Sign in to keep them in your account.",
 
     // --- Extended Error Messages (localized) ---
 )

@@ -1109,6 +1109,10 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "Retirer ({count})",
     UiTextKey.ShareSendToFriend to "Envoyer à un ami",
     UiTextKey.ShareSentTemplate to "Envoyé à {username}",
+    UiTextKey.SettingsAccountTitle to "Compte",
+    UiTextKey.SettingsAppearanceTitle to "Apparence",
+    UiTextKey.SettingsLearningTitle to "Apprentissage",
+    UiTextKey.SettingsAppearanceGuestDesc to "Enregistré uniquement sur cet appareil. Connectez-vous pour le garder dans votre compte.",
 
     // Extended Error Messages
 )
