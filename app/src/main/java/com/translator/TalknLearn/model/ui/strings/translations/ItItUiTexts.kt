@@ -1101,6 +1101,8 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSearchHint to "Trova persone per nome utente",
     UiTextKey.FriendsMoreOptions to "Altre opzioni per {username}",
     UiTextKey.FriendsRemoveSelectedTemplate to "Rimuovi ({count})",
+    UiTextKey.ShareSendToFriend to "Invia a un amico",
+    UiTextKey.ShareSentTemplate to "Inviato a {username}",
 
     // Extended Error Messages
 )

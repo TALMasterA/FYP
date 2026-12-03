@@ -370,6 +370,8 @@ FYP/
 │       │       │   │   ├── SharedInboxComponents.kt       ← Stateless shared inbox list and cards with previews
 │       │       │   │   ├── SharedInboxScreen.kt
 │       │       │   │   ├── SharedInboxViewModel.kt
+│       │       │   │   ├── SendToFriendHost.kt            ← Friend picker + snackbar for "Send to friend" (Translate, History)
+│       │       │   │   ├── SendToFriendViewModel.kt       ← Sends a translation to a friend as a word item
 │       │       │   │   ├── SharedItemPreview.kt           ← Pure rules: word / sheet preview, language pair, Markdown excerpt
 │       │       │   │   ├── SharedMaterialDetailScreen.kt
 │       │       │   │   └── SharedMaterialDetailViewModel.kt
@@ -380,6 +382,7 @@ FYP/
 │       │       │   │   ├── HistoryContinuousTab.kt
 │       │       │   │   ├── HistoryDialogs.kt
 │       │       │   │   ├── HistoryDiscreteTab.kt
+│       │       │   │   ├── HistoryRecordParts.kt          ← Shared record header (Send, favorite) and buttons; HistoryRecordActions/State
 │       │       │   │   ├── HistoryScreen.kt
 │       │       │   │   ├── HistorySessionGrouping.kt
 │       │       │   │   └── HistoryViewModel.kt
@@ -690,6 +693,7 @@ FYP/
 │       │   │   │   ├── FriendsViewModelBadgeSettingsTest.kt ← Badge notification settings tests
 │       │   │   │   ├── FriendsViewModelTest.kt
 │       │   │   │   ├── MyProfileViewModelTest.kt          ← My profile ViewModel tests
+│       │   │   │   ├── SendToFriendViewModelTest.kt       ← Send to friend: pending item, guests, success, error, double send
 │       │   │   │   ├── SharedInboxViewModelTest.kt
 │       │   │   │   ├── SharedItemPreviewTest.kt           ← Word and sheet previews, excerpt, language pair
 │       │   │   │   └── SharedMaterialDetailViewModelTest.kt ← Shared material detail tests
@@ -732,7 +736,7 @@ FYP/
 │       │   │   │   ├── SpeechModelsTest.kt                ← Speech data model tests
 │       │   │   │   ├── SpeechViewModelTest.kt
 │       │   │   │   ├── TranslateLanguageSelectionTest.kt  ← Swap, auto mode, detected language, recent items
-│       │   │   │   ├── TranslateToolsTest.kt              ← Saved-pair rules, known source, share text
+│       │   │   │   ├── TranslateToolsTest.kt              ← Saved-pair rules, known source, share text, record to item
 │       │   │   │   ├── TranslateToolsViewModelTest.kt     ← Recent list, saved pair, Save to favorites, Add to my words
 │       │   │   │   └── TtsControllerTest.kt               ← TTS controller tests
 │       │   │   └── wordbank/
@@ -747,6 +751,7 @@ FYP/
 │       │   │   ├── ComponentKitScreenshotTest.kt          ← Roborazzi screenshots: tab-root and detail scaffolds, ChoiceCard, ErrorStateView, error snackbar, settings list
 │       │   │   ├── FavoritesScreenshotTest.kt             ← Roborazzi screenshots: Favorites phrasebook (light + dark)
 │       │   │   ├── FriendsScreenshotTest.kt               ← Roborazzi screenshots: Friends list (light) and delete mode (dark)
+│       │   │   ├── HistoryScreenshotTest.kt               ← Roborazzi screenshots: History list with Send and favorite icons (light + dark)
 │       │   │   ├── HomeScreenshotTest.kt                  ← Roborazzi screenshots: Home dashboard with Today card, signed in (light + dark) and guest
 │       │   │   ├── LearnHubScreenshotTest.kt              ← Roborazzi screenshots: Learn hub cards, generating (light + dark) and idle
 │       │   │   ├── NavigationShellScreenshotTest.kt       ← Roborazzi screenshots: bottom bar, signed in and guest (light + dark)
@@ -770,7 +775,7 @@ FYP/
 │       │       ├── ErrorMessageMapperKeyTest.kt
 │       │       └── ErrorMessageMapperTest.kt
 │       ├── test/resources/robolectric.properties     ← Robolectric SDK 35, plain Application, Pixel 7 screen
-│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (45 images)
+│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (47 images)
 │       │
 │       └── androidTest/java/com/translator/TalknLearn/        ← Instrumented (on-device) UI tests
 │           ├── HiltTestRunner.kt                    ← Custom test runner wiring Hilt into instrumented tests

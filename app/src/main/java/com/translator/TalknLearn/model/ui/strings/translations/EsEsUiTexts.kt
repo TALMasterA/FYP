@@ -1103,6 +1103,8 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSearchHint to "Buscar personas por nombre de usuario",
     UiTextKey.FriendsMoreOptions to "Más opciones para {username}",
     UiTextKey.FriendsRemoveSelectedTemplate to "Eliminar ({count})",
+    UiTextKey.ShareSendToFriend to "Enviar a un amigo",
+    UiTextKey.ShareSentTemplate to "Enviado a {username}",
 
     // Extended Error Messages
 )

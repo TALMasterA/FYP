@@ -817,6 +817,10 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "More options for {username}",
     // FriendsRemoveSelectedTemplate
     "Remove ({count})",
+    // ShareSendToFriend
+    "Send to friend",
+    // ShareSentTemplate
+    "Sent to {username}",
 
     // --- Extended Error Messages (localized) ---
 )

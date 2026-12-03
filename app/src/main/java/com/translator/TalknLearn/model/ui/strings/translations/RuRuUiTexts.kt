@@ -1098,6 +1098,8 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSearchHint to "Найти людей по имени пользователя",
     UiTextKey.FriendsMoreOptions to "Другие действия для {username}",
     UiTextKey.FriendsRemoveSelectedTemplate to "Удалить ({count})",
+    UiTextKey.ShareSendToFriend to "Отправить другу",
+    UiTextKey.ShareSentTemplate to "Отправлено: {username}",
 
     // Extended Error Messages
 )

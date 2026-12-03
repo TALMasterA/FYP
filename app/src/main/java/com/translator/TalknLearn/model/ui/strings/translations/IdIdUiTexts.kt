@@ -1099,6 +1099,8 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSearchHint to "Cari orang berdasarkan nama pengguna",
     UiTextKey.FriendsMoreOptions to "Opsi lain untuk {username}",
     UiTextKey.FriendsRemoveSelectedTemplate to "Hapus ({count})",
+    UiTextKey.ShareSendToFriend to "Kirim ke teman",
+    UiTextKey.ShareSentTemplate to "Terkirim ke {username}",
 
     // Extended Error Messages
 )

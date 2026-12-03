@@ -58,6 +58,8 @@ import com.translator.TalknLearn.model.ui.AppLanguageState
 import com.translator.TalknLearn.model.ui.BaseUiTexts
 import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.model.user.AuthState
+import com.translator.TalknLearn.screens.friends.SendToFriendHost
+import com.translator.TalknLearn.screens.friends.SendToFriendViewModel
 import com.translator.TalknLearn.ui.components.AppSnackbarEffect
 import com.translator.TalknLearn.ui.theme.AppSpacing
 import kotlinx.coroutines.delay
@@ -73,6 +75,7 @@ fun SpeechRecognitionScreen(
 ) {
     val viewModel: SpeechViewModel = hiltViewModel()
     val tools: TranslateToolsViewModel = hiltViewModel()
+    val sender: SendToFriendViewModel = hiltViewModel()
 
     val (uiText, uiLanguageNameFor) = rememberUiTextFunctions(appLanguageState)
     val t: (UiTextKey) -> String = { key -> uiText(key, BaseUiTexts[key.ordinal]) }
@@ -96,6 +99,7 @@ fun SpeechRecognitionScreen(
     val toolsMessage by tools.message.collectAsStateWithLifecycle()
     val autoTranslate by tools.autoTranslate.collectAsStateWithLifecycle()
     AppSnackbarEffect(message = toolsMessage?.resolve(t), onShown = tools::clearMessage)
+    SendToFriendHost(viewModel = sender, t = t)
 
     val capture = remember { ImageCaptureState() }
     ImageCaptureHost(state = capture, t = t) { uri -> viewModel.recognizeTextFromImage(uri, languages.source) }
@@ -125,6 +129,8 @@ fun SpeechRecognitionScreen(
         copy = { clipboardManager.setText(AnnotatedString(it)) },
         share = { source, target -> shareTranslation(context, source, target) },
     )
+    val actions =
+        translateBodyActions(viewModel, tools, languages, supportedLanguages, capture, platform, sender::start)
 
     SpeechScreenScaffold(
         t = t,
@@ -143,7 +149,7 @@ fun SpeechRecognitionScreen(
             sourceNameFor = sourceLanguageNameFor,
             targetNameFor = uiLanguageNameFor,
             t = t,
-            actions = translateBodyActions(viewModel, tools, languages, supportedLanguages, capture, platform),
+            actions = actions,
             modifier = Modifier.weight(1f),
         )
     }

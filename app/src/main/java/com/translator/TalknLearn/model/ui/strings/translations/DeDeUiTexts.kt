@@ -1113,6 +1113,8 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSearchHint to "Personen per Benutzername finden",
     UiTextKey.FriendsMoreOptions to "Weitere Optionen für {username}",
     UiTextKey.FriendsRemoveSelectedTemplate to "Entfernen ({count})",
+    UiTextKey.ShareSendToFriend to "An Freund senden",
+    UiTextKey.ShareSentTemplate to "An {username} gesendet",
 
     // Extended Error Messages
 )

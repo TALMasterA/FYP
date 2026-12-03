@@ -1106,6 +1106,8 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSearchHint to "Maghanap ng tao ayon sa username",
     UiTextKey.FriendsMoreOptions to "Iba pang opsyon para kay {username}",
     UiTextKey.FriendsRemoveSelectedTemplate to "Alisin ({count})",
+    UiTextKey.ShareSendToFriend to "Ipadala sa kaibigan",
+    UiTextKey.ShareSentTemplate to "Naipadala kay {username}",
 
     // Extended Error Messages
 )

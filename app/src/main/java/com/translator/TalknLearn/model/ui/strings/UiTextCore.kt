@@ -1016,6 +1016,8 @@ enum class UiTextKey {
     FriendsSearchHint,
     FriendsMoreOptions,
     FriendsRemoveSelectedTemplate,
+    ShareSendToFriend,
+    ShareSentTemplate,
 
     // --- Extended Error Messages (localized) ---
 }

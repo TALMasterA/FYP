@@ -1099,6 +1099,8 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSearchHint to "Tìm người theo tên người dùng",
     UiTextKey.FriendsMoreOptions to "Tùy chọn khác cho {username}",
     UiTextKey.FriendsRemoveSelectedTemplate to "Xóa ({count})",
+    UiTextKey.ShareSendToFriend to "Gửi cho bạn bè",
+    UiTextKey.ShareSentTemplate to "Đã gửi cho {username}",
 
     // Extended Error Messages
 )

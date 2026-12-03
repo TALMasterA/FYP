@@ -1098,6 +1098,8 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSearchHint to "ค้นหาผู้คนด้วยชื่อผู้ใช้",
     UiTextKey.FriendsMoreOptions to "ตัวเลือกเพิ่มเติมสำหรับ {username}",
     UiTextKey.FriendsRemoveSelectedTemplate to "ลบ ({count})",
+    UiTextKey.ShareSendToFriend to "ส่งให้เพื่อน",
+    UiTextKey.ShareSentTemplate to "ส่งให้ {username} แล้ว",
 
     // Extended Error Messages
 )

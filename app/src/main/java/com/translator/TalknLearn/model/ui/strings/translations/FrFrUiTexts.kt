@@ -1107,6 +1107,8 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSearchHint to "Trouver des personnes par nom d’utilisateur",
     UiTextKey.FriendsMoreOptions to "Plus d’options pour {username}",
     UiTextKey.FriendsRemoveSelectedTemplate to "Retirer ({count})",
+    UiTextKey.ShareSendToFriend to "Envoyer à un ami",
+    UiTextKey.ShareSentTemplate to "Envoyé à {username}",
 
     // Extended Error Messages
 )

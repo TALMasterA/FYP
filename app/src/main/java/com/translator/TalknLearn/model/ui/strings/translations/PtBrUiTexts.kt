@@ -1101,6 +1101,8 @@ val PtBrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSearchHint to "Encontrar pessoas pelo nome de usuário",
     UiTextKey.FriendsMoreOptions to "Mais opções para {username}",
     UiTextKey.FriendsRemoveSelectedTemplate to "Remover ({count})",
+    UiTextKey.ShareSendToFriend to "Enviar para um amigo",
+    UiTextKey.ShareSentTemplate to "Enviado para {username}",
 
     // Extended Error Messages
 )

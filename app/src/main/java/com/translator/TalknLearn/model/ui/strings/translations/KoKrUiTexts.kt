@@ -1093,6 +1093,8 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSearchHint to "사용자 이름으로 사람 찾기",
     UiTextKey.FriendsMoreOptions to "{username}님에 대한 더보기",
     UiTextKey.FriendsRemoveSelectedTemplate to "삭제 ({count})",
+    UiTextKey.ShareSendToFriend to "친구에게 보내기",
+    UiTextKey.ShareSentTemplate to "{username}님에게 보냈습니다",
 
     // Extended Error Messages
 )

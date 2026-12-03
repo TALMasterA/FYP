@@ -20,7 +20,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | 2 | Design system: mockup approval, theme, component kit, navigation shell | Done |
 | 3 | Home dashboard and translation tools | Done |
 | 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | All 5 parts in review (one PR with Phase 5) |
-| 5 | Social: chat, friends, sharing | Parts 1–2 (chat, friends and inbox) in review; part 3 next |
+| 5 | Social: chat, friends, sharing | All 3 parts in review (one PR with Phase 4) |
 | 6 | Settings, account, onboarding, accessibility pass, docs | Not started |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
@@ -359,7 +359,20 @@ Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes 
 
 **Decision — Cancel in the "remove friends" dialog keeps delete mode.** Before, it also left delete mode and lost the selection.
 
-**Next:** part 3 ("Send to friend" from Translate and History).
+**Part 3 — "Send to friend" from Translate and History (in review):**
+- **Translate.** A "Send to friend" chip under the result, next to "Save to favorites" and "Add to my words". It is enabled when Save is (a known source language, not saving).
+- **History.** Each record in the list and in a conversation session has a Send icon next to the favorite heart.
+- Both open the existing `FriendSelectorDialog`. Picking a friend sends the translation as a word item (`ShareWordUseCase`); the snackbar says "Sent to {username}", or the error.
+- The History record cards now share one header and one button row (`HistoryRecordParts.kt`), with their callbacks and state in `HistoryRecordActions` and `HistoryRecordState`. The unused paging parameters of the History list were removed.
+- 2 new keys in all 17 languages. Tests: `SendToFriendViewModelTest` (6), 1 new `TranslateToolsTest` test, and 2 screenshots (`history_list_light`, `history_list_dark`); the Translate result screenshots were re-recorded with the new chip. 14 stale Detekt baseline entries were removed and none were added.
+
+**Decision — one small shared `SendToFriendViewModel` plus `SendToFriendHost`.** Translate and History each get the same picker and snackbar. The large `SpeechViewModel`, `TranslateToolsViewModel` and `HistoryViewModel` (and their tests) stay unchanged.
+
+**Decision — send as a word item, reusing `ShareWordUseCase`.** The friend gets it in the shared inbox with "Add to my words", and the Firestore rules (mutual friends, no block) already cover it. No backend change.
+
+**Decision — the friend list comes from the app-wide listener** (`SharedFriendsDataSource`). Sending is one write; no new listener or read.
+
+**Decision — guests and incomplete items are ignored.** The picker opens only for a signed-in user with both texts and both languages; a second tap while sending does nothing.
 
 ## Later (needs a backend deploy or paid calls)
 

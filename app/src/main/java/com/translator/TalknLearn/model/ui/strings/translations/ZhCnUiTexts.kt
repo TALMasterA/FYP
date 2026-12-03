@@ -1093,6 +1093,8 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSearchHint to "按用户名查找",
     UiTextKey.FriendsMoreOptions to "{username} 的更多选项",
     UiTextKey.FriendsRemoveSelectedTemplate to "移除（{count}）",
+    UiTextKey.ShareSendToFriend to "发送给好友",
+    UiTextKey.ShareSentTemplate to "已发送给 {username}",
 
     // Extended Error Messages
 )

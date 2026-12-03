@@ -32,6 +32,9 @@ import com.translator.TalknLearn.model.TranslationRecord
 import com.translator.TalknLearn.model.ui.AppLanguageState
 import com.translator.TalknLearn.model.ui.BaseUiTexts
 import com.translator.TalknLearn.model.ui.UiTextKey
+import com.translator.TalknLearn.screens.friends.SendToFriendHost
+import com.translator.TalknLearn.screens.friends.SendToFriendViewModel
+import com.translator.TalknLearn.screens.speech.toTranslationToSave
 import com.translator.TalknLearn.ui.components.ErrorStateView
 import com.translator.TalknLearn.ui.components.TranslationCardSkeleton
 import com.translator.TalknLearn.ui.theme.AppSpacing
@@ -70,6 +73,10 @@ fun HistoryScreen(
 
     val (uiText, uiLanguageNameFor) = rememberUiTextFunctions(appLanguageState)
     val t: (UiTextKey) -> String = { key -> uiText(key, BaseUiTexts[key.ordinal]) }
+
+    // "Send to friend": the picker and its snackbar; each record card has a Send icon.
+    val sendToFriend: SendToFriendViewModel = hiltViewModel()
+    SendToFriendHost(viewModel = sendToFriend, t = t)
 
     var selectedTab by remember { mutableIntStateOf(0) }
     val tabs = listOf(t(UiTextKey.HistoryTabDiscrete), t(UiTextKey.HistoryTabContinuous))
@@ -124,6 +131,32 @@ fun HistoryScreen(
 
     var speakingRecordId by remember { mutableStateOf<String?>(null) }
     var speakingType by remember { mutableStateOf<String?>(null) } // "O" or "T"
+
+    // One state and one set of actions for every record card, in both tabs.
+    val recordState = HistoryRecordState(
+        speakingRecordId = speakingRecordId,
+        speakingType = speakingType,
+        isTtsRunning = uiState.isTtsRunning,
+        ttsStatus = uiState.ttsStatus?.resolve(t).orEmpty(),
+        favoritedTexts = uiState.favoritedTexts,
+        addingFavoriteId = uiState.addingFavoriteId,
+        deleteLabel = t(UiTextKey.ActionDelete),
+    )
+    val recordActions = HistoryRecordActions(
+        onSpeakOriginal = { rec ->
+            speakingRecordId = rec.id
+            speakingType = "O"
+            viewModel.speakTextOriginal(rec.sourceLang, rec.sourceText)
+        },
+        onSpeakTranslation = { rec ->
+            speakingRecordId = rec.id
+            speakingType = "T"
+            viewModel.speakText(rec.targetLang, rec.targetText)
+        },
+        onDelete = { rec -> pendingDeleteRecord = rec },
+        onToggleFavorite = { rec -> viewModel.toggleFavorite(rec) },
+        onSendToFriend = { rec -> sendToFriend.start(rec.toTranslationToSave()) },
+    )
 
     val pageSize = 10
 
@@ -424,30 +457,9 @@ fun HistoryScreen(
                             HistoryDiscreteTab(
                                 records = discretePageRecords,
                                 languageNameFor = uiLanguageNameFor,
-                                speakingRecordId = speakingRecordId,
-                                speakingType = speakingType,
-                                isTtsRunning = uiState.isTtsRunning,
-                                ttsStatus = uiState.ttsStatus?.resolve(t).orEmpty(),
+                                state = recordState,
+                                actions = recordActions,
                                 noRecordsText = t(UiTextKey.HistoryNoDiscreteRecords),
-                                onSpeakOriginal = { rec ->
-                                    speakingRecordId = rec.id
-                                    speakingType = "O"
-                                    viewModel.speakTextOriginal(rec.sourceLang, rec.sourceText)
-                                },
-                                onSpeakTranslation = { rec ->
-                                    speakingRecordId = rec.id
-                                    speakingType = "T"
-                                    viewModel.speakText(rec.targetLang, rec.targetText)
-                                },
-                                onDelete = { rec -> pendingDeleteRecord = rec },
-                                onToggleFavorite = { rec -> viewModel.toggleFavorite(rec) },
-                                favoritedTexts = uiState.favoritedTexts,
-                                addingFavoriteId = uiState.addingFavoriteId,
-                                deleteLabel = t(UiTextKey.ActionDelete),
-                                hasMoreRecords = false,
-                                isLoadingMore = false,
-                                totalRecordsCount = uiState.totalRecordsCount,
-                                onLoadMore = { /* No load more — shows recent records only */ },
                                 modifier = Modifier.weight(1f),
                             )
                         }
@@ -528,25 +540,8 @@ fun HistoryScreen(
                                     records = sessionPageRecords,
                                     speakerAName = t(UiTextKey.ContinuousSpeakerAName),
                                     speakerBName = t(UiTextKey.ContinuousSpeakerBName),
-                                    speakingRecordId = speakingRecordId,
-                                    speakingType = speakingType,
-                                    isTtsRunning = uiState.isTtsRunning,
-                                    ttsStatus = uiState.ttsStatus?.resolve(t).orEmpty(),
-                                    onSpeakOriginal = { rec ->
-                                        speakingRecordId = rec.id
-                                        speakingType = "O"
-                                        viewModel.speakTextOriginal(rec.sourceLang, rec.sourceText)
-                                    },
-                                    onSpeakTranslation = { rec ->
-                                        speakingRecordId = rec.id
-                                        speakingType = "T"
-                                        viewModel.speakText(rec.targetLang, rec.targetText)
-                                    },
-                                    onDelete = { rec -> pendingDeleteRecord = rec },
-                                    onToggleFavorite = { rec -> viewModel.toggleFavorite(rec) },
-                                    favoritedTexts = uiState.favoritedTexts,
-                                    addingFavoriteId = uiState.addingFavoriteId,
-                                    deleteLabel = t(UiTextKey.ActionDelete),
+                                    state = recordState,
+                                    actions = recordActions,
                                     modifier = Modifier.weight(1f),
                                 )
                             }

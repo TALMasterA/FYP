@@ -1,6 +1,7 @@
 package com.translator.TalknLearn.screens.speech
 
 import com.translator.TalknLearn.data.settings.TranslateLanguages
+import com.translator.TalknLearn.model.TranslationRecord
 
 /** The source "language" that asks Azure to detect what was said or typed. */
 internal const val AUTO_DETECT_LANGUAGE = "auto"
@@ -33,3 +34,7 @@ internal fun knownSourceLanguage(selected: String, detected: String?): String? =
 /** The text sent to the Android share sheet: the original, then the translation. */
 internal fun translationShareText(source: String, target: String): String =
     listOf(source.trim(), target.trim()).filter { it.isNotEmpty() }.joinToString("\n")
+
+/** A saved translation as the item that Save, Add to my words and Send to friend take. */
+internal fun TranslationRecord.toTranslationToSave(): TranslationToSave =
+    TranslationToSave(sourceText, targetText, sourceLang, targetLang)

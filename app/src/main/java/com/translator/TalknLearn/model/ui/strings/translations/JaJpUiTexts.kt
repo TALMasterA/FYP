@@ -1093,6 +1093,8 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSearchHint to "ユーザー名で検索",
     UiTextKey.FriendsMoreOptions to "{username} のその他のオプション",
     UiTextKey.FriendsRemoveSelectedTemplate to "削除（{count}）",
+    UiTextKey.ShareSendToFriend to "友達に送る",
+    UiTextKey.ShareSentTemplate to "{username} に送信しました",
 
     // Extended Error Messages
 )

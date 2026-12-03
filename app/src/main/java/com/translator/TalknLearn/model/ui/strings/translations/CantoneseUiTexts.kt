@@ -1093,6 +1093,8 @@ val CantoneseUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSearchHint to "用用戶名搵人",
     UiTextKey.FriendsMoreOptions to "{username} 嘅更多選項",
     UiTextKey.FriendsRemoveSelectedTemplate to "移除（{count}）",
+    UiTextKey.ShareSendToFriend to "傳送畀朋友",
+    UiTextKey.ShareSentTemplate to "已傳送畀 {username}",
 
     // Extended Error Messages
 )

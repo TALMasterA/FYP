@@ -36,8 +36,9 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
   - Phase 4 part 5: word bank search and filter chips (level and category) pinned above one scrolling list (no pages), and one Generate button that says how many more translations Refresh needs.
   - Phase 5 part 1: chat redesign. Day headers ("Today", "Yesterday", or the date in the app language), bubbles grouped by sender within 5 minutes with the time only on the last one, "Show original" under each translated message, a "Go to latest" button, focus kept in the input after sending, and no jump to the bottom when older messages load.
   - Phase 5 part 2: friends list and shared inbox redesign. Friends has a search pill, grouped rows, a "New" pill on requests, Accept / Reject buttons, unread counts on friends, and Block in a "More" menu. Shared inbox cards show who sent it, when, and a preview (the word and its translation, or the first lines of a sheet without Markdown).
+  - Phase 5 part 3: "Send to friend" from Translate (a chip under the result) and History (a Send icon on each record). It opens the friend picker and sends the translation as a word to the friend's shared inbox, where they can add it to their words; a snackbar says "Sent to {username}".
 - **Next:**
-  - Phase 5 part 3: "Send to friend" from Translate and History.
+  - Phase 6 (Settings, account, onboarding, accessibility pass, docs) starts after the Phase 4 + 5 PR is merged.
 - **Known problems** (each one is tracked in the roadmap):
   - Some English text still bypasses the 17-language system: the speech, translation and OCR error mappers, and error details that come straight from a service (for example the AI server's message).
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
@@ -288,7 +289,7 @@ gh pr checkout "PR number"
 ## 🧪 Testing
 
 **Coverage:**
-- **Android:** 232 test suites, 2,749 unit tests (from the latest `testDebugUnitTest` report, including 45 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
+- **Android:** 234 test suites, 2,758 unit tests (from the latest `testDebugUnitTest` report, including 47 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
 - **Backend:** 18 Jest suites, 213 tests plus 5 Firestore emulator cases
 
 See `docs/TEST_COVERAGE.md` for detailed breakdown, including Kover tasks (`koverHtmlReportDebug`, `koverXmlReportDebug`, `koverVerifyDebug`) and the `:macrobenchmark` startup benchmark module (run locally with `:macrobenchmark:connectedBenchmarkAndroidTest`; CI assembles only).

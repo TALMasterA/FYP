@@ -1,6 +1,7 @@
 package com.translator.TalknLearn.screens.speech
 
 import com.translator.TalknLearn.data.settings.TranslateLanguages
+import com.translator.TalknLearn.model.TranslationRecord
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -60,5 +61,17 @@ class TranslateToolsTest {
     @Test
     fun `share text skips an empty part`() {
         assertEquals("こんにちは", translationShareText("  ", "こんにちは"))
+    }
+
+    @Test
+    fun `a history record becomes the item to save or send`() {
+        val record = TranslationRecord(
+            sourceText = "Hello",
+            targetText = "Hola",
+            sourceLang = "en-US",
+            targetLang = "es-ES",
+        )
+
+        assertEquals(TranslationToSave("Hello", "Hola", "en-US", "es-ES"), record.toTranslationToSave())
     }
 }

@@ -1101,6 +1101,8 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSearchHint to "Cari orang mengikut nama pengguna",
     UiTextKey.FriendsMoreOptions to "Lagi pilihan untuk {username}",
     UiTextKey.FriendsRemoveSelectedTemplate to "Alih keluar ({count})",
+    UiTextKey.ShareSendToFriend to "Hantar kepada rakan",
+    UiTextKey.ShareSentTemplate to "Dihantar kepada {username}",
 
     // Extended Error Messages
 )
