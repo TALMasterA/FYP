@@ -63,7 +63,6 @@ class StatsViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val quizScores = MutableStateFlow<List<Int>>(emptyList())
-    private var currentUid: String? = null
 
     val uiState: StateFlow<StatsUiState> =
         combine(
@@ -97,17 +96,9 @@ class StatsViewModel @Inject constructor(
                 .map { (it as? AuthState.LoggedIn)?.user?.uid }
                 .distinctUntilChanged()
                 .collectLatest { uid ->
-                    currentUid = uid
                     quizScores.value = if (uid == null) emptyList() else loadQuizScores(uid)
                 }
         }
-    }
-
-    /** Saves a new daily goal; Home and this screen update from the listener. */
-    fun setDailyGoal(goal: Int) {
-        val uid = currentUid ?: return
-        if (goal <= 0) return
-        progressRepository.setDailyGoal(UserId(uid), goal)
     }
 
     // Any failure only hides the chart; the rest of the screen still works.

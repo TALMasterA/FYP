@@ -393,8 +393,7 @@ private fun CustomWordCard(
                 // Delete icon button at top-right
                 Column {
                     IconButton(
-                        onClick = { showEditDialog = true },
-                        modifier = Modifier.size(36.dp)
+                        onClick = { showEditDialog = true }
                     ) {
                         Icon(
                             imageVector = Icons.Default.Edit,
@@ -404,8 +403,7 @@ private fun CustomWordCard(
                         )
                     }
                     IconButton(
-                        onClick = { showDeleteConfirm = true },
-                        modifier = Modifier.size(36.dp)
+                        onClick = { showDeleteConfirm = true }
                     ) {
                         Icon(
                             imageVector = Icons.Default.Delete,

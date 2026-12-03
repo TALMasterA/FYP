@@ -1,77 +1,54 @@
 package com.translator.TalknLearn.core
 
 import android.Manifest
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.platform.LocalContext
+import com.translator.TalknLearn.core.permissions.PermissionCopy
+import com.translator.TalknLearn.core.permissions.PermissionExplainDialog
+import com.translator.TalknLearn.core.permissions.PermissionStep
+import com.translator.TalknLearn.core.permissions.openAppSettings
+import com.translator.TalknLearn.core.permissions.rememberPermissionFlow
 import com.translator.TalknLearn.model.ui.UiTextKey
-import com.translator.TalknLearn.model.ui.BaseUiTexts
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
-import com.google.accompanist.permissions.isGranted
-import com.google.accompanist.permissions.rememberPermissionState
-import com.google.accompanist.permissions.shouldShowRationale
 
-@OptIn(ExperimentalPermissionsApi::class)
+/**
+ * Asks for the camera after the user chose "Camera". A dialog explains why
+ * first; the Android dialog opens from its button. If the camera is blocked,
+ * the button opens the system Settings. Closing the dialog calls
+ * [onPermissionDenied], so the caller stops asking.
+ */
 @Composable
 fun RequestCameraPermission(
     onPermissionGranted: () -> Unit,
-    onPermissionDenied: () -> Unit
+    onPermissionDenied: () -> Unit,
 ) {
-    val cameraPermissionState = rememberPermissionState(
-        permission = Manifest.permission.CAMERA
-    )
+    val flow = rememberPermissionFlow(Manifest.permission.CAMERA)
+    val t = rememberTranslator(LocalAppLanguageState.current)
+    val context = LocalContext.current
+    val granted by rememberUpdatedState(onPermissionGranted)
+    val step = flow.step
 
-    LaunchedEffect(cameraPermissionState.status) {
-        if (cameraPermissionState.status.isGranted) {
-            onPermissionGranted()
-        }
+    LaunchedEffect(step) {
+        if (step == PermissionStep.Granted) granted()
     }
 
-    when {
-        cameraPermissionState.status.isGranted -> {
-            // Permission granted, callback will be invoked via LaunchedEffect
-        }
-        cameraPermissionState.status.shouldShowRationale -> {
-            // Show rationale dialog
-            CameraPermissionRationaleDialog(
-                onRequestPermission = { cameraPermissionState.launchPermissionRequest() },
-                onDismiss = onPermissionDenied
-            )
-        }
-        else -> {
-            // First time, request permission
-            LaunchedEffect(Unit) {
-                cameraPermissionState.launchPermissionRequest()
-            }
-        }
+    if (step != PermissionStep.Granted) {
+        val blocked = step == PermissionStep.OpenSettings
+        PermissionExplainDialog(
+            copy = PermissionCopy(t(UiTextKey.CameraPermissionTitle), t(UiTextKey.CameraPermissionMessage)),
+            blocked = blocked,
+            t = t,
+            onAction = {
+                if (blocked) {
+                    openAppSettings(context)
+                    onPermissionDenied()
+                } else {
+                    flow.request()
+                }
+            },
+            onDismiss = onPermissionDenied,
+        )
     }
-}
-
-@Composable
-private fun CameraPermissionRationaleDialog(
-    onRequestPermission: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    val appLanguageState = LocalAppLanguageState.current
-    val (uiText) = rememberUiTextFunctions(appLanguageState)
-    val t: (UiTextKey) -> String = { key -> uiText(key, BaseUiTexts[key.ordinal]) }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(t(UiTextKey.CameraPermissionTitle)) },
-        text = { Text(t(UiTextKey.CameraPermissionMessage)) },
-        confirmButton = {
-            Button(onClick = onRequestPermission) {
-                Text(t(UiTextKey.CameraPermissionGrant))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(t(UiTextKey.ActionCancel))
-            }
-        }
-    )
 }

@@ -3,7 +3,6 @@ package com.translator.TalknLearn.screens.favorites
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Edit
@@ -39,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.translator.TalknLearn.model.FavoriteRecord
 import com.translator.TalknLearn.model.FavoriteSession
@@ -122,7 +123,13 @@ fun FavoriteCard(
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .then(if (selection == DeleteSelection.Hidden) Modifier else Modifier.clickable(onClick = toggle)),
+            .then(
+                if (selection == DeleteSelection.Hidden) {
+                    Modifier
+                } else {
+                    Modifier.toggleable(value = isSelected, role = Role.Checkbox, onValueChange = { toggle() })
+                },
+            ),
         colors = CardDefaults.cardColors(
             containerColor = if (isSelected) {
                 MaterialTheme.colorScheme.errorContainer
@@ -143,7 +150,7 @@ fun FavoriteCard(
                     modifier = Modifier.weight(1f),
                 )
                 if (selection != DeleteSelection.Hidden) {
-                    Checkbox(checked = isSelected, onCheckedChange = { toggle() })
+                    Checkbox(checked = isSelected, onCheckedChange = null)
                 }
             }
             SpeakableText(

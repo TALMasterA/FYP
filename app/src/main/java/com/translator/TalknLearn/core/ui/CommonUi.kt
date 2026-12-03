@@ -138,11 +138,8 @@ fun AppLanguageDropdown(
     enabled: Boolean = true,
     @Suppress("UNUSED_PARAMETER") isLoggedIn: Boolean = false
 ) {
-    val uiScope = rememberCoroutineScope()
     val (_, uiLanguageNameFor) = rememberUiTextFunctions(appLanguageState)
-    val context = LocalContext.current
-    val appContext = remember(context) { context.applicationContext }
-    val cache = remember { UiLanguageCacheStore(appContext) }
+    val switchLanguage = rememberAppLanguageSwitcher(appLanguageState, onUpdateAppLanguage)
 
     LanguageDropdownField(
         label = uiText(UiTextKey.AppUiLanguageLabel, "App UI language"),
@@ -150,18 +147,42 @@ fun AppLanguageDropdown(
         options = uiLanguages.items.map { it.first },
         nameFor = uiLanguageNameFor,
         enabled = enabled,
-        onSelected = { code ->
-            if (!enabled) return@LanguageDropdownField
-            if (code == appLanguageState.selectedUiLanguage) return@LanguageDropdownField
+        onSelected = { code -> if (enabled) switchLanguage(code) }
+    )
+}
 
-            // All languages are now hardcoded — instant switch, no API call needed.
+/**
+ * Returns a function that switches the app UI language and remembers the
+ * choice for the next launch. Every language is bundled in the app, so the
+ * switch is instant and needs no network call. Picking the current language
+ * does nothing.
+ */
+@Composable
+fun rememberAppLanguageSwitcher(
+    appLanguageState: AppLanguageState,
+    onUpdateAppLanguage: (String, Map<UiTextKey, String>) -> Unit,
+): (String) -> Unit {
+    val uiScope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val cache = remember(context) { UiLanguageCacheStore(context.applicationContext) }
+    return { code ->
+        if (code != appLanguageState.selectedUiLanguage) {
             val textsMap = if (code.startsWith("en")) emptyMap() else hardcodedUiTexts[code] ?: emptyMap()
             uiScope.launch {
                 onUpdateAppLanguage(code, textsMap)
                 cache.setSelectedLanguage(code)
             }
         }
-    )
+    }
+}
+
+/**
+ * The name of a UI language written in that language ("日本語" for ja-JP), so
+ * people can find their own language whatever the app shows now.
+ */
+fun nativeLanguageName(code: String): String {
+    val key = languageCodeToUiTextKey[code] ?: return LanguageDisplayNames.displayName(code)
+    return hardcodedUiTexts[code]?.get(key) ?: BaseUiTexts[key.ordinal]
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

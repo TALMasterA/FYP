@@ -181,7 +181,7 @@ private fun SpeechScreenScaffold(
             }
         },
     ) { innerPadding ->
-        RecordAudioPermissionRequest {
+        RecordAudioPermissionRequest(modifier = Modifier.padding(innerPadding)) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()

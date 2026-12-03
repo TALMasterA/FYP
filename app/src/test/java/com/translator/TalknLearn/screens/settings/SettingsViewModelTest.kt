@@ -3,8 +3,12 @@ package com.translator.TalknLearn.screens.settings
 import android.app.Application
 import android.content.SharedPreferences
 import com.translator.TalknLearn.data.friends.FriendsRepository
+import com.translator.TalknLearn.data.settings.GuestAppearance
+import com.translator.TalknLearn.data.settings.GuestAppearanceStore
 import com.translator.TalknLearn.data.settings.SharedSettingsDataSource
 import com.translator.TalknLearn.data.user.FirebaseAuthRepository
+import com.translator.TalknLearn.domain.learning.FakeLearningProgressRepository
+import com.translator.TalknLearn.domain.learning.LearningProgress
 import com.translator.TalknLearn.domain.learning.QuizRepository
 import com.translator.TalknLearn.domain.settings.SetAutoThemeEnabledUseCase
 import com.translator.TalknLearn.domain.settings.SetFontSizeScaleUseCase
@@ -53,6 +57,8 @@ import org.mockito.kotlin.*
  * 14. updateNotificationPref caches preference to SharedPreferences for FCM
  * 15. LoggedIn email account sets isGoogleUser false
  * 16. LoggedIn Google account sets isGoogleUser true
+ * 17. Guests: theme and text size come from, and are saved to, the device store
+ * 18. Daily goal: read from learning progress, saved by updateDailyGoal
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class SettingsViewModelTest {
@@ -78,6 +84,9 @@ class SettingsViewModelTest {
     private lateinit var quizRepo: QuizRepository
     private lateinit var mockPrefs: SharedPreferences
     private lateinit var mockEditor: SharedPreferences.Editor
+    private lateinit var guestAppearance: GuestAppearanceStore
+    private val guestFlow = MutableStateFlow(GuestAppearance())
+    private val progressRepository = FakeLearningProgressRepository()
 
     @Before
     fun setup() {
@@ -108,6 +117,7 @@ class SettingsViewModelTest {
         setAutoThemeEnabled = mock()
         setNotificationPref = mock()
         quizRepo = mock()
+        guestAppearance = mock { on { appearance } doReturn guestFlow }
 
         // Value classes (UserId) are inlined to String at compile time.
         // Use concrete value to avoid NPE from any() returning null for the value class wrapper.
@@ -116,6 +126,10 @@ class SettingsViewModelTest {
 
     private fun buildViewModel(): SettingsViewModel {
         authStateFlow.value = AuthState.LoggedIn(testUser)
+        return newViewModel()
+    }
+
+    private fun newViewModel(): SettingsViewModel {
         return SettingsViewModel(
             application = app,
             authRepo = authRepo,
@@ -127,7 +141,9 @@ class SettingsViewModelTest {
             setVoiceForLanguage = setVoiceForLanguage,
             setAutoThemeEnabled = setAutoThemeEnabled,
             setNotificationPref = setNotificationPref,
-            quizRepo = quizRepo
+            quizRepo = quizRepo,
+            guestAppearance = guestAppearance,
+            progressRepository = progressRepository,
         )
     }
 
@@ -141,11 +157,7 @@ class SettingsViewModelTest {
     @Test
     fun `LoggedOut sets errorKey to SettingsNotLoggedInWarning`() = runTest {
         authStateFlow.value = AuthState.LoggedOut
-        val vm = SettingsViewModel(
-            app, authRepo, sharedSettings, friendsRepo, setPrimaryLanguage,
-            setFontSizeScale, setThemeMode,
-            setVoiceForLanguage, setAutoThemeEnabled, setNotificationPref, quizRepo
-        )
+        val vm = newViewModel()
 
         assertEquals(UiTextKey.SettingsNotLoggedInWarning, vm.uiState.value.errorKey)
         assertFalse(vm.uiState.value.isLoading)
@@ -191,11 +203,7 @@ class SettingsViewModelTest {
     @Test
     fun `updatePrimaryLanguage when not logged in sets error`() = runTest {
         authStateFlow.value = AuthState.LoggedOut
-        val vm = SettingsViewModel(
-            app, authRepo, sharedSettings, friendsRepo, setPrimaryLanguage,
-            setFontSizeScale, setThemeMode,
-            setVoiceForLanguage, setAutoThemeEnabled, setNotificationPref, quizRepo
-        )
+        val vm = newViewModel()
 
         vm.updatePrimaryLanguage("ja-JP")
 
@@ -344,11 +352,7 @@ class SettingsViewModelTest {
     @Test
     fun `updateNotificationPref when logged out does not call use case`() = runTest {
         authStateFlow.value = AuthState.LoggedOut
-        val vm = SettingsViewModel(
-            app, authRepo, sharedSettings, friendsRepo, setPrimaryLanguage,
-            setFontSizeScale, setThemeMode,
-            setVoiceForLanguage, setAutoThemeEnabled, setNotificationPref, quizRepo
-        )
+        val vm = newViewModel()
 
         vm.updateNotificationPref(SettingsViewModel.PREF_NOTIFY_NEW_MESSAGES, true)
 
@@ -442,11 +446,7 @@ class SettingsViewModelTest {
     @Test
     fun `updateVoiceForLanguage when not logged in sets error`() = runTest {
         authStateFlow.value = AuthState.LoggedOut
-        val vm = SettingsViewModel(
-            app, authRepo, sharedSettings, friendsRepo, setPrimaryLanguage,
-            setFontSizeScale, setThemeMode,
-            setVoiceForLanguage, setAutoThemeEnabled, setNotificationPref, quizRepo
-        )
+        val vm = newViewModel()
 
         vm.updateVoiceForLanguage("en-US", "en-US-AriaNeural")
 
@@ -485,4 +485,80 @@ class SettingsViewModelTest {
         assertTrue(vm.uiState.value.isGoogleUser)
     }
 
+    // ── Guests: appearance saved on the device ──
+
+    @Test
+    fun `LoggedOut shows the theme and text size saved on the device`() = runTest {
+        guestFlow.value = GuestAppearance(themeMode = "dark", autoThemeEnabled = false, fontSizeScale = 1.2f)
+        authStateFlow.value = AuthState.LoggedOut
+        val vm = newViewModel()
+
+        assertEquals("dark", vm.uiState.value.settings.themeMode)
+        assertEquals(1.2f, vm.uiState.value.settings.fontSizeScale, 0.001f)
+        assertNull(vm.uiState.value.uid)
+    }
+
+    @Test
+    fun `guest updateThemeMode saves on the device, not in Firestore`() = runTest {
+        authStateFlow.value = AuthState.LoggedOut
+        val vm = newViewModel()
+
+        vm.updateThemeMode("dark")
+
+        verifyBlocking(guestAppearance) { saveThemeMode("dark") }
+        verifyNoInteractions(setThemeMode, setAutoThemeEnabled)
+    }
+
+    @Test
+    fun `guest updateFontSizeScale saves the clamped scale on the device`() = runTest {
+        authStateFlow.value = AuthState.LoggedOut
+        val vm = newViewModel()
+
+        vm.updateFontSizeScale(3.0f)
+
+        verifyBlocking(guestAppearance) { saveFontSizeScale(1.5f) }
+        verifyNoInteractions(setFontSizeScale)
+    }
+
+    @Test
+    fun `logged in updateThemeMode does not touch the device store`() = runTest {
+        val vm = buildViewModel()
+
+        vm.updateThemeMode("light")
+
+        verifyBlocking(guestAppearance, never()) { saveThemeMode(any()) }
+    }
+
+    // ── Daily goal ──
+
+    @Test
+    fun `LoggedIn reads the daily goal from learning progress`() = runTest {
+        progressRepository.progress.value = LearningProgress(dailyGoal = 20)
+        val vm = buildViewModel()
+
+        assertEquals(20, vm.uiState.value.dailyGoal)
+        assertEquals(listOf(testUserId), progressRepository.observedUids)
+    }
+
+    @Test
+    fun `updateDailyGoal saves the goal and shows it`() = runTest {
+        val vm = buildViewModel()
+
+        vm.updateDailyGoal(15)
+
+        assertEquals(15, progressRepository.progress.value.dailyGoal)
+        assertEquals(15, vm.uiState.value.dailyGoal)
+    }
+
+    @Test
+    fun `updateDailyGoal ignores guests and goals below 1`() = runTest {
+        authStateFlow.value = AuthState.LoggedOut
+        val guest = newViewModel()
+        guest.updateDailyGoal(15)
+        assertEquals(LearningProgress.DEFAULT_DAILY_GOAL, progressRepository.progress.value.dailyGoal)
+
+        val vm = buildViewModel()
+        vm.updateDailyGoal(0)
+        assertEquals(LearningProgress.DEFAULT_DAILY_GOAL, progressRepository.progress.value.dailyGoal)
+    }
 }

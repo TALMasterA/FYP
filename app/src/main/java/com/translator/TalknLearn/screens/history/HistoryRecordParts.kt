@@ -54,7 +54,7 @@ data class HistoryRecordState(
 
 /**
  * The top row of a record: a label, then "Send to friend" and the favorite toggle.
- * [compact] uses the smaller buttons of the conversation bubbles.
+ * [compact] uses the smaller icons of the conversation bubbles; the touch targets stay 48 dp.
  */
 @Composable
 internal fun HistoryRecordHeader(
@@ -65,7 +65,6 @@ internal fun HistoryRecordHeader(
     compact: Boolean = false,
     label: @Composable RowScope.() -> Unit,
 ) {
-    val buttonModifier = if (compact) Modifier.size(32.dp) else Modifier
     val iconModifier = if (compact) Modifier.size(18.dp) else Modifier
     val isAdding = state.addingFavoriteId == rec.id
     Row(
@@ -74,7 +73,7 @@ internal fun HistoryRecordHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         label()
-        IconButton(onClick = { actions.onSendToFriend(rec) }, modifier = buttonModifier) {
+        IconButton(onClick = { actions.onSendToFriend(rec) }) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.Send,
                 contentDescription = t(UiTextKey.ShareSendToFriend),
@@ -82,7 +81,7 @@ internal fun HistoryRecordHeader(
                 modifier = iconModifier,
             )
         }
-        IconButton(onClick = { actions.onToggleFavorite(rec) }, enabled = !isAdding, modifier = buttonModifier) {
+        IconButton(onClick = { actions.onToggleFavorite(rec) }, enabled = !isAdding) {
             when {
                 isAdding -> CircularProgressIndicator(
                     modifier = Modifier.size(if (compact) 16.dp else 20.dp),

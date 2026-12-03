@@ -1101,6 +1101,25 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "Hapus ({count})",
     UiTextKey.ShareSendToFriend to "Kirim ke teman",
     UiTextKey.ShareSentTemplate to "Terkirim ke {username}",
+    UiTextKey.SettingsAccountTitle to "Akun",
+    UiTextKey.SettingsAppearanceTitle to "Tampilan",
+    UiTextKey.SettingsLearningTitle to "Belajar",
+    UiTextKey.SettingsAppearanceGuestDesc to "Hanya disimpan di perangkat ini. Masuk untuk menyimpannya di akun Anda.",
+    UiTextKey.A11yShowPassword to "Tampilkan kata sandi",
+    UiTextKey.A11yHidePassword to "Sembunyikan kata sandi",
+    UiTextKey.A11yLoading to "Memuat",
+    UiTextKey.PermissionOpenSettings to "Buka pengaturan",
+    UiTextKey.PermissionBlockedMessage to "Izin ini dimatikan. Buka Pengaturan, masuk ke Izin, lalu izinkan.",
+    UiTextKey.MicPermissionTitle to "Gunakan mikrofon",
+    UiTextKey.NotifPermissionTitle to "Nyalakan notifikasi?",
+    UiTextKey.NotifPermissionMessage to "Dapatkan pemberitahuan saat teman mengirimimu pesan, permintaan pertemanan, atau " +
+            "item yang dibagikan. Kamu bisa mematikannya kapan saja di pengaturan ponsel.",
+    UiTextKey.ActionNotNow to "Nanti saja",
+    UiTextKey.OnboardingLanguageTitle to "Pilih bahasamu",
+    UiTextKey.OnboardingLanguageDesc to "Aplikasi akan menampilkan teks dalam bahasa ini. Kamu bisa mengubahnya nanti di Pengaturan.",
+    UiTextKey.OnboardingPageIndicator to "Halaman {current} dari {total}",
+    UiTextKey.ShopCoinsHowTitle to "Cara mendapatkan koin",
+    UiTextKey.ShopCoinsSpendLine to "• Gunakan koin di sini untuk menambah catatan riwayat dan membuka tema warna baru",
 
     // Extended Error Messages
 )

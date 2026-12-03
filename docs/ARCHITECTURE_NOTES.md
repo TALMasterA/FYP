@@ -832,3 +832,65 @@ The following components cannot be unit tested due to Android framework dependen
 4. **rebuildLanguageCountsCache:** Uses `setOf(sourceLang, targetLang)` (not `listOf`) to prevent double-counting if a same-language record exists in Firestore from before this guard.
 
 **Guard:** `SpeechViewModelTest.translate with same from and to language does not save history`, `SpeechViewModelTest.translate auto-detect resolving to target language does not save history`, `FirestoreHistoryRepositoryLogicTest.rebuild counts does not double-count when sourceLang equals targetLang`.
+
+---
+
+## 41. Client-Only Learning Data — Location Invariant
+
+**Invariant:** Data that only the client writes for the learning loop lives in `users/{uid}/user_stats/*`, never in a new top-level or per-user collection.
+
+**Why:** The generic owner-write rule in `fyp-backend/firestore.rules` already allows `user_stats`, and `USER_SUBCOLLECTIONS` in `fyp-backend/functions/src/accountDeletion.ts` already deletes it. A new collection would need a rules deploy and an account-deletion change (see §4), and would be missed by deletion until then. Decision: [ADR 0008](adr/0008-client-only-review-state.md).
+
+**Documents:**
+1. `user_stats/reviews_{primary}__{target}`: review state for one language pair (§42). Built by `FirestoreReviewRepository.docId`.
+2. `user_stats/learning_progress`: `dailyGoal` plus a `days` map from local epoch day to an activity count (§43).
+
+**Rules:**
+1. Write with a merge-set (`SetOptions.merge()`), with `FieldValue.increment` / `FieldValue.delete()` inside the map, so one write never replaces other days or other cards (see §2).
+2. These documents are not authoritative for coins or anything the server checks. Never read them to grant coins or unlock items.
+
+**Guard:** `FirestoreReviewRepositoryTest`, `FirestoreLearningProgressRepositoryTest` (document ids, field names and parsing).
+
+---
+
+## 42. Spaced Repetition (SM-2) — Scheduler Invariant
+
+**Invariant:** `domain/learning/ReviewScheduler` is pure Kotlin (no Android, no I/O) and is the only place that computes intervals. Days are local epoch days (`LocalDate.toEpochDay`).
+
+**Rules:**
+1. **Grades:** Again = 1, Hard = 3, Good = 4, Easy = 5 (SM-2 quality). Below 3 resets the card: repetitions 0, due tomorrow.
+2. **Good** follows SM-2: 1 day, then 6 days, then interval × ease. Hard is shorter and Easy longer than Good, so the four buttons always show different times.
+3. **Limits:** ease ≥ `MIN_EASE` (1.3); interval ≤ `MAX_INTERVAL_DAYS` (365); a session has at most `MAX_SESSION_SIZE` (20) cards, due cards first, and at most `MAX_NEW_PER_SESSION` (10) new ones.
+4. **Size cap:** at most `MAX_TRACKED_CARDS` (1,500) cards per language pair, with short field names (`i`, `e`, `r`, `d`), so the document stays far below the 1 MiB Firestore limit. Cards whose word was deleted are removed with `removeCards`.
+
+**Guard:** `ReviewSchedulerTest`.
+
+---
+
+## 43. Streak and Daily Goal — Counting Invariant
+
+**Invariant:** Activity for a day = translations that day + review cards graded + quiz answers. Translations are **not** written to `learning_progress`; they are counted from the history records the app already listens to (`LearningStreak.mergeActivity`), so the translate path has no extra Firestore write.
+
+**Rules:**
+1. `LearningStreak` is pure Kotlin. All days are local epoch days in the device time zone (`epochDayOf`).
+2. The current streak ends today **or yesterday**, so it is not lost before the first action of the day.
+3. The daily goal is set in Settings (Learning section) for signed-in users only. A missing or non-positive goal falls back to the default.
+4. Old days are not pruned: one entry per active day is about 3,650 entries in ten years, far below the document limit.
+
+**Guard:** `LearningStreakTest`, `FirestoreLearningProgressRepositoryTest`.
+
+---
+
+## 44. Device-Only State — DataStore Boundary
+
+**Invariant:** DataStore holds only local, non-authoritative state (ADR 0003). Anything that must follow the account stays in Firestore.
+
+**On the device (DataStore):**
+1. `ui_lang_cache` (`UiLanguageCacheStore`): the App UI language and its texts.
+2. `guest_appearance` (`GuestAppearanceStore`): a **guest's** theme mode, scheduled-theme flag and text size. Signed-in users keep these in Firestore; after sign-in the account's values win. Palettes are not here: they are bought with coins and stay account-only.
+3. `TranslatePreferencesStore`: the last source and target languages on Translate and the "Translate after speaking" setting.
+4. Caches (`TranslationCache`, `LanguageDetectionCache`, `WordBankCacheDataStore`): safe to lose.
+
+**Rule:** Never move coins, unlocked palettes, the history limit or anything the server checks into DataStore.
+
+**Guard:** `SettingsViewModelTest` (`guest updateThemeMode saves on the device, not in Firestore`, `guest updateFontSizeScale saves the clamped scale on the device`).

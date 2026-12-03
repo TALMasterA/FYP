@@ -821,6 +821,43 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "Send to friend",
     // ShareSentTemplate
     "Sent to {username}",
+    // SettingsAccountTitle
+    "Account",
+    // SettingsAppearanceTitle
+    "Appearance",
+    // SettingsLearningTitle
+    "Learning",
+    // SettingsAppearanceGuestDesc
+    "Saved on this device only. Sign in to keep them in your account.",
+    // A11yShowPassword
+    "Show password",
+    // A11yHidePassword
+    "Hide password",
+    // A11yLoading
+    "Loading",
+    // PermissionOpenSettings
+    "Open settings",
+    // PermissionBlockedMessage
+    "This permission is turned off. Open Settings, go to Permissions and allow it.",
+    // MicPermissionTitle
+    "Use your microphone",
+    // NotifPermissionTitle
+    "Turn on notifications?",
+    // NotifPermissionMessage
+    "Get a notice when a friend sends you a message, a friend request or a " +
+            "shared item. You can turn this off at any time in your phone's settings.",
+    // ActionNotNow
+    "Not now",
+    // OnboardingLanguageTitle
+    "Choose your language",
+    // OnboardingLanguageDesc
+    "The app will show its text in this language. You can change it later in Settings.",
+    // OnboardingPageIndicator
+    "Page {current} of {total}",
+    // ShopCoinsHowTitle
+    "How to earn coins",
+    // ShopCoinsSpendLine
+    "• Spend coins here on more history records and new color palettes",
 
     // --- Extended Error Messages (localized) ---
 )

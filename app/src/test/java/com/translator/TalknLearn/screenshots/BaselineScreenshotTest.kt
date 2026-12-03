@@ -41,7 +41,12 @@ class BaselineScreenshotTest {
     fun onboardingLight() {
         composeRule.setContent {
             ScreenshotTheme(darkTheme = false) {
-                OnboardingScreen(appLanguageState = englishLanguageState, onComplete = {})
+                OnboardingScreen(
+                    appLanguageState = englishLanguageState,
+                    uiLanguages = sampleUiLanguages,
+                    onUpdateAppLanguage = { _, _ -> },
+                    onComplete = {},
+                )
             }
         }
         capture("onboarding_light")
@@ -51,7 +56,12 @@ class BaselineScreenshotTest {
     fun onboardingDark() {
         composeRule.setContent {
             ScreenshotTheme(darkTheme = true) {
-                OnboardingScreen(appLanguageState = englishLanguageState, onComplete = {})
+                OnboardingScreen(
+                    appLanguageState = englishLanguageState,
+                    uiLanguages = sampleUiLanguages,
+                    onUpdateAppLanguage = { _, _ -> },
+                    onComplete = {},
+                )
             }
         }
         capture("onboarding_dark")

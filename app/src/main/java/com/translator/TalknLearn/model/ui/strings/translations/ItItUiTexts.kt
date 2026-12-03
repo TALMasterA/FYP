@@ -1103,6 +1103,25 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "Rimuovi ({count})",
     UiTextKey.ShareSendToFriend to "Invia a un amico",
     UiTextKey.ShareSentTemplate to "Inviato a {username}",
+    UiTextKey.SettingsAccountTitle to "Account",
+    UiTextKey.SettingsAppearanceTitle to "Aspetto",
+    UiTextKey.SettingsLearningTitle to "Apprendimento",
+    UiTextKey.SettingsAppearanceGuestDesc to "Salvato solo su questo dispositivo. Accedi per conservarlo nel tuo account.",
+    UiTextKey.A11yShowPassword to "Mostra password",
+    UiTextKey.A11yHidePassword to "Nascondi password",
+    UiTextKey.A11yLoading to "Caricamento",
+    UiTextKey.PermissionOpenSettings to "Apri impostazioni",
+    UiTextKey.PermissionBlockedMessage to "Questa autorizzazione è disattivata. Apri Impostazioni, vai su Autorizzazioni e consentila.",
+    UiTextKey.MicPermissionTitle to "Usa il microfono",
+    UiTextKey.NotifPermissionTitle to "Attivare le notifiche?",
+    UiTextKey.NotifPermissionMessage to "Ricevi un avviso quando un amico ti invia un messaggio, una richiesta di amicizia o " +
+            "un elemento condiviso. Puoi disattivarle quando vuoi nelle impostazioni del telefono.",
+    UiTextKey.ActionNotNow to "Non ora",
+    UiTextKey.OnboardingLanguageTitle to "Scegli la tua lingua",
+    UiTextKey.OnboardingLanguageDesc to "L'app mostrerà i testi in questa lingua. Potrai cambiarla più tardi nelle Impostazioni.",
+    UiTextKey.OnboardingPageIndicator to "Pagina {current} di {total}",
+    UiTextKey.ShopCoinsHowTitle to "Come guadagnare monete",
+    UiTextKey.ShopCoinsSpendLine to "• Spendi le monete qui per avere più voci nella cronologia e nuovi temi colore",
 
     // Extended Error Messages
 )

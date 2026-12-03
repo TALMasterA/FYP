@@ -19,9 +19,9 @@ the FYP was graded. Keep the status table up to date in every PR.
 | 1 | Correctness fixes, no new look | Done |
 | 2 | Design system: mockup approval, theme, component kit, navigation shell | Done |
 | 3 | Home dashboard and translation tools | Done |
-| 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | All 5 parts in review (one PR with Phase 5) |
-| 5 | Social: chat, friends, sharing | All 3 parts in review (one PR with Phase 4) |
-| 6 | Settings, account, onboarding, accessibility pass, docs | Not started |
+| 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | Done |
+| 5 | Social: chat, friends, sharing | Done |
+| 6 | Settings, account, onboarding, accessibility pass, docs | Parts 1–4 in review (one PR) |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -151,7 +151,7 @@ Phase 2 is split into four parts.
 
 **Decision — tab roots ignore `onBack`.** On the five tab screens the bottom nav is how you leave, as in the approved mockup. System back still works.
 
-**Deferred so no component is unused:** `StatTile` and `ProgressRing` came with the streak, daily goal and stats (Phase 4 part 4, done). `LoadingButton` comes with Login (Phase 6). Right and wrong states for `ChoiceCard` come with quiz feedback (Phase 4).
+**Deferred so no component is unused:** `StatTile` and `ProgressRing` came with the streak, daily goal and stats (Phase 4 part 4, done). `LoadingButton` came with Login (Phase 6 part 2, done). Right and wrong states for `ChoiceCard` come with quiz feedback (Phase 4).
 
 **2c part 2 (done):**
 - **List rows** (`ui/components/ListRows.kt`): `SectionHeader` (title and optional description, a TalkBack heading), `ListGroup` (a rounded `surfaceContainerLow` block), `ListRow` (icon, headline, optional supporting text, chevron; the whole row is a button) and `SettingsRow` (the whole row toggles a switch; TalkBack reads one "switch, on/off" node).
@@ -373,6 +373,87 @@ Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes 
 **Decision — the friend list comes from the app-wide listener** (`SharedFriendsDataSource`). Sending is one write; no new listener or read.
 
 **Decision — guests and incomplete items are ignored.** The picker opens only for a signed-in user with both texts and both languages; a second tap while sending does nothing.
+
+## Phase 6 — Settings, account, onboarding, accessibility, docs
+
+**Part 1 — Settings regroup (done, in review):**
+- **Five sections:** Account (Profile, My profile, Shop, Reset password, Logout), Appearance (app language, theme, text size, colour palettes), Learning (primary language, daily goal, voices), Notifications (opens Notification settings) and About (Feedback, Tester feedback in debug builds, the app version).
+- **Guests** see a sign-in card, then Appearance and About. They can change the app language, theme and text size; these are saved on the device.
+- **Logout moved here** from Home's top bar. It is the last Account row, in the error colour, and still asks first. `HomeScreen` no longer uses `AuthViewModel`.
+- **Daily goal moved here** from the Stats screen (chips 5 / 10 / 20 / 30, a selectable group).
+- **Text size fix.** The preview was scaled twice (the app theme is already scaled, and the preview multiplied it again). It now scales the base type scale once. The slider has 7 stops (80% to 150%), says the percent to TalkBack, and the end labels show 80% and 150%.
+- The body is a stateless `SettingsContent` in `SettingsSections.kt`, so screenshot tests can show it. Its callbacks are grouped in `SettingsActions` (navigation) and `SettingsChanges` (setting changes).
+- 4 new keys in all 17 languages. Tests: 7 new `SettingsViewModelTest` tests, `FontScaleSliderTest` (2) and 3 screenshots (`settings_light`, `settings_dark`, `settings_guest_light`); the Stats screenshots were re-recorded without the goal picker. 4 stale Detekt baseline entries were removed and none were added.
+
+**Decision — a guest's theme and text size are kept in DataStore** (`GuestAppearanceStore`). Guests have no Firestore settings document. This is local, non-authoritative state, which ADR 0003 allows in DataStore. After sign-in the account's values win; the guest values are not copied up.
+
+**Decision — colour palettes need an account.** Palettes are unlocked with coins, which belong to an account, so guests do not get the palette row. Signed-in users get a row that opens the Shop.
+
+**Decision — Settings links to Notification settings.** That screen was only reachable from Friends.
+
+**Decision — the app version is passed in as data** (`SettingsOptions.appVersion`), so the screenshots do not change on every version bump.
+
+**Part 2 — Login polish (done, in review):**
+- **Errors under their field.** An email error shows under the email field, a password error under the password field and a mismatch under the confirm field (`isError` + `supportingText`, read by TalkBack as soon as it appears). Other errors (too many tries, Google, sign-up disabled) stay in a card above the form. The mapping is the pure `loginFieldFor` in `LoginForm.kt`.
+- **Errors no longer vanish after 3 seconds.** An error stays until the user edits the field it is about, switches mode or submits again (`errorClearedByEdit`). A general error goes on any text edit; showing the password does not clear it.
+- **Keyboard:** every field is `singleLine`; email has an email keyboard with auto-correct off and **Next**; the last field has **Done**, which submits and hides the keyboard.
+- **Autofill:** the fields tell the system autofill service (a password manager) what they hold: email, password, or a new password on Register. Uses the Compose 1.7 `AutofillNode` API.
+- **`LoadingButton`** (`ui/components/LoadingButton.kt`): the Login button shows a spinner while signing in and keeps its size; TalkBack hears "Loading".
+- **Google button:** the colour "G" mark, theme surface colours and an outline, at least 48 dp tall. The mark dims when the button is off.
+- **Show / hide password** icons now say "Show password" / "Hide password" (they read the field label before), and the icon shows the action, not the current state.
+- **Rotation:** the email and the mode survive rotation and process death; the passwords never go into saved state.
+- **Code split:** `LoginForm.kt` (form state and pure rules), `LoginContent.kt` (stateless form for screenshots) and `LoginScreen.kt` (view model, Google launcher). Test tags are unchanged, so `LoginScreenSmokeTest` still applies.
+- 3 new keys in all 17 languages (`A11yShowPassword`, `A11yHidePassword`, `A11yLoading`). Tests: `LoginScreenLogicTest` was rewritten (17 tests of the real rules; its old tests only checked local variables), `LoginScreenRulesTest` was deleted for the same reason, and 5 screenshots (`login_light`, `login_dark`, `login_field_error`, `login_general_error_loading`, `login_register_mismatch`). 23 stale Detekt baseline entries for the old Login files were removed and none were added.
+
+**Decision — no auto-dismiss on Login errors.** A 3-second error is gone before a TalkBack user hears it or a slow reader finishes it. Clearing on edit is the Material pattern for form errors. Other screens keep `UiConstants.ERROR_AUTO_DISMISS_MS` for now.
+
+**Decision — the Google mark is a vector asset with its own colours.** Google's branding rules ask for the four-colour "G"; it is the one place the app draws fixed colours instead of `MaterialTheme.colorScheme`.
+
+**Part 3 — Onboarding, permission explanations and the Shop coin explainer (done, in review):**
+- **Onboarding starts with a language picker.** Page 1 lists the 17 UI languages, each in its own words (日本語, Français, ...) with the name in the current language under it. Picking one changes the app text at once, using the bundled texts (no network call), and saves it like the Settings dropdown. Then 3 short pages: translate, learn, connect. The dots are read by TalkBack as "Page 2 of 4", and the language rows are one radio group.
+- **Each permission is explained before Android asks** (`core/permissions/PermissionFlow.kt`). The pure rule `permissionStep(granted, shouldShowRationale, askedBefore)` returns Granted, Explain or OpenSettings.
+  - **Microphone** (Translate, Live Conversation): a centered card with an icon, a title, the reason and one button. The button opens the Android dialog, or the app's page in the phone Settings when the permission is blocked.
+  - **Camera:** a dialog with the same reason-first pattern. Fixes an old bug: when the camera was blocked for good, nothing showed and the request was stuck.
+  - **Notifications** (Android 13+): after sign-in, one dialog explains friend messages, requests and shared items, with "Allow" and "Not now". It is offered once (`shouldOfferNotificationPermission`); the answer is kept in SharedPreferences. It used to fire the Android dialog with no explanation.
+- **Shop coin explainer** (`ShopCoinHeader.kt`): under the balance, "How to earn coins" lists the 3 quiz coin rules and what coins buy.
+- `nativeLanguageName` and `rememberAppLanguageSwitcher` are in `CommonUi.kt`; the Settings dropdown and onboarding share the switcher.
+- 11 new keys in all 17 languages. Tests: `PermissionFlowLogicTest` (6), `NativeLanguageNameTest` (3), `OnboardingPagesTest` (3), and 5 new screenshots (`onboarding_language_dark`, `onboarding_info_light`, `permission_mic_light`, `permission_mic_blocked_dark`, `shop_coin_header_light`); `onboarding_light` and `onboarding_dark` were re-recorded. 15 stale Detekt baseline entries were removed and none were added.
+
+**Decision — explanations sit where the permission is used, not in onboarding.** Android advises asking in context: a user who sees the mic card on the Translate screen knows why the mic is needed. Onboarding only explains the features.
+
+**Decision — native language names in the picker.** A user who cannot read the current language must still find their own. The name in the current language is shown under it as a second line.
+
+**Decision — the notification offer is made once.** Asking again on every launch is nagging. After "Not now", notifications can still be turned on in the phone's settings.
+
+**Decision — the coin explainer reuses the quiz rule texts** (`QuizCoinsRule1`–`3`), so the Shop and the quiz always say the same rules. Only the "spend" line is new.
+
+**Decision — new permission files use the `core.permissions` package,** which matches their folder. The older files there keep `core`, as before (they are in the Detekt baseline).
+
+**Known issues:**
+- If the user closes the Android dialog without answering on the first try, Android reports it like a "don't ask again". The card then shows "Open settings", although asking again would work. Accepted: the Settings button still lets the user allow it.
+- The whole Translate screen waits for the mic permission, so typing a translation is blocked without it. This is older than this phase; deferred.
+
+**Part 4 — accessibility pass and final docs (done, in review):**
+- **Touch targets:** 10 icon buttons were smaller than 48 dp (word bank cards and custom words: 24–40 dp; History conversation bubbles: 32 dp). They now use the `IconButton` default of 48 dp; the icons keep their size.
+- **TalkBack roles:** tappable cards say what they are.
+  - Buttons: the friend picker rows and "Save to myself" (`Surface(onClick)` / `Card(onClick)`), and the word bank language cards.
+  - Checkbox: a Favorites card in delete mode is one `toggleable` with `Role.Checkbox`; its `Checkbox` has `onCheckedChange = null`, so the card is one stop, not two.
+  - Radio: the colour palette cards in the Shop are a `selectableGroup` of `selectable` cards, so TalkBack reads each one as a radio button and says which is selected.
+  - The word bank card's expand tap says "Expand" or "Collapse" (`onClickLabel`).
+- **Meaning not by colour alone:** checked the selected and right/wrong states. Favorites selection has a checkbox, quiz answers have icons (Phase 4), palettes say "selected" through their role and a label, locked tabs have a lock icon (Phase 2d). No change needed beyond the roles above.
+- **200% font check:** `LargeFontScreenshotTest` renders onboarding (language page and an info page), Login and Home with the system font scale at 2.0. Two Home problems were fixed: the shortcut tiles cut words ("Learnin g"), so from a font scale of 1.3 they stack one per row with the icon beside the label; and the "6/10" count overflowed the goal ring, so the ring grows with the font scale (half as fast).
+- **Docs:** README screenshots gallery, feature list and status; ARCHITECTURE_NOTES §41–44 (where client-only learning data lives, the SM-2 scheduler, streak counting, and what may live in DataStore, including `GuestAppearanceStore`); test counts; the tree.
+- No new keys. Tests: 4 new screenshots (`font200_onboarding_language`, `font200_onboarding_info`, `font200_login`, `font200_home`); `word_bank_light`, `word_bank_dark` and `word_bank_filtered_light` were re-recorded with 48 dp buttons. The Detekt baseline did not change.
+
+**Decision — 48 dp everywhere, even where cards get taller.** Word bank cards are a little taller because their three stacked buttons now need 48 dp each. A missed tap on "Delete" next to "Share" costs more than some space.
+
+**Decision — stack the Home shortcuts at large font sizes instead of shrinking text.** Fixed-size text would ignore the user's setting. The 1.3 threshold is a judgement call: it is the Android font step after 115%. It was checked by screenshot at 100% and 200% only.
+
+**Decision — the 200% check uses a `LocalDensity` with `fontScale = 2f`,** not a Robolectric qualifier. It is the value Compose reads for `sp`, so it matches what a phone at 200% does to Compose text.
+
+**Known issues:**
+- Only 4 screens have a 200% screenshot. The others were not checked at 200%; please spot-check on a device with the largest font and TalkBack on.
+- The selected palette's label still says "Unlocked" (an old key). TalkBack says "selected" from the role, so the meaning is there, but the visible word could be clearer.
 
 ## Later (needs a backend deploy or paid calls)
 

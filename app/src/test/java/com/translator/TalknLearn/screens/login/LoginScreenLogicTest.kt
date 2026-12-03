@@ -2,125 +2,135 @@ package com.translator.TalknLearn.screens.login
 
 import android.content.Context
 import android.content.res.Resources
-import com.translator.TalknLearn.core.UiConstants
-import com.translator.TalknLearn.core.security.ValidationResult
-import com.translator.TalknLearn.core.security.validatePassword
-import org.junit.Assert.*
+import androidx.compose.runtime.saveable.SaverScope
+import com.translator.TalknLearn.model.ui.UiTextKey
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.`when`
 
-/**
- * Unit tests for login screen error display logic and validation.
- *
- * Verifies:
- * - Error priority logic (local vs VM errors) (item 3)
- * - Password validation rules (item 7)
- * - Error auto-dismiss timing constant (item 7)
- * - Mode toggle state management
- */
+/** The pure Login rules in LoginForm.kt, plus the Google client id lookup. */
 class LoginScreenLogicTest {
 
-    // ── Error priority logic (item 3) ──────────────────────────────
+    private val filled = LoginFormState(email = "a@b.com", password = "secret12", confirmPassword = "secret12")
+
+    // ── Which field an error belongs to ────────────────────────────
 
     @Test
-    fun `local validation errors take priority over VM errors`() {
-        // Error display logic: (localError ?: vmErrorText)
-        // Local errors (password mismatch, too short) appear first
-        val localError: String? = "Passwords don't match"
-        val vmError: String? = "Network error"
-
-        val displayedError = localError ?: vmError
-        assertEquals("Passwords don't match", displayedError)
+    fun `email errors go under the email field`() {
+        listOf(
+            UiTextKey.AuthMsgEmailEmpty,
+            UiTextKey.AuthMsgEmailInvalid,
+            UiTextKey.ErrAuthInvalidEmail,
+            UiTextKey.ErrAuthUserNotFound,
+        ).forEach { assertEquals(it.name, LoginField.Email, loginFieldFor(it)) }
     }
 
     @Test
-    fun `VM error shown when no local error`() {
-        val localError: String? = null
-        val vmError: String? = "Invalid credentials"
-
-        val displayedError = localError ?: vmError
-        assertEquals("Invalid credentials", displayedError)
+    fun `password errors go under the password field`() {
+        assertEquals(LoginField.Password, loginFieldFor(UiTextKey.ErrAuthWrongPassword))
+        assertEquals(LoginField.Password, loginFieldFor(UiTextKey.AuthErrorPasswordTooShort))
     }
 
     @Test
-    fun `no error shown when both are null`() {
-        val localError: String? = null
-        val vmError: String? = null
-
-        val displayedError = localError ?: vmError
-        assertNull(displayedError)
+    fun `a mismatch goes under the confirm field`() {
+        assertEquals(LoginField.Confirm, loginFieldFor(UiTextKey.AuthErrorPasswordsMismatch))
     }
 
     @Test
-    fun `local error takes precedence even when VM has an error`() {
-        val localError: String? = "Local validation failed"
-        // The VM error text is the resolved AuthUiState.error
-        val vmErrorText: String? = "Authentication failed. Please try again."
-
-        val displayedError = localError ?: vmErrorText
-
-        assertEquals("Local validation failed", displayedError)
+    fun `other errors are general and go in the card`() {
+        listOf(
+            UiTextKey.ErrAuthTooManyRequests,
+            UiTextKey.AuthMsgTooManyLogins,
+            UiTextKey.AuthMsgGoogleNotConfigured,
+            UiTextKey.AuthRegistrationDisabled,
+            UiTextKey.ErrAuthFailed,
+        ).forEach { assertNull(it.name, loginFieldFor(it)) }
     }
 
-    // ── Password validation rules (item 7) ─────────────────────────
+    // ── Register checks ────────────────────────────────────────────
 
     @Test
-    fun `password mismatch detected`() {
-        val password = "Password123"
-        val confirmPassword = "Password456"
-
-        val error = if (password != confirmPassword) "Passwords don't match" else null
-        assertNotNull(error)
-        assertEquals("Passwords don't match", error)
+    fun `register passes with matching valid passwords`() {
+        assertNull(registerFormError("secret12", "secret12"))
     }
 
     @Test
-    fun `password too short detected`() {
-        val password = "abc"
-
-        val error = if (validatePassword(password) is ValidationResult.Invalid) "Password too short" else null
-        assertNotNull(error)
+    fun `register finds a mismatch`() {
+        assertEquals(UiTextKey.AuthErrorPasswordsMismatch, registerFormError("secret12", "secret13"))
     }
 
     @Test
-    fun `password at boundary length 7 is too short`() {
-        val password = "abcdefg" // 7 chars
-        assertTrue(validatePassword(password) is ValidationResult.Invalid)
+    fun `register finds a short password`() {
+        assertEquals(UiTextKey.AuthErrorPasswordTooShort, registerFormError("short", "short"))
     }
 
     @Test
-    fun `password at boundary length 8 is valid`() {
-        val password = "abcdefgh" // 8 chars
-        assertEquals(ValidationResult.Valid, validatePassword(password))
+    fun `register checks the mismatch before the length`() {
+        assertEquals(UiTextKey.AuthErrorPasswordsMismatch, registerFormError("short", "other"))
     }
 
     @Test
-    fun `valid password and matching confirm passes validation`() {
-        val password = "Password123"
-        val confirmPassword = "Password123"
+    fun `register ignores spaces around the confirm password`() {
+        assertNull(registerFormError("secret12", " secret12 "))
+    }
 
-        val error = when {
-            password != confirmPassword -> "Passwords don't match"
-            validatePassword(password) is ValidationResult.Invalid -> "Password too short"
-            else -> null
-        }
-        assertNull(error)
+    // ── When an edit clears an error ───────────────────────────────
+
+    @Test
+    fun `a field error clears only when its own field changes`() {
+        val key = UiTextKey.ErrAuthWrongPassword
+        assertFalse(errorClearedByEdit(filled, filled.copy(email = "x@b.com"), key))
+        assertFalse(errorClearedByEdit(filled, filled.copy(passwordVisible = true), key))
+        assertTrue(errorClearedByEdit(filled, filled.copy(password = "secret1"), key))
     }
 
     @Test
-    fun `mismatch checked before length`() {
-        val password = "ab"
-        val confirmPassword = "cd"
-
-        val error = when {
-            password != confirmPassword -> "Passwords don't match"
-            validatePassword(password) is ValidationResult.Invalid -> "Password too short"
-            else -> null
-        }
-        // Mismatch takes priority over length
-        assertEquals("Passwords don't match", error)
+    fun `a confirm error also clears when the password changes`() {
+        val key = UiTextKey.AuthErrorPasswordsMismatch
+        assertTrue(errorClearedByEdit(filled, filled.copy(password = "x"), key))
+        assertTrue(errorClearedByEdit(filled, filled.copy(confirmPassword = "x"), key))
+        assertFalse(errorClearedByEdit(filled, filled.copy(email = "x"), key))
     }
+
+    @Test
+    fun `a general error clears on any text change but not on show password`() {
+        val key = UiTextKey.ErrAuthTooManyRequests
+        assertTrue(errorClearedByEdit(filled, filled.copy(email = "x"), key))
+        assertTrue(errorClearedByEdit(filled, filled.copy(password = "x"), key))
+        assertFalse(errorClearedByEdit(filled, filled.copy(passwordVisible = true), key))
+    }
+
+    @Test
+    fun `switching mode clears any error`() {
+        assertTrue(errorClearedByEdit(filled, filled.toggleMode(), UiTextKey.AuthMsgEmailEmpty))
+    }
+
+    // ── Form state ─────────────────────────────────────────────────
+
+    @Test
+    fun `toggleMode switches mode and empties the confirm field`() {
+        val register = filled.copy(isLogin = false, confirmVisible = true).toggleMode()
+        assertTrue(register.isLogin)
+        assertEquals("", register.confirmPassword)
+        assertFalse(register.confirmVisible)
+        assertEquals(filled.email, register.email)
+        assertEquals(filled.password, register.password)
+    }
+
+    @Test
+    fun `the saver keeps the email and mode but never the passwords`() {
+        val scope = SaverScope { true }
+        val saved = with(LoginFormSaver) { scope.save(filled.copy(isLogin = false, passwordVisible = true)) }!!
+        assertFalse(saved.toString().contains("secret12"))
+        val restored = LoginFormSaver.restore(saved)!!
+        assertEquals(LoginFormState(email = "a@b.com", isLogin = false), restored)
+    }
+
+    // ── Google client id ───────────────────────────────────────────
 
     @Test
     fun `resolveGoogleWebClientId returns null when generated resource is missing`() {
@@ -130,7 +140,7 @@ class LoginScreenLogicTest {
         `when`(context.resources).thenReturn(resources)
         `when`(context.packageName).thenReturn("com.translator.TalknLearn")
         `when`(
-            resources.getIdentifier("default_web_client_id", "string", "com.translator.TalknLearn")
+            resources.getIdentifier("default_web_client_id", "string", "com.translator.TalknLearn"),
         ).thenReturn(0)
 
         assertNull(resolveGoogleWebClientId(context))
@@ -144,64 +154,10 @@ class LoginScreenLogicTest {
         `when`(context.resources).thenReturn(resources)
         `when`(context.packageName).thenReturn("com.translator.TalknLearn")
         `when`(
-            resources.getIdentifier("default_web_client_id", "string", "com.translator.TalknLearn")
+            resources.getIdentifier("default_web_client_id", "string", "com.translator.TalknLearn"),
         ).thenReturn(123)
         `when`(context.getString(123)).thenReturn("  test-client-id  ")
 
         assertEquals("test-client-id", resolveGoogleWebClientId(context))
-    }
-
-    // ── Error auto-dismiss timing (item 7) ─────────────────────────
-
-    @Test
-    fun `error auto-dismiss delay constant exists and is positive`() {
-        assertTrue(
-            "Auto-dismiss delay should be positive",
-            UiConstants.ERROR_AUTO_DISMISS_MS > 0
-        )
-    }
-
-    @Test
-    fun `error auto-dismiss delay is reasonable (1-30 seconds)`() {
-        val delayMs = UiConstants.ERROR_AUTO_DISMISS_MS
-        assertTrue(
-            "Auto-dismiss should be at least 1 second",
-            delayMs >= 1000
-        )
-        assertTrue(
-            "Auto-dismiss should be at most 30 seconds",
-            delayMs <= 30_000
-        )
-    }
-
-    // ── Mode toggle state management ──────────────────────────────
-
-    @Test
-    fun `toggling mode clears local error`() {
-        var localError: String? = "Some error"
-        // When toggle is clicked: localError = null
-        localError = null
-        assertNull("Error should be cleared on mode toggle", localError)
-    }
-
-    @Test
-    fun `toggling mode clears confirm password`() {
-        var confirmPassword = "old-password"
-        // When toggle is clicked: confirmPassword = ""
-        confirmPassword = ""
-        assertEquals("Confirm password should be cleared", "", confirmPassword)
-    }
-
-    @Test
-    fun `email trimming removes leading and trailing spaces`() {
-        val rawEmail = "  test@example.com  "
-        val trimmedEmail = rawEmail.trim()
-        assertEquals("test@example.com", trimmedEmail)
-    }
-
-    @Test
-    fun `empty email after trim is blank`() {
-        val rawEmail = "   "
-        assertTrue(rawEmail.trim().isBlank())
     }
 }

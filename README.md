@@ -28,20 +28,36 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
   - Phase 2c part 2: section headers and list rows (`SectionHeader`, `ListRow`, `SettingsRow`) in Settings, Notification settings and Help; theme modes as radio cards.
   - Phase 2d: the navigation shell. One splash (the OS splash, no extra 1.8 s wait), onboarding once per major version, fade-through and slide transitions, and a bottom bar where guest-locked tabs show a lock and offer sign-in.
   - Phase 3: the Home dashboard (greeting or guest card, quick actions, 3 newest translations), translation tools (language bar with swap, typed input, result actions, recent list), "Translate after speaking", and the Favorites phrasebook with notes.
-- **In progress (in review, one PR for Phases 4 and 5):**
-  - Phase 4 part 1: learning sheets shown as formatted Markdown with a sticky "Start quiz" bar; quiz answers lock and show right or wrong with the explanation; a warning before submitting with unanswered questions; results with a score message, tick/cross icons and "Practice wrong answers" (no coins, not saved).
-  - Phase 4 part 2: Learn hub cards, one per language, with the count, one main action and the reason Generate is off ("3 more translations needed" with a progress bar).
-  - Phase 4 part 3: spaced-repetition review. "Review words" on each Learn hub card opens flip flashcards from the word bank and custom words, with Again / Hard / Good / Easy (SM-2), text-to-speech and a session summary. Review state is saved per language pair in `user_stats` (no backend change).
-  - Phase 4 part 4: streak and daily goal. Home shows today's goal as a ring with the day streak; tapping it opens the new Stats screen (streak tiles, daily goal picker, last 7 days, a 12-week calendar, quiz scores and translations by language, all drawn with Canvas). Each translation, review card and real quiz answer counts as 1. Saved in `user_stats/learning_progress` (no backend change).
-  - Phase 4 part 5: word bank search and filter chips (level and category) pinned above one scrolling list (no pages), and one Generate button that says how many more translations Refresh needs.
-  - Phase 5 part 1: chat redesign. Day headers ("Today", "Yesterday", or the date in the app language), bubbles grouped by sender within 5 minutes with the time only on the last one, "Show original" under each translated message, a "Go to latest" button, focus kept in the input after sending, and no jump to the bottom when older messages load.
-  - Phase 5 part 2: friends list and shared inbox redesign. Friends has a search pill, grouped rows, a "New" pill on requests, Accept / Reject buttons, unread counts on friends, and Block in a "More" menu. Shared inbox cards show who sent it, when, and a preview (the word and its translation, or the first lines of a sheet without Markdown).
-  - Phase 5 part 3: "Send to friend" from Translate (a chip under the result) and History (a Send icon on each record). It opens the friend picker and sends the translation as a word to the friend's shared inbox, where they can add it to their words; a snackbar says "Sent to {username}".
+  - Phase 4: the learning loop. Learning sheets as formatted Markdown with a sticky "Start quiz" bar; quiz answers that lock and show right or wrong; Learn hub cards with the reason Generate is off; spaced-repetition review flashcards (SM-2); a streak and daily goal with a Stats screen (Canvas charts); word bank search and filters.
+  - Phase 5: social. Chat with day headers, grouped bubbles and "Show original"; a redesigned friends list and shared inbox with previews; "Send to friend" from Translate and History.
+- **In review (one PR for Phase 6, the last phase of the plan):**
+  - Phase 6 part 1: Settings regrouped into Account, Appearance, Learning, Notifications and About. Guests can change the app language, theme and text size (saved on the device). Logout moved from Home to Settings, and the daily goal moved from Stats to Settings. The text-size preview is no longer scaled twice.
+  - Phase 6 part 2: Login polish. Errors show under the field they are about and stay until you edit it; keyboard Next / Done; autofill for password managers; a loading button; a Google sign-in button with the "G" mark.
+  - Phase 6 part 3: Onboarding starts with a language picker (each language in its own words). The microphone, camera and notification permissions are each explained before Android asks, with an "Open settings" button when blocked. The Shop explains how to earn and spend coins.
+  - Phase 6 part 4: accessibility pass. Every icon button is at least 48 dp; tappable cards tell TalkBack what they do (button, checkbox or radio); a 200% font-size check for the first screens, where the Home shortcuts now stack instead of cutting words.
 - **Next:**
-  - Phase 6 (Settings, account, onboarding, accessibility pass, docs) starts after the Phase 4 + 5 PR is merged.
+  - After Phase 6 is merged, the plan is complete. Ideas that need a backend deploy or paid calls are listed under "Later" in the roadmap.
 - **Known problems** (each one is tracked in the roadmap):
   - Some English text still bypasses the 17-language system: the speech, translation and OCR error mappers, and error details that come straight from a service (for example the AI server's message).
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
+
+--------------------------------------------------------------
+
+## 📸 Screenshots
+
+These images are the Roborazzi reference screenshots, rendered on the JVM from the real Compose code (see [Testing](#-testing)). They update in the same PR as the UI change.
+
+| Home | Translate | Learn | Review |
+|---|---|---|---|
+| ![Home](app/src/test/screenshots/home_light.png) | ![Translate](app/src/test/screenshots/translate_result_light.png) | ![Learn hub](app/src/test/screenshots/learn_hub_light.png) | ![Review card](app/src/test/screenshots/review_back_light.png) |
+
+| Quiz | Stats | Chat | Settings |
+|---|---|---|---|
+| ![Quiz answer feedback](app/src/test/screenshots/quiz_wrong_answer_light.png) | ![Stats](app/src/test/screenshots/stats_dark.png) | ![Chat](app/src/test/screenshots/chat_dark.png) | ![Settings](app/src/test/screenshots/settings_light.png) |
+
+| Onboarding | Login | Word bank | 200% font |
+|---|---|---|---|
+| ![Onboarding language picker](app/src/test/screenshots/onboarding_language_dark.png) | ![Login](app/src/test/screenshots/login_light.png) | ![Word bank](app/src/test/screenshots/word_bank_dark.png) | ![Home at 200% font](app/src/test/screenshots/font200_home.png) |
 
 --------------------------------------------------------------
 
@@ -90,11 +106,16 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
 - Continuous speaker-toggle restarts are briefly debounced to stabilize microphone/session handoff on some devices
 - **Camera / OCR:** Scan text from images via camera or gallery with language hints
 - Multi-language: English, Cantonese, Traditional/Simplified Chinese, Japanese, and 10+ more via Azure
-- Language swap button (swaps recognized/translated text)
+- Language bar with a swap button; the chosen languages are remembered on the device
+- Typed input next to speech; "Translate after speaking" setting (on by default)
+- Result actions: copy, share, save to favorites, add to my words, send to a friend; a recent-translations list
 
 **Learning System:**
-- AI-generated learning sheets from translation history
-- Quiz system with coin rewards (anti-cheat verification: first-attempt only)
+- AI-generated learning sheets from translation history, shown as formatted Markdown with a sticky "Start quiz" bar
+- Quiz system with coin rewards (anti-cheat verification: first-attempt only); each answer locks and shows right or wrong with the explanation
+- Review: spaced-repetition flashcards (SM-2) over the word bank and custom words, with Again / Hard / Good / Easy
+- Streak and daily goal (set in Settings), with a Stats screen: translations per language, quiz accuracy, words learned and a streak calendar
+- Word bank search plus category and difficulty filters
 - Auto-generated word bank with progress bar toward next regen
 - Learning actions stay disabled until account sheet metadata finishes loading, preventing premature generate/open operations on stale fetch state
 - Learning sheet, word bank, and quiz language pairs are controlled by account primary language (not App UI language)
@@ -108,7 +129,7 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
 
 **Friend System:**
 - Search & add friends by username or User ID with optional note (≤80 chars)
-- Real-time chat with automatic message translation to your language
+- Real-time chat with automatic message translation to your language; day headers, grouped bubbles and a "Show original" toggle
 - Chat mark-read uses aggregated unread counters (no per-message read loop)
 - Share words and learning materials with friends
 - Shared inbox for received items with accept/dismiss actions
@@ -150,11 +171,14 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
 - Profile management (username, server-side account and data deletion)
 - Password reset via email
 - Auto sign-out on app version update
-- First-launch and post-update onboarding (re-shown after each update)
-- Except App UI language, all settings and data are tied to user accounts and synced via Firestore
+- Onboarding on first launch and once per major version: a language picker first, then three pages
+- Signed-in settings and data are tied to the account and synced via Firestore. The App UI language, and for guests the theme and text size, are saved on the device
 
 **Navigation & UI:**
+- Home dashboard: greeting, today's goal ring and streak, quick actions and the 3 newest translations (guests see a sign-in card)
 - Bottom navigation bar (Home, Quick Translate, Learn, Friends, Settings) with unread badge; tabs that need an account show a lock and offer sign-in
+- Microphone, camera and notification permissions are explained before Android asks, with "Open settings" when blocked
+- Accessibility: 48 dp touch targets, TalkBack roles and labels on tappable cards, meaning not shown by colour alone, and a 200% font-size screenshot check
 - Offline banner when connectivity lost
 - Help & Notes screen (Cautions, Features, Tips, Friend System, Privacy)
 - App-wide troubleshooting guidance: if an action stays unavailable after required steps, restart the app and try again
@@ -289,7 +313,7 @@ gh pr checkout "PR number"
 ## 🧪 Testing
 
 **Coverage:**
-- **Android:** 234 test suites, 2,758 unit tests (from the latest `testDebugUnitTest` report, including 47 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
+- **Android:** 242 test suites, 2,782 unit tests (from the latest `testDebugUnitTest` report, including 64 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
 - **Backend:** 18 Jest suites, 213 tests plus 5 Firestore emulator cases
 
 See `docs/TEST_COVERAGE.md` for detailed breakdown, including Kover tasks (`koverHtmlReportDebug`, `koverXmlReportDebug`, `koverVerifyDebug`) and the `:macrobenchmark` startup benchmark module (run locally with `:macrobenchmark:connectedBenchmarkAndroidTest`; CI assembles only).

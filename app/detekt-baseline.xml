@@ -82,8 +82,6 @@
     <ID>ArgumentListWrapping:LearningSheetViewModel.kt$LearningSheetViewModel$( UserId(uidNow), LanguageCode(primaryCode), LanguageCode(targetCode) )</ID>
     <ID>ArgumentListWrapping:LearningSheetViewModelTest.kt$LearningSheetViewModelTest$(userId = testUserId, primaryLanguageCode = primaryCode, targetLanguageCode = targetCode)</ID>
     <ID>ArgumentListWrapping:LearningViewModelTest.kt$LearningViewModelTest$(testDispatcher.scheduler)</ID>
-    <ID>ArgumentListWrapping:LoginScreen.kt$(UiTextKey.AuthConfirmPasswordLabel)</ID>
-    <ID>ArgumentListWrapping:LoginScreen.kt$(UiTextKey.AuthPasswordLabel)</ID>
     <ID>ArgumentListWrapping:MyProfileScreen.kt$(16.dp)</ID>
     <ID>ArgumentListWrapping:MyProfileScreen.kt$(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))</ID>
     <ID>ArgumentListWrapping:PersistentRateLimiterTest.kt$PersistentRateLimiterTest$("attempt ${i + 1} should be allowed", limiter.isAllowed("scope", "k", maxAttempts = 3, windowMillis = 60_000L, now = 1_000L))</ID>
@@ -146,12 +144,10 @@
     <ID>CyclomaticComplexMethod:FirestoreUserSettingsRepository.kt$FirestoreUserSettingsRepository$@Suppress("UNCHECKED_CAST") private fun parseSettings(snap: com.google.firebase.firestore.DocumentSnapshot?): UserSettings</ID>
     <ID>CyclomaticComplexMethod:HistoryScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HistoryScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, onOpenFavorites: () -&gt; Unit = {}, )</ID>
     <ID>CyclomaticComplexMethod:LearningViewModel.kt$LearningViewModel$private fun refreshSheetMetaForClusters()</ID>
-    <ID>CyclomaticComplexMethod:LoginScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun LoginScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, modifier: Modifier = Modifier, viewModel: AuthViewModel = hiltViewModel(), onLoginSuccess: () -&gt; Unit = {}, onOpenResetPassword: () -&gt; Unit = {}, )</ID>
     <ID>CyclomaticComplexMethod:NetworkRetry.kt$NetworkRetry$fun isRetryableFirebaseException(exception: Exception): Boolean</ID>
     <ID>CyclomaticComplexMethod:ProfileScreen.kt$@Composable fun ProfileScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, onAccountDeleted: () -&gt; Unit, viewModel: ProfileViewModel = hiltViewModel() )</ID>
     <ID>CyclomaticComplexMethod:QuizParser.kt$QuizParser$private fun parseJsonQuiz(raw: String): List&lt;QuizQuestion&gt;?</ID>
     <ID>CyclomaticComplexMethod:QuizScreen.kt$@Composable fun QuizScreen( appLanguageState: AppLanguageState, primaryCode: String, targetCode: String, onBack: () -&gt; Unit, learningViewModel: LearningViewModel, viewModel: LearningSheetViewModel = hiltViewModel(), )</ID>
-    <ID>CyclomaticComplexMethod:SettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SettingsScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, onOpenResetPassword: () -&gt; Unit = {}, onOpenProfile: () -&gt; Unit = {}, onOpenMyProfile: () -&gt; Unit = {}, onOpenShop: () -&gt; Unit = {}, onOpenFeedback: () -&gt; Unit = {}, viewModel: SettingsViewModel = hiltViewModel() )</ID>
     <ID>CyclomaticComplexMethod:SharedMaterialDetailScreen.kt$@Composable fun SharedMaterialDetailScreen( itemId: String, appLanguageState: AppLanguageState, onBack: () -&gt; Unit, detailViewModel: SharedMaterialDetailViewModel = hiltViewModel() )</ID>
     <ID>CyclomaticComplexMethod:WordBankGenerationDelegate.kt$WordBankGenerationDelegate$internal suspend fun parseWordBankResponse(content: String): List&lt;WordBankItem&gt;</ID>
     <ID>CyclomaticComplexMethod:WordBankScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun WordBankScreen( viewModel: WordBankViewModel, customWordsViewModel: CustomWordsViewModel, appLanguageState: AppLanguageState, onBack: () -&gt; Unit )</ID>
@@ -190,7 +186,6 @@
     <ID>FinalNewline:HistorySessionGrouping.kt$com.translator.TalknLearn.screens.history.HistorySessionGrouping.kt</ID>
     <ID>FinalNewline:HistoryViewModel.kt$com.translator.TalknLearn.screens.history.HistoryViewModel.kt</ID>
     <ID>FinalNewline:LearningModels.kt$com.translator.TalknLearn.screens.learning.LearningModels.kt</ID>
-    <ID>FinalNewline:LoginScreen.kt$com.translator.TalknLearn.screens.login.LoginScreen.kt</ID>
     <ID>FinalNewline:MainActivity.kt$com.translator.TalknLearn.MainActivity.kt</ID>
     <ID>FinalNewline:ObserveOutgoingRequestsUseCase.kt$com.translator.TalknLearn.domain.friends.ObserveOutgoingRequestsUseCase.kt</ID>
     <ID>FinalNewline:ObserveSessionNamesUseCase.kt$com.translator.TalknLearn.domain.history.ObserveSessionNamesUseCase.kt</ID>
@@ -232,7 +227,6 @@
     <ID>ImportOrdering:AuditLogger.kt$import com.translator.TalknLearn.core.AppLogger import com.google.firebase.crashlytics.FirebaseCrashlytics</ID>
     <ID>ImportOrdering:AuthStateTest.kt$import org.junit.Test import org.junit.Assert.*</ID>
     <ID>ImportOrdering:AzureSpeechRepository.kt$import android.util.Log import com.translator.TalknLearn.data.clients.CloudSpeechTokenClient import com.translator.TalknLearn.core.security.SecureStorage import com.translator.TalknLearn.data.azure.AzureSpeechProvider import com.translator.TalknLearn.model.SpeechResult import com.translator.TalknLearn.utils.ErrorMessageMapper import com.microsoft.cognitiveservices.speech.AutoDetectSourceLanguageConfig import com.microsoft.cognitiveservices.speech.CancellationDetails import com.microsoft.cognitiveservices.speech.ResultReason import com.microsoft.cognitiveservices.speech.SpeechConfig import com.microsoft.cognitiveservices.speech.SpeechRecognitionCanceledEventArgs import com.microsoft.cognitiveservices.speech.SpeechRecognitionEventArgs import com.microsoft.cognitiveservices.speech.SpeechRecognizer import com.microsoft.cognitiveservices.speech.SpeechSynthesisCancellationDetails import com.microsoft.cognitiveservices.speech.SpeechSynthesizer import com.microsoft.cognitiveservices.speech.audio.AudioConfig import com.microsoft.cognitiveservices.speech.util.EventHandler import kotlinx.coroutines.Dispatchers import kotlinx.coroutines.withContext import java.util.concurrent.TimeUnit</ID>
-    <ID>ImportOrdering:CameraPermissions.kt$import android.Manifest import androidx.compose.material3.AlertDialog import androidx.compose.material3.Button import androidx.compose.material3.Text import androidx.compose.material3.TextButton import androidx.compose.runtime.Composable import androidx.compose.runtime.LaunchedEffect import com.translator.TalknLearn.model.ui.UiTextKey import com.translator.TalknLearn.model.ui.BaseUiTexts import com.google.accompanist.permissions.ExperimentalPermissionsApi import com.google.accompanist.permissions.isGranted import com.google.accompanist.permissions.rememberPermissionState import com.google.accompanist.permissions.shouldShowRationale</ID>
     <ID>ImportOrdering:ChatMetadataTest.kt$import org.junit.Test import org.junit.Assert.*</ID>
     <ID>ImportOrdering:ChatRepositoryLogicTest.kt$import com.translator.TalknLearn.model.UserId import com.translator.TalknLearn.model.friends.ChatMetadata import com.google.firebase.firestore.FirebaseFirestore import org.junit.Assert.* import org.junit.Before import org.junit.Test import org.mockito.Mockito.mock</ID>
     <ID>ImportOrdering:CrossLayerIntegrationTest.kt$import com.translator.TalknLearn.data.azure.LanguageDisplayNames import com.translator.TalknLearn.domain.learning.CoinEligibility import com.translator.TalknLearn.domain.learning.GenerationEligibility import com.translator.TalknLearn.model.TranslationRecord import com.translator.TalknLearn.model.user.UserSettings import com.translator.TalknLearn.model.ui.UiTextKey import com.translator.TalknLearn.model.ui.CantoneseUiTexts import com.translator.TalknLearn.model.ui.ZhTwUiTexts import com.translator.TalknLearn.model.ui.BaseUiTexts import org.junit.Test import org.junit.Assert.*</ID>
@@ -279,14 +273,12 @@
     <ID>ImportOrdering:LearningCountLogicTest.kt$import com.translator.TalknLearn.model.user.UserSettings import org.junit.Test import org.junit.Assert.*</ID>
     <ID>ImportOrdering:LearningGenerationRulesTest.kt$import org.junit.Test import org.junit.Assert.*</ID>
     <ID>ImportOrdering:Logger.kt$import android.util.Log import com.translator.TalknLearn.BuildConfig import com.google.firebase.crashlytics.FirebaseCrashlytics import java.security.MessageDigest</ID>
-    <ID>ImportOrdering:LoginScreenRulesTest.kt$import com.translator.TalknLearn.core.security.ValidationResult import com.translator.TalknLearn.core.security.validatePassword import org.junit.Test import org.junit.Assert.*</ID>
     <ID>ImportOrdering:MLKitOcrRepository.kt$import android.content.Context import android.net.Uri import com.translator.TalknLearn.model.OcrResult import com.translator.TalknLearn.model.TextBlock import com.translator.TalknLearn.utils.ErrorMessageMapper import com.google.mlkit.vision.common.InputImage import com.google.mlkit.vision.text.TextRecognition import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions import com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions import com.google.mlkit.vision.text.latin.TextRecognizerOptions import dagger.hilt.android.qualifiers.ApplicationContext import kotlinx.coroutines.Dispatchers import kotlinx.coroutines.suspendCancellableCoroutine import kotlinx.coroutines.withContext import javax.inject.Inject import javax.inject.Singleton import kotlin.coroutines.resume</ID>
     <ID>ImportOrdering:MarkMessagesAsReadUseCaseTest.kt$import com.translator.TalknLearn.data.friends.ChatRepository import com.translator.TalknLearn.model.UserId import kotlinx.coroutines.test.runTest import org.junit.Before import org.junit.Test import org.junit.Assert.* import org.mockito.kotlin.doReturn import org.mockito.kotlin.mock import org.mockito.kotlin.stub import org.mockito.kotlin.verify</ID>
     <ID>ImportOrdering:ObserveMessagesLogicTest.kt$import com.translator.TalknLearn.model.friends.FriendMessage import com.google.firebase.Timestamp import org.junit.Assert.* import org.junit.Test</ID>
     <ID>ImportOrdering:ObserveMessagesUseCase.kt$import com.translator.TalknLearn.data.friends.ChatRepository import com.translator.TalknLearn.model.UserId import com.translator.TalknLearn.model.friends.FriendMessage import com.google.firebase.Timestamp import kotlinx.coroutines.flow.Flow import kotlinx.coroutines.flow.map import javax.inject.Inject</ID>
     <ID>ImportOrdering:OcrRecognizerSelectionTest.kt$import org.junit.Test import org.junit.Assert.*</ID>
     <ID>ImportOrdering:ParseAndStoreQuizUseCase.kt$import com.translator.TalknLearn.data.learning.FirestoreQuizRepository import com.translator.TalknLearn.model.QuizAnswer import com.translator.TalknLearn.model.QuizAttempt import com.translator.TalknLearn.model.QuizQuestion import com.translator.TalknLearn.model.UserId import com.translator.TalknLearn.model.LanguageCode import com.google.firebase.Timestamp import javax.inject.Inject</ID>
-    <ID>ImportOrdering:PermissionUi.kt$import android.Manifest import androidx.compose.foundation.layout.* import androidx.compose.material3.Button import androidx.compose.material3.Text import androidx.compose.runtime.Composable import androidx.compose.runtime.LaunchedEffect import androidx.compose.ui.Alignment import androidx.compose.ui.Modifier import androidx.compose.ui.unit.dp import com.translator.TalknLearn.model.ui.UiTextKey import com.translator.TalknLearn.model.ui.BaseUiTexts import com.google.accompanist.permissions.ExperimentalPermissionsApi import com.google.accompanist.permissions.isGranted import com.google.accompanist.permissions.rememberPermissionState import com.google.accompanist.permissions.shouldShowRationale</ID>
     <ID>ImportOrdering:PrimaryLanguageCooldownTest.kt$import org.junit.Test import org.junit.Assert.*</ID>
     <ID>ImportOrdering:PublicUserProfileTest.kt$import org.junit.Test import org.junit.Assert.*</ID>
     <ID>ImportOrdering:QuizGenerationRepositoryImplTest.kt$import com.translator.TalknLearn.data.cloud.CloudGenAiClient import com.translator.TalknLearn.model.TranslationRecord import com.google.firebase.Timestamp import org.junit.Assert.* import org.junit.Before import org.junit.Test import org.mockito.kotlin.mock</ID>
@@ -345,9 +337,7 @@
     <ID>Indentation:KoKrUiTexts.kt$ </ID>
     <ID>Indentation:LanguageValidationTest.kt$LanguageValidationTest$ </ID>
     <ID>Indentation:LearningContentRepositoryImpl.kt$LearningContentRepositoryImpl$ </ID>
-    <ID>Indentation:LoginScreen.kt$ </ID>
     <ID>Indentation:MsMyUiTexts.kt$ </ID>
-    <ID>Indentation:OnboardingScreen.kt$ </ID>
     <ID>Indentation:PtBrUiTexts.kt$ </ID>
     <ID>Indentation:QuizGenerationRepositoryImpl.kt$QuizGenerationRepositoryImpl$ </ID>
     <ID>Indentation:QuizGenerationRepositoryImplTest.kt$QuizGenerationRepositoryImplTest$ </ID>
@@ -443,14 +433,11 @@
     <ID>LongMethod:FriendsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FriendsScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, onOpenChat: (friendId: String, friendUsername: String) -&gt; Unit = { _, _ -&gt; }, onOpenSharedInbox: () -&gt; Unit = {}, onOpenBlockedUsers: () -&gt; Unit = {}, onOpenNotifSettings: () -&gt; Unit = {}, onNavigateToProfile: () -&gt; Unit = {}, // NOTE: hasUnseenSharedItems / unseenSharedItemsCount / unseenFriendRequestCount are // intentionally NOT parameters here. They are read directly from the ViewModel so // the screen always reflects live StateFlow values and recomposes correctly. // Passing them as plain Boolean/Int from the NavGraph lambda causes stale values // because non-@Composable graph functions do not participate in Compose snapshot reads. @Suppress("UNUSED_PARAMETER") hasUnseenSharedItems: Boolean = false, @Suppress("UNUSED_PARAMETER") unseenSharedItemsCount: Int = 0, @Suppress("UNUSED_PARAMETER") hasUnreadMessages: Boolean = false, @Suppress("UNUSED_PARAMETER") unseenFriendRequestCount: Int = 0, viewModel: FriendsViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:HistoryScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HistoryScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, onOpenFavorites: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:ImageCaptureComponents.kt$@Composable fun CameraCaptureScreen( onImageCaptured: (Uri) -&gt; Unit, onError: (Exception) -&gt; Unit, onCancel: () -&gt; Unit, captureContentDesc: String, cancelLabel: String )</ID>
-    <ID>LongMethod:LoginScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun LoginScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, modifier: Modifier = Modifier, viewModel: AuthViewModel = hiltViewModel(), onLoginSuccess: () -&gt; Unit = {}, onOpenResetPassword: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:MyProfileScreen.kt$@Composable fun MyProfileScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, viewModel: MyProfileViewModel = hiltViewModel() )</ID>
-    <ID>LongMethod:OnboardingScreen.kt$@OptIn(ExperimentalFoundationApi::class) @Composable fun OnboardingScreen( appLanguageState: AppLanguageState, onComplete: () -&gt; Unit )</ID>
     <ID>LongMethod:ProfileScreen.kt$@Composable fun ProfileScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, onAccountDeleted: () -&gt; Unit, viewModel: ProfileViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:ProfileViewModel.kt$ProfileViewModel$fun updateUsername(username: String)</ID>
     <ID>LongMethod:QuizScreen.kt$@Composable fun QuizScreen( appLanguageState: AppLanguageState, primaryCode: String, targetCode: String, onBack: () -&gt; Unit, learningViewModel: LearningViewModel, viewModel: LearningSheetViewModel = hiltViewModel(), )</ID>
     <ID>LongMethod:ResetPasswordScreen.kt$@Composable fun ResetPasswordScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, viewModel: AuthViewModel = hiltViewModel() )</ID>
-    <ID>LongMethod:SettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SettingsScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, onOpenResetPassword: () -&gt; Unit = {}, onOpenProfile: () -&gt; Unit = {}, onOpenMyProfile: () -&gt; Unit = {}, onOpenShop: () -&gt; Unit = {}, onOpenFeedback: () -&gt; Unit = {}, viewModel: SettingsViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:SharedInboxScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SharedInboxScreen( viewModel: SharedInboxViewModel = hiltViewModel(), appLanguageState: AppLanguageState, onBack: () -&gt; Unit, onViewMaterial: (itemId: String) -&gt; Unit = {} )</ID>
     <ID>LongMethod:SharedMaterialDetailScreen.kt$@Composable fun SharedMaterialDetailScreen( itemId: String, appLanguageState: AppLanguageState, onBack: () -&gt; Unit, detailViewModel: SharedMaterialDetailViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:ShopScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ShopScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, viewModel: ShopViewModel = hiltViewModel() )</ID>
@@ -475,7 +462,6 @@
     <ID>LongParameterList:QuizRegenerateButton.kt$( isGeneratingQuiz: Boolean, isAnyGenerationOngoing: Boolean, sheetLowerThanQuiz: Boolean, quizGenEnabled: Boolean, canEarnCoinsOnRegen: Boolean, onShowRegenConfirm: () -&gt; Unit, onCancelGenerate: () -&gt; Unit, appLanguageState: AppLanguageState, )</ID>
     <ID>LongParameterList:SearchUsersDialog.kt$( searchQuery: String, searchResults: List&lt;PublicUserProfile&gt;, isSearching: Boolean, onQueryChange: (String) -&gt; Unit, onSendRequest: (String, String) -&gt; Unit, requestStatusFor: (String) -&gt; RequestStatus, onDismiss: () -&gt; Unit, t: (UiTextKey) -&gt; String )</ID>
     <ID>LongParameterList:SearchUsersDialog.kt$( user: PublicUserProfile, onSendRequest: (String) -&gt; Unit, requestStatus: RequestStatus, addButtonText: String, noteLabel: String = "Request Note (optional)", notePlaceholder: String = "Add a short note...", statusAlreadyFriends: String = "Already friends", statusRequestSent: String = "Request sent — awaiting reply", statusRequestReceived: String = "This user sent you a request" )</ID>
-    <ID>LongParameterList:SettingsScreen.kt$( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, onOpenResetPassword: () -&gt; Unit = {}, onOpenProfile: () -&gt; Unit = {}, onOpenMyProfile: () -&gt; Unit = {}, onOpenShop: () -&gt; Unit = {}, onOpenFeedback: () -&gt; Unit = {}, viewModel: SettingsViewModel = hiltViewModel() )</ID>
     <ID>LongParameterList:ShareWordUseCase.kt$ShareWordUseCase$( fromUserId: UserId, fromUsername: String, toUserId: UserId, sourceText: String, targetText: String, sourceLang: String, targetLang: String, notes: String = "" )</ID>
     <ID>LongParameterList:SpeechViewModel.kt$SpeechViewModel$( mode: String, sourceText: String, targetText: String, sourceLang: String, targetLang: String, sessionId: String = "", speaker: String? = null, direction: String? = null, sequence: Long? = null, )</ID>
     <ID>LongParameterList:WordBankItemCard.kt$( word: WordBankItem, isSpeaking: Boolean, speakingType: SpeakingType?, onSpeakOriginal: () -&gt; Unit, onSpeakTranslated: () -&gt; Unit, onSpeakExample: () -&gt; Unit, onDelete: () -&gt; Unit, onShare: (() -&gt; Unit)? = null, t: (UiTextKey) -&gt; String )</ID>
@@ -595,7 +581,6 @@
     <ID>MaxLineLength:JaJpUiTexts.kt$UiTextKey.WordBankRegenInfoMessage to "単語帳を更新するには：\n\n• 初回生成：いつでも可能\n• 更新：前回より少なくとも20件多い翻訳記録が必要\n\n十分な新しい記録があるとボタンが有効（青色）になります。グレーの場合は翻訳を続けてください！\n\n💡 ヒント：翻訳後に件数が更新されない場合はアプリを再起動してください。"</ID>
     <ID>MaxLineLength:KoKrUiTexts.kt$UiTextKey.LearningRegenInfoMessage to "학습 자료를 재생성하려면:\n\n• 첫 생성: 언제든 가능\n• 재생성: 이전보다 최소 5건 이상의 번역 기록 필요\n\n충분한 새 기록이 있으면 버튼이 활성화(파란색)됩니다. 회색이면 번역을 계속하세요!\n\n💡 힌트: 번역 후 건수가 업데이트되지 않으면 앱을 재시작하세요."</ID>
     <ID>MaxLineLength:KoKrUiTexts.kt$UiTextKey.WordBankRegenInfoMessage to "단어장을 업데이트하려면:\n\n• 첫 생성: 언제든 가능\n• 업데이트: 이전보다 최소 20건 이상의 번역 기록 필요\n\n충분한 새 기록이 있으면 버튼이 활성화(파란색)됩니다. 회색이면 번역을 계속하세요!\n\n💡 힌트: 번역 후 건수가 업데이트되지 않으면 앱을 재시작하세요."</ID>
-    <ID>MaxLineLength:LoginScreen.kt$contentDescription = if (confirmPasswordVisible) t(UiTextKey.AuthConfirmPasswordLabel) else t(UiTextKey.AuthConfirmPasswordLabel)</ID>
     <ID>MaxLineLength:MsMyUiTexts.kt$UiTextKey.AccountDeleteConfirmMessage to "Semua data akan dipadam secara kekal: sejarah, bank perkataan, bahan, tetapan. Masukkan kata laluan untuk mengesahkan"</ID>
     <ID>MaxLineLength:MsMyUiTexts.kt$UiTextKey.AuthRegisterRules</ID>
     <ID>MaxLineLength:MsMyUiTexts.kt$UiTextKey.ChatClearConversationMessage to "Sembunyikan semua mesej? Kekal tersembunyi apabila dibuka semula. Tidak menjejaskan orang lain"</ID>
@@ -663,7 +648,6 @@
     <ID>MaximumLineLength:ItItUiTexts.kt$ </ID>
     <ID>MaximumLineLength:JaJpUiTexts.kt$ </ID>
     <ID>MaximumLineLength:KoKrUiTexts.kt$ </ID>
-    <ID>MaximumLineLength:LoginScreen.kt$ </ID>
     <ID>MaximumLineLength:MsMyUiTexts.kt$ </ID>
     <ID>MaximumLineLength:MyProfileViewModelTest.kt$MyProfileViewModelTest$ </ID>
     <ID>MaximumLineLength:PtBrUiTexts.kt$ </ID>
@@ -700,15 +684,9 @@
     <ID>MultiLineIfElse:HistoryScreen.kt$onBack()</ID>
     <ID>MultiLineIfElse:HistoryScreen.kt$selectedSessionId = null</ID>
     <ID>MultiLineIfElse:HistoryScreen.kt$t(UiTextKey.FilterDropdownDefault)</ID>
-    <ID>MultiLineIfElse:LoginScreen.kt$viewModel.login(email.trim(), password.trim())</ID>
-    <ID>MultiLineIfElse:LoginScreen.kt$viewModel.register(email.trim(), password.trim())</ID>
     <ID>MultiLineIfElse:MyProfileScreen.kt$"Not set"</ID>
     <ID>MultiLineIfElse:MyProfileScreen.kt$LanguageDisplayNames.displayName(primaryLangCode)</ID>
     <ID>MultiLineIfElse:MyProfileScreen.kt$null</ID>
-    <ID>MultiLineIfElse:OnboardingScreen.kt$MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)</ID>
-    <ID>MultiLineIfElse:OnboardingScreen.kt$MaterialTheme.colorScheme.primary</ID>
-    <ID>MultiLineIfElse:OnboardingScreen.kt$t(UiTextKey.OnboardingGetStartedButton)</ID>
-    <ID>MultiLineIfElse:OnboardingScreen.kt$t(UiTextKey.OnboardingNextButton)</ID>
     <ID>MultiLineIfElse:QuizDialogs.kt$t(UiTextKey.QuizRegenCanEarnCoins)</ID>
     <ID>MultiLineIfElse:QuizDialogs.kt$t(UiTextKey.QuizRegenCannotEarnCoins)</ID>
     <ID>MultiLineIfElse:QuizRegenerateButton.kt$t(UiTextKey.QuizCanEarnCoins)</ID>
@@ -763,7 +741,6 @@
     <ID>NewLineAtEndOfFile:HistorySessionGrouping.kt$com.translator.TalknLearn.screens.history.HistorySessionGrouping.kt</ID>
     <ID>NewLineAtEndOfFile:HistoryViewModel.kt$com.translator.TalknLearn.screens.history.HistoryViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:LearningModels.kt$com.translator.TalknLearn.screens.learning.LearningModels.kt</ID>
-    <ID>NewLineAtEndOfFile:LoginScreen.kt$com.translator.TalknLearn.screens.login.LoginScreen.kt</ID>
     <ID>NewLineAtEndOfFile:MainActivity.kt$com.translator.TalknLearn.MainActivity.kt</ID>
     <ID>NewLineAtEndOfFile:ObserveOutgoingRequestsUseCase.kt$com.translator.TalknLearn.domain.friends.ObserveOutgoingRequestsUseCase.kt</ID>
     <ID>NewLineAtEndOfFile:ObserveSessionNamesUseCase.kt$com.translator.TalknLearn.domain.history.ObserveSessionNamesUseCase.kt</ID>
@@ -804,7 +781,6 @@
     <ID>NoBlankLineBeforeRbrace:QuizFlowIntegrationTest.kt$QuizFlowIntegrationTest$ </ID>
     <ID>NoBlankLineBeforeRbrace:SecurityUtilsTest.kt$SecurityUtilsTest$ </ID>
     <ID>NoBlankLineBeforeRbrace:SeenItemsStorage.kt$SeenItemsStorage$ </ID>
-    <ID>NoBlankLineBeforeRbrace:SettingsViewModelTest.kt$SettingsViewModelTest$ </ID>
     <ID>NoBlankLineBeforeRbrace:ValueTypesTest.kt$ValueTypesTest$ </ID>
     <ID>NoConsecutiveBlankLines:AcceptSharedItemUseCaseTest.kt$ </ID>
     <ID>NoConsecutiveBlankLines:CancelFriendRequestUseCase.kt$ </ID>
@@ -929,7 +905,6 @@
     <ID>NoTrailingSpaces:LearningCountLogicTest.kt$LearningCountLogicTest$ </ID>
     <ID>NoTrailingSpaces:LearningGenerationRulesTest.kt$LearningGenerationRulesTest$ </ID>
     <ID>NoTrailingSpaces:LearningViewModel.kt$LearningViewModel$ </ID>
-    <ID>NoTrailingSpaces:LoginScreenRulesTest.kt$LoginScreenRulesTest$ </ID>
     <ID>NoTrailingSpaces:OcrResultTest.kt$OcrResultTest$ </ID>
     <ID>NoTrailingSpaces:QuizParserTest.kt$QuizParserTest$ </ID>
     <ID>NoTrailingSpaces:RecognizeFromMicUseCaseTest.kt$RecognizeFromMicUseCaseTest$ </ID>
@@ -1075,11 +1050,6 @@
     <ID>NoWildcardImports:LearningViewModelTest.kt$import org.mockito.kotlin.*</ID>
     <ID>NoWildcardImports:LoadingSkeletons.kt$import androidx.compose.animation.core.*</ID>
     <ID>NoWildcardImports:LoadingSkeletons.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>NoWildcardImports:LoginScreen.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>NoWildcardImports:LoginScreen.kt$import androidx.compose.material3.*</ID>
-    <ID>NoWildcardImports:LoginScreen.kt$import androidx.compose.runtime.*</ID>
-    <ID>NoWildcardImports:LoginScreenLogicTest.kt$import org.junit.Assert.*</ID>
-    <ID>NoWildcardImports:LoginScreenRulesTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:MarkMessagesAsReadUseCaseTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:MyProfileScreen.kt$import androidx.compose.foundation.layout.*</ID>
     <ID>NoWildcardImports:MyProfileScreen.kt$import androidx.compose.material.icons.filled.*</ID>
@@ -1097,13 +1067,10 @@
     <ID>NoWildcardImports:OcrResultTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:OnboardingLogicTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:OnboardingLogicTest.kt$import org.mockito.kotlin.*</ID>
-    <ID>NoWildcardImports:OnboardingScreen.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>NoWildcardImports:OnboardingScreen.kt$import androidx.compose.material3.*</ID>
     <ID>NoWildcardImports:ParseAndStoreQuizUseCaseTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:ParseAndStoreQuizUseCaseTest.kt$import org.mockito.kotlin.*</ID>
     <ID>NoWildcardImports:PerformanceUtils.kt$import androidx.compose.runtime.*</ID>
     <ID>NoWildcardImports:PerformanceUtilsTest.kt$import org.junit.Assert.*</ID>
-    <ID>NoWildcardImports:PermissionUi.kt$import androidx.compose.foundation.layout.*</ID>
     <ID>NoWildcardImports:PrimaryLanguageCooldownTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:ProfileViewModelTest.kt$import kotlinx.coroutines.test.*</ID>
     <ID>NoWildcardImports:ProfileViewModelTest.kt$import org.junit.Assert.*</ID>
@@ -1308,7 +1275,6 @@
     <ID>TooGenericExceptionCaught:NetworkRetry.kt$NetworkRetry$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ProfileViewModel.kt$ProfileViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:RemoveFriendUseCase.kt$RemoveFriendUseCase$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:SettingsScreen.kt$e: Exception</ID>
     <ID>TooGenericExceptionCaught:SettingsViewModel.kt$SettingsViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:SharedFriendsDataSource.kt$SharedFriendsDataSource$e: Exception</ID>
     <ID>TooGenericExceptionCaught:SharedHistoryDataSource.kt$SharedHistoryDataSource$e: Exception</ID>
@@ -1485,11 +1451,6 @@
     <ID>WildcardImport:LearningViewModelTest.kt$import org.mockito.kotlin.*</ID>
     <ID>WildcardImport:LoadingSkeletons.kt$import androidx.compose.animation.core.*</ID>
     <ID>WildcardImport:LoadingSkeletons.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>WildcardImport:LoginScreen.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>WildcardImport:LoginScreen.kt$import androidx.compose.material3.*</ID>
-    <ID>WildcardImport:LoginScreen.kt$import androidx.compose.runtime.*</ID>
-    <ID>WildcardImport:LoginScreenLogicTest.kt$import org.junit.Assert.*</ID>
-    <ID>WildcardImport:LoginScreenRulesTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:MarkMessagesAsReadUseCaseTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:MyProfileScreen.kt$import androidx.compose.foundation.layout.*</ID>
     <ID>WildcardImport:MyProfileScreen.kt$import androidx.compose.material.icons.filled.*</ID>
@@ -1507,13 +1468,10 @@
     <ID>WildcardImport:OcrResultTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:OnboardingLogicTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:OnboardingLogicTest.kt$import org.mockito.kotlin.*</ID>
-    <ID>WildcardImport:OnboardingScreen.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>WildcardImport:OnboardingScreen.kt$import androidx.compose.material3.*</ID>
     <ID>WildcardImport:ParseAndStoreQuizUseCaseTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:ParseAndStoreQuizUseCaseTest.kt$import org.mockito.kotlin.*</ID>
     <ID>WildcardImport:PerformanceUtils.kt$import androidx.compose.runtime.*</ID>
     <ID>WildcardImport:PerformanceUtilsTest.kt$import org.junit.Assert.*</ID>
-    <ID>WildcardImport:PermissionUi.kt$import androidx.compose.foundation.layout.*</ID>
     <ID>WildcardImport:PrimaryLanguageCooldownTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:ProfileViewModelTest.kt$import kotlinx.coroutines.test.*</ID>
     <ID>WildcardImport:ProfileViewModelTest.kt$import org.junit.Assert.*</ID>

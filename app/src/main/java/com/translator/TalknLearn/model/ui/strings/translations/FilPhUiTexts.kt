@@ -1108,6 +1108,25 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "Alisin ({count})",
     UiTextKey.ShareSendToFriend to "Ipadala sa kaibigan",
     UiTextKey.ShareSentTemplate to "Naipadala kay {username}",
+    UiTextKey.SettingsAccountTitle to "Account",
+    UiTextKey.SettingsAppearanceTitle to "Hitsura",
+    UiTextKey.SettingsLearningTitle to "Pag-aaral",
+    UiTextKey.SettingsAppearanceGuestDesc to "Sa device na ito lang naka-save. Mag-sign in para manatili ito sa iyong account.",
+    UiTextKey.A11yShowPassword to "Ipakita ang password",
+    UiTextKey.A11yHidePassword to "Itago ang password",
+    UiTextKey.A11yLoading to "Naglo-load",
+    UiTextKey.PermissionOpenSettings to "Buksan ang settings",
+    UiTextKey.PermissionBlockedMessage to "Naka-off ang pahintulot na ito. Buksan ang Settings, pumunta sa Permissions at payagan ito.",
+    UiTextKey.MicPermissionTitle to "Gamitin ang mikropono",
+    UiTextKey.NotifPermissionTitle to "I-on ang mga notification?",
+    UiTextKey.NotifPermissionMessage to "Makatanggap ng abiso kapag pinadalhan ka ng kaibigan ng mensahe, friend request o " +
+            "ibinahaging item. Maaari mo itong i-off anumang oras sa settings ng iyong telepono.",
+    UiTextKey.ActionNotNow to "Hindi ngayon",
+    UiTextKey.OnboardingLanguageTitle to "Piliin ang iyong wika",
+    UiTextKey.OnboardingLanguageDesc to "Ipapakita ng app ang mga teksto nito sa wikang ito. Maaari mo itong palitan mamaya sa Settings.",
+    UiTextKey.OnboardingPageIndicator to "Pahina {current} ng {total}",
+    UiTextKey.ShopCoinsHowTitle to "Paano kumita ng barya",
+    UiTextKey.ShopCoinsSpendLine to "• Gamitin ang barya dito para sa mas maraming tala ng history at mga bagong tema ng kulay",
 
     // Extended Error Messages
 )

@@ -70,7 +70,9 @@ fun WordBankItemCard(
     ElevatedCard(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { expanded = !expanded },
+            .clickable(
+                onClickLabel = if (expanded) t(UiTextKey.A11yCollapse) else t(UiTextKey.A11yExpand)
+            ) { expanded = !expanded },
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.elevatedCardElevation(
             defaultElevation = 3.dp,
@@ -113,8 +115,7 @@ fun WordBankItemCard(
 
                         IconButton(
                             onClick = onSpeakOriginal,
-                            enabled = !isSpeaking,
-                            modifier = Modifier.size(36.dp)
+                            enabled = !isSpeaking
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.VolumeUp,
@@ -156,8 +157,7 @@ fun WordBankItemCard(
 
                         IconButton(
                             onClick = onSpeakTranslated,
-                            enabled = !isSpeaking,
-                            modifier = Modifier.size(36.dp)
+                            enabled = !isSpeaking
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.VolumeUp,
@@ -179,8 +179,7 @@ fun WordBankItemCard(
                 ) {
                     // Delete icon button at top-right
                     IconButton(
-                        onClick = { showDeleteConfirm = true },
-                        modifier = Modifier.size(40.dp)
+                        onClick = { showDeleteConfirm = true }
                     ) {
                         Icon(
                             imageVector = Icons.Default.Delete,
@@ -193,8 +192,7 @@ fun WordBankItemCard(
                     // Share icon button (only shown when onShare is provided)
                     if (onShare != null) {
                         IconButton(
-                            onClick = onShare,
-                            modifier = Modifier.size(40.dp)
+                            onClick = onShare
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Share,
@@ -207,8 +205,7 @@ fun WordBankItemCard(
 
                     // Expand/collapse icon below delete
                     IconButton(
-                        onClick = { expanded = !expanded },
-                        modifier = Modifier.size(36.dp)
+                        onClick = { expanded = !expanded }
                     ) {
                         Icon(
                             imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
@@ -241,8 +238,7 @@ fun WordBankItemCard(
                             Spacer(modifier = Modifier.width(4.dp))
                             IconButton(
                                 onClick = onSpeakExample,
-                                enabled = !isSpeaking,
-                                modifier = Modifier.size(24.dp)
+                                enabled = !isSpeaking
                             ) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.VolumeUp,

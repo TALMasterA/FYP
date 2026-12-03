@@ -1105,6 +1105,25 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsRemoveSelectedTemplate to "Eliminar ({count})",
     UiTextKey.ShareSendToFriend to "Enviar a un amigo",
     UiTextKey.ShareSentTemplate to "Enviado a {username}",
+    UiTextKey.SettingsAccountTitle to "Cuenta",
+    UiTextKey.SettingsAppearanceTitle to "Apariencia",
+    UiTextKey.SettingsLearningTitle to "Aprendizaje",
+    UiTextKey.SettingsAppearanceGuestDesc to "Solo se guarda en este dispositivo. Inicia sesión para conservarlo en tu cuenta.",
+    UiTextKey.A11yShowPassword to "Mostrar contraseña",
+    UiTextKey.A11yHidePassword to "Ocultar contraseña",
+    UiTextKey.A11yLoading to "Cargando",
+    UiTextKey.PermissionOpenSettings to "Abrir ajustes",
+    UiTextKey.PermissionBlockedMessage to "Este permiso está desactivado. Abre Ajustes, ve a Permisos y actívalo.",
+    UiTextKey.MicPermissionTitle to "Usar el micrófono",
+    UiTextKey.NotifPermissionTitle to "¿Activar las notificaciones?",
+    UiTextKey.NotifPermissionMessage to "Recibe un aviso cuando un amigo te envíe un mensaje, una solicitud de amistad o un " +
+            "elemento compartido. Puedes desactivarlo cuando quieras en los ajustes del teléfono.",
+    UiTextKey.ActionNotNow to "Ahora no",
+    UiTextKey.OnboardingLanguageTitle to "Elige tu idioma",
+    UiTextKey.OnboardingLanguageDesc to "La app mostrará sus textos en este idioma. Puedes cambiarlo más tarde en Configuración.",
+    UiTextKey.OnboardingPageIndicator to "Página {current} de {total}",
+    UiTextKey.ShopCoinsHowTitle to "Cómo ganar monedas",
+    UiTextKey.ShopCoinsSpendLine to "• Gasta monedas aquí en más registros del historial y nuevos temas de color",
 
     // Extended Error Messages
 )

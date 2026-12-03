@@ -81,6 +81,7 @@ FYP/
 │       │   │   ├── data_extraction_rules.xml           ← §2.14 cloud-backup + device-transfer excludes
 │       │   │   └── network_security_config.xml         ← §2.8 cleartext disabled, system trust anchors only
 │       │   ├── res/values-night/colors.xml              ← dark splash background
+│       │   ├── res/drawable/ic_google_logo.xml          ← Google "G" mark (fixed brand colours) for the sign-in button
 │       │   └── java/com/translator/TalknLearn/
 │       │       ├── navigation/                          ← Navigation routes & composables
 │       │       │   ├── AppNavigation.kt                 ← composable nav graph (starts on Home or Onboarding)
@@ -110,8 +111,10 @@ FYP/
 │       │       │   │   ├── Constants.kt
 │       │       │   │
 │       │       │   ├── permissions/                     ← Permission handling & gating
-│       │       │   │   ├── CameraPermissions.kt
-│       │       │   │   ├── PermissionUi.kt
+│       │       │   │   ├── CameraPermissions.kt              ← Camera: explain dialog first, Open settings when blocked
+│       │       │   │   ├── NotificationPermissionPrompt.kt   ← Android 13+: explain notifications once after sign-in
+│       │       │   │   ├── PermissionFlow.kt                 ← permissionStep rule, rememberPermissionFlow, explain card and dialog
+│       │       │   │   ├── PermissionUi.kt                   ← Microphone: explain card before the Android dialog
 │       │       │   │   └── RequireLoginGate.kt
 │       │       │   │
 │       │       │   ├── connectivity/                    ← Network state & retry logic
@@ -203,6 +206,7 @@ FYP/
 │       │       │   │   └── FirestoreReviewRepository.kt     ← Review cards in user_stats/reviews_{primary}__{target} (one map field)
 │       │       │   ├── settings/
 │       │       │   │   ├── FirestoreUserSettingsRepository.kt
+│       │       │   │   ├── GuestAppearanceStore.kt            ← A guest's theme and text size (DataStore, device only)
 │       │       │   │   ├── SharedSettingsDataSource.kt
 │       │       │   │   ├── TranslatePreferencesStore.kt       ← Translate screen's language pair and auto-translate switch (DataStore, device only)
 │       │       │   │   └── UserSettingsRepository.kt
@@ -391,7 +395,7 @@ FYP/
 │       │       │   │   ├── HomeScreen.kt                   ← Home dashboard: greeting / guest card, Today card (goal ring + streak), quick actions, recent translations
 │       │       │   │   └── HomeViewModel.kt                ← Combines auth state, shared history and the progress listener; progressFor()
 │       │       │   ├── onboarding/
-│       │       │   │   └── OnboardingScreen.kt
+│       │       │   │   └── OnboardingScreen.kt              ← Language picker page, then 3 feature pages; once per major version
 │       │       │   ├── learning/
 │       │       │   │   ├── LearnHub.kt                     ← Pure Learn hub card rules: status, records needed, progress (shared with the sheet screen)
 │       │       │   │   ├── LearnHubCard.kt                 ← One language card: count, reason line, Open sheet / Generate / Regenerate / Cancel, Review words
@@ -408,7 +412,9 @@ FYP/
 │       │       │   │   └── QuizTakingScreen.kt
 │       │       │   ├── login/
 │       │       │   │   ├── AuthViewModel.kt
-│       │       │   │   ├── LoginScreen.kt
+│       │       │   │   ├── LoginContent.kt                 ← Stateless Login / Register form: field errors, autofill, LoadingButton, Google button
+│       │       │   │   ├── LoginForm.kt                    ← Form state + saver (no passwords) and pure rules: error field, Register checks, clear-on-edit
+│       │       │   │   ├── LoginScreen.kt                  ← View model, Google sign-in launcher, form state
 │       │       │   │   └── ResetPasswordScreen.kt
 │       │       │   ├── review/
 │       │       │   │   ├── ReviewCard.kt                   ← Flip flashcard (front / back) and the session summary
@@ -420,8 +426,10 @@ FYP/
 │       │       │   │   ├── NotificationSettingsScreen.kt
 │       │       │   │   ├── ProfileScreen.kt
 │       │       │   │   ├── ProfileViewModel.kt
-│       │       │   │   ├── SettingsScreen.kt
+│       │       │   │   ├── SettingsScreen.kt                  ← Settings wrapper: view model, dialogs (primary language, cooldown, info, logout)
+│       │       │   │   ├── SettingsSections.kt                ← Stateless SettingsContent: Account, Appearance, Learning, Notifications, About
 │       │       │   │   ├── SettingsViewModel.kt
+│       │       │   │   ├── ShopCoinHeader.kt                  ← Coin balance and "How to earn coins" explainer
 │       │       │   │   ├── ShopScreen.kt
 │       │       │   │   ├── ShopViewModel.kt
 │       │       │   │   └── VoiceSettingsSelector.kt
@@ -464,6 +472,7 @@ FYP/
 │       │           │   ├── EmptyStateView.kt
 │       │           │   ├── FriendSelectorDialog.kt
 │       │           │   ├── ListRows.kt                         ← SectionHeader, ListGroup, ListRow, SettingsRow (Settings, Notifications)
+│       │           │   ├── LoadingButton.kt                    ← Button that shows a spinner (same size) and "Loading" to TalkBack
 │       │           │   ├── LoadingSkeletons.kt
 │       │           │   ├── MarkdownBlock.kt                    ← In-house Markdown parser: blocks and inline bold/italic/code/links (learning sheets)
 │       │           │   ├── MarkdownText.kt                     ← Draws parsed Markdown blocks with the M3 type scale
@@ -497,12 +506,15 @@ FYP/
 │       │   │   ├── ErrorMessagesTest.kt
 │       │   │   ├── FeatureFlagDefaultsTest.kt             ← Remote Config feature flag default values
 │       │   │   ├── FontSizeUtilsTest.kt
+│       │   │   ├── NativeLanguageNameTest.kt              ← Onboarding picker: each language named in itself
 │       │   │   ├── PaginationTest.kt
 │       │   │   ├── SessionDataCleanerRegistrationTest.kt  ← Guards SessionDataCleaner cleanup target list
 │       │   │   ├── connectivity/
 │       │   │   │   └── NetworkRetryTest.kt
 │       │   │   ├── performance/
 │       │   │   │   └── PerformanceUtilsTest.kt            ← Debounce, throttle, cache tests
+│       │   │   ├── permissions/
+│       │   │   │   └── PermissionFlowLogicTest.kt         ← Explain / ask / Open settings rule; notification offer once
 │       │   │   └── security/
 │       │   │       ├── AuditLoggerTest.kt
 │       │   │       ├── BackupRulesGuardTest.kt       ← Guards backup/data-extraction XML excludes
@@ -712,14 +724,15 @@ FYP/
 │       │   │   │   └── QuizFeedbackTest.kt                ← Quiz feedback, practice round and score band rules
 │       │   │   ├── login/
 │       │   │   │   ├── AuthViewModelTest.kt
-│       │   │   │   ├── LoginScreenLogicTest.kt
-│       │   │   │   └── LoginScreenRulesTest.kt
+│       │   │   │   └── LoginScreenLogicTest.kt            ← LoginForm rules + Google client id lookup
 │       │   │   ├── onboarding/
-│       │   │   │   └── OnboardingLogicTest.kt             ← First-launch + major-version re-show tests
+│       │   │   │   ├── OnboardingLogicTest.kt             ← First-launch + major-version re-show tests
+│       │   │   │   └── OnboardingPagesTest.kt             ← Page count, last page, "Page 1 of 4" label
 │       │   │   ├── review/
 │       │   │   │   ├── ReviewDeckTest.kt                  ← Deck building: card sides per direction, skips, duplicates
 │       │   │   │   └── ReviewViewModelTest.kt             ← Session flow, Again re-queue, caught up, prune, errors, speech
 │       │   │   ├── settings/
+│       │   │   │   ├── FontScaleSliderTest.kt             ← Text-size slider steps and percent label
 │       │   │   │   ├── HistoryLimitExpansionTest.kt
 │       │   │   │   ├── ProfileViewModelTest.kt
 │       │   │   │   ├── SettingsLogicTest.kt
@@ -754,9 +767,14 @@ FYP/
 │       │   │   ├── HistoryScreenshotTest.kt               ← Roborazzi screenshots: History list with Send and favorite icons (light + dark)
 │       │   │   ├── HomeScreenshotTest.kt                  ← Roborazzi screenshots: Home dashboard with Today card, signed in (light + dark) and guest
 │       │   │   ├── LearnHubScreenshotTest.kt              ← Roborazzi screenshots: Learn hub cards, generating (light + dark) and idle
+│       │   │   ├── LargeFontScreenshotTest.kt             ← Roborazzi screenshots at 200% system font: onboarding (2 pages), Login, Home
+│       │   │   ├── LoginScreenshotTest.kt                 ← Roborazzi screenshots: Login (light + dark), field error, general error + loading, Register mismatch
 │       │   │   ├── NavigationShellScreenshotTest.kt       ← Roborazzi screenshots: bottom bar, signed in and guest (light + dark)
+│       │   │   ├── OnboardingScreenshotTest.kt            ← Roborazzi screenshots: language page with another language picked (dark), first info page
+│       │   │   ├── PermissionScreenshotTest.kt            ← Roborazzi screenshots: mic explanation (light), blocked (dark), Shop coin header
 │       │   │   ├── ReviewScreenshotTest.kt                ← Roborazzi screenshots: Review card front, back (light + dark), summary
 │       │   │   ├── ScreenshotSupport.kt                   ← ScreenshotTheme, English language state, fixed SampleData
+│       │   │   ├── SettingsScreenshotTest.kt              ← Roborazzi screenshots: Settings sections (light + dark) and guest
 │       │   │   ├── SharedInboxScreenshotTest.kt           ← Roborazzi screenshots: Shared inbox cards with previews (light + dark)
 │       │   │   ├── StatsScreenshotTest.kt                 ← Roborazzi screenshots: Stats screen (light + dark) and no quiz yet
 │       │   │   ├── TranslateScreenshotTest.kt             ← Roborazzi screenshots: Translate result (light + dark) and recent list
@@ -775,7 +793,7 @@ FYP/
 │       │       ├── ErrorMessageMapperKeyTest.kt
 │       │       └── ErrorMessageMapperTest.kt
 │       ├── test/resources/robolectric.properties     ← Robolectric SDK 35, plain Application, Pixel 7 screen
-│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (47 images)
+│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (64 images)
 │       │
 │       └── androidTest/java/com/translator/TalknLearn/        ← Instrumented (on-device) UI tests
 │           ├── HiltTestRunner.kt                    ← Custom test runner wiring Hilt into instrumented tests

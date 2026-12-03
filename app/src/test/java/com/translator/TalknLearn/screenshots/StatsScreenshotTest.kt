@@ -65,7 +65,6 @@ class StatsScreenshotTest {
             state = state,
             t = { BaseUiTexts[it.ordinal] },
             nameFor = { code -> mapOf("ja-JP" to "Japanese", "fr-FR" to "French", "ko-KR" to "Korean", "de-DE" to "German")[code] ?: code },
-            onSelectGoal = {},
             today = today,
         )
     }
