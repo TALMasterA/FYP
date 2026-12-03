@@ -409,6 +409,30 @@ Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes 
 
 **Decision — the Google mark is a vector asset with its own colours.** Google's branding rules ask for the four-colour "G"; it is the one place the app draws fixed colours instead of `MaterialTheme.colorScheme`.
 
+**Part 3 — Onboarding, permission explanations and the Shop coin explainer (in review):**
+- **Onboarding starts with a language picker.** Page 1 lists the 17 UI languages, each in its own words (日本語, Français, ...) with the name in the current language under it. Picking one changes the app text at once, using the bundled texts (no network call), and saves it like the Settings dropdown. Then 3 short pages: translate, learn, connect. The dots are read by TalkBack as "Page 2 of 4", and the language rows are one radio group.
+- **Each permission is explained before Android asks** (`core/permissions/PermissionFlow.kt`). The pure rule `permissionStep(granted, shouldShowRationale, askedBefore)` returns Granted, Explain or OpenSettings.
+  - **Microphone** (Translate, Live Conversation): a centered card with an icon, a title, the reason and one button. The button opens the Android dialog, or the app's page in the phone Settings when the permission is blocked.
+  - **Camera:** a dialog with the same reason-first pattern. Fixes an old bug: when the camera was blocked for good, nothing showed and the request was stuck.
+  - **Notifications** (Android 13+): after sign-in, one dialog explains friend messages, requests and shared items, with "Allow" and "Not now". It is offered once (`shouldOfferNotificationPermission`); the answer is kept in SharedPreferences. It used to fire the Android dialog with no explanation.
+- **Shop coin explainer** (`ShopCoinHeader.kt`): under the balance, "How to earn coins" lists the 3 quiz coin rules and what coins buy.
+- `nativeLanguageName` and `rememberAppLanguageSwitcher` are in `CommonUi.kt`; the Settings dropdown and onboarding share the switcher.
+- 11 new keys in all 17 languages. Tests: `PermissionFlowLogicTest` (6), `NativeLanguageNameTest` (3), `OnboardingPagesTest` (3), and 5 new screenshots (`onboarding_language_dark`, `onboarding_info_light`, `permission_mic_light`, `permission_mic_blocked_dark`, `shop_coin_header_light`); `onboarding_light` and `onboarding_dark` were re-recorded. 15 stale Detekt baseline entries were removed and none were added.
+
+**Decision — explanations sit where the permission is used, not in onboarding.** Android advises asking in context: a user who sees the mic card on the Translate screen knows why the mic is needed. Onboarding only explains the features.
+
+**Decision — native language names in the picker.** A user who cannot read the current language must still find their own. The name in the current language is shown under it as a second line.
+
+**Decision — the notification offer is made once.** Asking again on every launch is nagging. After "Not now", notifications can still be turned on in the phone's settings.
+
+**Decision — the coin explainer reuses the quiz rule texts** (`QuizCoinsRule1`–`3`), so the Shop and the quiz always say the same rules. Only the "spend" line is new.
+
+**Decision — new permission files use the `core.permissions` package,** which matches their folder. The older files there keep `core`, as before (they are in the Detekt baseline).
+
+**Known issues:**
+- If the user closes the Android dialog without answering on the first try, Android reports it like a "don't ask again". The card then shows "Open settings", although asking again would work. Accepted: the Settings button still lets the user allow it.
+- The whole Translate screen waits for the mic permission, so typing a translation is blocked without it. This is older than this phase; deferred.
+
 ## Later (needs a backend deploy or paid calls)
 
 These items are out of scope for now:

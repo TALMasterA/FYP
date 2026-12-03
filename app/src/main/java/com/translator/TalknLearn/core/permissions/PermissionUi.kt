@@ -1,57 +1,44 @@
 package com.translator.TalknLearn.core
 
 import android.Manifest
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Mic
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
+import com.translator.TalknLearn.core.permissions.PermissionCopy
+import com.translator.TalknLearn.core.permissions.PermissionExplainCard
+import com.translator.TalknLearn.core.permissions.PermissionStep
+import com.translator.TalknLearn.core.permissions.openAppSettings
+import com.translator.TalknLearn.core.permissions.rememberPermissionFlow
 import com.translator.TalknLearn.model.ui.UiTextKey
-import com.translator.TalknLearn.model.ui.BaseUiTexts
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
-import com.google.accompanist.permissions.isGranted
-import com.google.accompanist.permissions.rememberPermissionState
-import com.google.accompanist.permissions.shouldShowRationale
 
-@OptIn(ExperimentalPermissionsApi::class)
+/**
+ * Shows [onPermissionGranted] when the app may use the microphone. Before
+ * that it explains why the microphone is needed; the Android dialog opens only
+ * when the user taps the button (see [permissionStep]).
+ */
 @Composable
 fun RecordAudioPermissionRequest(
-    onPermissionGranted: @Composable () -> Unit
+    modifier: Modifier = Modifier,
+    onPermissionGranted: @Composable () -> Unit,
 ) {
-    val permissionState = rememberPermissionState(Manifest.permission.RECORD_AUDIO)
+    val flow = rememberPermissionFlow(Manifest.permission.RECORD_AUDIO)
+    val t = rememberTranslator(LocalAppLanguageState.current)
+    val context = LocalContext.current
 
-    LaunchedEffect(Unit) {
-        if (!permissionState.status.isGranted) {
-            permissionState.launchPermissionRequest()
-        }
-    }
-
-    val appLanguageState = LocalAppLanguageState.current
-    val (uiText) = rememberUiTextFunctions(appLanguageState)
-    val t: (UiTextKey) -> String = { key -> uiText(key, BaseUiTexts[key.ordinal]) }
-
-    when {
-        permissionState.status.isGranted -> onPermissionGranted()
-
-        permissionState.status.shouldShowRationale || !permissionState.status.isGranted -> {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    t(UiTextKey.MicPermissionMessage),
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
-                Button(onClick = { permissionState.launchPermissionRequest() }) {
-                    Text(t(UiTextKey.CameraPermissionGrant))
-                }
-            }
+    when (val step = flow.step) {
+        PermissionStep.Granted -> onPermissionGranted()
+        PermissionStep.Explain, PermissionStep.OpenSettings -> {
+            val blocked = step == PermissionStep.OpenSettings
+            PermissionExplainCard(
+                icon = Icons.Filled.Mic,
+                copy = PermissionCopy(t(UiTextKey.MicPermissionTitle), t(UiTextKey.MicPermissionMessage)),
+                blocked = blocked,
+                t = t,
+                onAction = { if (blocked) openAppSettings(context) else flow.request() },
+                modifier = modifier,
+            )
         }
     }
 }

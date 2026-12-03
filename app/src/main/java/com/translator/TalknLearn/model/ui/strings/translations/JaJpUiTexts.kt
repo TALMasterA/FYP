@@ -1102,6 +1102,17 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yShowPassword to "パスワードを表示",
     UiTextKey.A11yHidePassword to "パスワードを隠す",
     UiTextKey.A11yLoading to "読み込み中",
+    UiTextKey.PermissionOpenSettings to "設定を開く",
+    UiTextKey.PermissionBlockedMessage to "この権限はオフになっています。設定を開き、「権限」で許可してください。",
+    UiTextKey.MicPermissionTitle to "マイクを使う",
+    UiTextKey.NotifPermissionTitle to "通知をオンにしますか？",
+    UiTextKey.NotifPermissionMessage to "友達からメッセージ、友達リクエスト、共有アイテムが届いたときにお知らせします。スマホの設定でいつでもオフにできます。",
+    UiTextKey.ActionNotNow to "今はしない",
+    UiTextKey.OnboardingLanguageTitle to "言語を選ぶ",
+    UiTextKey.OnboardingLanguageDesc to "アプリはこの言語で表示されます。あとで設定から変更できます。",
+    UiTextKey.OnboardingPageIndicator to "{total}ページ中{current}ページ目",
+    UiTextKey.ShopCoinsHowTitle to "コインの集め方",
+    UiTextKey.ShopCoinsSpendLine to "• コインはここで履歴の表示件数を増やしたり、新しいカラーテーマを解除したりするのに使えます",
 
     // Extended Error Messages
 )

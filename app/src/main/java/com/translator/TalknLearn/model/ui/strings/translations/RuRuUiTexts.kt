@@ -1107,6 +1107,18 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yShowPassword to "Показать пароль",
     UiTextKey.A11yHidePassword to "Скрыть пароль",
     UiTextKey.A11yLoading to "Загрузка",
+    UiTextKey.PermissionOpenSettings to "Открыть настройки",
+    UiTextKey.PermissionBlockedMessage to "Это разрешение выключено. Откройте Настройки, перейдите в Разрешения и включите его.",
+    UiTextKey.MicPermissionTitle to "Использовать микрофон",
+    UiTextKey.NotifPermissionTitle to "Включить уведомления?",
+    UiTextKey.NotifPermissionMessage to "Получайте уведомление, когда друг присылает сообщение, запрос в друзья или " +
+            "общий элемент. Это можно выключить в любой момент в настройках телефона.",
+    UiTextKey.ActionNotNow to "Не сейчас",
+    UiTextKey.OnboardingLanguageTitle to "Выберите язык",
+    UiTextKey.OnboardingLanguageDesc to "Приложение будет показывать текст на этом языке. Его можно изменить позже в Настройках.",
+    UiTextKey.OnboardingPageIndicator to "Страница {current} из {total}",
+    UiTextKey.ShopCoinsHowTitle to "Как заработать монеты",
+    UiTextKey.ShopCoinsSpendLine to "• Тратьте монеты здесь на больше записей истории и новые цветовые темы",
 
     // Extended Error Messages
 )

@@ -33,8 +33,8 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
 - **In progress (in review, one PR for Phase 6):**
   - Phase 6 part 1: Settings regrouped into Account, Appearance, Learning, Notifications and About. Guests can change the app language, theme and text size (saved on the device). Logout moved from Home to Settings, and the daily goal moved from Stats to Settings. The text-size preview is no longer scaled twice.
   - Phase 6 part 2: Login polish. Errors show under the field they are about and stay until you edit it; keyboard Next / Done; autofill for password managers; a loading button; a Google sign-in button with the "G" mark.
+  - Phase 6 part 3: Onboarding starts with a language picker (each language in its own words). The microphone, camera and notification permissions are each explained before Android asks, with an "Open settings" button when blocked. The Shop explains how to earn and spend coins.
 - **Next:**
-  - Phase 6 part 3: Onboarding with a language picker and permission explanations; a coin explainer in the Shop.
   - Phase 6 part 4: accessibility pass and final docs.
 - **Known problems** (each one is tracked in the roadmap):
   - Some English text still bypasses the 17-language system: the speech, translation and OCR error mappers, and error details that come straight from a service (for example the AI server's message).
@@ -286,7 +286,7 @@ gh pr checkout "PR number"
 ## 🧪 Testing
 
 **Coverage:**
-- **Android:** 236 test suites, 2,761 unit tests (from the latest `testDebugUnitTest` report, including 55 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
+- **Android:** 241 test suites, 2,778 unit tests (from the latest `testDebugUnitTest` report, including 60 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
 - **Backend:** 18 Jest suites, 213 tests plus 5 Firestore emulator cases
 
 See `docs/TEST_COVERAGE.md` for detailed breakdown, including Kover tasks (`koverHtmlReportDebug`, `koverXmlReportDebug`, `koverVerifyDebug`) and the `:macrobenchmark` startup benchmark module (run locally with `:macrobenchmark:connectedBenchmarkAndroidTest`; CI assembles only).

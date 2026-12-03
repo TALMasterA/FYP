@@ -1108,6 +1108,18 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yShowPassword to "Hiện mật khẩu",
     UiTextKey.A11yHidePassword to "Ẩn mật khẩu",
     UiTextKey.A11yLoading to "Đang tải",
+    UiTextKey.PermissionOpenSettings to "Mở cài đặt",
+    UiTextKey.PermissionBlockedMessage to "Quyền này đang tắt. Mở Cài đặt, vào Quyền và cho phép.",
+    UiTextKey.MicPermissionTitle to "Dùng micrô",
+    UiTextKey.NotifPermissionTitle to "Bật thông báo?",
+    UiTextKey.NotifPermissionMessage to "Nhận thông báo khi bạn bè gửi cho bạn tin nhắn, lời mời kết bạn hoặc mục " +
+            "được chia sẻ. Bạn có thể tắt bất cứ lúc nào trong cài đặt điện thoại.",
+    UiTextKey.ActionNotNow to "Để sau",
+    UiTextKey.OnboardingLanguageTitle to "Chọn ngôn ngữ của bạn",
+    UiTextKey.OnboardingLanguageDesc to "Ứng dụng sẽ hiển thị chữ bằng ngôn ngữ này. Bạn có thể đổi sau trong Cài đặt.",
+    UiTextKey.OnboardingPageIndicator to "Trang {current} / {total}",
+    UiTextKey.ShopCoinsHowTitle to "Cách kiếm xu",
+    UiTextKey.ShopCoinsSpendLine to "• Dùng xu ở đây để xem thêm bản ghi lịch sử và mở khóa chủ đề màu mới",
 
     // Extended Error Messages
 )

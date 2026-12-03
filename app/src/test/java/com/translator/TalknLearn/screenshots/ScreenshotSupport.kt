@@ -18,6 +18,12 @@ internal const val SCREENSHOT_DIR = "src/test/screenshots"
 /** English UI: an empty map makes every lookup fall back to `BaseUiTexts`. */
 internal val englishLanguageState = AppLanguageState(selectedUiLanguage = "en-US", uiTexts = emptyMap())
 
+/** The 17 UI languages, in the order the app lists them. */
+internal val sampleUiLanguages: List<Pair<String, String>> = listOf(
+    "en-US", "zh-HK", "zh-TW", "zh-CN", "ja-JP", "ko-KR", "fr-FR", "de-DE", "es-ES",
+    "id-ID", "vi-VN", "th-TH", "fil-PH", "ms-MY", "pt-BR", "it-IT", "ru-RU",
+).map { it to it }
+
 /**
  * The app theme with fixed colours. Dynamic colour is off so the images do
  * not depend on the wallpaper of the machine that renders them.

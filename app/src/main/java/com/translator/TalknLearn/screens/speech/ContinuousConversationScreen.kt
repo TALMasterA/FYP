@@ -150,7 +150,7 @@ fun ContinuousConversationScreen(
             }
         }
     ) { outerPadding ->
-        RecordAudioPermissionRequest {
+        RecordAudioPermissionRequest(modifier = Modifier.padding(outerPadding)) {
             BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxSize()

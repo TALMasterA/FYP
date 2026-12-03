@@ -1110,6 +1110,18 @@ val PtBrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yShowPassword to "Mostrar senha",
     UiTextKey.A11yHidePassword to "Ocultar senha",
     UiTextKey.A11yLoading to "Carregando",
+    UiTextKey.PermissionOpenSettings to "Abrir configurações",
+    UiTextKey.PermissionBlockedMessage to "Esta permissão está desativada. Abra Configurações, vá em Permissões e permita.",
+    UiTextKey.MicPermissionTitle to "Usar o microfone",
+    UiTextKey.NotifPermissionTitle to "Ativar notificações?",
+    UiTextKey.NotifPermissionMessage to "Receba um aviso quando um amigo enviar uma mensagem, um pedido de amizade ou um item " +
+            "compartilhado. Você pode desativar a qualquer momento nas configurações do celular.",
+    UiTextKey.ActionNotNow to "Agora não",
+    UiTextKey.OnboardingLanguageTitle to "Escolha seu idioma",
+    UiTextKey.OnboardingLanguageDesc to "O app vai mostrar os textos neste idioma. Você pode mudar depois em Configurações.",
+    UiTextKey.OnboardingPageIndicator to "Página {current} de {total}",
+    UiTextKey.ShopCoinsHowTitle to "Como ganhar moedas",
+    UiTextKey.ShopCoinsSpendLine to "• Gaste moedas aqui em mais registros de histórico e novos temas de cores",
 
     // Extended Error Messages
 )

@@ -1107,6 +1107,18 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yShowPassword to "แสดงรหัสผ่าน",
     UiTextKey.A11yHidePassword to "ซ่อนรหัสผ่าน",
     UiTextKey.A11yLoading to "กำลังโหลด",
+    UiTextKey.PermissionOpenSettings to "เปิดการตั้งค่า",
+    UiTextKey.PermissionBlockedMessage to "สิทธิ์นี้ถูกปิดอยู่ เปิดการตั้งค่า ไปที่สิทธิ์ แล้วอนุญาต",
+    UiTextKey.MicPermissionTitle to "ใช้ไมโครโฟน",
+    UiTextKey.NotifPermissionTitle to "เปิดการแจ้งเตือนไหม",
+    UiTextKey.NotifPermissionMessage to "รับการแจ้งเตือนเมื่อเพื่อนส่งข้อความ คำขอเป็นเพื่อน " +
+            "หรือรายการที่แชร์มาให้คุณ คุณปิดได้ทุกเมื่อในการตั้งค่าโทรศัพท์",
+    UiTextKey.ActionNotNow to "ไว้ทีหลัง",
+    UiTextKey.OnboardingLanguageTitle to "เลือกภาษาของคุณ",
+    UiTextKey.OnboardingLanguageDesc to "แอปจะแสดงข้อความเป็นภาษานี้ คุณเปลี่ยนได้ภายหลังในตั้งค่า",
+    UiTextKey.OnboardingPageIndicator to "หน้า {current} จาก {total}",
+    UiTextKey.ShopCoinsHowTitle to "วิธีรับเหรียญ",
+    UiTextKey.ShopCoinsSpendLine to "• ใช้เหรียญที่นี่เพื่อเพิ่มจำนวนประวัติที่ดูได้และปลดล็อกธีมสีใหม่",
 
     // Extended Error Messages
 )

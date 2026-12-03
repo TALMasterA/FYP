@@ -11,10 +11,6 @@
  */
 package com.translator.TalknLearn
 
-import android.Manifest
-import android.os.Build
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -33,12 +29,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -54,6 +47,7 @@ import com.translator.TalknLearn.core.LocalUiLanguages
 import com.translator.TalknLearn.core.LocalUpdateAppLanguage
 import com.translator.TalknLearn.core.OfflineBanner
 import com.translator.TalknLearn.core.createScaledTypography
+import com.translator.TalknLearn.core.permissions.NotificationPermissionPrompt
 import com.translator.TalknLearn.core.rememberConnectivityState
 import com.translator.TalknLearn.core.validateScale
 import com.translator.TalknLearn.data.azure.AzureLanguageConfig
@@ -166,19 +160,8 @@ fun AppNavigation(onStartDestinationReady: () -> Unit = {}) {
         )
     }
 
-    // Request POST_NOTIFICATIONS permission on Android 13+ after the user logs in.
-    // Session flag prevents the prompt from refiring every time the uid observable re-emits.
-    val notifPermLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { /* result handled by the system; no action needed */ }
-    var notifPermAsked by rememberSaveable { mutableStateOf(false) }
-    val settingsUidForPerm = settingsUiState.uid
-    LaunchedEffect(settingsUidForPerm) {
-        if (!notifPermAsked && settingsUidForPerm != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            notifPermAsked = true
-            notifPermLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
-    }
+    // Android 13+: after sign-in, explain notifications once before Android asks.
+    NotificationPermissionPrompt(loggedIn = settingsUiState.uid != null, appLanguageState = appLanguageState)
 
     // One LearningViewModel shared for Learning + Sheet
     val learningViewModel: LearningViewModel = hiltViewModel()

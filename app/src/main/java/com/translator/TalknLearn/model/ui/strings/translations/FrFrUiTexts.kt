@@ -1116,6 +1116,20 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yShowPassword to "Afficher le mot de passe",
     UiTextKey.A11yHidePassword to "Masquer le mot de passe",
     UiTextKey.A11yLoading to "Chargement",
+    UiTextKey.PermissionOpenSettings to "Ouvrir les paramètres",
+    UiTextKey.PermissionBlockedMessage to "Cette autorisation est désactivée. Ouvrez les " +
+            "Paramètres, allez dans Autorisations et activez-la.",
+    UiTextKey.MicPermissionTitle to "Utiliser le micro",
+    UiTextKey.NotifPermissionTitle to "Activer les notifications ?",
+    UiTextKey.NotifPermissionMessage to "Soyez prévenu quand un ami vous envoie un message, une demande d'ami ou un élément " +
+            "partagé. Vous pouvez les désactiver à tout moment dans les paramètres du téléphone.",
+    UiTextKey.ActionNotNow to "Pas maintenant",
+    UiTextKey.OnboardingLanguageTitle to "Choisissez votre langue",
+    UiTextKey.OnboardingLanguageDesc to "L'application affichera ses textes dans cette langue. " +
+            "Vous pourrez la changer plus tard dans les Paramètres.",
+    UiTextKey.OnboardingPageIndicator to "Page {current} sur {total}",
+    UiTextKey.ShopCoinsHowTitle to "Comment gagner des pièces",
+    UiTextKey.ShopCoinsSpendLine to "• Dépensez vos pièces ici pour plus d'entrées d'historique et de nouveaux thèmes de couleur",
 
     // Extended Error Messages
 )

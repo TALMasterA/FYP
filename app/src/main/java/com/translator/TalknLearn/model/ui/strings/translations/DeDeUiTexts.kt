@@ -1122,6 +1122,19 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yShowPassword to "Passwort anzeigen",
     UiTextKey.A11yHidePassword to "Passwort verbergen",
     UiTextKey.A11yLoading to "Wird geladen",
+    UiTextKey.PermissionOpenSettings to "Einstellungen öffnen",
+    UiTextKey.PermissionBlockedMessage to "Diese Berechtigung ist ausgeschaltet. Öffne die " +
+            "Einstellungen, gehe zu Berechtigungen und erlaube sie.",
+    UiTextKey.MicPermissionTitle to "Mikrofon verwenden",
+    UiTextKey.NotifPermissionTitle to "Benachrichtigungen einschalten?",
+    UiTextKey.NotifPermissionMessage to "Erhalte einen Hinweis, wenn dir ein Freund eine Nachricht, eine Freundschaftsanfrage oder einen " +
+            "geteilten Eintrag schickt. Du kannst das jederzeit in den Einstellungen deines Telefons ausschalten.",
+    UiTextKey.ActionNotNow to "Nicht jetzt",
+    UiTextKey.OnboardingLanguageTitle to "Wähle deine Sprache",
+    UiTextKey.OnboardingLanguageDesc to "Die App zeigt ihre Texte in dieser Sprache. Du kannst sie später in den Einstellungen ändern.",
+    UiTextKey.OnboardingPageIndicator to "Seite {current} von {total}",
+    UiTextKey.ShopCoinsHowTitle to "So verdienst du Münzen",
+    UiTextKey.ShopCoinsSpendLine to "• Gib Münzen hier für mehr Verlaufseinträge und neue Farbthemen aus",
 
     // Extended Error Messages
 )

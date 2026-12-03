@@ -227,7 +227,6 @@
     <ID>ImportOrdering:AuditLogger.kt$import com.translator.TalknLearn.core.AppLogger import com.google.firebase.crashlytics.FirebaseCrashlytics</ID>
     <ID>ImportOrdering:AuthStateTest.kt$import org.junit.Test import org.junit.Assert.*</ID>
     <ID>ImportOrdering:AzureSpeechRepository.kt$import android.util.Log import com.translator.TalknLearn.data.clients.CloudSpeechTokenClient import com.translator.TalknLearn.core.security.SecureStorage import com.translator.TalknLearn.data.azure.AzureSpeechProvider import com.translator.TalknLearn.model.SpeechResult import com.translator.TalknLearn.utils.ErrorMessageMapper import com.microsoft.cognitiveservices.speech.AutoDetectSourceLanguageConfig import com.microsoft.cognitiveservices.speech.CancellationDetails import com.microsoft.cognitiveservices.speech.ResultReason import com.microsoft.cognitiveservices.speech.SpeechConfig import com.microsoft.cognitiveservices.speech.SpeechRecognitionCanceledEventArgs import com.microsoft.cognitiveservices.speech.SpeechRecognitionEventArgs import com.microsoft.cognitiveservices.speech.SpeechRecognizer import com.microsoft.cognitiveservices.speech.SpeechSynthesisCancellationDetails import com.microsoft.cognitiveservices.speech.SpeechSynthesizer import com.microsoft.cognitiveservices.speech.audio.AudioConfig import com.microsoft.cognitiveservices.speech.util.EventHandler import kotlinx.coroutines.Dispatchers import kotlinx.coroutines.withContext import java.util.concurrent.TimeUnit</ID>
-    <ID>ImportOrdering:CameraPermissions.kt$import android.Manifest import androidx.compose.material3.AlertDialog import androidx.compose.material3.Button import androidx.compose.material3.Text import androidx.compose.material3.TextButton import androidx.compose.runtime.Composable import androidx.compose.runtime.LaunchedEffect import com.translator.TalknLearn.model.ui.UiTextKey import com.translator.TalknLearn.model.ui.BaseUiTexts import com.google.accompanist.permissions.ExperimentalPermissionsApi import com.google.accompanist.permissions.isGranted import com.google.accompanist.permissions.rememberPermissionState import com.google.accompanist.permissions.shouldShowRationale</ID>
     <ID>ImportOrdering:ChatMetadataTest.kt$import org.junit.Test import org.junit.Assert.*</ID>
     <ID>ImportOrdering:ChatRepositoryLogicTest.kt$import com.translator.TalknLearn.model.UserId import com.translator.TalknLearn.model.friends.ChatMetadata import com.google.firebase.firestore.FirebaseFirestore import org.junit.Assert.* import org.junit.Before import org.junit.Test import org.mockito.Mockito.mock</ID>
     <ID>ImportOrdering:CrossLayerIntegrationTest.kt$import com.translator.TalknLearn.data.azure.LanguageDisplayNames import com.translator.TalknLearn.domain.learning.CoinEligibility import com.translator.TalknLearn.domain.learning.GenerationEligibility import com.translator.TalknLearn.model.TranslationRecord import com.translator.TalknLearn.model.user.UserSettings import com.translator.TalknLearn.model.ui.UiTextKey import com.translator.TalknLearn.model.ui.CantoneseUiTexts import com.translator.TalknLearn.model.ui.ZhTwUiTexts import com.translator.TalknLearn.model.ui.BaseUiTexts import org.junit.Test import org.junit.Assert.*</ID>
@@ -280,7 +279,6 @@
     <ID>ImportOrdering:ObserveMessagesUseCase.kt$import com.translator.TalknLearn.data.friends.ChatRepository import com.translator.TalknLearn.model.UserId import com.translator.TalknLearn.model.friends.FriendMessage import com.google.firebase.Timestamp import kotlinx.coroutines.flow.Flow import kotlinx.coroutines.flow.map import javax.inject.Inject</ID>
     <ID>ImportOrdering:OcrRecognizerSelectionTest.kt$import org.junit.Test import org.junit.Assert.*</ID>
     <ID>ImportOrdering:ParseAndStoreQuizUseCase.kt$import com.translator.TalknLearn.data.learning.FirestoreQuizRepository import com.translator.TalknLearn.model.QuizAnswer import com.translator.TalknLearn.model.QuizAttempt import com.translator.TalknLearn.model.QuizQuestion import com.translator.TalknLearn.model.UserId import com.translator.TalknLearn.model.LanguageCode import com.google.firebase.Timestamp import javax.inject.Inject</ID>
-    <ID>ImportOrdering:PermissionUi.kt$import android.Manifest import androidx.compose.foundation.layout.* import androidx.compose.material3.Button import androidx.compose.material3.Text import androidx.compose.runtime.Composable import androidx.compose.runtime.LaunchedEffect import androidx.compose.ui.Alignment import androidx.compose.ui.Modifier import androidx.compose.ui.unit.dp import com.translator.TalknLearn.model.ui.UiTextKey import com.translator.TalknLearn.model.ui.BaseUiTexts import com.google.accompanist.permissions.ExperimentalPermissionsApi import com.google.accompanist.permissions.isGranted import com.google.accompanist.permissions.rememberPermissionState import com.google.accompanist.permissions.shouldShowRationale</ID>
     <ID>ImportOrdering:PrimaryLanguageCooldownTest.kt$import org.junit.Test import org.junit.Assert.*</ID>
     <ID>ImportOrdering:PublicUserProfileTest.kt$import org.junit.Test import org.junit.Assert.*</ID>
     <ID>ImportOrdering:QuizGenerationRepositoryImplTest.kt$import com.translator.TalknLearn.data.cloud.CloudGenAiClient import com.translator.TalknLearn.model.TranslationRecord import com.google.firebase.Timestamp import org.junit.Assert.* import org.junit.Before import org.junit.Test import org.mockito.kotlin.mock</ID>
@@ -340,7 +338,6 @@
     <ID>Indentation:LanguageValidationTest.kt$LanguageValidationTest$ </ID>
     <ID>Indentation:LearningContentRepositoryImpl.kt$LearningContentRepositoryImpl$ </ID>
     <ID>Indentation:MsMyUiTexts.kt$ </ID>
-    <ID>Indentation:OnboardingScreen.kt$ </ID>
     <ID>Indentation:PtBrUiTexts.kt$ </ID>
     <ID>Indentation:QuizGenerationRepositoryImpl.kt$QuizGenerationRepositoryImpl$ </ID>
     <ID>Indentation:QuizGenerationRepositoryImplTest.kt$QuizGenerationRepositoryImplTest$ </ID>
@@ -437,7 +434,6 @@
     <ID>LongMethod:HistoryScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HistoryScreen( uiLanguages: List&lt;Pair&lt;String, String&gt;&gt;, appLanguageState: AppLanguageState, onUpdateAppLanguage: (String, Map&lt;UiTextKey, String&gt;) -&gt; Unit, onBack: () -&gt; Unit, onOpenFavorites: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:ImageCaptureComponents.kt$@Composable fun CameraCaptureScreen( onImageCaptured: (Uri) -&gt; Unit, onError: (Exception) -&gt; Unit, onCancel: () -&gt; Unit, captureContentDesc: String, cancelLabel: String )</ID>
     <ID>LongMethod:MyProfileScreen.kt$@Composable fun MyProfileScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, viewModel: MyProfileViewModel = hiltViewModel() )</ID>
-    <ID>LongMethod:OnboardingScreen.kt$@OptIn(ExperimentalFoundationApi::class) @Composable fun OnboardingScreen( appLanguageState: AppLanguageState, onComplete: () -&gt; Unit )</ID>
     <ID>LongMethod:ProfileScreen.kt$@Composable fun ProfileScreen( appLanguageState: AppLanguageState, onBack: () -&gt; Unit, onAccountDeleted: () -&gt; Unit, viewModel: ProfileViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:ProfileViewModel.kt$ProfileViewModel$fun updateUsername(username: String)</ID>
     <ID>LongMethod:QuizScreen.kt$@Composable fun QuizScreen( appLanguageState: AppLanguageState, primaryCode: String, targetCode: String, onBack: () -&gt; Unit, learningViewModel: LearningViewModel, viewModel: LearningSheetViewModel = hiltViewModel(), )</ID>
@@ -691,10 +687,6 @@
     <ID>MultiLineIfElse:MyProfileScreen.kt$"Not set"</ID>
     <ID>MultiLineIfElse:MyProfileScreen.kt$LanguageDisplayNames.displayName(primaryLangCode)</ID>
     <ID>MultiLineIfElse:MyProfileScreen.kt$null</ID>
-    <ID>MultiLineIfElse:OnboardingScreen.kt$MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)</ID>
-    <ID>MultiLineIfElse:OnboardingScreen.kt$MaterialTheme.colorScheme.primary</ID>
-    <ID>MultiLineIfElse:OnboardingScreen.kt$t(UiTextKey.OnboardingGetStartedButton)</ID>
-    <ID>MultiLineIfElse:OnboardingScreen.kt$t(UiTextKey.OnboardingNextButton)</ID>
     <ID>MultiLineIfElse:QuizDialogs.kt$t(UiTextKey.QuizRegenCanEarnCoins)</ID>
     <ID>MultiLineIfElse:QuizDialogs.kt$t(UiTextKey.QuizRegenCannotEarnCoins)</ID>
     <ID>MultiLineIfElse:QuizRegenerateButton.kt$t(UiTextKey.QuizCanEarnCoins)</ID>
@@ -789,7 +781,6 @@
     <ID>NoBlankLineBeforeRbrace:QuizFlowIntegrationTest.kt$QuizFlowIntegrationTest$ </ID>
     <ID>NoBlankLineBeforeRbrace:SecurityUtilsTest.kt$SecurityUtilsTest$ </ID>
     <ID>NoBlankLineBeforeRbrace:SeenItemsStorage.kt$SeenItemsStorage$ </ID>
-    <ID>NoBlankLineBeforeRbrace:SettingsViewModelTest.kt$SettingsViewModelTest$ </ID>
     <ID>NoBlankLineBeforeRbrace:ValueTypesTest.kt$ValueTypesTest$ </ID>
     <ID>NoConsecutiveBlankLines:AcceptSharedItemUseCaseTest.kt$ </ID>
     <ID>NoConsecutiveBlankLines:CancelFriendRequestUseCase.kt$ </ID>
@@ -1076,13 +1067,10 @@
     <ID>NoWildcardImports:OcrResultTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:OnboardingLogicTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:OnboardingLogicTest.kt$import org.mockito.kotlin.*</ID>
-    <ID>NoWildcardImports:OnboardingScreen.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>NoWildcardImports:OnboardingScreen.kt$import androidx.compose.material3.*</ID>
     <ID>NoWildcardImports:ParseAndStoreQuizUseCaseTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:ParseAndStoreQuizUseCaseTest.kt$import org.mockito.kotlin.*</ID>
     <ID>NoWildcardImports:PerformanceUtils.kt$import androidx.compose.runtime.*</ID>
     <ID>NoWildcardImports:PerformanceUtilsTest.kt$import org.junit.Assert.*</ID>
-    <ID>NoWildcardImports:PermissionUi.kt$import androidx.compose.foundation.layout.*</ID>
     <ID>NoWildcardImports:PrimaryLanguageCooldownTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:ProfileViewModelTest.kt$import kotlinx.coroutines.test.*</ID>
     <ID>NoWildcardImports:ProfileViewModelTest.kt$import org.junit.Assert.*</ID>
@@ -1480,13 +1468,10 @@
     <ID>WildcardImport:OcrResultTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:OnboardingLogicTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:OnboardingLogicTest.kt$import org.mockito.kotlin.*</ID>
-    <ID>WildcardImport:OnboardingScreen.kt$import androidx.compose.foundation.layout.*</ID>
-    <ID>WildcardImport:OnboardingScreen.kt$import androidx.compose.material3.*</ID>
     <ID>WildcardImport:ParseAndStoreQuizUseCaseTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:ParseAndStoreQuizUseCaseTest.kt$import org.mockito.kotlin.*</ID>
     <ID>WildcardImport:PerformanceUtils.kt$import androidx.compose.runtime.*</ID>
     <ID>WildcardImport:PerformanceUtilsTest.kt$import org.junit.Assert.*</ID>
-    <ID>WildcardImport:PermissionUi.kt$import androidx.compose.foundation.layout.*</ID>
     <ID>WildcardImport:PrimaryLanguageCooldownTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:ProfileViewModelTest.kt$import kotlinx.coroutines.test.*</ID>
     <ID>WildcardImport:ProfileViewModelTest.kt$import org.junit.Assert.*</ID>

@@ -23,6 +23,8 @@ internal fun NavGraphBuilder.startupAuthGraph(
     composable(AppScreen.Onboarding.route) {
         OnboardingScreen(
             appLanguageState = appLanguageState,
+            uiLanguages = uiLanguages,
+            onUpdateAppLanguage = updateAppLanguage,
             onComplete = {
                 navController.navigate(AppScreen.Home.route) {
                     popUpTo(AppScreen.Onboarding.route) { inclusive = true }

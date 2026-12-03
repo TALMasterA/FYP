@@ -111,8 +111,10 @@ FYP/
 │       │       │   │   ├── Constants.kt
 │       │       │   │
 │       │       │   ├── permissions/                     ← Permission handling & gating
-│       │       │   │   ├── CameraPermissions.kt
-│       │       │   │   ├── PermissionUi.kt
+│       │       │   │   ├── CameraPermissions.kt              ← Camera: explain dialog first, Open settings when blocked
+│       │       │   │   ├── NotificationPermissionPrompt.kt   ← Android 13+: explain notifications once after sign-in
+│       │       │   │   ├── PermissionFlow.kt                 ← permissionStep rule, rememberPermissionFlow, explain card and dialog
+│       │       │   │   ├── PermissionUi.kt                   ← Microphone: explain card before the Android dialog
 │       │       │   │   └── RequireLoginGate.kt
 │       │       │   │
 │       │       │   ├── connectivity/                    ← Network state & retry logic
@@ -393,7 +395,7 @@ FYP/
 │       │       │   │   ├── HomeScreen.kt                   ← Home dashboard: greeting / guest card, Today card (goal ring + streak), quick actions, recent translations
 │       │       │   │   └── HomeViewModel.kt                ← Combines auth state, shared history and the progress listener; progressFor()
 │       │       │   ├── onboarding/
-│       │       │   │   └── OnboardingScreen.kt
+│       │       │   │   └── OnboardingScreen.kt              ← Language picker page, then 3 feature pages; once per major version
 │       │       │   ├── learning/
 │       │       │   │   ├── LearnHub.kt                     ← Pure Learn hub card rules: status, records needed, progress (shared with the sheet screen)
 │       │       │   │   ├── LearnHubCard.kt                 ← One language card: count, reason line, Open sheet / Generate / Regenerate / Cancel, Review words
@@ -427,6 +429,7 @@ FYP/
 │       │       │   │   ├── SettingsScreen.kt                  ← Settings wrapper: view model, dialogs (primary language, cooldown, info, logout)
 │       │       │   │   ├── SettingsSections.kt                ← Stateless SettingsContent: Account, Appearance, Learning, Notifications, About
 │       │       │   │   ├── SettingsViewModel.kt
+│       │       │   │   ├── ShopCoinHeader.kt                  ← Coin balance and "How to earn coins" explainer
 │       │       │   │   ├── ShopScreen.kt
 │       │       │   │   ├── ShopViewModel.kt
 │       │       │   │   └── VoiceSettingsSelector.kt
@@ -503,12 +506,15 @@ FYP/
 │       │   │   ├── ErrorMessagesTest.kt
 │       │   │   ├── FeatureFlagDefaultsTest.kt             ← Remote Config feature flag default values
 │       │   │   ├── FontSizeUtilsTest.kt
+│       │   │   ├── NativeLanguageNameTest.kt              ← Onboarding picker: each language named in itself
 │       │   │   ├── PaginationTest.kt
 │       │   │   ├── SessionDataCleanerRegistrationTest.kt  ← Guards SessionDataCleaner cleanup target list
 │       │   │   ├── connectivity/
 │       │   │   │   └── NetworkRetryTest.kt
 │       │   │   ├── performance/
 │       │   │   │   └── PerformanceUtilsTest.kt            ← Debounce, throttle, cache tests
+│       │   │   ├── permissions/
+│       │   │   │   └── PermissionFlowLogicTest.kt         ← Explain / ask / Open settings rule; notification offer once
 │       │   │   └── security/
 │       │   │       ├── AuditLoggerTest.kt
 │       │   │       ├── BackupRulesGuardTest.kt       ← Guards backup/data-extraction XML excludes
@@ -720,7 +726,8 @@ FYP/
 │       │   │   │   ├── AuthViewModelTest.kt
 │       │   │   │   └── LoginScreenLogicTest.kt            ← LoginForm rules + Google client id lookup
 │       │   │   ├── onboarding/
-│       │   │   │   └── OnboardingLogicTest.kt             ← First-launch + major-version re-show tests
+│       │   │   │   ├── OnboardingLogicTest.kt             ← First-launch + major-version re-show tests
+│       │   │   │   └── OnboardingPagesTest.kt             ← Page count, last page, "Page 1 of 4" label
 │       │   │   ├── review/
 │       │   │   │   ├── ReviewDeckTest.kt                  ← Deck building: card sides per direction, skips, duplicates
 │       │   │   │   └── ReviewViewModelTest.kt             ← Session flow, Again re-queue, caught up, prune, errors, speech
@@ -762,6 +769,8 @@ FYP/
 │       │   │   ├── LearnHubScreenshotTest.kt              ← Roborazzi screenshots: Learn hub cards, generating (light + dark) and idle
 │       │   │   ├── LoginScreenshotTest.kt                 ← Roborazzi screenshots: Login (light + dark), field error, general error + loading, Register mismatch
 │       │   │   ├── NavigationShellScreenshotTest.kt       ← Roborazzi screenshots: bottom bar, signed in and guest (light + dark)
+│       │   │   ├── OnboardingScreenshotTest.kt            ← Roborazzi screenshots: language page with another language picked (dark), first info page
+│       │   │   ├── PermissionScreenshotTest.kt            ← Roborazzi screenshots: mic explanation (light), blocked (dark), Shop coin header
 │       │   │   ├── ReviewScreenshotTest.kt                ← Roborazzi screenshots: Review card front, back (light + dark), summary
 │       │   │   ├── ScreenshotSupport.kt                   ← ScreenshotTheme, English language state, fixed SampleData
 │       │   │   ├── SettingsScreenshotTest.kt              ← Roborazzi screenshots: Settings sections (light + dark) and guest
@@ -783,7 +792,7 @@ FYP/
 │       │       ├── ErrorMessageMapperKeyTest.kt
 │       │       └── ErrorMessageMapperTest.kt
 │       ├── test/resources/robolectric.properties     ← Robolectric SDK 35, plain Application, Pixel 7 screen
-│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (47 images)
+│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (60 images)
 │       │
 │       └── androidTest/java/com/translator/TalknLearn/        ← Instrumented (on-device) UI tests
 │           ├── HiltTestRunner.kt                    ← Custom test runner wiring Hilt into instrumented tests

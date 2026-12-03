@@ -1110,6 +1110,18 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yShowPassword to "Tunjukkan kata laluan",
     UiTextKey.A11yHidePassword to "Sembunyikan kata laluan",
     UiTextKey.A11yLoading to "Memuatkan",
+    UiTextKey.PermissionOpenSettings to "Buka tetapan",
+    UiTextKey.PermissionBlockedMessage to "Kebenaran ini dimatikan. Buka Tetapan, pergi ke Kebenaran dan benarkannya.",
+    UiTextKey.MicPermissionTitle to "Guna mikrofon",
+    UiTextKey.NotifPermissionTitle to "Hidupkan pemberitahuan?",
+    UiTextKey.NotifPermissionMessage to "Dapatkan makluman apabila rakan menghantar mesej, permintaan rakan atau item kongsi " +
+            "kepada anda. Anda boleh mematikannya pada bila-bila masa dalam tetapan telefon.",
+    UiTextKey.ActionNotNow to "Bukan sekarang",
+    UiTextKey.OnboardingLanguageTitle to "Pilih bahasa anda",
+    UiTextKey.OnboardingLanguageDesc to "Aplikasi akan memaparkan teks dalam bahasa ini. Anda boleh menukarnya kemudian dalam Tetapan.",
+    UiTextKey.OnboardingPageIndicator to "Halaman {current} daripada {total}",
+    UiTextKey.ShopCoinsHowTitle to "Cara mendapat syiling",
+    UiTextKey.ShopCoinsSpendLine to "• Belanjakan syiling di sini untuk lebih banyak rekod sejarah dan tema warna baharu",
 
     // Extended Error Messages
 )

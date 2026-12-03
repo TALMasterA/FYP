@@ -1025,6 +1025,17 @@ enum class UiTextKey {
     A11yShowPassword,
     A11yHidePassword,
     A11yLoading,
+    PermissionOpenSettings,
+    PermissionBlockedMessage,
+    MicPermissionTitle,
+    NotifPermissionTitle,
+    NotifPermissionMessage,
+    ActionNotNow,
+    OnboardingLanguageTitle,
+    OnboardingLanguageDesc,
+    OnboardingPageIndicator,
+    ShopCoinsHowTitle,
+    ShopCoinsSpendLine,
 
     // --- Extended Error Messages (localized) ---
 }

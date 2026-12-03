@@ -1102,6 +1102,17 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yShowPassword to "显示密码",
     UiTextKey.A11yHidePassword to "隐藏密码",
     UiTextKey.A11yLoading to "正在加载",
+    UiTextKey.PermissionOpenSettings to "打开设置",
+    UiTextKey.PermissionBlockedMessage to "此权限已关闭。请打开“设置”，进入“权限”并允许。",
+    UiTextKey.MicPermissionTitle to "使用麦克风",
+    UiTextKey.NotifPermissionTitle to "要开启通知吗？",
+    UiTextKey.NotifPermissionMessage to "好友向你发送消息、好友请求或分享内容时通知你。你可以随时在手机设置中关闭。",
+    UiTextKey.ActionNotNow to "以后再说",
+    UiTextKey.OnboardingLanguageTitle to "选择你的语言",
+    UiTextKey.OnboardingLanguageDesc to "应用将以此语言显示文字。你之后可以在“设置”中更改。",
+    UiTextKey.OnboardingPageIndicator to "第 {current} 页，共 {total} 页",
+    UiTextKey.ShopCoinsHowTitle to "如何赚取金币",
+    UiTextKey.ShopCoinsSpendLine to "• 在这里用金币扩充历史记录或解锁新的颜色主题",
 
     // Extended Error Messages
 )
