@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -55,6 +56,10 @@ import com.translator.TalknLearn.ui.theme.AppSizes
 import com.translator.TalknLearn.ui.theme.AppSpacing
 
 private val QuickActionIconSize = 32.dp
+private val TodayRingSize = 72.dp
+
+/** From this system font scale up, the Home shortcuts are stacked, one per row. */
+private const val STACKED_TILES_FONT_SCALE = 1.3f
 
 /** Where each Home action goes. Grouped so the screen has one callback parameter. */
 data class HomeActions(
@@ -198,7 +203,9 @@ private fun TodayCard(summary: LearningSummary, t: (UiTextKey) -> String, onOpen
             horizontalArrangement = Arrangement.spacedBy(AppSpacing.large),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            ProgressRing(progress = summary.goalProgress) {
+            // The count inside grows with the system font size, so the ring grows too (half as fast).
+            val ringScale = 1f + (LocalDensity.current.fontScale - 1f).coerceAtLeast(0f) / 2
+            ProgressRing(progress = summary.goalProgress, size = TodayRingSize * ringScale) {
                 Text(
                     text = "${summary.todayCount}/${summary.dailyGoal}",
                     style = MaterialTheme.typography.labelLarge,
@@ -246,81 +253,101 @@ private fun TodayCard(summary: LearningSummary, t: (UiTextKey) -> String, onOpen
     }
 }
 
+/** One Home shortcut: a tonal tile with an icon and a label. */
+private class QuickAction(
+    val label: String,
+    val icon: ImageVector,
+    val containerColor: Color,
+    val contentColor: Color,
+    val onClick: () -> Unit,
+)
+
 @Composable
 private fun QuickActions(t: (UiTextKey) -> String, actions: HomeActions) {
+    val tiles = listOf(
+        QuickAction(
+            label = t(UiTextKey.HomeStartButton),
+            icon = Icons.Filled.Mic,
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            onClick = actions.onStartSpeech,
+        ),
+        QuickAction(
+            label = t(UiTextKey.ContinuousStartScreenButton),
+            icon = Icons.Filled.RecordVoiceOver,
+            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+            onClick = actions.onStartContinuous,
+        ),
+        QuickAction(
+            label = t(UiTextKey.LearningTitle),
+            icon = Icons.Filled.School,
+            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+            onClick = actions.onOpenLearning,
+        ),
+    )
     Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.medium)) {
         SectionHeader(
             title = t(UiTextKey.HomeQuickActionsTitle),
             description = t(UiTextKey.HomeInstructions),
         )
-        // Same height for all tiles, even when one label needs two lines.
-        Row(
-            modifier = Modifier.height(IntrinsicSize.Min),
-            horizontalArrangement = Arrangement.spacedBy(AppSpacing.medium),
-        ) {
-            QuickActionTile(
-                label = t(UiTextKey.HomeStartButton),
-                icon = Icons.Filled.Mic,
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                onClick = actions.onStartSpeech,
-                modifier = Modifier.weight(1f),
-            )
-            QuickActionTile(
-                label = t(UiTextKey.ContinuousStartScreenButton),
-                icon = Icons.Filled.RecordVoiceOver,
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                onClick = actions.onStartContinuous,
-                modifier = Modifier.weight(1f),
-            )
-            QuickActionTile(
-                label = t(UiTextKey.LearningTitle),
-                icon = Icons.Filled.School,
-                containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                onClick = actions.onOpenLearning,
-                modifier = Modifier.weight(1f),
-            )
+        if (LocalDensity.current.fontScale >= STACKED_TILES_FONT_SCALE) {
+            // Large system font: three tiles side by side would cut words in half, so stack them.
+            Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.small)) {
+                tiles.forEach { QuickActionTile(it, stacked = true, modifier = Modifier.fillMaxWidth()) }
+            }
+        } else {
+            // Same height for all tiles, even when one label needs two lines.
+            Row(
+                modifier = Modifier.height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(AppSpacing.medium),
+            ) {
+                tiles.forEach {
+                    QuickActionTile(it, stacked = false, modifier = Modifier.weight(1f).fillMaxHeight())
+                }
+            }
         }
     }
 }
 
 /**
- * A square-ish tonal button: an icon over a label. Guests can tap it too;
- * the login-only screens send them to sign in.
+ * A tonal button: an icon over a label, or beside it when [stacked] (one
+ * tile per row). Guests can tap it too; the login-only screens send them to sign in.
  */
 @Composable
-private fun QuickActionTile(
-    label: String,
-    icon: ImageVector,
-    containerColor: Color,
-    contentColor: Color,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+private fun QuickActionTile(action: QuickAction, stacked: Boolean, modifier: Modifier = Modifier) {
     Surface(
-        onClick = onClick,
-        modifier = modifier
-            .fillMaxHeight()
-            .heightIn(min = AppSizes.minTouchTarget * 2),
+        onClick = action.onClick,
+        modifier = modifier.heightIn(min = if (stacked) AppSizes.minTouchTarget else AppSizes.minTouchTarget * 2),
         shape = MaterialTheme.shapes.large,
-        color = containerColor,
-        contentColor = contentColor,
+        color = action.containerColor,
+        contentColor = action.contentColor,
     ) {
-        Column(
-            modifier = Modifier.padding(AppSpacing.medium),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(AppSpacing.small, Alignment.CenterVertically),
-        ) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(QuickActionIconSize))
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelLarge,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+        if (stacked) {
+            Row(
+                modifier = Modifier.padding(AppSpacing.medium),
+                horizontalArrangement = Arrangement.spacedBy(AppSpacing.medium),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(action.icon, contentDescription = null, modifier = Modifier.size(QuickActionIconSize))
+                Text(text = action.label, style = MaterialTheme.typography.labelLarge)
+            }
+        } else {
+            Column(
+                modifier = Modifier.padding(AppSpacing.medium),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.small, Alignment.CenterVertically),
+            ) {
+                Icon(action.icon, contentDescription = null, modifier = Modifier.size(QuickActionIconSize))
+                Text(
+                    text = action.label,
+                    style = MaterialTheme.typography.labelLarge,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }

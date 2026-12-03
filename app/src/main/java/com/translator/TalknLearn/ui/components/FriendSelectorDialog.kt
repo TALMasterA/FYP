@@ -1,6 +1,5 @@
 package com.translator.TalknLearn.ui.components
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -50,12 +49,11 @@ fun FriendSelectorDialog(
                 // Save to myself option (only for learning sheets)
                 if (onSaveToSelf != null) {
                     Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                onSaveToSelf()
-                                onDismiss()
-                            },
+                        onClick = {
+                            onSaveToSelf()
+                            onDismiss()
+                        },
+                        modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
                             containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
                         )
@@ -165,9 +163,8 @@ private fun FriendSelectorItem(
     onClick: () -> Unit
 ) {
     Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surface
     ) {
         Row(

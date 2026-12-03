@@ -767,6 +767,7 @@ FYP/
 │       │   │   ├── HistoryScreenshotTest.kt               ← Roborazzi screenshots: History list with Send and favorite icons (light + dark)
 │       │   │   ├── HomeScreenshotTest.kt                  ← Roborazzi screenshots: Home dashboard with Today card, signed in (light + dark) and guest
 │       │   │   ├── LearnHubScreenshotTest.kt              ← Roborazzi screenshots: Learn hub cards, generating (light + dark) and idle
+│       │   │   ├── LargeFontScreenshotTest.kt             ← Roborazzi screenshots at 200% system font: onboarding (2 pages), Login, Home
 │       │   │   ├── LoginScreenshotTest.kt                 ← Roborazzi screenshots: Login (light + dark), field error, general error + loading, Register mismatch
 │       │   │   ├── NavigationShellScreenshotTest.kt       ← Roborazzi screenshots: bottom bar, signed in and guest (light + dark)
 │       │   │   ├── OnboardingScreenshotTest.kt            ← Roborazzi screenshots: language page with another language picked (dark), first info page
@@ -792,7 +793,7 @@ FYP/
 │       │       ├── ErrorMessageMapperKeyTest.kt
 │       │       └── ErrorMessageMapperTest.kt
 │       ├── test/resources/robolectric.properties     ← Robolectric SDK 35, plain Application, Pixel 7 screen
-│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (60 images)
+│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (64 images)
 │       │
 │       └── androidTest/java/com/translator/TalknLearn/        ← Instrumented (on-device) UI tests
 │           ├── HiltTestRunner.kt                    ← Custom test runner wiring Hilt into instrumented tests

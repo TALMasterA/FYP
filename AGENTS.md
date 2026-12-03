@@ -68,9 +68,9 @@ Other locations:
   - **Tab roots** (Home, Translate, Learn, Friends, Settings) pass `hasBottomNav = true` to `StandardScreenScaffold`. They get a large title that collapses on scroll and no back arrow.
   - **A whole screen failed to load:** `ErrorStateView` with Retry. **Loaded but empty:** `EmptyStateView`.
   - **Single choice** (quiz options, theme mode): `ChoiceCard` inside a `Modifier.selectableGroup()` parent.
-- **Runtime permissions** (`core/permissions/PermissionFlow.kt`): explain first, then ask. Use `rememberPermissionFlow(permission)` and show `PermissionExplainCard` (in a screen) or `PermissionExplainDialog`; the Android dialog opens only from its button. When `step` is `OpenSettings`, the button calls `openAppSettings`. Never call `launchPermissionRequest` or a permission launcher straight from a `LaunchedEffect`.
   - **Lists of settings or links** (`ListRows.kt`): a `SectionHeader` (a TalkBack heading) above a `ListGroup` that holds `ListRow`s (open a screen or run an action; chevron) and `SettingsRow`s (on/off switch; the whole row toggles). Do not build label + `Switch` rows by hand.
-  - **Touch targets** are at least `AppSizes.minTouchTarget` (48 dp).
+  - **Accessibility:** touch targets are at least `AppSizes.minTouchTarget` (48 dp); never shrink an `IconButton` with `Modifier.size(...)` (size the `Icon` instead). A tappable card or row says what it is: `Card(onClick)` / `Surface(onClick)` for a button, `toggleable(role = Role.Checkbox)` with `Checkbox(onCheckedChange = null)` for a checkable row, `selectable(role = Role.RadioButton)` inside `selectableGroup()` for one choice, and `onClickLabel` when the action is not obvious ("Expand"). Never show a state by colour alone; add an icon, a word or a role. Layouts must survive 200% font: wrap or stack instead of cutting words (see `LargeFontScreenshotTest`).
+- **Runtime permissions** (`core/permissions/PermissionFlow.kt`): explain first, then ask. Use `rememberPermissionFlow(permission)` and show `PermissionExplainCard` (in a screen) or `PermissionExplainDialog`; the Android dialog opens only from its button. When `step` is `OpenSettings`, the button calls `openAppSettings`. Never call `launchPermissionRequest` or a permission launcher straight from a `LaunchedEffect`.
 - **Navigation shell (`navigation/`):** screen transitions come from `NavTransitions.kt` (fade through between tabs, a short slide into a screen and back); do not set per-route transitions. The tabs and the guest rule live in `BottomNavItem.kt`: a tab that needs an account stays tappable, shows a lock and offers sign-in, never a disabled tab. There is no in-app splash: the OS splash stays up until `AppNavigation` knows whether to start on Home or Onboarding. Onboarding shows again only on a major version change (ARCHITECTURE_NOTES §22).
 - **Home dashboard (`screens/home/`):** `HomeViewModel` only combines flows the app already has (auth state, `SharedHistoryDataSource`). Do not add Firestore reads or listeners for Home; new dashboard data must come from a shared source that another screen already loads. Get the username from the activity-wide `AppViewModel` (passed in), never with `hiltViewModel<AppViewModel>()` inside a nav destination, which creates a second instance.
 - **Colour pairs:** put text on a colour with its matching "on" role (`onPrimaryContainer` on `primaryContainer`, `onSurfaceVariant` on `surfaceContainer*`). Do not tint a container with `.copy(alpha = …)` behind text; use a `surfaceContainer*` role instead. `SeedColorSchemeTest` guards the pairs.
@@ -144,6 +144,12 @@ These rules are explained in full in [`docs/ARCHITECTURE_NOTES.md`](docs/ARCHITE
 **Account deletion (§4)**
 - If you add a new per-user subcollection, you must also add it to `USER_SUBCOLLECTIONS` in `fyp-backend/functions/src/accountDeletion.ts` and to `AccountDeletionGuardTest`, and that needs a backend deploy.
 - Prefer storing new client-only data in `users/{uid}/user_stats/*`, which is already deleted with the account and is writable by its owner.
+
+**Learning loop (§41–44)**
+- **Review and progress data (§41):** reviews live in `user_stats/reviews_{primary}__{target}` and the streak and goal in `user_stats/learning_progress`. Write them with merge-sets only; never use them to grant coins.
+- **SM-2 (§42):** only `ReviewScheduler` computes intervals. Keep its limits (365-day interval, 20-card session, 1,500 cards per pair).
+- **Streak (§43):** translations are counted from history, never written to `learning_progress`; days are local epoch days.
+- **DataStore (§44):** only local, non-authoritative state (UI language, a guest's theme and text size, Translate choices, caches). Never coins, palettes or limits.
 
 **Backend**
 - **App Check:** create callables through `functionWrappers.ts`, never with a raw `onCall` or `onRequest`.

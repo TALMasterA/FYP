@@ -1,17 +1,19 @@
 package com.translator.TalknLearn.screens.settings
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.translator.TalknLearn.model.ui.UiTextKey
@@ -94,7 +96,9 @@ fun ColorPaletteSelector(
 
     LazyRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
+            .selectableGroup()
     ) {
         items(ALL_PALETTES, key = { it.id }) { palette ->
             ColorPaletteCard(
@@ -121,7 +125,12 @@ private fun ColorPaletteCard(
     Card(
         modifier = Modifier
             .width(120.dp)
-            .clickable(enabled = isUnlocked) { onSelect() },
+            .selectable(
+                selected = isSelected,
+                enabled = isUnlocked,
+                role = Role.RadioButton,
+                onClick = onSelect
+            ),
         shape = RoundedCornerShape(12.dp),
         elevation = CardDefaults.cardElevation(
             defaultElevation = if (isSelected) 4.dp else 1.dp
