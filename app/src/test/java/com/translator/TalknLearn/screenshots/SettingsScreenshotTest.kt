@@ -55,6 +55,9 @@ class SettingsScreenshotTest {
     @Test
     fun settingsGuestLight() = capture("settings_guest_light", darkTheme = false) { Settings(guest) }
 
+    @Test
+    fun settingsLargeFont() = capture("font200_settings", darkTheme = false) { LargeFont { Settings(signedIn) } }
+
     @Composable
     private fun Settings(state: SettingsUiState) {
         SettingsContent(

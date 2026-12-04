@@ -53,6 +53,9 @@ class LearnHubScreenshotTest {
     fun learnHubIdleLight() =
         capture("learn_hub_idle_light", darkTheme = false) { Content(state.copy(generatingLanguageCode = null)) }
 
+    @Test
+    fun learnHubLargeFont() = capture("font200_learn_hub", darkTheme = false) { LargeFont { Content(state) } }
+
     private fun capture(name: String, darkTheme: Boolean, content: @Composable () -> Unit) {
         composeRule.setContent { ScreenshotTheme(darkTheme = darkTheme) { content() } }
         composeRule.onRoot().captureRoboImage("$SCREENSHOT_DIR/$name.png")

@@ -19,6 +19,7 @@ import com.translator.TalknLearn.domain.speech.RecognizeWithAutoDetectUseCase
 import com.translator.TalknLearn.domain.speech.SpeakTextUseCase
 import com.translator.TalknLearn.domain.speech.StartContinuousConversationUseCase
 import com.translator.TalknLearn.domain.speech.TranslateTextUseCase
+import com.translator.TalknLearn.model.LocalizedException
 import com.translator.TalknLearn.model.OcrResult
 import com.translator.TalknLearn.model.SpeechResult
 import com.translator.TalknLearn.model.TranslationRecord
@@ -212,7 +213,7 @@ class SpeechViewModel @Inject constructor(
                 is SpeechResult.Error -> {
                     speechState = speechState.copy(
                         recognizePhase = RecognizePhase.Idle,
-                        statusMessage = StatusText(UiTextKey.SpeechStatusRecognitionError, mapOf("detail" to result.message)),
+                        statusMessage = result.status(UiTextKey.SpeechStatusRecognitionError),
                     )
                 }
             }
@@ -255,7 +256,11 @@ class SpeechViewModel @Inject constructor(
                 .onFailure { error ->
                     speechState = speechState.copy(
                         recognizePhase = RecognizePhase.Idle,
-                        statusMessage = StatusText(UiTextKey.SpeechStatusRecognitionError, mapOf("detail" to error.message.orEmpty())),
+                        statusMessage = StatusText.withDetail(
+                            UiTextKey.SpeechStatusRecognitionError,
+                            error.message.orEmpty(),
+                            (error as? LocalizedException)?.key,
+                        ),
                     )
                 }
         }
@@ -350,7 +355,7 @@ class SpeechViewModel @Inject constructor(
 
                     is SpeechResult.Error -> {
                         speechState = speechState.copy(
-                            statusMessage = StatusText(UiTextKey.SpeechStatusTranslationError, mapOf("detail" to tr.message)),
+                            statusMessage = tr.status(UiTextKey.SpeechStatusTranslationError),
                         )
                     }
                 }
@@ -392,7 +397,7 @@ class SpeechViewModel @Inject constructor(
                 is OcrResult.Error -> {
                     speechState = speechState.copy(
                         recognizePhase = RecognizePhase.Idle,
-                        statusMessage = StatusText(UiTextKey.SpeechStatusOcrError, mapOf("detail" to result.message))
+                        statusMessage = StatusText.withDetail(UiTextKey.SpeechStatusOcrError, result.message, result.key)
                     )
                 }
             }

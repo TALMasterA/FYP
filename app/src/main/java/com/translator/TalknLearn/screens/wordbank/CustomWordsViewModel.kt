@@ -211,7 +211,7 @@ class CustomWordsViewModel @Inject constructor(
                 is SpeechResult.Error -> {
                     _uiState.value = _uiState.value.copy(
                         isTranslatingCustomWord = false,
-                        error = translateFailed(translation.message)
+                        error = translation.status(UiTextKey.CustomWordsMsgTranslateFailed)
                     )
                     return@launch
                 }
@@ -258,7 +258,7 @@ class CustomWordsViewModel @Inject constructor(
             when (val result = translateTextUseCase(text, primaryLanguageCode, targetLanguageCode)) {
                 is SpeechResult.Success -> onResult(result.text)
                 is SpeechResult.Error -> {
-                    _uiState.value = _uiState.value.copy(error = translateFailed(result.message))
+                    _uiState.value = _uiState.value.copy(error = result.status(UiTextKey.CustomWordsMsgTranslateFailed))
                 }
             }
 
@@ -286,16 +286,13 @@ class CustomWordsViewModel @Inject constructor(
             when (val result = translateTextUseCase(text, sourceLang, targetLang)) {
                 is SpeechResult.Success -> onResult(result.text)
                 is SpeechResult.Error -> {
-                    _uiState.value = _uiState.value.copy(error = translateFailed(result.message))
+                    _uiState.value = _uiState.value.copy(error = result.status(UiTextKey.CustomWordsMsgTranslateFailed))
                 }
             }
 
             _uiState.value = _uiState.value.copy(isTranslatingCustomWord = false)
         }
     }
-
-    private fun translateFailed(detail: String) =
-        StatusText(UiTextKey.CustomWordsMsgTranslateFailed, mapOf("detail" to detail))
 
     fun clearError() {
         _uiState.value = _uiState.value.copy(error = null)

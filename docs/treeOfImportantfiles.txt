@@ -101,7 +101,7 @@ FYP/
 │       │       │   └── MainActivity.kt                  ← Activity entry point; holds the OS splash until the start destination is known
 │       │       │
 │       │       ├── utils/
-│       │       │   └── ErrorMessageMapper.kt
+│       │       │   └── ErrorMessageMapper.kt            ← Exceptions and service errors → UiTextKey (mapKey, speech/translation/OCR *ErrorKey)
 │       │       │
 │       │       ├── core/                                ← Organized into focused sub-groups
 │       │       │   ├── ErrorMessages.kt                 ← Centralized error mapper (statusFromException → StatusText, isNetworkError)
@@ -292,7 +292,7 @@ FYP/
 │       │       │   │   └── SharedItem.kt
 │       │       │   ├── ui/
 │       │       │   │   ├── AppLanguageState.kt
-│       │       │   │   ├── StatusText.kt                ← ViewModel status line: UiTextKey + data args, resolved by the screen
+│       │       │   │   ├── StatusText.kt                ← ViewModel status line: UiTextKey + data args + key args, resolved by the screen
 │       │       │   │   ├── strings/                      ← Localized UI text definitions
 │       │       │   │   │   ├── UiTextCore.kt            ← UiTextKey enum + BaseUiTexts list
 │       │       │   │   │   ├── UiTextScreens.kt         ← Thin combiner aggregating 10 sub-list files
@@ -332,6 +332,7 @@ FYP/
 │       │       │   ├── CustomWord.kt
 │       │       │   ├── FavoriteRecord.kt
 │       │       │   ├── HistorySession.kt
+│       │       │   ├── LocalizedException.kt            ← Exception that carries a UiTextKey (Result failures shown in the user's language)
 │       │       │   ├── OcrResult.kt
 │       │       │   ├── OcrScript.kt
 │       │       │   ├── Quiz.kt
@@ -471,6 +472,7 @@ FYP/
 │       │           │   ├── ChoiceCard.kt                       ← Single-choice answer card with radio semantics and right/wrong feedback (quiz options)
 │       │           │   ├── EmptyStateView.kt
 │       │           │   ├── FriendSelectorDialog.kt
+│       │           │   ├── LargeFontLayout.kt                  ← isLargeFontScale() and StackOnLargeFont (Row that stacks from font scale 1.3)
 │       │           │   ├── ListRows.kt                         ← SectionHeader, ListGroup, ListRow, SettingsRow (Settings, Notifications)
 │       │           │   ├── LoadingButton.kt                    ← Button that shows a spinner (same size) and "Loading" to TalkBack
 │       │           │   ├── LoadingSkeletons.kt
@@ -766,18 +768,18 @@ FYP/
 │       │   │   ├── FriendsScreenshotTest.kt               ← Roborazzi screenshots: Friends list (light) and delete mode (dark)
 │       │   │   ├── HistoryScreenshotTest.kt               ← Roborazzi screenshots: History list with Send and favorite icons (light + dark)
 │       │   │   ├── HomeScreenshotTest.kt                  ← Roborazzi screenshots: Home dashboard with Today card, signed in (light + dark) and guest
-│       │   │   ├── LearnHubScreenshotTest.kt              ← Roborazzi screenshots: Learn hub cards, generating (light + dark) and idle
+│       │   │   ├── LearnHubScreenshotTest.kt              ← Roborazzi screenshots: Learn hub cards, generating (light + dark), idle and 200% font
 │       │   │   ├── LargeFontScreenshotTest.kt             ← Roborazzi screenshots at 200% system font: onboarding (2 pages), Login, Home
 │       │   │   ├── LoginScreenshotTest.kt                 ← Roborazzi screenshots: Login (light + dark), field error, general error + loading, Register mismatch
 │       │   │   ├── NavigationShellScreenshotTest.kt       ← Roborazzi screenshots: bottom bar, signed in and guest (light + dark)
 │       │   │   ├── OnboardingScreenshotTest.kt            ← Roborazzi screenshots: language page with another language picked (dark), first info page
 │       │   │   ├── PermissionScreenshotTest.kt            ← Roborazzi screenshots: mic explanation (light), blocked (dark), Shop coin header
-│       │   │   ├── ReviewScreenshotTest.kt                ← Roborazzi screenshots: Review card front, back (light + dark), summary
+│       │   │   ├── ReviewScreenshotTest.kt                ← Roborazzi screenshots: Review card front, back (light + dark, 200% font), summary
 │       │   │   ├── ScreenshotSupport.kt                   ← ScreenshotTheme, English language state, fixed SampleData
-│       │   │   ├── SettingsScreenshotTest.kt              ← Roborazzi screenshots: Settings sections (light + dark) and guest
+│       │   │   ├── SettingsScreenshotTest.kt              ← Roborazzi screenshots: Settings sections (light + dark), guest and 200% font
 │       │   │   ├── SharedInboxScreenshotTest.kt           ← Roborazzi screenshots: Shared inbox cards with previews (light + dark)
 │       │   │   ├── StatsScreenshotTest.kt                 ← Roborazzi screenshots: Stats screen (light + dark) and no quiz yet
-│       │   │   ├── TranslateScreenshotTest.kt             ← Roborazzi screenshots: Translate result (light + dark) and recent list
+│       │   │   ├── TranslateScreenshotTest.kt             ← Roborazzi screenshots: Translate result (light + dark, 200% font) and recent list
 │       │   │   └── WordBankScreenshotTest.kt              ← Roborazzi screenshots: Word bank list (light + dark) and filtered with Refresh off
 │       │   ├── ui/
 │       │   │   ├── components/
@@ -793,7 +795,7 @@ FYP/
 │       │       ├── ErrorMessageMapperKeyTest.kt
 │       │       └── ErrorMessageMapperTest.kt
 │       ├── test/resources/robolectric.properties     ← Robolectric SDK 35, plain Application, Pixel 7 screen
-│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (64 images)
+│       ├── test/screenshots/                         ← Committed Roborazzi reference PNGs (68 images)
 │       │
 │       └── androidTest/java/com/translator/TalknLearn/        ← Instrumented (on-device) UI tests
 │           ├── HiltTestRunner.kt                    ← Custom test runner wiring Hilt into instrumented tests

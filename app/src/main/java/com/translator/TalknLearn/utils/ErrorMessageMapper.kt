@@ -59,86 +59,48 @@ object ErrorMessageMapper {
     }
 
     /**
-     * Sanitizes speech recognition error messages.
+     * Maps raw Azure Speech error details to the key of a user-friendly message.
      *
      * @param errorDetails The raw error details from Azure Speech SDK
-     * @return A user-friendly error message
      */
-    fun mapSpeechRecognitionError(errorDetails: String): String {
+    fun speechRecognitionErrorKey(errorDetails: String): UiTextKey {
+        fun has(text: String) = errorDetails.contains(text, ignoreCase = true)
         return when {
-            errorDetails.contains("network", ignoreCase = true) ||
-            errorDetails.contains("connection", ignoreCase = true) ->
-                "Network connection failed. Please check your internet connection."
-
-            errorDetails.contains("timeout", ignoreCase = true) ->
-                "Recognition timed out. Please try again."
-
-            errorDetails.contains("NoMatch", ignoreCase = true) ->
-                "No speech detected. Please speak clearly and try again."
-
-            errorDetails.contains("BadRequest", ignoreCase = true) ->
-                "Invalid request. Please check your settings."
-
-            errorDetails.contains("Forbidden", ignoreCase = true) ||
-            errorDetails.contains("Unauthorized", ignoreCase = true) ->
-                "Authentication failed. Please try again."
-
-            else ->
-                "Speech recognition failed. Please try again."
+            has("network") || has("connection") -> UiTextKey.ErrNetworkFailed
+            has("timeout") -> UiTextKey.ErrSpeechTimedOut
+            has("NoMatch") -> UiTextKey.ErrSpeechNoMatch
+            has("BadRequest") -> UiTextKey.ErrSpeechBadRequest
+            has("Forbidden") || has("Unauthorized") -> UiTextKey.ErrAuthFailed
+            else -> UiTextKey.ErrSpeechFailed
         }
     }
 
     /**
-     * Sanitizes translation error messages.
+     * Maps a raw translation service error to the key of a user-friendly message.
      *
      * @param errorMessage The raw error message from translation service
-     * @return A user-friendly error message
      */
-    fun mapTranslationError(errorMessage: String): String {
+    fun translationErrorKey(errorMessage: String): UiTextKey {
+        fun has(text: String) = errorMessage.contains(text, ignoreCase = true)
         return when {
-            errorMessage.contains("network", ignoreCase = true) ||
-            errorMessage.contains("connection", ignoreCase = true) ->
-                "Network connection failed. Please check your internet connection."
-
-            errorMessage.contains("timeout", ignoreCase = true) ->
-                "Translation timed out. Please try again."
-
-            errorMessage.contains("rate limit", ignoreCase = true) ||
-            errorMessage.contains("quota", ignoreCase = true) ||
-            errorMessage.contains("resource-exhausted", ignoreCase = true) ||
-            errorMessage.contains("429") ->
-                "Service temporarily unavailable. Please try again later."
-
-            errorMessage.contains("unauthenticated", ignoreCase = true) ||
-            errorMessage.contains("unauthorized", ignoreCase = true) ||
-            errorMessage.contains("permission", ignoreCase = true) ->
-                "Translation service unavailable. Please restart the app and try again."
-
-            errorMessage.contains("invalid", ignoreCase = true) ->
-                "Invalid input. Please check your text and try again."
-
-            else ->
-                "Translation failed. Please try again."
+            has("network") || has("connection") -> UiTextKey.ErrNetworkFailed
+            has("timeout") -> UiTextKey.ErrTranslationTimedOut
+            has("rate limit") || has("quota") || has("resource-exhausted") || has("429") -> UiTextKey.ErrServiceBusy
+            has("unauthenticated") || has("unauthorized") || has("permission") -> UiTextKey.ErrTranslationUnavailable
+            has("invalid") -> UiTextKey.ErrTranslationInvalidInput
+            else -> UiTextKey.ErrTranslationFailed
         }
     }
 
     /**
-     * Sanitizes OCR error messages.
+     * Maps a raw OCR error to the key of a user-friendly message.
      *
      * @param errorMessage The raw error message from OCR service
-     * @return A user-friendly error message
      */
-    fun mapOcrError(errorMessage: String): String {
-        return when {
-            errorMessage.contains("no text", ignoreCase = true) ->
-                "No text detected in image. Please try a clearer image."
-
-            errorMessage.contains("failed to load", ignoreCase = true) ->
-                "Failed to load image. Please try again."
-
-            else ->
-                "Image recognition failed. Please try again."
-        }
+    fun ocrErrorKey(errorMessage: String): UiTextKey = when {
+        errorMessage.contains("no text", ignoreCase = true) -> UiTextKey.ErrOcrNoText
+        errorMessage.contains("failed to load", ignoreCase = true) -> UiTextKey.ErrOcrLoadFailed
+        else -> UiTextKey.ErrOcrFailed
     }
 
     private fun mapAuthErrorKey(e: FirebaseAuthException): UiTextKey {

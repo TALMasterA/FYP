@@ -59,6 +59,9 @@ class TranslateScreenshotTest {
     @Test
     fun translateRecentLight() = capture("translate_recent_light", darkTheme = false) { Body(withRecent) }
 
+    @Test
+    fun translateResultLargeFont() = capture("font200_translate", darkTheme = false) { LargeFont { Body(withResult) } }
+
     private fun capture(name: String, darkTheme: Boolean, content: @Composable () -> Unit) {
         composeRule.setContent { ScreenshotTheme(darkTheme = darkTheme) { content() } }
         composeRule.onRoot().captureRoboImage("$SCREENSHOT_DIR/$name.png")

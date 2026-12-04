@@ -1,14 +1,15 @@
 package com.translator.TalknLearn.data.repositories
 
+import com.google.firebase.functions.FirebaseFunctionsException
 import com.translator.TalknLearn.core.AppLogger
 import com.translator.TalknLearn.data.azure.LanguageDisplayNames
-import com.translator.TalknLearn.data.cloud.LanguageDetectionCache
-import com.translator.TalknLearn.data.cloud.TranslationCache
 import com.translator.TalknLearn.data.clients.CloudTranslatorClient
 import com.translator.TalknLearn.data.clients.DetectedLanguage
+import com.translator.TalknLearn.data.cloud.LanguageDetectionCache
+import com.translator.TalknLearn.data.cloud.TranslationCache
 import com.translator.TalknLearn.model.SpeechResult
+import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.utils.ErrorMessageMapper
-import com.google.firebase.functions.FirebaseFunctionsException
 import javax.inject.Inject
 
 /**
@@ -88,7 +89,7 @@ class FirebaseTranslationRepository @Inject constructor(
 
         val requestFromLanguage = canonicalLanguageCode(fromLanguage)
         val requestToLanguage = resolveTargetLanguageCode(toLanguage)
-            ?: return SpeechResult.Error("Selected language is not supported.")
+            ?: return SpeechResult.Error(UiTextKey.ErrLanguageNotSupported)
 
         if (requestFromLanguage.isNotEmpty() && requestFromLanguage == requestToLanguage) {
             return SpeechResult.Success(sourceText)
@@ -117,7 +118,7 @@ class FirebaseTranslationRepository @Inject constructor(
                 detectedScore = result.detectedScore
             )
         } catch (e: Exception) {
-            SpeechResult.Error(ErrorMessageMapper.mapTranslationError(e.message ?: "Translation failed"))
+            SpeechResult.Error(ErrorMessageMapper.translationErrorKey(e.message.orEmpty()))
         }
     }
 

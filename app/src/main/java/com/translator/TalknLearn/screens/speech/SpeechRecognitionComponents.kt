@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.LibraryAdd
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -46,6 +47,7 @@ import com.translator.TalknLearn.screens.home.homePreview
 import com.translator.TalknLearn.ui.components.ListGroup
 import com.translator.TalknLearn.ui.components.ListRow
 import com.translator.TalknLearn.ui.components.SectionHeader
+import com.translator.TalknLearn.ui.components.isLargeFontScale
 import com.translator.TalknLearn.ui.theme.AppSizes
 import com.translator.TalknLearn.ui.theme.AppSpacing
 
@@ -66,30 +68,44 @@ fun LanguageBar(
     actions: TranslateBodyActions,
     modifier: Modifier = Modifier,
 ) {
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(modifier = Modifier.weight(1f)) {
-            LanguageDropdownField(
-                label = t(UiTextKey.DetectLanguageLabel),
-                selectedCode = state.sourceLanguage,
-                options = state.sourceOptions,
-                nameFor = sourceNameFor,
-                onSelected = actions.onSourceLanguage,
-            )
+    val source = @Composable {
+        LanguageDropdownField(
+            label = t(UiTextKey.DetectLanguageLabel),
+            selectedCode = state.sourceLanguage,
+            options = state.sourceOptions,
+            nameFor = sourceNameFor,
+            onSelected = actions.onSourceLanguage,
+        )
+    }
+    val target = @Composable {
+        LanguageDropdownField(
+            label = t(UiTextKey.TranslateToLabel),
+            selectedCode = state.targetLanguage,
+            options = state.targetOptions,
+            nameFor = targetNameFor,
+            onSelected = actions.onTargetLanguage,
+        )
+    }
+    val canSwap = state.sourceLanguage != AUTO_DETECT_LANGUAGE
+    if (isLargeFontScale()) {
+        // Large font: half the width cuts language names off, so each field gets a full row.
+        Column(modifier = modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            source()
+            IconButton(onClick = actions.onSwap, enabled = canSwap) {
+                Icon(Icons.Filled.SwapVert, contentDescription = t(UiTextKey.TranslateSwapLanguages))
+            }
+            target()
         }
-        IconButton(onClick = actions.onSwap, enabled = state.sourceLanguage != AUTO_DETECT_LANGUAGE) {
-            Icon(Icons.Filled.SwapHoriz, contentDescription = t(UiTextKey.TranslateSwapLanguages))
-        }
-        Box(modifier = Modifier.weight(1f)) {
-            LanguageDropdownField(
-                label = t(UiTextKey.TranslateToLabel),
-                selectedCode = state.targetLanguage,
-                options = state.targetOptions,
-                nameFor = targetNameFor,
-                onSelected = actions.onTargetLanguage,
-            )
+    } else {
+        Row(
+            modifier = modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(modifier = Modifier.weight(1f)) { source() }
+            IconButton(onClick = actions.onSwap, enabled = canSwap) {
+                Icon(Icons.Filled.SwapHoriz, contentDescription = t(UiTextKey.TranslateSwapLanguages))
+            }
+            Box(modifier = Modifier.weight(1f)) { target() }
         }
     }
 }

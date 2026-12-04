@@ -1,11 +1,8 @@
 package com.translator.TalknLearn.screenshots
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.unit.Density
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.google.firebase.Timestamp
 import com.translator.TalknLearn.domain.learning.LearningSummary
@@ -32,7 +29,8 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * The accessibility check at 200% system font size (Phase 6 part 4): the first
  * screens a new user sees, with every `sp` size doubled. Text must wrap or
- * scroll, never be cut off or overlap.
+ * scroll, never be cut off or overlap. Translate, Settings, the Learn hub and
+ * Review have their 200% check next to their other screenshots.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -92,15 +90,8 @@ class LargeFontScreenshotTest {
 
     private fun capture(name: String, content: @Composable () -> Unit) {
         composeRule.setContent {
-            val density = LocalDensity.current
-            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = FONT_SCALE)) {
-                ScreenshotTheme(darkTheme = false) { content() }
-            }
+            LargeFont { ScreenshotTheme(darkTheme = false) { content() } }
         }
         composeRule.onRoot().captureRoboImage("$SCREENSHOT_DIR/$name.png")
-    }
-
-    private companion object {
-        const val FONT_SCALE = 2f
     }
 }

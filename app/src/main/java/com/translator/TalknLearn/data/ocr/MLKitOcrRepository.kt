@@ -2,15 +2,16 @@ package com.translator.TalknLearn.data.ocr
 
 import android.content.Context
 import android.net.Uri
-import com.translator.TalknLearn.model.OcrResult
-import com.translator.TalknLearn.model.TextBlock
-import com.translator.TalknLearn.utils.ErrorMessageMapper
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
 import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
 import com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import com.translator.TalknLearn.model.OcrResult
+import com.translator.TalknLearn.model.TextBlock
+import com.translator.TalknLearn.model.ui.UiTextKey
+import com.translator.TalknLearn.utils.ErrorMessageMapper
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -93,14 +94,14 @@ class MLKitOcrRepository @Inject constructor(
                                 blocks = blocks
                             )
                         } else {
-                            OcrResult.Error("No text detected in image")
+                            OcrResult.Error(UiTextKey.ErrOcrNoText)
                         }
 
                         continuation.resume(result)
                     }
                     .addOnFailureListener { exception ->
-                        val errorMessage = ErrorMessageMapper.mapOcrError(exception.message ?: "OCR processing failed")
-                        continuation.resume(OcrResult.Error(errorMessage))
+                        val key = ErrorMessageMapper.ocrErrorKey(exception.message.orEmpty())
+                        continuation.resume(OcrResult.Error(key))
                     }
 
                 continuation.invokeOnCancellation {
@@ -108,8 +109,7 @@ class MLKitOcrRepository @Inject constructor(
                 }
             }
         } catch (e: Exception) {
-            val errorMessage = ErrorMessageMapper.mapOcrError(e.message ?: "Failed to load image")
-            OcrResult.Error(errorMessage)
+            OcrResult.Error(ErrorMessageMapper.ocrErrorKey(e.message ?: "Failed to load image"))
         }
     }
 }

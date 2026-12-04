@@ -46,10 +46,10 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.translator.TalknLearn.core.RecordAudioPermissionRequest
 import com.translator.TalknLearn.core.StandardScreenScaffold
 import com.translator.TalknLearn.core.UiConstants
 import com.translator.TalknLearn.core.rememberHapticFeedback
+import com.translator.TalknLearn.core.rememberMicrophonePermissionGate
 import com.translator.TalknLearn.core.rememberUiTextFunctions
 import com.translator.TalknLearn.data.azure.AzureLanguageConfig
 import com.translator.TalknLearn.data.settings.TranslateLanguages
@@ -129,8 +129,10 @@ fun SpeechRecognitionScreen(
         copy = { clipboardManager.setText(AnnotatedString(it)) },
         share = { source, target -> shareTranslation(context, source, target) },
     )
-    val actions =
+    val baseActions =
         translateBodyActions(viewModel, tools, languages, supportedLanguages, capture, platform, sender::start)
+    val onMic = rememberMicrophonePermissionGate(onGranted = baseActions.onMic)
+    val actions = baseActions.copy(onMic = onMic)
 
     SpeechScreenScaffold(
         t = t,
@@ -155,7 +157,7 @@ fun SpeechRecognitionScreen(
     }
 }
 
-/** The Translate screen frame: top bar, mic permission, body, conversation link and status lines. */
+/** The Translate screen frame: top bar, body, conversation link and status lines. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SpeechScreenScaffold(
@@ -181,24 +183,24 @@ private fun SpeechScreenScaffold(
             }
         },
     ) { innerPadding ->
-        RecordAudioPermissionRequest(modifier = Modifier.padding(innerPadding)) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-                    .padding(AppSpacing.large),
-                verticalArrangement = Arrangement.spacedBy(AppSpacing.medium),
-            ) {
-                body()
+        // No screen-wide mic gate: typing and the camera work without the
+        // microphone. The mic button asks for it (rememberMicrophonePermissionGate).
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(AppSpacing.large),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.medium),
+        ) {
+            body()
 
-                if (onOpenConversation != null) {
-                    OutlinedButton(onClick = onOpenConversation, modifier = Modifier.fillMaxWidth()) {
-                        Text(t(UiTextKey.SpeechSwitchToConversation))
-                    }
+            if (onOpenConversation != null) {
+                OutlinedButton(onClick = onOpenConversation, modifier = Modifier.fillMaxWidth()) {
+                    Text(t(UiTextKey.SpeechSwitchToConversation))
                 }
-
-                BottomStatusText(statusLines = statusLines)
             }
+
+            BottomStatusText(statusLines = statusLines)
         }
     }
 }

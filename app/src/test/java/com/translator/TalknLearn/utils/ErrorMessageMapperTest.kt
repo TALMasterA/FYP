@@ -2,6 +2,8 @@ package com.translator.TalknLearn.utils
 
 import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.firestore.FirebaseFirestoreException
+import com.translator.TalknLearn.model.ui.BaseUiTexts
+import com.translator.TalknLearn.model.ui.UiTextKey
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -164,116 +166,116 @@ class ErrorMessageMapperTest {
     }
 
     // ══════════════════════════════════════════════════════════════════
-    // mapSpeechRecognitionError
+    // speechRecognitionErrorKey
     // ══════════════════════════════════════════════════════════════════
 
     @Test
-    fun `mapSpeechRecognitionError network keyword`() {
-        val result = ErrorMessageMapper.mapSpeechRecognitionError("network timeout occurred")
+    fun `speechRecognitionErrorKey network keyword`() {
+        val result = englishText(ErrorMessageMapper.speechRecognitionErrorKey("network timeout occurred"))
         assertTrue(result.contains("Network connection failed"))
     }
 
     @Test
-    fun `mapSpeechRecognitionError connection keyword`() {
-        val result = ErrorMessageMapper.mapSpeechRecognitionError("Connection refused")
+    fun `speechRecognitionErrorKey connection keyword`() {
+        val result = englishText(ErrorMessageMapper.speechRecognitionErrorKey("Connection refused"))
         assertTrue(result.contains("Network connection failed"))
     }
 
     @Test
-    fun `mapSpeechRecognitionError timeout keyword`() {
-        val result = ErrorMessageMapper.mapSpeechRecognitionError("Operation timeout")
+    fun `speechRecognitionErrorKey timeout keyword`() {
+        val result = englishText(ErrorMessageMapper.speechRecognitionErrorKey("Operation timeout"))
         assertTrue(result.contains("timed out"))
     }
 
     @Test
-    fun `mapSpeechRecognitionError NoMatch keyword`() {
-        val result = ErrorMessageMapper.mapSpeechRecognitionError("Speech result: NoMatch")
+    fun `speechRecognitionErrorKey NoMatch keyword`() {
+        val result = englishText(ErrorMessageMapper.speechRecognitionErrorKey("Speech result: NoMatch"))
         assertTrue(result.contains("No speech detected"))
     }
 
     @Test
-    fun `mapSpeechRecognitionError BadRequest keyword`() {
-        val result = ErrorMessageMapper.mapSpeechRecognitionError("BadRequest received")
+    fun `speechRecognitionErrorKey BadRequest keyword`() {
+        val result = englishText(ErrorMessageMapper.speechRecognitionErrorKey("BadRequest received"))
         assertTrue(result.contains("Invalid request"))
     }
 
     @Test
-    fun `mapSpeechRecognitionError Forbidden keyword`() {
-        val result = ErrorMessageMapper.mapSpeechRecognitionError("Forbidden access")
+    fun `speechRecognitionErrorKey Forbidden keyword`() {
+        val result = englishText(ErrorMessageMapper.speechRecognitionErrorKey("Forbidden access"))
         assertTrue(result.contains("Authentication failed"))
     }
 
     @Test
-    fun `mapSpeechRecognitionError Unauthorized keyword`() {
-        val result = ErrorMessageMapper.mapSpeechRecognitionError("Unauthorized request")
+    fun `speechRecognitionErrorKey Unauthorized keyword`() {
+        val result = englishText(ErrorMessageMapper.speechRecognitionErrorKey("Unauthorized request"))
         assertTrue(result.contains("Authentication failed"))
     }
 
     @Test
-    fun `mapSpeechRecognitionError unknown error`() {
-        val result = ErrorMessageMapper.mapSpeechRecognitionError("Something went wrong")
+    fun `speechRecognitionErrorKey unknown error`() {
+        val result = englishText(ErrorMessageMapper.speechRecognitionErrorKey("Something went wrong"))
         assertEquals("Speech recognition failed. Please try again.", result)
     }
 
     // ══════════════════════════════════════════════════════════════════
-    // mapTranslationError
+    // translationErrorKey
     // ══════════════════════════════════════════════════════════════════
 
     @Test
-    fun `mapTranslationError network keyword`() {
-        val result = ErrorMessageMapper.mapTranslationError("Network unreachable")
+    fun `translationErrorKey network keyword`() {
+        val result = englishText(ErrorMessageMapper.translationErrorKey("Network unreachable"))
         assertTrue(result.contains("Network connection failed"))
     }
 
     @Test
-    fun `mapTranslationError timeout keyword`() {
-        val result = ErrorMessageMapper.mapTranslationError("Request timeout")
+    fun `translationErrorKey timeout keyword`() {
+        val result = englishText(ErrorMessageMapper.translationErrorKey("Request timeout"))
         assertTrue(result.contains("timed out"))
     }
 
     @Test
-    fun `mapTranslationError rate limit keyword`() {
-        val result = ErrorMessageMapper.mapTranslationError("Rate limit exceeded")
+    fun `translationErrorKey rate limit keyword`() {
+        val result = englishText(ErrorMessageMapper.translationErrorKey("Rate limit exceeded"))
         assertTrue(result.contains("temporarily unavailable"))
     }
 
     @Test
-    fun `mapTranslationError quota keyword`() {
-        val result = ErrorMessageMapper.mapTranslationError("Quota exceeded")
+    fun `translationErrorKey quota keyword`() {
+        val result = englishText(ErrorMessageMapper.translationErrorKey("Quota exceeded"))
         assertTrue(result.contains("temporarily unavailable"))
     }
 
     @Test
-    fun `mapTranslationError invalid keyword`() {
-        val result = ErrorMessageMapper.mapTranslationError("Invalid language pair")
+    fun `translationErrorKey invalid keyword`() {
+        val result = englishText(ErrorMessageMapper.translationErrorKey("Invalid language pair"))
         assertTrue(result.contains("Invalid input"))
     }
 
     @Test
-    fun `mapTranslationError unknown error`() {
-        val result = ErrorMessageMapper.mapTranslationError("Something else")
+    fun `translationErrorKey unknown error`() {
+        val result = englishText(ErrorMessageMapper.translationErrorKey("Something else"))
         assertEquals("Translation failed. Please try again.", result)
     }
 
     // ══════════════════════════════════════════════════════════════════
-    // mapOcrError
+    // ocrErrorKey
     // ══════════════════════════════════════════════════════════════════
 
     @Test
-    fun `mapOcrError no text keyword`() {
-        val result = ErrorMessageMapper.mapOcrError("No text found in image")
+    fun `ocrErrorKey no text keyword`() {
+        val result = englishText(ErrorMessageMapper.ocrErrorKey("No text found in image"))
         assertTrue(result.contains("No text detected"))
     }
 
     @Test
-    fun `mapOcrError failed to load keyword`() {
-        val result = ErrorMessageMapper.mapOcrError("Failed to load image from URI")
+    fun `ocrErrorKey failed to load keyword`() {
+        val result = englishText(ErrorMessageMapper.ocrErrorKey("Failed to load image from URI"))
         assertTrue(result.contains("Failed to load image"))
     }
 
     @Test
-    fun `mapOcrError unknown error`() {
-        val result = ErrorMessageMapper.mapOcrError("Unexpected OCR issue")
+    fun `ocrErrorKey unknown error`() {
+        val result = englishText(ErrorMessageMapper.ocrErrorKey("Unexpected OCR issue"))
         assertEquals("Image recognition failed. Please try again.", result)
     }
 
@@ -296,14 +298,14 @@ class ErrorMessageMapperTest {
     }
 
     @Test
-    fun `mapTranslationError connection keyword returns network message`() {
-        val result = ErrorMessageMapper.mapTranslationError("Connection refused by server")
+    fun `translationErrorKey connection keyword returns network message`() {
+        val result = englishText(ErrorMessageMapper.translationErrorKey("Connection refused by server"))
         assertTrue(result.contains("Network connection failed"))
     }
 
     @Test
-    fun `mapSpeechRecognitionError combined keywords uses first match (network before timeout)`() {
-        val result = ErrorMessageMapper.mapSpeechRecognitionError("network timeout error")
+    fun `speechRecognitionErrorKey combined keywords uses first match (network before timeout)`() {
+        val result = englishText(ErrorMessageMapper.speechRecognitionErrorKey("network timeout error"))
         // "network" matches first in the when clause
         assertTrue(result.contains("Network connection failed"))
     }
@@ -313,4 +315,7 @@ class ErrorMessageMapperTest {
         val result = ErrorMessageMapper.map(RuntimeException("crash"))
         assertEquals("An unexpected error occurred. Please try again.", result)
     }
+
+    /** The English base text of a mapped key, as the user sees it in English. */
+    private fun englishText(key: UiTextKey): String = BaseUiTexts[key.ordinal]
 }

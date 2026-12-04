@@ -1,11 +1,6 @@
 package com.translator.TalknLearn.data.repositories
 
 import android.util.Log
-import com.translator.TalknLearn.data.clients.CloudSpeechTokenClient
-import com.translator.TalknLearn.core.security.SecureStorage
-import com.translator.TalknLearn.data.azure.AzureSpeechProvider
-import com.translator.TalknLearn.model.SpeechResult
-import com.translator.TalknLearn.utils.ErrorMessageMapper
 import com.microsoft.cognitiveservices.speech.AutoDetectSourceLanguageConfig
 import com.microsoft.cognitiveservices.speech.CancellationDetails
 import com.microsoft.cognitiveservices.speech.ResultReason
@@ -17,6 +12,14 @@ import com.microsoft.cognitiveservices.speech.SpeechSynthesisCancellationDetails
 import com.microsoft.cognitiveservices.speech.SpeechSynthesizer
 import com.microsoft.cognitiveservices.speech.audio.AudioConfig
 import com.microsoft.cognitiveservices.speech.util.EventHandler
+import com.translator.TalknLearn.core.security.SecureStorage
+import com.translator.TalknLearn.data.azure.AzureSpeechProvider
+import com.translator.TalknLearn.data.clients.CloudSpeechTokenClient
+import com.translator.TalknLearn.model.LocalizedException
+import com.translator.TalknLearn.model.SpeechResult
+import com.translator.TalknLearn.model.ui.BaseUiTexts
+import com.translator.TalknLearn.model.ui.UiTextKey
+import com.translator.TalknLearn.utils.ErrorMessageMapper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.concurrent.TimeUnit
@@ -142,12 +145,12 @@ class AzureSpeechRepository(
                         }
                     logAndError(
                         tag = "AzureSpeech",
-                        userMessage = ErrorMessageMapper.mapSpeechRecognitionError(errorDetails),
+                        userMessage = ErrorMessageMapper.speechRecognitionErrorKey(errorDetails),
                         logMessage = "Speech not recognized, reason: $errorDetails"
                     )
                 }
             } catch (ex: Exception) {
-                logAndError(tag = "AzureSpeech", userMessage = ErrorMessageMapper.map(ex), ex = ex)
+                logAndError(tag = "AzureSpeech", userMessage = ErrorMessageMapper.mapKey(ex), ex = ex)
             } finally {
                 // Close in reverse-creation order; small delay lets native threads settle
                 runCatching { recognizer?.close() }
@@ -194,11 +197,11 @@ class AzureSpeechRepository(
                     result.reason.toString()
                 }
                 Log.e("AzureSpeech", "Auto-detect recognition failed: $errorDetails")
-                Result.failure(Exception(ErrorMessageMapper.mapSpeechRecognitionError(errorDetails)))
+                Result.failure(LocalizedException(ErrorMessageMapper.speechRecognitionErrorKey(errorDetails)))
             }
         } catch (ex: Exception) {
             Log.e("AzureSpeech", "Error in auto-detect recognition", ex)
-            Result.failure(Exception(ErrorMessageMapper.map(ex)))
+            Result.failure(LocalizedException(ErrorMessageMapper.mapKey(ex)))
         } finally {
             runCatching { recognizer?.close() }
             runCatching { audioConfig?.close() }
@@ -217,7 +220,7 @@ class AzureSpeechRepository(
      */
     override suspend fun speak(text: String, languageCode: String, voiceName: String?): SpeechResult =
         withContext(Dispatchers.IO) {
-            if (text.isBlank()) return@withContext SpeechResult.Error("No text to speak")
+            if (text.isBlank()) return@withContext SpeechResult.Error(UiTextKey.ErrTtsNoText)
 
             var speechConfig: SpeechConfig? = null
             var synthesizer: SpeechSynthesizer? = null
@@ -240,14 +243,14 @@ class AzureSpeechRepository(
                         val errorDetails = "TTS canceled: ${cancellation.reason}. ${cancellation.errorDetails}"
                         logAndError(
                             tag = "AzureTTS",
-                            userMessage = ErrorMessageMapper.mapSpeechRecognitionError(errorDetails),
+                            userMessage = ErrorMessageMapper.speechRecognitionErrorKey(errorDetails),
                             logMessage = errorDetails
                         )
                     }
-                    else -> logAndError(tag = "AzureTTS", userMessage = "Speech synthesis failed. Please try again.")
+                    else -> logAndError(tag = "AzureTTS", userMessage = UiTextKey.ErrTtsFailed)
                 }
             } catch (ex: Exception) {
-                logAndError(tag = "AzureTTS", userMessage = ErrorMessageMapper.map(ex), ex = ex)
+                logAndError(tag = "AzureTTS", userMessage = ErrorMessageMapper.mapKey(ex), ex = ex)
             } finally {
                 // Synthesizer must be closed before speechConfig to avoid native mutex crash
                 runCatching { synthesizer?.close() }
@@ -269,7 +272,7 @@ class AzureSpeechRepository(
         languageCode: String,
         onPartial: (String) -> Unit,
         onFinal: (String) -> Unit,
-        onError: (String) -> Unit
+        onError: (SpeechResult.Error) -> Unit
     ): SpeechRecognizer = withContext(Dispatchers.IO) {
         // Ensure any previous session is fully torn down before creating another.
         val previous = synchronized(continuousSessionLock) {
@@ -296,7 +299,7 @@ class AzureSpeechRepository(
                 ResultReason.Canceled -> {
                     val det = CancellationDetails.fromResult(result)
                     val errorDetails = "Canceled: ${det.reason} - ${det.errorDetails}"
-                    onError(ErrorMessageMapper.mapSpeechRecognitionError(errorDetails))
+                    onError(SpeechResult.Error(ErrorMessageMapper.speechRecognitionErrorKey(errorDetails)))
                 }
 
                 else -> Unit
@@ -306,7 +309,7 @@ class AzureSpeechRepository(
         val canceledListener = EventHandler<SpeechRecognitionCanceledEventArgs> { _, e ->
             val det = CancellationDetails.fromResult(e.result)
             val errorDetails = "Canceled: ${det.reason} - ${det.errorDetails}"
-            onError(ErrorMessageMapper.mapSpeechRecognitionError(errorDetails))
+            onError(SpeechResult.Error(ErrorMessageMapper.speechRecognitionErrorKey(errorDetails)))
         }
 
         recognizer.recognizing.addEventListener(recognizingListener)
@@ -387,8 +390,8 @@ class AzureSpeechRepository(
 
     private fun logAndError(
         tag: String,
-        userMessage: String,
-        logMessage: String = userMessage,
+        userMessage: UiTextKey,
+        logMessage: String = BaseUiTexts[userMessage.ordinal],
         ex: Exception? = null
     ): SpeechResult.Error {
         if (ex != null) Log.e(tag, logMessage, ex) else Log.e(tag, logMessage)

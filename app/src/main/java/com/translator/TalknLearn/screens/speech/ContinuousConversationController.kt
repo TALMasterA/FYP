@@ -70,13 +70,8 @@ internal class ContinuousConversationController(
         )
     }
 
-    private fun isRateLimitError(message: String): Boolean {
-        val lowered = message.lowercase()
-        return lowered.contains("resource-exhausted") ||
-            lowered.contains("rate limit") ||
-            lowered.contains("too many requests") ||
-            lowered.contains("429")
-    }
+    /** The repository maps quota and 429 errors to [UiTextKey.ErrServiceBusy]. */
+    private fun isRateLimitError(error: SpeechResult.Error): Boolean = error.key == UiTextKey.ErrServiceBusy
 
     fun start(
         speakingLang: String,
@@ -155,9 +150,9 @@ internal class ContinuousConversationController(
                                 }
 
                                 is SpeechResult.Error -> {
-                                    setStatus(StatusText(UiTextKey.ContinuousStatusTranslationError, mapOf("detail" to tr.message)))
-                                    if (isRateLimitError(tr.message)) {
-                                        setStatus(StatusText(UiTextKey.ContinuousStatusRateLimited, mapOf("detail" to tr.message)))
+                                    setStatus(tr.status(UiTextKey.ContinuousStatusTranslationError))
+                                    if (isRateLimitError(tr)) {
+                                        setStatus(tr.status(UiTextKey.ContinuousStatusRateLimited))
                                         stop()
                                     }
                                 }
@@ -166,9 +161,9 @@ internal class ContinuousConversationController(
                             isContinuousProcessing = false
                         }
                     },
-                    onError = { msg ->
+                    onError = { error ->
                         scope.launch {
-                            setStatus(StatusText(UiTextKey.ContinuousStatusRecognitionError, mapOf("detail" to msg)))
+                            setStatus(error.status(UiTextKey.ContinuousStatusRecognitionError))
                             stop()
                         }
                     },

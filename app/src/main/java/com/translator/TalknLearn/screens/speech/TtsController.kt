@@ -51,7 +51,7 @@ internal class TtsController(
                     is SpeechResult.Error -> {
                         setSpeechState(
                             getSpeechState().copy(
-                                ttsStatus = StatusText(UiTextKey.TtsError, mapOf("detail" to result.message)),
+                                ttsStatus = result.status(UiTextKey.TtsError),
                             )
                         )
                         delay(UiConstants.TTS_ERROR_WAIT_MS)

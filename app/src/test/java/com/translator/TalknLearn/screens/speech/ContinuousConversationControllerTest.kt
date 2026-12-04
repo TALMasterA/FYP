@@ -108,7 +108,7 @@ class ContinuousConversationControllerTest {
     private data class CallbackHolder(
         var onPartial: ((String) -> Unit)? = null,
         var onFinal: ((String) -> Unit)? = null,
-        var onError: ((String) -> Unit)? = null,
+        var onError: ((SpeechResult.Error) -> Unit)? = null,
     )
 
     private fun stubUseCaseCapturingCallbacks(
@@ -462,6 +462,27 @@ class ContinuousConversationControllerTest {
         assertTrue("Should not save history on error", savedHistoryEntries.isEmpty())
     }
 
+    @Test
+    fun `rate-limited translation shows the rate-limit status and stops`() = runTest {
+        val controller = buildController()
+        val holder = stubUseCaseCapturingCallbacks()
+
+        whenever(translateTextUseCase.invoke(any(), any(), any()))
+            .thenReturn(SpeechResult.Error(UiTextKey.ErrServiceBusy))
+
+        controller.start("en-US", "zh-CN", isFromPersonA = true, resetSession = false)
+        advanceUntilIdle()
+
+        holder.onFinal?.invoke("hello")
+        advanceUntilIdle()
+
+        assertEquals(
+            StatusText(UiTextKey.ContinuousStatusRateLimited, keyArgs = mapOf("detail" to UiTextKey.ErrServiceBusy)),
+            statusMessages.last(),
+        )
+        assertFalse("Should stop when rate limited", controller.isContinuousRunning)
+    }
+
     // ── 12. onError callback ────────────────────────────────────────
 
     @Test
@@ -474,7 +495,7 @@ class ContinuousConversationControllerTest {
         assertTrue("Should be running", controller.isContinuousRunning)
 
         // Simulate a recognition error from the Azure SDK.
-        holder.onError?.invoke("Microphone disconnected")
+        holder.onError?.invoke(SpeechResult.Error(UiTextKey.ErrSpeechNoMatch))
         advanceUntilIdle()
 
         assertFalse("Should not be running after error", controller.isContinuousRunning)
@@ -483,7 +504,7 @@ class ContinuousConversationControllerTest {
             statusMessages.any {
                 it == StatusText(
                     UiTextKey.ContinuousStatusRecognitionError,
-                    mapOf("detail" to "Microphone disconnected"),
+                    keyArgs = mapOf("detail" to UiTextKey.ErrSpeechNoMatch),
                 )
             },
         )

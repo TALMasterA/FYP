@@ -1,5 +1,7 @@
 package com.translator.TalknLearn.utils
 
+import com.translator.TalknLearn.model.ui.BaseUiTexts
+import com.translator.TalknLearn.model.ui.UiTextKey
 import org.junit.Assert.*
 import org.junit.Test
 import java.io.IOException
@@ -72,43 +74,43 @@ class ErrorHandlingTest {
 
     @Test
     fun `speech network error mapped correctly`() {
-        val result = ErrorMessageMapper.mapSpeechRecognitionError("connection failed to server")
+        val result = englishText(ErrorMessageMapper.speechRecognitionErrorKey("connection failed to server"))
         assertTrue(result.contains("Network"))
     }
 
     @Test
     fun `speech timeout error mapped correctly`() {
-        val result = ErrorMessageMapper.mapSpeechRecognitionError("timeout reached")
+        val result = englishText(ErrorMessageMapper.speechRecognitionErrorKey("timeout reached"))
         assertTrue(result.contains("timed out"))
     }
 
     @Test
     fun `speech NoMatch error mapped correctly`() {
-        val result = ErrorMessageMapper.mapSpeechRecognitionError("NoMatch detected")
+        val result = englishText(ErrorMessageMapper.speechRecognitionErrorKey("NoMatch detected"))
         assertTrue(result.contains("No speech detected"))
     }
 
     @Test
     fun `speech BadRequest error mapped correctly`() {
-        val result = ErrorMessageMapper.mapSpeechRecognitionError("BadRequest: invalid params")
+        val result = englishText(ErrorMessageMapper.speechRecognitionErrorKey("BadRequest: invalid params"))
         assertTrue(result.contains("Invalid request"))
     }
 
     @Test
     fun `speech Forbidden error mapped correctly`() {
-        val result = ErrorMessageMapper.mapSpeechRecognitionError("Forbidden: invalid key")
+        val result = englishText(ErrorMessageMapper.speechRecognitionErrorKey("Forbidden: invalid key"))
         assertTrue(result.contains("Authentication"))
     }
 
     @Test
     fun `speech Unauthorized error mapped correctly`() {
-        val result = ErrorMessageMapper.mapSpeechRecognitionError("Unauthorized access")
+        val result = englishText(ErrorMessageMapper.speechRecognitionErrorKey("Unauthorized access"))
         assertTrue(result.contains("Authentication"))
     }
 
     @Test
     fun `speech unknown error returns generic message`() {
-        val result = ErrorMessageMapper.mapSpeechRecognitionError("xyz unknown issue")
+        val result = englishText(ErrorMessageMapper.speechRecognitionErrorKey("xyz unknown issue"))
         assertEquals("Speech recognition failed. Please try again.", result)
     }
 
@@ -116,43 +118,44 @@ class ErrorHandlingTest {
 
     @Test
     fun `translation network error mapped correctly`() {
-        val result = ErrorMessageMapper.mapTranslationError("network connection lost")
+        val result = englishText(ErrorMessageMapper.translationErrorKey("network connection lost"))
         assertTrue(result.contains("Network"))
     }
 
     @Test
     fun `translation timeout error mapped correctly`() {
-        val result = ErrorMessageMapper.mapTranslationError("request timeout exceeded")
+        val result = englishText(ErrorMessageMapper.translationErrorKey("request timeout exceeded"))
         assertTrue(result.contains("timed out"))
     }
 
     @Test
     fun `translation rate limit error mapped correctly`() {
-        val result = ErrorMessageMapper.mapTranslationError("rate limit exceeded")
+        val result = englishText(ErrorMessageMapper.translationErrorKey("rate limit exceeded"))
         assertTrue(result.contains("temporarily unavailable"))
     }
 
     @Test
     fun `translation quota error mapped correctly`() {
-        val result = ErrorMessageMapper.mapTranslationError("quota exhausted")
+        val result = englishText(ErrorMessageMapper.translationErrorKey("quota exhausted"))
         assertTrue(result.contains("temporarily unavailable"))
     }
 
     @Test
     fun `translation resource-exhausted error mapped correctly`() {
-        val result = ErrorMessageMapper.mapTranslationError("FirebaseFunctionsException: resource-exhausted")
+        val key = ErrorMessageMapper.translationErrorKey("FirebaseFunctionsException: resource-exhausted")
+        val result = englishText(key)
         assertTrue(result.contains("temporarily unavailable"))
     }
 
     @Test
     fun `translation invalid input error mapped correctly`() {
-        val result = ErrorMessageMapper.mapTranslationError("invalid text input")
+        val result = englishText(ErrorMessageMapper.translationErrorKey("invalid text input"))
         assertTrue(result.contains("Invalid input"))
     }
 
     @Test
     fun `translation unknown error returns generic message`() {
-        val result = ErrorMessageMapper.mapTranslationError("xyz error")
+        val result = englishText(ErrorMessageMapper.translationErrorKey("xyz error"))
         assertEquals("Translation failed. Please try again.", result)
     }
 
@@ -160,19 +163,19 @@ class ErrorHandlingTest {
 
     @Test
     fun `OCR no text error mapped correctly`() {
-        val result = ErrorMessageMapper.mapOcrError("no text found in image")
+        val result = englishText(ErrorMessageMapper.ocrErrorKey("no text found in image"))
         assertTrue(result.contains("No text detected"))
     }
 
     @Test
     fun `OCR failed to load error mapped correctly`() {
-        val result = ErrorMessageMapper.mapOcrError("failed to load bitmap")
+        val result = englishText(ErrorMessageMapper.ocrErrorKey("failed to load bitmap"))
         assertTrue(result.contains("Failed to load image"))
     }
 
     @Test
     fun `OCR unknown error returns generic message`() {
-        val result = ErrorMessageMapper.mapOcrError("xyz error")
+        val result = englishText(ErrorMessageMapper.ocrErrorKey("xyz error"))
         assertEquals("Image recognition failed. Please try again.", result)
     }
 
@@ -214,4 +217,7 @@ class ErrorHandlingTest {
             )
         }
     }
+
+    /** The English base text of a mapped key, as the user sees it in English. */
+    private fun englishText(key: UiTextKey): String = BaseUiTexts[key.ordinal]
 }

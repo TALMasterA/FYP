@@ -860,6 +860,36 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "How to earn coins",
     // ShopCoinsSpendLine
     "• Spend coins here on more history records and new color palettes",
+    // ErrSpeechTimedOut
+    "Recognition timed out. Please try again.",
+    // ErrSpeechNoMatch
+    "No speech detected. Please speak clearly and try again.",
+    // ErrSpeechBadRequest
+    "Invalid request. Please check your settings.",
+    // ErrSpeechFailed
+    "Speech recognition failed. Please try again.",
+    // ErrTranslationTimedOut
+    "Translation timed out. Please try again.",
+    // ErrServiceBusy
+    "Service temporarily unavailable. Please try again later.",
+    // ErrTranslationUnavailable
+    "Translation service unavailable. Please restart the app and try again.",
+    // ErrTranslationInvalidInput
+    "Invalid input. Please check your text and try again.",
+    // ErrTranslationFailed
+    "Translation failed. Please try again.",
+    // ErrLanguageNotSupported
+    "Selected language is not supported.",
+    // ErrOcrNoText
+    "No text detected in image. Please try a clearer image.",
+    // ErrOcrLoadFailed
+    "Failed to load image. Please try again.",
+    // ErrOcrFailed
+    "Image recognition failed. Please try again.",
+    // ErrTtsFailed
+    "Speech synthesis failed. Please try again.",
+    // ErrTtsNoText
+    "No text to speak.",
 
     // --- Extended Error Messages (localized) ---
 )

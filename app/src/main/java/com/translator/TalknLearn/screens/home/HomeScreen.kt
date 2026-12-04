@@ -52,6 +52,7 @@ import com.translator.TalknLearn.ui.components.ListGroup
 import com.translator.TalknLearn.ui.components.ListRow
 import com.translator.TalknLearn.ui.components.ProgressRing
 import com.translator.TalknLearn.ui.components.SectionHeader
+import com.translator.TalknLearn.ui.components.isLargeFontScale
 import com.translator.TalknLearn.ui.theme.AppSizes
 import com.translator.TalknLearn.ui.theme.AppSpacing
 
@@ -59,7 +60,6 @@ private val QuickActionIconSize = 32.dp
 private val TodayRingSize = 72.dp
 
 /** From this system font scale up, the Home shortcuts are stacked, one per row. */
-private const val STACKED_TILES_FONT_SCALE = 1.3f
 
 /** Where each Home action goes. Grouped so the screen has one callback parameter. */
 data class HomeActions(
@@ -292,7 +292,7 @@ private fun QuickActions(t: (UiTextKey) -> String, actions: HomeActions) {
             title = t(UiTextKey.HomeQuickActionsTitle),
             description = t(UiTextKey.HomeInstructions),
         )
-        if (LocalDensity.current.fontScale >= STACKED_TILES_FONT_SCALE) {
+        if (isLargeFontScale()) {
             // Large system font: three tiles side by side would cut words in half, so stack them.
             Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.small)) {
                 tiles.forEach { QuickActionTile(it, stacked = true, modifier = Modifier.fillMaxWidth()) }
