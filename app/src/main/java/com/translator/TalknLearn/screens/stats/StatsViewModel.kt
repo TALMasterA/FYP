@@ -15,7 +15,6 @@ import com.translator.TalknLearn.model.QuizAttempt
 import com.translator.TalknLearn.model.UserId
 import com.translator.TalknLearn.model.user.AuthState
 import com.translator.TalknLearn.screens.home.progressFor
-import com.translator.TalknLearn.screens.home.translationDays
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -67,14 +66,14 @@ class StatsViewModel @Inject constructor(
     val uiState: StateFlow<StatsUiState> =
         combine(
             progressFor(authRepository.currentUserState, progressRepository),
-            sharedHistoryDataSource.historyRecords,
+            sharedHistoryDataSource.translationDays,
             sharedHistoryDataSource.languageCounts,
             sharedSettings.settings.map { it.primaryLanguageCode },
             quizScores,
-        ) { progress, records, counts, primary, scores ->
+        ) { progress, days, counts, primary, scores ->
             buildStatsUiState(
-                progress = progress,
-                translationDays = translationDays(records),
+                progress = progress.takeIf { days != null },
+                translationDays = days.orEmpty(),
                 languageCounts = counts,
                 primaryLanguageCode = primary,
                 quizScores = scores,

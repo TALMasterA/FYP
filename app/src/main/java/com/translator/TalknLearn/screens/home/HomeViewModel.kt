@@ -11,10 +11,10 @@ import com.translator.TalknLearn.model.user.AuthState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -42,8 +42,9 @@ class HomeViewModel @Inject constructor(
             authRepository.currentUserState,
             sharedHistoryDataSource.historyRecords,
             progressFor(authRepository.currentUserState, progressRepository),
-        ) { auth, records, progress ->
-            buildHomeUiState(auth, records, progress, LocalDate.now().toEpochDay())
+            sharedHistoryDataSource.translationDays,
+        ) { auth, records, progress, days ->
+            buildHomeUiState(auth, records, progress, LocalDate.now().toEpochDay(), days)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), HomeUiState())
 
     private companion object {

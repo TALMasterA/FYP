@@ -39,7 +39,6 @@ class WordBankFilterTest {
         isGenerating: Boolean = false,
         canRegenerate: Boolean = false,
         newRecordCount: Int = 0,
-        error: String? = null,
     ) = wordBankGenerateState(
         hasWordBank = hasWordBank,
         isGenerating = isGenerating,
@@ -47,7 +46,6 @@ class WordBankFilterTest {
         newRecordCount = newRecordCount,
         currentHistoryCount = 60,
         minRecords = 20,
-        error = error,
     )
 
     @Test
@@ -125,11 +123,10 @@ class WordBankFilterTest {
 
     @Test
     fun `refresh is on when enough new records, and off while generating`() {
-        val ready = generateState(canRegenerate = true, newRecordCount = 25, error = "x")
+        val ready = generateState(canRegenerate = true, newRecordCount = 25)
         assertTrue(ready.enabled)
         assertEquals(0, ready.recordsNeeded)
         assertEquals(1f, ready.progress, 0.0001f)
-        assertEquals("x", ready.error)
         assertFalse(generateState(isGenerating = true, canRegenerate = true, newRecordCount = 25).enabled)
     }
 }

@@ -51,8 +51,8 @@ class QuizGenerationRepositoryImpl @Inject constructor(
         // Get recent unique words (excluding already selected frequent ones)
         // Sort by timestamp descending so distinctBy keeps the most recent occurrence
         val recent = records
-            .takeLast(targetSize * 2) // Look at more recent records
             .sortedByDescending { it.timestamp }
+            .take(targetSize * 2)
             .distinctBy { it.sourceText.lowercase().trim() }
             .filterNot { record ->
                 frequent.any { it.sourceText.lowercase().trim() == record.sourceText.lowercase().trim() }

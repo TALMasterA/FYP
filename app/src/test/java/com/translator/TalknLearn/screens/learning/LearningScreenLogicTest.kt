@@ -116,7 +116,6 @@ class LearningScreenLogicTest {
         assertTrue(state.isLoading)
         assertNull(state.error)
         assertEquals("en-US", state.primaryLanguageCode)
-        assertTrue(state.records.isEmpty())
         assertTrue(state.clusters.isEmpty())
         assertNull(state.generatingLanguageCode)
         assertNull(state.generatingQuizLanguageCode)

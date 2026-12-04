@@ -996,6 +996,7 @@ val PtBrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "Versão: {version}",
     UiTextKey.NavSignInToUse to "Entre para usar {feature}.",
     UiTextKey.NavSignInAction to "Entrar",
+    UiTextKey.NavTabLocked to "Bloqueado",
     UiTextKey.HomeRecentTitle to "Traduções recentes",
     UiTextKey.HomeRecentEmpty to "Suas traduções mais recentes aparecerão aqui.",
     UiTextKey.HomeSeeAll to "Ver tudo",

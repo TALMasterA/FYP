@@ -168,7 +168,9 @@ For document creation fallback: catch `FirebaseFirestoreException`, only fallbac
 
 **Invariant:** Capped at `UserSettings.historyViewLimit` (30–60). Expansion requires coin purchase.
 
-**Rule:** Never increase `DEFAULT_HISTORY_LIMIT` — it controls a Firestore read quota boundary.
+**Rule:** Never increase `DEFAULT_HISTORY_LIMIT`. History keeps one capped live listener. Default observer starts preserve the active limit, and account changes clear the listener state and cached counts. Only the server changes the purchased limit or the account's unlocked palettes.
+
+Home and Stats share translation activity. When the display listener reaches its cap, the shared source reads history in bounded pages and keeps only local dates. Generation queries matching source or target language before limiting results, using the `history` composite indexes for `sourceLang` or `targetLang` plus `timestamp`.
 
 **HistoryViewModel Reactive Tracking:** The `historyJob` must use `combine(historyRecords, isLoading, error)` to track all three SharedHistoryDataSource flows reactively. Never capture the limit in a closure — always read `_uiState.value.historyViewLimit` at collect time so limit expansions are reflected immediately.
 
@@ -861,7 +863,7 @@ The following components cannot be unit tested due to Android framework dependen
 1. **Grades:** Again = 1, Hard = 3, Good = 4, Easy = 5 (SM-2 quality). Below 3 resets the card: repetitions 0, due tomorrow.
 2. **Good** follows SM-2: 1 day, then 6 days, then interval × ease. Hard is shorter and Easy longer than Good, so the four buttons always show different times.
 3. **Limits:** ease ≥ `MIN_EASE` (1.3); interval ≤ `MAX_INTERVAL_DAYS` (365); a session has at most `MAX_SESSION_SIZE` (20) cards, due cards first, and at most `MAX_NEW_PER_SESSION` (10) new ones.
-4. **Size cap:** at most `MAX_TRACKED_CARDS` (1,500) cards per language pair, with short field names (`i`, `e`, `r`, `d`), so the document stays far below the 1 MiB Firestore limit. Cards whose word was deleted are removed with `removeCards`.
+4. **Size cap:** at most `MAX_TRACKED_CARDS` (1,500) cards per language pair, with short field names (`i`, `e`, `r`, `d`), so the document stays far below the 1 MiB Firestore limit. Cards whose word was deleted are removed with `removeCards`. Custom-word pruning requires a complete server snapshot. A cached, truncated, or failed read preserves existing schedules.
 
 **Guard:** `ReviewSchedulerTest`.
 
@@ -869,7 +871,7 @@ The following components cannot be unit tested due to Android framework dependen
 
 ## 43. Streak and Daily Goal — Counting Invariant
 
-**Invariant:** Activity for a day = translations that day + review cards graded + quiz answers. Translations are **not** written to `learning_progress`; they are counted from the history records the app already listens to (`LearningStreak.mergeActivity`), so the translate path has no extra Firestore write.
+**Invariant:** Activity for a day = translations that day + review cards graded + quiz answers. Translations are **not** written to `learning_progress`; they are counted from history by the shared source (§7) and combined with saved activity by `LearningStreak.mergeActivity`. Translation needs no extra Firestore write.
 
 **Rules:**
 1. `LearningStreak` is pure Kotlin. All days are local epoch days in the device time zone (`epochDayOf`).

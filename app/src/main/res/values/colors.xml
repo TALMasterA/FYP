@@ -11,6 +11,8 @@
     <!-- Splash screen colors (matching pen-file design) -->
     <color name="splash_background">#FAFAFA</color>
     <color name="splash_icon_bg">#1565C0</color>
+    <color name="splash_logo_circle">#1A237E</color>
+    <color name="splash_logo_secondary_glyph">#FFFFFF</color>
 
     <!-- App brand colors -->
     <color name="brand_primary">#1565C0</color>

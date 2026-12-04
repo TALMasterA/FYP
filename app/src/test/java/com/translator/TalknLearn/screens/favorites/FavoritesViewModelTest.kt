@@ -586,6 +586,24 @@ class FavoritesViewModelTest {
     }
 
     @Test
+    fun `saveNote clears the failure message after a successful retry`() = runTest {
+        signInWithOneFavorite(note = "Old")
+        favoritesRepo.stub {
+            onBlocking { updateFavoriteNote(any(), any(), any()) } doReturn Result.failure(RuntimeException("offline"))
+        }
+        viewModel.saveNote("fav1", "New")
+        assertEquals(StatusText(UiTextKey.FavoritesNoteSaveFailed), viewModel.uiState.value.error)
+
+        favoritesRepo.stub {
+            onBlocking { updateFavoriteNote(any(), any(), any()) } doReturn Result.success(Unit)
+        }
+        viewModel.saveNote("fav1", "New")
+
+        assertNull(viewModel.uiState.value.error)
+        assertEquals(StatusText(UiTextKey.FavoritesNoteSaved), viewModel.uiState.value.message)
+    }
+
+    @Test
     fun `saveNote skips an unchanged note or an unknown favorite`() = runTest {
         signInWithOneFavorite(note = "Polite")
 

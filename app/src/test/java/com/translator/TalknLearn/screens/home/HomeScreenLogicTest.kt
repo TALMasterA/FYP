@@ -11,7 +11,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
-import java.time.ZoneId
 
 /** Rules behind the Home dashboard (Phase 3). */
 class HomeScreenLogicTest {
@@ -96,10 +95,9 @@ class HomeScreenLogicTest {
     fun `summary counts saved activity and today's translations`() {
         val today = LocalDate.of(2026, 11, 29)
         val todayDay = today.toEpochDay()
-        val noon = today.atTime(12, 0).atZone(ZoneId.systemDefault()).toEpochSecond()
         val progress = LearningProgress(dailyGoal = 5, activity = mapOf(todayDay to 2, todayDay - 1 to 4))
 
-        val summary = buildHomeUiState(loggedIn, listOf(record("a", noon)), progress, todayDay).summary!!
+        val summary = buildHomeUiState(loggedIn, emptyList(), progress, todayDay, listOf(todayDay)).summary!!
 
         assertEquals(3, summary.todayCount)
         assertEquals(5, summary.dailyGoal)
@@ -107,9 +105,14 @@ class HomeScreenLogicTest {
     }
 
     @Test
-    fun `translation days use the local date of each record`() {
-        val day = LocalDate.of(2026, 1, 2)
-        val seconds = day.atTime(23, 30).atZone(ZoneId.systemDefault()).toEpochSecond()
-        assertEquals(listOf(day.toEpochDay()), translationDays(listOf(record("a", seconds))))
+    fun `summary includes activity beyond the visible history limit`() {
+        val today = LocalDate.of(2026, 11, 29).toEpochDay()
+        val days = List(42) { today } + listOf(today - 1, today - 2)
+
+        val summary = buildHomeUiState(loggedIn, emptyList(), LearningProgress(), today, days).summary!!
+
+        assertEquals(42, summary.todayCount)
+        assertEquals(3, summary.currentStreak)
+        assertEquals(listOf(1, 1, 42), summary.calendar.takeLast(3))
     }
 }

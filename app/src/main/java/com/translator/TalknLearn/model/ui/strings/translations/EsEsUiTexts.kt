@@ -998,6 +998,7 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "Versión: {version}",
     UiTextKey.NavSignInToUse to "Inicia sesión para usar {feature}.",
     UiTextKey.NavSignInAction to "Iniciar sesión",
+    UiTextKey.NavTabLocked to "Bloqueado",
     UiTextKey.HomeRecentTitle to "Traducciones recientes",
     UiTextKey.HomeRecentEmpty to "Tus últimas traducciones aparecerán aquí.",
     UiTextKey.HomeSeeAll to "Ver todo",

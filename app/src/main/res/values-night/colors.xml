@@ -2,4 +2,7 @@
 <resources>
     <!-- Dark splash background, so a dark-mode phone does not flash white on launch. -->
     <color name="splash_background">#121212</color>
+    <color name="splash_icon_bg">@color/splash_logo_circle</color>
+    <color name="splash_logo_circle">#586BD4</color>
+    <color name="splash_logo_secondary_glyph">#1A237E</color>
 </resources>

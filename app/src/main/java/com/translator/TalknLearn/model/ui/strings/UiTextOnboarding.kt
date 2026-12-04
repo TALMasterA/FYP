@@ -603,6 +603,8 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "Sign in to use {feature}.",
     // NavSignInAction
     "Sign in",
+    // NavTabLocked
+    "Locked",
 
     // --- Phase 3: Home dashboard ---
     // HomeRecentTitle

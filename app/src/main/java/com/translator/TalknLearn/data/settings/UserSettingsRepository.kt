@@ -19,7 +19,6 @@ interface UserSettingsRepository {
     suspend fun setPrimaryLanguage(userId: UserId, languageCode: LanguageCode)
     suspend fun setThemeMode(userId: UserId, themeMode: String)
     suspend fun setColorPalette(userId: UserId, paletteId: PaletteId)
-    suspend fun unlockColorPalette(userId: UserId, paletteId: PaletteId)
     suspend fun setVoiceForLanguage(userId: UserId, languageCode: LanguageCode, voiceName: VoiceName)
 
     /**
@@ -39,7 +38,6 @@ interface UserSettingsRepository {
     /**
      * Expand history view limit by increment (costs coins).
      */
-    suspend fun expandHistoryViewLimit(userId: UserId, newLimit: Int)
 
     /**
      * Record the timestamp when the user's username was last changed.

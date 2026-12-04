@@ -1,15 +1,22 @@
 package com.translator.TalknLearn.data.history
 
 import android.util.Log
-import com.translator.TalknLearn.core.performance.TimedCache
+import com.translator.TalknLearn.domain.learning.LearningStreak
 import com.translator.TalknLearn.model.LanguageCode
 import com.translator.TalknLearn.model.TranslationRecord
 import com.translator.TalknLearn.model.UserId
 import com.translator.TalknLearn.model.user.UserSettings
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -34,11 +41,15 @@ class SharedHistoryDataSource @Inject constructor(
 
     private var currentUserId: String? = null
     private var currentLimit: Long = UserSettings.BASE_HISTORY_LIMIT.toLong()
-    private var historyJob: kotlinx.coroutines.Job? = null
+    private var historyJob: Job? = null
+    private var countRequest = 0L
 
     // Cached history records - shared across all subscribers
     private val _historyRecords = MutableStateFlow<List<TranslationRecord>>(emptyList())
     val historyRecords: StateFlow<List<TranslationRecord>> = _historyRecords.asStateFlow()
+
+    private val _translationDays = MutableStateFlow<List<Long>?>(null)
+    val translationDays: StateFlow<List<Long>?> = _translationDays.asStateFlow()
 
     // Loading and error states
     private val _isLoading = MutableStateFlow(false)
@@ -55,21 +66,20 @@ class SharedHistoryDataSource @Inject constructor(
     private val _languageCounts = MutableStateFlow<Map<String, Int>>(emptyMap())
     val languageCounts: StateFlow<Map<String, Int>> = _languageCounts.asStateFlow()
 
-    // Cache for filtered language records (Priority 2 #8: Cache Filtered History Results)
-    // Uses TimedCache with 30-second TTL to avoid stale data while reducing repeated O(n) filtering
-    private val _languageRecordsCache = TimedCache<String, List<TranslationRecord>>(ttlMillis = 30_000L)
-
     /**
-     * Start observing history for a user with optional limit.
-     * If already observing the same user with the same limit, does nothing (reuses existing listener).
+     * Shares one listener across screens. Default starts keep the same user's current display limit.
+     * To change the limit explicitly, call [updateLimit].
      */
     fun startObserving(userId: String, limit: Long = UserSettings.BASE_HISTORY_LIMIT.toLong()) {
-        if (userId == currentUserId && limit == currentLimit && historyJob?.isActive == true) {
-            // Already observing this user with same limit, no need to create new listener
+        if (userId != currentUserId) {
+            stopObserving()
+        } else if (limit <= currentLimit && historyJob?.isActive == true) {
             return
         }
+        observe(userId, if (userId == currentUserId) maxOf(limit, currentLimit) else limit)
+    }
 
-        // Cancel previous listener if any
+    private fun observe(userId: String, limit: Long) {
         historyJob?.cancel()
         currentUserId = userId
         currentLimit = limit
@@ -78,20 +88,34 @@ class SharedHistoryDataSource @Inject constructor(
 
         historyJob = scope.launch {
             historyRepo.getHistory(UserId(userId), limit)
-                .catch { e ->
+                .catch { error ->
                     _isLoading.value = false
-                    _error.value = e.message
-                    _historyRecords.value = emptyList()
-                    _historyCount.value = 0
+                    _error.value = error.message ?: error.javaClass.simpleName
                 }
-                .collect { records ->
-                    _isLoading.value = false
-                    _error.value = null
+                .collectLatest { records ->
                     _historyRecords.value = records
                     _historyCount.value = records.size
-                    // Clear language records cache when history updates
-                    _languageRecordsCache.clear()
+                    _isLoading.value = false
+                    _error.value = null
+                    refreshTranslationDays(userId, limit, records)
                 }
+        }
+    }
+
+    private suspend fun refreshTranslationDays(userId: String, limit: Long, records: List<TranslationRecord>) {
+        val visibleDays = records.map { LearningStreak.epochDayOf(it.timestamp.toDate().time) }
+        if (records.size.toLong() < limit) {
+            _translationDays.value = visibleDays
+            return
+        }
+        try {
+            delay(ACTIVITY_REFRESH_DEBOUNCE_MS)
+            _translationDays.value = historyRepo.getTranslationDays(UserId(userId))
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            if (_translationDays.value == null) _translationDays.value = visibleDays
+            Log.w("SharedHistoryDataSource", "Failed to load translation activity", e)
         }
     }
 
@@ -101,6 +125,7 @@ class SharedHistoryDataSource @Inject constructor(
 
     companion object {
         private const val COUNT_REFRESH_DEBOUNCE_MS = 5_000L // 5-second debounce
+        private const val ACTIVITY_REFRESH_DEBOUNCE_MS = 750L
     }
 
     /**
@@ -115,9 +140,12 @@ class SharedHistoryDataSource @Inject constructor(
         if (lastCountRefreshTime != 0L && now - lastCountRefreshTime < COUNT_REFRESH_DEBOUNCE_MS) return
         // Update timestamp immediately to prevent retry storms on transient failures
         lastCountRefreshTime = now
+        val request = ++countRequest
         try {
             val counts = historyRepo.getLanguageCounts(UserId(uid), LanguageCode(primaryLanguageCode))
-            _languageCounts.value = counts
+            if (request == countRequest) _languageCounts.value = counts
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             // Keep existing counts on error, but log for debugging
             Log.w("SharedHistoryDataSource", "Failed to refresh language counts", e)
@@ -139,7 +167,7 @@ class SharedHistoryDataSource @Inject constructor(
     fun updateLimit(newLimit: Long) {
         val uid = currentUserId ?: return
         if (newLimit != currentLimit) {
-            startObserving(uid, newLimit)
+            observe(uid, newLimit)
         }
     }
 
@@ -154,25 +182,17 @@ class SharedHistoryDataSource @Inject constructor(
         _historyCount.value = 0
         _isLoading.value = false
         _error.value = null
-        // Clear language records cache
-        _languageRecordsCache.clear()
+        _translationDays.value = null
+        _languageCounts.value = emptyMap()
+        lastCountRefreshTime = 0
+        ++countRequest
     }
 
-    /**
-     * Get records filtered by language code.
-     * Useful for learning/word bank screens that only need records for specific languages.
-     * Cached to avoid repeated O(n) filtering operations.
-     */
-    fun getRecordsForLanguage(languageCode: String): List<TranslationRecord> {
-        // Check cache first
-        _languageRecordsCache.get(languageCode)?.let { return it }
-        
-        // Cache miss - compute and store
-        val filtered = _historyRecords.value.filter {
-            it.sourceLang == languageCode || it.targetLang == languageCode
-        }
-        _languageRecordsCache.put(languageCode, filtered)
-        return filtered
+    suspend fun getRecordsForLanguage(userId: String, language: String, limit: Int): List<TranslationRecord> {
+        check(currentUserId == userId) { "History account changed" }
+        val records = historyRepo.getRecordsForLanguage(UserId(userId), language, limit)
+        check(currentUserId == userId) { "History account changed" }
+        return records
     }
 
     /**

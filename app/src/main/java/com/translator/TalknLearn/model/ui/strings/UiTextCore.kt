@@ -907,6 +907,7 @@ enum class UiTextKey {
     // --- Phase 2d: guest bottom bar ---
     NavSignInToUse,
     NavSignInAction,
+    NavTabLocked,
 
     // --- Phase 3: Home dashboard ---
     HomeRecentTitle,

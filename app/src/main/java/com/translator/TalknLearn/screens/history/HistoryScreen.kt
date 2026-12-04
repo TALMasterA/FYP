@@ -23,7 +23,6 @@ import com.translator.TalknLearn.core.LanguageDropdownField
 import com.translator.TalknLearn.core.PaginationRow
 import com.translator.TalknLearn.core.StandardScreenBody
 import com.translator.TalknLearn.core.StandardScreenScaffold
-import com.translator.TalknLearn.core.UiConstants
 import com.translator.TalknLearn.core.pageCount
 import com.translator.TalknLearn.core.performance.rememberDebouncedValue
 import com.translator.TalknLearn.core.rememberHapticFeedback
@@ -35,6 +34,7 @@ import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.screens.friends.SendToFriendHost
 import com.translator.TalknLearn.screens.friends.SendToFriendViewModel
 import com.translator.TalknLearn.screens.speech.toTranslationToSave
+import com.translator.TalknLearn.ui.components.AppSnackbarEffect
 import com.translator.TalknLearn.ui.components.ErrorStateView
 import com.translator.TalknLearn.ui.components.TranslationCardSkeleton
 import com.translator.TalknLearn.ui.theme.AppSpacing
@@ -53,14 +53,6 @@ fun HistoryScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val haptic = rememberHapticFeedback()
 
-    // Auto-dismiss error after 3 seconds
-    LaunchedEffect(uiState.error, uiState.errorKey) {
-        if (uiState.hasError) {
-            kotlinx.coroutines.delay(UiConstants.ERROR_AUTO_DISMISS_MS)
-            viewModel.clearError()
-        }
-    }
-
     // Pull-to-refresh state
     var isRefreshing by remember { mutableStateOf(false) }
     LaunchedEffect(isRefreshing) {
@@ -73,6 +65,8 @@ fun HistoryScreen(
 
     val (uiText, uiLanguageNameFor) = rememberUiTextFunctions(appLanguageState)
     val t: (UiTextKey) -> String = { key -> uiText(key, BaseUiTexts[key.ordinal]) }
+
+    AppSnackbarEffect(uiState.actionErrorKey?.let(t), isError = true, onShown = viewModel::clearActionError)
 
     // "Send to friend": the picker and its snackbar; each record card has a Send icon.
     val sendToFriend: SendToFriendViewModel = hiltViewModel()
@@ -442,10 +436,10 @@ fun HistoryScreen(
                         }
                     }
 
-                    uiState.hasError -> ErrorStateView(
+                    uiState.hasLoadError -> ErrorStateView(
                         message = uiState.errorKey?.let(t) ?: uiState.error.orEmpty(),
                         retryLabel = t(UiTextKey.ErrorRetryButton),
-                        onRetry = { viewModel.retryLoad() },
+                        onRetry = if (uiState.errorKey == UiTextKey.ErrorNotLoggedIn) null else viewModel::retryLoad,
                         // Scrollable so pull-to-refresh also works on the error.
                         modifier = Modifier
                             .fillMaxSize()

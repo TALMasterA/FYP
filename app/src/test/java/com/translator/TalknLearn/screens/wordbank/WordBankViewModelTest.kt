@@ -135,7 +135,7 @@ class WordBankViewModelTest {
 
         val state = vm.uiState.value
         assertFalse(state.isLoading)
-        assertEquals(StatusText(UiTextKey.ErrorNotLoggedIn), state.error)
+        assertEquals(StatusText(UiTextKey.ErrorNotLoggedIn), state.loadError)
     }
 
     // ── Loading state during auth loading ───────────────────────────

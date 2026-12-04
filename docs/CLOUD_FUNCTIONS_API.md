@@ -162,7 +162,7 @@ Generates learning content through an OpenAI-compatible endpoint. The branch cap
 **Stability:** stable
 **Auth:** Required
 **Rate Limit:** 10 requests per hour per user
-**Timeout:** 300 seconds
+**Timeout:** 90 seconds
 **Request:**
 | Field        | Type   | Required | Description                 |
 |--------------|--------|----------|-----------------------------|
@@ -183,7 +183,7 @@ The optional `model` field contains the model ID reported by the provider.
 - `unavailable` — Service temporarily unavailable
 
 **Operational Notes:**
-- The Android default route uses `gpt-6-luna`. Set `GENAI_DEFAULT_DEPLOYMENT` in the Functions environment and redeploy `generateLearningContent` to change that route.
+- Android sends `gpt-5-mini`. The server routes that alias to `gpt-6-luna` by default. Set `GENAI_DEFAULT_DEPLOYMENT` in the Functions environment and redeploy `generateLearningContent` to change the alias target.
 - GenAI config is validated before request execution (required values, HTTPS base URL, and API version format).
 - Rate-limit checks are fail-closed for Firestore read errors and malformed stored rate-limit payloads.
 

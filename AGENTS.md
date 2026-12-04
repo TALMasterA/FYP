@@ -8,7 +8,7 @@ Codex, Cursor, and others) and for human contributors. `CLAUDE.md` and
 
 **TalknLearn** is an Android app for translation and language learning, built as
 a final-year project (FYP). The FYP is already graded. The current work is
-portfolio polish: a UI/UX redesign plus client-only learning features. See
+portfolio polish: a UI/UX redesign plus client-only learning features. Phase 6 merged in #107. See
 [`docs/ROADMAP.md`](docs/ROADMAP.md) for the plan and the status of each phase.
 
 - **Android app:** `app/`, package `com.translator.TalknLearn`.
@@ -71,7 +71,7 @@ Other locations:
   - **Lists of settings or links** (`ListRows.kt`): a `SectionHeader` (a TalkBack heading) above a `ListGroup` that holds `ListRow`s (open a screen or run an action; chevron) and `SettingsRow`s (on/off switch; the whole row toggles). Do not build label + `Switch` rows by hand.
   - **Accessibility:** touch targets are at least `AppSizes.minTouchTarget` (48 dp); never shrink an `IconButton` with `Modifier.size(...)` (size the `Icon` instead). A tappable card or row says what it is: `Card(onClick)` / `Surface(onClick)` for a button, `toggleable(role = Role.Checkbox)` with `Checkbox(onCheckedChange = null)` for a checkable row, `selectable(role = Role.RadioButton)` inside `selectableGroup()` for one choice, and `onClickLabel` when the action is not obvious ("Expand"). Never show a state by colour alone; add an icon, a word or a role. Layouts must survive 200% font: wrap or stack instead of cutting words (see `LargeFontScreenshotTest`).
 - **Runtime permissions** (`core/permissions/PermissionFlow.kt`): explain first, then ask. Use `rememberPermissionFlow(permission)` and show `PermissionExplainCard` (in a screen) or `PermissionExplainDialog`; the Android dialog opens only from its button. When `step` is `OpenSettings`, the button calls `openAppSettings`. Never call `launchPermissionRequest` or a permission launcher straight from a `LaunchedEffect`.
-- **Navigation shell (`navigation/`):** screen transitions come from `NavTransitions.kt` (fade through between tabs, a short slide into a screen and back); do not set per-route transitions. The tabs and the guest rule live in `BottomNavItem.kt`: a tab that needs an account stays tappable, shows a lock and offers sign-in, never a disabled tab. There is no in-app splash: the OS splash stays up until `AppNavigation` knows whether to start on Home or Onboarding. Onboarding shows again only on a major version change (ARCHITECTURE_NOTES §22).
+- **Navigation shell (`navigation/`):** screen transitions come from `NavTransitions.kt` (fade through between tabs, a short slide into a screen and back); do not set per-route transitions. The tabs and the guest rule live in `BottomNavItem.kt`: tabs that require an account are disabled while auth is loading. Guests can tap the locked tabs to get a sign-in prompt. There is no in-app splash: the OS splash stays up until `AppNavigation` knows whether to start on Home or Onboarding. Onboarding shows again only on a major version change (ARCHITECTURE_NOTES §22).
 - **Home dashboard (`screens/home/`):** `HomeViewModel` only combines flows the app already has (auth state, `SharedHistoryDataSource`). Do not add Firestore reads or listeners for Home; new dashboard data must come from a shared source that another screen already loads. Get the username from the activity-wide `AppViewModel` (passed in), never with `hiltViewModel<AppViewModel>()` inside a nav destination, which creates a second instance.
 - **Colour pairs:** put text on a colour with its matching "on" role (`onPrimaryContainer` on `primaryContainer`, `onSurfaceVariant` on `surfaceContainer*`). Do not tint a container with `.copy(alpha = …)` behind text; use a `surfaceContainer*` role instead. `SeedColorSchemeTest` guards the pairs.
 - **User-facing text:** always use `t(UiTextKey.X)`. No English literals in UI or ViewModels, and that includes `contentDescription`. ViewModels have no translator: emit a `UiTextKey` (for example an `errorKey` field) or a `StatusText(key, args)` (`model/ui/StatusText.kt`) when the text contains data, and let the screen resolve it. Args hold data only, never English UI text. Map exceptions with `ErrorMessages.statusFromException(e, fallbackKey)`; use `StatusText.raw(text)` only to pass through text from the data layer.
@@ -134,11 +134,12 @@ These rules are explained in full in [`docs/ARCHITECTURE_NOTES.md`](docs/ARCHITE
 - **Learning language (§24.2):** learning, word bank and quiz content is keyed by the account's **primary language**, not by the app's UI language.
 
 **Firestore cost**
-- **History limit (§7):** do not raise `DEFAULT_HISTORY_LIMIT` or remove the history `limit()`. It caps Firestore read costs.
+- **History limit (§7):** keep the display listener capped and new history reads bounded per query. Learning activity uses the shared history source. AI prompts query the target language before limiting records.
 - **Shared listeners (§6, `SharedHistoryDataSource`):** keep one shared listener. Do not add per-screen listeners on history or friends.
 
 **Coins and anti-cheat**
 - **Coins (§5, §28):** coins are awarded only by the server. The client's eligibility logic must match the server's.
+- **Purchased settings:** only the server modifies history expansion and palette entitlements. Clients can select a palette already available to the account.
 - **Favorites limit (§37):** the server counts the favorites limit. Do not move that check to the client only.
 
 **Account deletion (§4)**

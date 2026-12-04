@@ -252,9 +252,6 @@ private fun GenerateControls(
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
     }
-    generate.error?.let { error ->
-        Text(text = error, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-    }
 }
 
 /** Search plus one row of chips: "All", the levels from easy to hard, then the categories. */

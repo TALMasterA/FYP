@@ -38,7 +38,6 @@ private class RecordingSettingsRepository : UserSettingsRepository {
         themeModeCalls.add(userId to themeMode)
     }
     override suspend fun setColorPalette(userId: UserId, paletteId: PaletteId) {}
-    override suspend fun unlockColorPalette(userId: UserId, paletteId: PaletteId) {}
     override suspend fun setVoiceForLanguage(userId: UserId, languageCode: LanguageCode, voiceName: VoiceName) {
         voiceCalls.add(Triple(userId, languageCode, voiceName))
     }
@@ -48,7 +47,6 @@ private class RecordingSettingsRepository : UserSettingsRepository {
     override suspend fun setNotificationPref(userId: UserId, field: String, enabled: Boolean) {
         notifPrefCalls.add(Triple(userId, field, enabled))
     }
-    override suspend fun expandHistoryViewLimit(userId: UserId, newLimit: Int) {}
     override suspend fun setLastUsernameChangeMs(userId: UserId, timestampMs: Long) {}
 }
 

@@ -993,6 +993,7 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "Версия: {version}",
     UiTextKey.NavSignInToUse to "Войдите, чтобы открыть раздел «{feature}».",
     UiTextKey.NavSignInAction to "Войти",
+    UiTextKey.NavTabLocked to "Заблокировано",
     UiTextKey.HomeRecentTitle to "Недавние переводы",
     UiTextKey.HomeRecentEmpty to "Здесь появятся ваши последние переводы.",
     UiTextKey.HomeSeeAll to "Показать все",

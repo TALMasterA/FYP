@@ -5,7 +5,6 @@ import com.translator.TalknLearn.model.PaletteId
 import com.translator.TalknLearn.model.UserId
 import com.translator.TalknLearn.model.VoiceName
 import com.translator.TalknLearn.model.user.UserSettings
-import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreException
 import com.google.firebase.firestore.SetOptions
@@ -136,13 +135,6 @@ class FirestoreUserSettingsRepository @Inject constructor(
             .await()
     }
 
-    override suspend fun unlockColorPalette(userId: UserId, paletteId: PaletteId) {
-        // Use arrayUnion to atomically add palette without reading current list first.
-        // This eliminates one Firestore read per palette unlock.
-        docRef(userId.value)
-            .set(mapOf("unlockedPalettes" to FieldValue.arrayUnion(paletteId.value)), SetOptions.merge())
-            .await()
-    }
 
     override suspend fun setVoiceForLanguage(userId: UserId, languageCode: LanguageCode, voiceName: VoiceName) {
         val fieldPath = "$VOICE_SETTINGS_FIELD_PREFIX${languageCode.value}"
@@ -183,12 +175,6 @@ class FirestoreUserSettingsRepository @Inject constructor(
     }
 
 
-    override suspend fun expandHistoryViewLimit(userId: UserId, newLimit: Int) {
-        val clampedLimit = newLimit.coerceIn(UserSettings.BASE_HISTORY_LIMIT, UserSettings.MAX_HISTORY_LIMIT)
-        docRef(userId.value)
-            .set(mapOf("historyViewLimit" to clampedLimit), SetOptions.merge())
-            .await()
-    }
 
     override suspend fun setLastUsernameChangeMs(userId: UserId, timestampMs: Long) {
         docRef(userId.value)

@@ -2,13 +2,17 @@ package com.translator.TalknLearn.data.history
 
 import com.translator.TalknLearn.core.NetworkRetry
 import com.translator.TalknLearn.domain.history.HistoryRepository
+import com.translator.TalknLearn.domain.learning.LearningStreak
 import com.translator.TalknLearn.model.LanguageCode
 import com.translator.TalknLearn.model.RecordId
 import com.translator.TalknLearn.model.SessionId
 import com.translator.TalknLearn.model.TranslationRecord
 import com.translator.TalknLearn.model.UserId
+import com.google.firebase.firestore.DocumentSnapshot
+import com.google.firebase.firestore.Filter
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
+import com.google.firebase.firestore.Source
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -197,6 +201,36 @@ class FirestoreHistoryRepository @Inject constructor(
             cachedRecords.remove(uid)
         }
     }
+
+    /** Reads one bounded page per request, keeping only the local dates needed for learning stats. */
+    internal suspend fun getTranslationDays(userId: UserId): List<Long> = buildList {
+        val query = orderedHistory(userId).limit(DEFAULT_HISTORY_LIMIT)
+        var cursor: DocumentSnapshot? = null
+        do {
+            val pageQuery = cursor?.let { query.startAfter(it) } ?: query
+            val page = pageQuery.get(Source.SERVER).await()
+            page.documents.mapNotNullTo(this) { document ->
+                document.getTimestamp("timestamp")?.let { LearningStreak.epochDayOf(it.toDate().time) }
+            }
+            cursor = page.documents.lastOrNull().takeIf { page.size().toLong() == DEFAULT_HISTORY_LIMIT }
+        } while (cursor != null)
+    }
+
+    /** Queries either direction before applying the generation limit. */
+    internal suspend fun getRecordsForLanguage(
+        userId: UserId,
+        language: String,
+        limit: Int,
+    ): List<TranslationRecord> = orderedHistory(userId)
+        .where(Filter.or(Filter.equalTo("sourceLang", language), Filter.equalTo("targetLang", language)))
+        .limit(limit.toLong())
+        .get()
+        .await()
+        .toObjects(TranslationRecord::class.java)
+
+    private fun orderedHistory(userId: UserId): Query =
+        firestore.collection("users").document(userId.value).collection("history")
+            .orderBy("timestamp", Query.Direction.DESCENDING)
 
     /**
      * Load more history records for pagination (cursor-based).

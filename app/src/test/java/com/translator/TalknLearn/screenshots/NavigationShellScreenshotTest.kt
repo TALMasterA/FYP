@@ -9,6 +9,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.translator.TalknLearn.AppScreen
+import com.translator.TalknLearn.model.user.AuthState
+import com.translator.TalknLearn.model.user.User
 import com.translator.TalknLearn.navigation.AppBottomBar
 import com.translator.TalknLearn.navigation.BottomNavItem
 import com.translator.TalknLearn.ui.theme.AppSpacing
@@ -58,10 +60,10 @@ class NavigationShellScreenshotTest {
     private fun Bar(isLoggedIn: Boolean, currentRoute: String) {
         AppBottomBar(
             currentRoute = currentRoute,
-            isLoggedIn = isLoggedIn,
+            authState = if (isLoggedIn) AuthState.LoggedIn(User(uid = "user")) else AuthState.LoggedOut,
             friendsBadgeCount = 4,
             label = BottomNavItem::defaultLabel,
-            lockedDescription = BottomNavItem::defaultLabel,
+            lockedDescription = "Locked",
             onTabClick = { _, _ -> },
         )
     }

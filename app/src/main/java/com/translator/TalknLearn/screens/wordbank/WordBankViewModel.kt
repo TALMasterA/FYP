@@ -15,7 +15,6 @@ import com.translator.TalknLearn.data.wordbank.WordBankCacheDataStore
 import com.translator.TalknLearn.data.wordbank.WordBankGenerationRepository
 import com.translator.TalknLearn.domain.friends.ShareWordUseCase
 import com.translator.TalknLearn.domain.speech.SpeakTextUseCase
-import com.translator.TalknLearn.model.TranslationRecord
 import com.translator.TalknLearn.model.UserId
 import com.translator.TalknLearn.model.ui.StatusText
 import com.translator.TalknLearn.model.ui.UiTextKey
@@ -74,7 +73,6 @@ class WordBankViewModel @Inject constructor(
     private var historyJob: Job? = null
     private var settingsJob: Job? = null
     private var friendsJob: Job? = null
-    private var records: List<TranslationRecord> = emptyList()
     private var primaryLanguageCode: String = "en-US"
 
     // In-memory cache backed by persistent DataStore
@@ -92,7 +90,6 @@ class WordBankViewModel @Inject constructor(
         sharedHistoryDataSource = sharedHistoryDataSource,
         getCurrentUserId = { currentUserId },
         getPrimaryLanguageCode = { primaryLanguageCode },
-        getRecords = { records },
         invalidateWordBankCache = ::invalidateWordBankCache,
         refreshClusters = ::refreshClusters
     )
@@ -124,7 +121,6 @@ class WordBankViewModel @Inject constructor(
                         currentUserId = auth.user.uid
                         if (switchedUser) {
                             historyJob?.cancel()
-                            records = emptyList()
                             wordBankExistsCache.clear()
                             cachedCustomWordsCount = null
                             _uiState.value = _uiState.value.copy(
@@ -166,7 +162,7 @@ class WordBankViewModel @Inject constructor(
                         cachedCustomWordsCount = null
                         _uiState.value = WordBankUiState(
                             isLoading = false,
-                            error = StatusText(UiTextKey.ErrorNotLoggedIn)
+                            loadError = StatusText(UiTextKey.ErrorNotLoggedIn)
                         )
                     }
                     AuthState.Loading -> {
@@ -232,7 +228,8 @@ class WordBankViewModel @Inject constructor(
                 currentWordBank = null,
                 languageClusters = emptyList(),
                 isLoading = true,
-                error = null
+                error = null,
+                loadError = null
             )
             viewModelScope.launch {
                 sharedHistoryDataSource.forceRefreshLanguageCounts(code)
@@ -243,7 +240,7 @@ class WordBankViewModel @Inject constructor(
 
     private fun startListening(userId: String) {
         historyJob?.cancel()
-        _uiState.value = _uiState.value.copy(isLoading = true, error = null)
+        _uiState.value = _uiState.value.copy(isLoading = true, error = null, loadError = null)
 
         sharedHistoryDataSource.startObserving(userId)
 
@@ -254,8 +251,7 @@ class WordBankViewModel @Inject constructor(
 
         historyJob = viewModelScope.launch {
             sharedHistoryDataSource.historyRecords
-                .collect { list ->
-                    records = list
+                .collect {
                     sharedHistoryDataSource.refreshLanguageCounts(primaryLanguageCode)
                     refreshClusters()
                 }
@@ -339,7 +335,6 @@ class WordBankViewModel @Inject constructor(
 
             _uiState.value = _uiState.value.copy(
                 isLoading = false,
-                error = null,
                 languageClusters = clusters
             )
         }
@@ -359,8 +354,10 @@ class WordBankViewModel @Inject constructor(
 
             _uiState.value = _uiState.value.copy(
                 selectedLanguageCode = languageCode,
+                currentWordBank = null,
                 isCustomWordBankSelected = false,
-                isLoading = true
+                isLoading = true,
+                loadError = null
             )
 
             try {
@@ -398,7 +395,7 @@ class WordBankViewModel @Inject constructor(
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
-                    error = ErrorMessages.statusFromException(e, UiTextKey.WordBankMsgLoadFailed)
+                    loadError = ErrorMessages.statusFromException(e, UiTextKey.WordBankMsgLoadFailed)
                 )
             }
         }
@@ -406,6 +403,7 @@ class WordBankViewModel @Inject constructor(
 
     fun clearSelection() {
         _uiState.value = _uiState.value.copy(
+            loadError = _uiState.value.loadError?.takeIf { it.key == UiTextKey.ErrorNotLoggedIn },
             selectedLanguageCode = null,
             currentWordBank = null,
             isCustomWordBankSelected = false

@@ -9,6 +9,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.translator.TalknLearn.AppScreen
 import com.translator.TalknLearn.model.ui.UiTextKey
+import com.translator.TalknLearn.model.user.AuthState
 
 /** One tab in the bottom bar. */
 internal data class BottomNavItem(
@@ -34,8 +35,11 @@ internal val tabRootRoutes: Set<String> = bottomNavItems.map { it.route }.toSet(
 private val guestTabRoutes = setOf(AppScreen.Home.route, AppScreen.Settings.route)
 
 /** True when [route] needs an account and the user is a guest. */
-internal fun isTabLocked(route: String, isLoggedIn: Boolean): Boolean =
-    !isLoggedIn && route !in guestTabRoutes
+internal fun isTabLocked(route: String, authState: AuthState): Boolean =
+    authState == AuthState.LoggedOut && route !in guestTabRoutes
+
+internal fun isTabAwaitingAuth(route: String, authState: AuthState): Boolean =
+    authState == AuthState.Loading && route !in guestTabRoutes
 
 /** Text shown on the badge: the count, or "99+" above 99. */
 internal fun badgeText(count: Int): String = if (count > MAX_BADGE_COUNT) "99+" else "$count"

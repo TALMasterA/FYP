@@ -1002,6 +1002,7 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "Version : {version}",
     UiTextKey.NavSignInToUse to "Connectez-vous pour utiliser {feature}.",
     UiTextKey.NavSignInAction to "Se connecter",
+    UiTextKey.NavTabLocked to "Verrouillé",
     UiTextKey.HomeRecentTitle to "Traductions récentes",
     UiTextKey.HomeRecentEmpty to "Vos dernières traductions s'afficheront ici.",
     UiTextKey.HomeSeeAll to "Tout voir",
