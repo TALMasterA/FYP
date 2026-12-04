@@ -34,8 +34,8 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
   - Phase 6 part 2: Login polish. Errors show under the field they are about and stay until you edit it; keyboard Next / Done; autofill for password managers; a loading button; a Google sign-in button with the "G" mark.
   - Phase 6 part 3: Onboarding starts with a language picker (each language in its own words). The microphone, camera and notification permissions are each explained before Android asks, with an "Open settings" button when blocked. The Shop explains how to earn and spend coins.
   - Phase 6 part 4: accessibility pass. Every icon button is at least 48 dp; tappable cards tell TalkBack what they do (button, checkbox or radio); a 200% font-size check for the first screens, where the Home shortcuts now stack instead of cutting words.
-- **In review:** The maintenance PR covers learning history, review cleanup, authentication loading, Translate, recoverable errors, the dark splash and purchase rules.
-- **Next:** Run the [Firestore emulator checks](docs/TEST_COVERAGE.md), then release the history indexes and settings rules with `firebase deploy --only firestore:indexes,firestore:rules` from `fyp-backend/`. Wait for both history indexes to finish building before releasing the Android update.
+- **Maintenance:** Learning activity and generation use history beyond the display limit. The app also handles review cleanup, authentication loading, Translate preferences, recoverable errors and the dark splash. Firestore rules protect purchased settings.
+- **Release order:** Deploy the history indexes and settings rules with `firebase deploy --only firestore:indexes,firestore:rules` from `fyp-backend/`. Wait for both history indexes to finish building before releasing the Android update.
 - **Known problems** (each one is tracked in the roadmap):
   - Some English text still bypasses the 17-language system: the speech, translation and OCR error mappers, and error details that come straight from a service (for example the AI server's message).
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
