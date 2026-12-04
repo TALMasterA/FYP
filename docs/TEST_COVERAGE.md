@@ -21,8 +21,6 @@ Measured on 2026-11-28 HKT. Baseline `13d37d3d4c84590fc56429782d159ec890f92df6`.
 | Backend lines | 94.85% | 95.61% |
 | Firestore emulator | No executed suite | 5 passed |
 
-**Firebase Admin 14 check (2026-12-04):** 18 Jest suites and 213 tests passed. Backend coverage was 94.83% statements, 81.06% branches, 94.73% functions and 95.62% lines.
-
 **Latest count (Phase 6 part 4, 2026-12-03):** `LargeFontScreenshotTest` is new (4 screenshots at 200% system font: `font200_onboarding_language`, `font200_onboarding_info`, `font200_login`, `font200_home`). `word_bank_light`, `word_bank_dark` and `word_bank_filtered_light` were re-recorded with 48 dp icon buttons. `testDebugUnitTest` reports **242 suites and 2,782 tests**, with 0 failures, 0 errors and 0 skipped. There are now 64 screenshot baselines.
 
 **Previous count (Phase 6 part 3, 2026-12-03):** `PermissionFlowLogicTest` is new (6 tests: granted skips the explanation, the first visit explains, a single denial still explains, a blocked permission sends to Settings, the notification offer needs Android 13 and a signed-in user, and it is made once and only while Android can still ask). `NativeLanguageNameTest` is new (3 tests: each language named in itself, English, an unknown code falls back to the code). `OnboardingPagesTest` is new (3 tests: 4 pages, the last page, the "Page 1 of 4" label in English and Chinese). `OnboardingScreenshotTest` (`onboarding_language_dark`, `onboarding_info_light`) and `PermissionScreenshotTest` (`permission_mic_light`, `permission_mic_blocked_dark`, `shop_coin_header_light`) are new; `onboarding_light` and `onboarding_dark` were re-recorded with the language page. `testDebugUnitTest` reports **241 suites and 2,778 tests**, with 0 failures, 0 errors and 0 skipped. There are now 60 screenshot baselines.
@@ -127,6 +125,8 @@ Install the x86_64 debug APK and instrumentation APK on that emulator. Target it
 ```text
 adb -s <emulator-serial> shell am instrument -w -r -e class com.translator.TalknLearn.screens.login.LoginScreenSmokeTest com.translator.TalknLearn.test/com.translator.TalknLearn.HiltTestRunner
 ```
+
+**Firebase Admin 14 check (2026-12-04):** 18 Jest suites and 213 tests passed. Backend coverage was 94.83% statements, 81.06% branches, 94.73% functions and 95.62% lines.
 
 ## Backend files with partial coverage
 
