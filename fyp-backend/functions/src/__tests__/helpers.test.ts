@@ -4,9 +4,8 @@
 import {HttpsError} from "firebase-functions/v2/https";
 
 // Mock firebase-admin before importing helpers
-jest.mock("firebase-admin", () => ({
-  firestore: jest.fn(() => ({})),
-  initializeApp: jest.fn(),
+jest.mock("firebase-admin/firestore", () => ({
+  getFirestore: jest.fn(() => ({})),
 }));
 
 // Mock firebase-functions/params defineSecret
@@ -29,13 +28,13 @@ import {
 
 describe("getFirestore", () => {
   it("initializes firestore lazily once and reuses the cached instance", () => {
-    const admin = jest.requireMock("firebase-admin");
+    const adminFirestore = jest.requireMock("firebase-admin/firestore");
 
     const first = getFirestore();
     const second = getFirestore();
 
     expect(first).toBe(second);
-    expect(admin.firestore).toHaveBeenCalledTimes(1);
+    expect(adminFirestore.getFirestore).toHaveBeenCalledTimes(1);
   });
 });
 

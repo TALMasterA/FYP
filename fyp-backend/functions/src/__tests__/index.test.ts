@@ -29,7 +29,7 @@ jest.mock("firebase-functions/v2", () => ({
   setGlobalOptions: mockSetGlobalOptions,
 }));
 
-jest.mock("firebase-admin", () => ({
+jest.mock("firebase-admin/app", () => ({
   initializeApp: mockInitializeApp,
 }));
 

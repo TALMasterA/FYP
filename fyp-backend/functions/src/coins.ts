@@ -5,7 +5,7 @@
  * and server-side shop purchases (history expansion, palette unlock).
  */
 import {HttpsError} from "firebase-functions/v2/https";
-import * as admin from "firebase-admin";
+import {FieldValue} from "firebase-admin/firestore";
 import {
   requireAuth,
   requireString,
@@ -159,13 +159,13 @@ export const awardQuizCoins = onAppCheckCall(
         requestGeneratedHistoryCountAtGenerate: generatedCount,
         validatedHistoryCount: currentQuizVersion,
         coinsAwarded: score,
-        awardedAt: admin.firestore.FieldValue.serverTimestamp(),
+        awardedAt: FieldValue.serverTimestamp(),
       });
 
       // Update last awarded count for anti-cheat
       tx.set(lastAwardedRef, {
         count: currentQuizVersion,
-        lastAwardedAt: admin.firestore.FieldValue.serverTimestamp(),
+        lastAwardedAt: FieldValue.serverTimestamp(),
       });
 
       return {awarded: true, coinsAwarded: score, newTotal};
@@ -260,7 +260,7 @@ export const spendCoins = onAppCheckCall(
         // Default palette is free – unlock without deducting coins
         if (paletteId === "default") {
           tx.set(settingsRef, {
-            unlockedPalettes: admin.firestore.FieldValue.arrayUnion(paletteId),
+            unlockedPalettes: FieldValue.arrayUnion(paletteId),
           }, {merge: true});
           return {success: true, newBalance: currentTotal};
         }
@@ -274,7 +274,7 @@ export const spendCoins = onAppCheckCall(
         tx.set(coinStatsRef, {coinTotal: newTotal, coinByLang}, {merge: true});
         // Always include "default" so the free palette is never missing
         tx.set(settingsRef, {
-          unlockedPalettes: admin.firestore.FieldValue.arrayUnion(paletteId, "default"),
+          unlockedPalettes: FieldValue.arrayUnion(paletteId, "default"),
         }, {merge: true});
 
         return {success: true, newBalance: newTotal};

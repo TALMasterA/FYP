@@ -7,9 +7,8 @@
  */
 import {HttpsError} from "firebase-functions/v2/https";
 
-jest.mock("firebase-admin", () => ({
-  firestore: jest.fn(() => ({})),
-  initializeApp: jest.fn(),
+jest.mock("firebase-admin/firestore", () => ({
+  getFirestore: jest.fn(() => ({})),
 }));
 
 jest.mock("firebase-functions/params", () => ({

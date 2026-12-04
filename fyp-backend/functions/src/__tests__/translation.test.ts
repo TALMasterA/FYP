@@ -18,19 +18,14 @@ const mockRunTransaction = jest.fn();
 const mockDoc = jest.fn();
 const mockCollection = jest.fn(() => ({doc: mockDoc}));
 
-jest.mock("firebase-admin", () => ({
-  firestore: Object.assign(
-    jest.fn(() => ({
-      runTransaction: mockRunTransaction,
-      collection: mockCollection,
-    })),
-    {
-      FieldValue: {
-        serverTimestamp: jest.fn(() => "mock-timestamp"),
-      },
-    }
-  ),
-  initializeApp: jest.fn(),
+jest.mock("firebase-admin/firestore", () => ({
+  getFirestore: jest.fn(() => ({
+    runTransaction: mockRunTransaction,
+    collection: mockCollection,
+  })),
+  FieldValue: {
+    serverTimestamp: jest.fn(() => "mock-timestamp"),
+  },
 }));
 
 jest.mock("firebase-functions/params", () => ({

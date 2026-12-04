@@ -17,21 +17,16 @@ function makeCollectionRef(): any {
   return {doc: jest.fn(makeDocRef)};
 }
 
-jest.mock("firebase-admin", () => ({
-  firestore: Object.assign(
-    jest.fn(() => ({
-      collection: jest.fn(makeCollectionRef),
-      runTransaction: mockRunTransaction,
-      batch: jest.fn(() => ({delete: jest.fn(), commit: jest.fn()})),
-    })),
-    {
-      FieldValue: {
-        serverTimestamp: jest.fn(() => "mock-timestamp"),
-        arrayUnion: jest.fn((...args: any[]) => args),
-      },
-    }
-  ),
-  initializeApp: jest.fn(),
+jest.mock("firebase-admin/firestore", () => ({
+  getFirestore: jest.fn(() => ({
+    collection: jest.fn(makeCollectionRef),
+    runTransaction: mockRunTransaction,
+    batch: jest.fn(() => ({delete: jest.fn(), commit: jest.fn()})),
+  })),
+  FieldValue: {
+    serverTimestamp: jest.fn(() => "mock-timestamp"),
+    arrayUnion: jest.fn((...args: any[]) => args),
+  },
 }));
 jest.mock("firebase-functions/params", () => ({
   defineSecret: jest.fn((name: string) => ({name, value: () => "mock"})),

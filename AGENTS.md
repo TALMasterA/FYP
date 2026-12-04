@@ -34,7 +34,10 @@ portfolio polish: a UI/UX redesign plus client-only learning features. See
 | Static analysis | Detekt with ktlint formatting and a baseline (`app/detekt-baseline.xml`) |
 
 Versions live in `gradle/libs.versions.toml`. Do not bump the Compose BOM,
-Kotlin or AGP unless the user asks for it.
+Kotlin or AGP unless the user asks for it. Check both the required compile SDK
+and Kotlin metadata when reviewing an Android update. Dependabot PRs #94, #95, #97, #99 and #100
+include releases that require Android API 37, AGP 9.1, or a newer Kotlin compiler.
+The backend keeps the current ESLint configuration and TypeScript 5. Use Firebase Admin's modular imports. Jest runs with Node VM modules to load the SDK’s ESM dependencies.
 
 ## 3. Folder layout
 

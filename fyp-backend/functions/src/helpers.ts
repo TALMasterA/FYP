@@ -3,18 +3,18 @@
  */
 import {HttpsError} from "firebase-functions/v2/https";
 import {defineSecret} from "firebase-functions/params";
-import * as admin from "firebase-admin";
+import {FieldValue, Firestore, getFirestore as getAdminFirestore} from "firebase-admin/firestore";
 import * as crypto from "crypto";
 import {logger} from "./logger.js";
 
 // ============ Firebase Initialisation ============
 
 // Ensure initializeApp is called exactly once (index.ts handles this).
-let _firestoreDb: admin.firestore.Firestore | null = null;
+let _firestoreDb: Firestore | null = null;
 
-export function getFirestore(): admin.firestore.Firestore {
+export function getFirestore(): Firestore {
   if (!_firestoreDb) {
-    _firestoreDb = admin.firestore();
+    _firestoreDb = getAdminFirestore();
   }
   return _firestoreDb;
 }
@@ -287,7 +287,7 @@ export async function enforceRateLimit(uid: string): Promise<void> {
         // Persist trimmed timestamps even when blocked so stale data ages out naturally.
         tx.set(rateLimitRef, {
           timestamps: activeWindow,
-          updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+          updatedAt: FieldValue.serverTimestamp(),
         });
         throw new HttpsError(
           "resource-exhausted",
@@ -298,7 +298,7 @@ export async function enforceRateLimit(uid: string): Promise<void> {
       // Transaction keeps read+write atomic under concurrent requests from the same user.
       tx.set(rateLimitRef, {
         timestamps: [...activeWindow, now],
-        updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp(),
       });
     });
   } catch (error: any) {
@@ -352,14 +352,14 @@ export async function checkWriteRateLimit(
       if (activeWindow.length >= maxRequests) {
         tx.set(rateLimitRef, {
           timestamps: activeWindow,
-          updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+          updatedAt: FieldValue.serverTimestamp(),
         });
         return false;
       }
 
       tx.set(rateLimitRef, {
         timestamps: [...activeWindow, now],
-        updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp(),
       });
       return true;
     });
