@@ -8,8 +8,7 @@ import java.time.ZoneId
  * review cards and quiz answers were done on each day.
  *
  * Translations are not saved here. They are counted from the history
- * records the app already listens to, so the translate path needs no extra
- * write (see [LearningStreak.summarize]).
+ * collection, so the translate path needs no extra write (see [LearningStreak.summarize]).
  */
 data class LearningProgress(
     val dailyGoal: Int = DEFAULT_DAILY_GOAL,

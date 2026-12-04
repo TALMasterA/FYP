@@ -10,9 +10,9 @@
     android:viewportWidth="288"
     android:viewportHeight="288">
 
-    <!-- Navy circle background -->
+    <!-- Circle background follows the device theme. -->
     <path
-        android:fillColor="#1A237E"
+        android:fillColor="@color/splash_logo_circle"
         android:pathData="M144,0 A144,144 0 1,1 143.9999,0 Z" />
 
     <!-- White speech bubble (top-left) -->
@@ -47,7 +47,7 @@
             android:pathData="M 18,90 L 42,20 L 58,20 L 82,90 L 68,90 L 62,70 L 38,70 L 32,90 Z M 42,57 L 58,57 L 50,32 Z" />
     </group>
 
-    <!-- Character 文 (White, inside blue bubble) -->
+    <!-- Character 文 inside the blue bubble. -->
     <!-- Target ~150,138 (180-30=150, 168-30=138). Scale 0.6. -->
     <group
         android:scaleX="0.6"
@@ -55,7 +55,7 @@
         android:translateX="150"
         android:translateY="138">
         <path
-            android:fillColor="#FFFFFF"
+            android:fillColor="@color/splash_logo_secondary_glyph"
             android:pathData="M 45,5 L 55,5 L 54,23 L 88,23 L 88,34 L 53,34 C 49,60 38,80 12,94 L 6,84 C 27,73 38,58 41,34 L 12,34 L 12,23 L 44,23 Z M 46,38 C 58,54 70,72 88,88 L 79,95 C 62,78 50,60 42,42 Z" />
     </group>
 

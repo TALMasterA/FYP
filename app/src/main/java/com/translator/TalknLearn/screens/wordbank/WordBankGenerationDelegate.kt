@@ -7,7 +7,7 @@ import com.translator.TalknLearn.data.history.SharedHistoryDataSource
 import com.translator.TalknLearn.data.wordbank.FirestoreWordBankRepository
 import com.translator.TalknLearn.data.wordbank.WordBankGenerationRepository
 import com.translator.TalknLearn.domain.learning.GenerationEligibility
-import com.translator.TalknLearn.model.TranslationRecord
+import com.translator.TalknLearn.domain.learning.PromptRecordSelector
 import com.translator.TalknLearn.model.ui.StatusText
 import com.translator.TalknLearn.model.ui.UiTextKey
 import kotlinx.coroutines.CancellationException
@@ -39,7 +39,6 @@ internal class WordBankGenerationDelegate(
     private val sharedHistoryDataSource: SharedHistoryDataSource,
     private val getCurrentUserId: () -> String?,
     private val getPrimaryLanguageCode: () -> String,
-    private val getRecords: () -> List<TranslationRecord>,
     private val invalidateWordBankCache: (String) -> Unit,
     private val refreshClusters: () -> Unit
 ) {
@@ -104,9 +103,11 @@ internal class WordBankGenerationDelegate(
             uiState.value = uiState.value.copy(isGenerating = true, error = null)
 
             try {
-                val relevantRecords = getRecords().filter {
-                    it.sourceLang == targetLanguageCode || it.targetLang == targetLanguageCode
-                }
+                val relevantRecords = sharedHistoryDataSource.getRecordsForLanguage(
+                    uid,
+                    targetLanguageCode,
+                    PromptRecordSelector.WORD_BANK_LIMIT,
+                )
 
                 if (relevantRecords.isEmpty()) {
                     uiState.value = uiState.value.copy(

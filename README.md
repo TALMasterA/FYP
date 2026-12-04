@@ -30,13 +30,12 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
   - Phase 3: the Home dashboard (greeting or guest card, quick actions, 3 newest translations), translation tools (language bar with swap, typed input, result actions, recent list), "Translate after speaking", and the Favorites phrasebook with notes.
   - Phase 4: the learning loop. Learning sheets as formatted Markdown with a sticky "Start quiz" bar; quiz answers that lock and show right or wrong; Learn hub cards with the reason Generate is off; spaced-repetition review flashcards (SM-2); a streak and daily goal with a Stats screen (Canvas charts); word bank search and filters.
   - Phase 5: social. Chat with day headers, grouped bubbles and "Show original"; a redesigned friends list and shared inbox with previews; "Send to friend" from Translate and History.
-- **In review (one PR for Phase 6, the last phase of the plan):**
   - Phase 6 part 1: Settings regrouped into Account, Appearance, Learning, Notifications and About. Guests can change the app language, theme and text size (saved on the device). Logout moved from Home to Settings, and the daily goal moved from Stats to Settings. The text-size preview is no longer scaled twice.
   - Phase 6 part 2: Login polish. Errors show under the field they are about and stay until you edit it; keyboard Next / Done; autofill for password managers; a loading button; a Google sign-in button with the "G" mark.
   - Phase 6 part 3: Onboarding starts with a language picker (each language in its own words). The microphone, camera and notification permissions are each explained before Android asks, with an "Open settings" button when blocked. The Shop explains how to earn and spend coins.
   - Phase 6 part 4: accessibility pass. Every icon button is at least 48 dp; tappable cards tell TalkBack what they do (button, checkbox or radio); a 200% font-size check for the first screens, where the Home shortcuts now stack instead of cutting words.
-- **Next:**
-  - After Phase 6 is merged, the plan is complete. Ideas that need a backend deploy or paid calls are listed under "Later" in the roadmap.
+- **Maintenance:** Learning activity and generation use history beyond the display limit. The app also handles review cleanup, authentication loading, Translate preferences, recoverable errors and the dark splash. Firestore rules protect purchased settings.
+- **Release order:** Deploy the history indexes and settings rules with `firebase deploy --only firestore:indexes,firestore:rules` from `fyp-backend/`. Wait for both history indexes to finish building before releasing the Android update.
 - **Known problems** (each one is tracked in the roadmap):
   - Some English text still bypasses the 17-language system: the speech, translation and OCR error mappers, and error details that come straight from a service (for example the AI server's message).
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
@@ -315,8 +314,8 @@ gh pr checkout "PR number"
 ## 🧪 Testing
 
 **Coverage:**
-- **Android:** 242 test suites, 2,782 unit tests (from the latest `testDebugUnitTest` report, including 64 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
-- **Backend:** 18 Jest suites, 213 tests plus 5 Firestore emulator cases
+- **Android:** 242 test suites, 2,780 unit tests (from the latest `testDebugUnitTest` report, including 64 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
+- **Backend:** 18 Jest suites, 213 tests plus 6 Firestore emulator cases
 
 See `docs/TEST_COVERAGE.md` for detailed breakdown, including Kover tasks (`koverHtmlReportDebug`, `koverXmlReportDebug`, `koverVerifyDebug`) and the `:macrobenchmark` startup benchmark module (run locally with `:macrobenchmark:connectedBenchmarkAndroidTest`; CI assembles only).
 

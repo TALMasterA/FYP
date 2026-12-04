@@ -376,7 +376,7 @@ Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes 
 
 ## Phase 6 — Settings, account, onboarding, accessibility, docs
 
-**Part 1 — Settings regroup (done, in review):**
+**Part 1 — Settings regroup (merged in #107):**
 - **Five sections:** Account (Profile, My profile, Shop, Reset password, Logout), Appearance (app language, theme, text size, colour palettes), Learning (primary language, daily goal, voices), Notifications (opens Notification settings) and About (Feedback, Tester feedback in debug builds, the app version).
 - **Guests** see a sign-in card, then Appearance and About. They can change the app language, theme and text size; these are saved on the device.
 - **Logout moved here** from Home's top bar. It is the last Account row, in the error colour, and still asks first. `HomeScreen` no longer uses `AuthViewModel`.
@@ -393,7 +393,7 @@ Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes 
 
 **Decision — the app version is passed in as data** (`SettingsOptions.appVersion`), so the screenshots do not change on every version bump.
 
-**Part 2 — Login polish (done, in review):**
+**Part 2 — Login polish (merged in #107):**
 - **Errors under their field.** An email error shows under the email field, a password error under the password field and a mismatch under the confirm field (`isError` + `supportingText`, read by TalkBack as soon as it appears). Other errors (too many tries, Google, sign-up disabled) stay in a card above the form. The mapping is the pure `loginFieldFor` in `LoginForm.kt`.
 - **Errors no longer vanish after 3 seconds.** An error stays until the user edits the field it is about, switches mode or submits again (`errorClearedByEdit`). A general error goes on any text edit; showing the password does not clear it.
 - **Keyboard:** every field is `singleLine`; email has an email keyboard with auto-correct off and **Next**; the last field has **Done**, which submits and hides the keyboard.
@@ -409,7 +409,7 @@ Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes 
 
 **Decision — the Google mark is a vector asset with its own colours.** Google's branding rules ask for the four-colour "G"; it is the one place the app draws fixed colours instead of `MaterialTheme.colorScheme`.
 
-**Part 3 — Onboarding, permission explanations and the Shop coin explainer (done, in review):**
+**Part 3 — Onboarding, permission explanations and the Shop coin explainer (merged in #107):**
 - **Onboarding starts with a language picker.** Page 1 lists the 17 UI languages, each in its own words (日本語, Français, ...) with the name in the current language under it. Picking one changes the app text at once, using the bundled texts (no network call), and saves it like the Settings dropdown. Then 3 short pages: translate, learn, connect. The dots are read by TalkBack as "Page 2 of 4", and the language rows are one radio group.
 - **Each permission is explained before Android asks** (`core/permissions/PermissionFlow.kt`). The pure rule `permissionStep(granted, shouldShowRationale, askedBefore)` returns Granted, Explain or OpenSettings.
   - **Microphone** (Translate, Live Conversation): a centered card with an icon, a title, the reason and one button. The button opens the Android dialog, or the app's page in the phone Settings when the permission is blocked.
@@ -433,7 +433,7 @@ Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes 
 - If the user closes the Android dialog without answering on the first try, Android reports it like a "don't ask again". The card then shows "Open settings", although asking again would work. Accepted: the Settings button still lets the user allow it.
 - The whole Translate screen waits for the mic permission, so typing a translation is blocked without it. This is older than this phase; deferred.
 
-**Part 4 — accessibility pass and final docs (done, in review):**
+**Part 4 — accessibility pass and final docs (merged in #107):**
 - **Touch targets:** 10 icon buttons were smaller than 48 dp (word bank cards and custom words: 24–40 dp; History conversation bubbles: 32 dp). They now use the `IconButton` default of 48 dp; the icons keep their size.
 - **TalkBack roles:** tappable cards say what they are.
   - Buttons: the friend picker rows and "Save to myself" (`Surface(onClick)` / `Card(onClick)`), and the word bank language cards.
@@ -465,4 +465,4 @@ These items are out of scope for now:
 - Pronunciation scoring.
 - Building prompts on the server.
 - Re-enabling email sign-up.
-- **Security hole:** the `profile/settings` Firestore rule checks only types and ranges. A modified client could unlock palettes or raise `historyViewLimit` without spending coins.
+- Deploy the updated settings rules that reserve palette and history entitlements for the server.

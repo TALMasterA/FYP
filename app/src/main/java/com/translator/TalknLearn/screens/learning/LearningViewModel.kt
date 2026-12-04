@@ -14,9 +14,9 @@ import com.translator.TalknLearn.domain.learning.GenerateLearningMaterialsUseCas
 import com.translator.TalknLearn.domain.learning.GenerateQuizUseCase
 import com.translator.TalknLearn.domain.learning.GenerationEligibility
 import com.translator.TalknLearn.domain.learning.LearningSheetsRepository
+import com.translator.TalknLearn.domain.learning.PromptRecordSelector
 import com.translator.TalknLearn.domain.learning.QuizRepository
 import com.translator.TalknLearn.model.LanguageCode
-import com.translator.TalknLearn.model.TranslationRecord
 import com.translator.TalknLearn.model.UserId
 import com.translator.TalknLearn.model.ui.StatusText
 import com.translator.TalknLearn.model.ui.UiTextKey
@@ -40,7 +40,6 @@ data class LearningUiState(
     val error: StatusText? = null,
     val isSheetMetaLoading: Boolean = true,
     val primaryLanguageCode: String = "en-US",
-    val records: List<TranslationRecord> = emptyList(),
     val clusters: List<LanguageClusterUi> = emptyList(),
     val generatingLanguageCode: String? = null,
 
@@ -214,10 +213,10 @@ class LearningViewModel @Inject constructor(
             refreshClusters()
         }
 
-        // Mirror history into UI and refresh generation metadata on every change.
+        // Refresh generation metadata when the shared history changes.
         historyJob = viewModelScope.launch {
-            sharedHistoryDataSource.historyRecords.collect { records ->
-                _uiState.value = _uiState.value.copy(records = records, isLoading = false)
+            sharedHistoryDataSource.historyRecords.collect {
+                _uiState.value = _uiState.value.copy(isLoading = false)
                 // Debounced (5 s) — guards against back-to-back reads from co-running WordBankViewModel
                 sharedHistoryDataSource.refreshLanguageCounts(_uiState.value.primaryLanguageCode)
                 refreshClusters()
@@ -418,7 +417,11 @@ class LearningViewModel @Inject constructor(
                     deployment = AiConfig.DEFAULT_DEPLOYMENT,
                     primaryLanguageCode = primary,
                     targetLanguageCode = languageCode,
-                    records = current.records
+                    records = sharedHistoryDataSource.getRecordsForLanguage(
+                        uid,
+                        languageCode,
+                        PromptRecordSelector.LEARNING_SHEET_LIMIT,
+                    ),
                 )
 
                 ensureActive()
@@ -492,8 +495,6 @@ class LearningViewModel @Inject constructor(
             .removeQuizFromContent(sheetContent).trim()
         if (materialOnly.isBlank()) return
 
-        val relatedRecords = sharedHistoryDataSource.getRecordsForLanguage(languageCode)
-
         quizGenerationJob = viewModelScope.launch {
             _uiState.value = uiState.value.copy(generatingQuizLanguageCode = languageCode, error = null)
 
@@ -502,7 +503,11 @@ class LearningViewModel @Inject constructor(
                     deployment = AiConfig.DEFAULT_DEPLOYMENT,
                     primaryLanguageCode = primary,
                     targetLanguageCode = languageCode,
-                    records = relatedRecords,
+                    records = sharedHistoryDataSource.getRecordsForLanguage(
+                        uid,
+                        languageCode,
+                        PromptRecordSelector.QUIZ_CANDIDATE_LIMIT,
+                    ),
                     learningMaterial = materialOnly
                 )
 

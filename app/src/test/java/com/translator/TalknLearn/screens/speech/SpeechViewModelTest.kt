@@ -174,11 +174,11 @@ class SpeechViewModelTest {
         buildViewModel().recognizeWithAutoDetect(
             candidateLanguages = listOf("en-US", "fr-FR"),
             onDetectedLanguage = { events += "detected $it" },
-            onRecognized = { events += "recognized" },
+            onRecognized = { events += "recognized $it" },
         )
         testDispatcher.scheduler.advanceUntilIdle()
 
-        assertEquals(listOf("detected fr-FR", "recognized"), events)
+        assertEquals(listOf("detected fr-FR", "recognized fr-FR"), events)
     }
 
     // ── translate requires text ─────────────────────────────────────

@@ -5,35 +5,50 @@ service cloud.firestore {
 
     // ============================================
     // User Settings: /users/{userId}/profile/settings
-    // Owner-only with type validation on critical numeric/string/boolean fields.
-    // historyViewLimit must be an integer in [30, 60].
+    // Owners can edit preferences. The server sets purchased entitlements.
     // fontSizeScale must be a float/int in [0.5, 2.0].
     // ============================================
     match /users/{userId}/profile/settings {
       allow read: if request.auth != null && request.auth.uid == userId;
-      allow write: if request.auth != null && request.auth.uid == userId
-        && (!("historyViewLimit" in request.resource.data)
-            || (request.resource.data.historyViewLimit is int
-                && request.resource.data.historyViewLimit >= 30
-                && request.resource.data.historyViewLimit <= 60))
-        && (!("fontSizeScale" in request.resource.data)
+      allow create: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.get('historyViewLimit', 30) == 30
+        && request.resource.data.get('unlockedPalettes', ['default']) == ['default']
+        && request.resource.data.get('colorPaletteId', 'default') == 'default'
+        && validPreferences();
+      allow update: if request.auth != null && request.auth.uid == userId
+        && preservesPurchases()
+        && validPreferences();
+
+      function preservesPurchases() {
+        let changed = request.resource.data.diff(resource.data).affectedKeys();
+        let palette = request.resource.data.get('colorPaletteId', 'default');
+        let unlocked = resource.data.get('unlockedPalettes', ['default']);
+        return !changed.hasAny(['historyViewLimit', 'unlockedPalettes'])
+          && (!changed.hasAny(['colorPaletteId'])
+              || palette == 'default'
+              || (unlocked is list && palette is string && palette in unlocked));
+      }
+
+      function validPreferences() {
+        return (!("fontSizeScale" in request.resource.data)
             || (request.resource.data.fontSizeScale is number
                 && request.resource.data.fontSizeScale >= 0.5
                 && request.resource.data.fontSizeScale <= 2.0))
-        && (!("notifyNewMessages" in request.resource.data)
-            || request.resource.data.notifyNewMessages is bool)
-        && (!("notifyFriendRequests" in request.resource.data)
-            || request.resource.data.notifyFriendRequests is bool)
-        && (!("notifyRequestAccepted" in request.resource.data)
-            || request.resource.data.notifyRequestAccepted is bool)
-        && (!("notifySharedInbox" in request.resource.data)
-            || request.resource.data.notifySharedInbox is bool)
-        && (!("inAppBadgeMessages" in request.resource.data)
-            || request.resource.data.inAppBadgeMessages is bool)
-        && (!("inAppBadgeFriendRequests" in request.resource.data)
-            || request.resource.data.inAppBadgeFriendRequests is bool)
-        && (!("inAppBadgeSharedInbox" in request.resource.data)
-            || request.resource.data.inAppBadgeSharedInbox is bool);
+          && (!("notifyNewMessages" in request.resource.data)
+              || request.resource.data.notifyNewMessages is bool)
+          && (!("notifyFriendRequests" in request.resource.data)
+              || request.resource.data.notifyFriendRequests is bool)
+          && (!("notifyRequestAccepted" in request.resource.data)
+              || request.resource.data.notifyRequestAccepted is bool)
+          && (!("notifySharedInbox" in request.resource.data)
+              || request.resource.data.notifySharedInbox is bool)
+          && (!("inAppBadgeMessages" in request.resource.data)
+              || request.resource.data.inAppBadgeMessages is bool)
+          && (!("inAppBadgeFriendRequests" in request.resource.data)
+              || request.resource.data.inAppBadgeFriendRequests is bool)
+          && (!("inAppBadgeSharedInbox" in request.resource.data)
+              || request.resource.data.inAppBadgeSharedInbox is bool);
+      }
     }
 
     // ============================================

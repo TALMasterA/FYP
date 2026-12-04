@@ -996,6 +996,7 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "Versi: {version}",
     UiTextKey.NavSignInToUse to "Log masuk untuk menggunakan {feature}.",
     UiTextKey.NavSignInAction to "Log masuk",
+    UiTextKey.NavTabLocked to "Dikunci",
     UiTextKey.HomeRecentTitle to "Terjemahan terkini",
     UiTextKey.HomeRecentEmpty to "Terjemahan terkini anda akan dipaparkan di sini.",
     UiTextKey.HomeSeeAll to "Lihat semua",

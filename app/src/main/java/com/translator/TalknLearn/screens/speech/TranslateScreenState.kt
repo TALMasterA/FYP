@@ -35,7 +35,10 @@ internal class TranslateLanguageSelection(
     sourceState: MutableState<String>,
     targetState: MutableState<String>,
     detectedState: MutableState<String?> = mutableStateOf(null),
+    editedState: MutableState<Boolean> = mutableStateOf(false),
 ) {
+    private var edited by editedState
+
     var source by sourceState
         private set
     var target by targetState
@@ -52,15 +55,18 @@ internal class TranslateLanguageSelection(
         get() = COMMON_SPOKEN_LANGUAGES.filter { it != target }.take(MAX_AUTO_DETECT_LANGUAGES)
 
     fun selectSource(code: String) {
+        edited = true
         source = code
         if (code != AUTO_DETECT_LANGUAGE) detected = null
     }
 
     fun selectTarget(code: String) {
+        edited = true
         target = code
     }
 
     fun restore(languages: TranslateLanguages) {
+        if (edited) return
         source = languages.source
         target = languages.target
     }
@@ -68,6 +74,7 @@ internal class TranslateLanguageSelection(
     /** Swaps the pair. Returns false (and changes nothing) while the source is "auto". */
     fun swap(): Boolean {
         if (source == AUTO_DETECT_LANGUAGE) return false
+        edited = true
         detected = null
         val previousSource = source
         source = target
@@ -82,8 +89,8 @@ internal class TranslateLanguageSelection(
 
     /** Shows a recent item again with its own languages, if they are still supported. */
     fun openRecent(record: TranslationRecord, supported: List<String>) {
-        if (record.sourceLang in supported) source = record.sourceLang
-        if (record.targetLang in supported) target = record.targetLang
+        if (record.sourceLang in supported) selectSource(record.sourceLang)
+        if (record.targetLang in supported) selectTarget(record.targetLang)
         detected = record.sourceLang.takeIf { it.isNotBlank() }
     }
 }
@@ -102,7 +109,8 @@ internal fun rememberTranslateLanguageSelection(
     val target = rememberSaveable { mutableStateOf(defaults.target) }
     val detected = remember { mutableStateOf<String?>(null) }
     var restored by rememberSaveable { mutableStateOf(false) }
-    val selection = remember { TranslateLanguageSelection(source, target, detected) }
+    val edited = rememberSaveable { mutableStateOf(false) }
+    val selection = remember { TranslateLanguageSelection(source, target, detected, edited) }
 
     val isLoaded by tools.isLanguagesLoaded.collectAsStateWithLifecycle()
     LaunchedEffect(isLoaded) {
@@ -218,16 +226,17 @@ internal fun translateBodyActions(
         onSwap = { if (languages.swap()) viewModel.swapTexts() },
         onMic = {
             platform.click()
-            // "Translate after speaking": the same call as the Translate button, so Azure use does not grow.
-            val translateAfter = if (tools.autoTranslate.value && viewModel.authState.value is AuthState.LoggedIn) {
-                { viewModel.translate(languages.source, languages.target, onDetected) }
-            } else {
-                null
-            }
-            if (languages.source == AUTO_DETECT_LANGUAGE) {
+            val source = languages.source
+            val translateAfter: ((String) -> Unit)? =
+                if (tools.autoTranslate.value && viewModel.authState.value is AuthState.LoggedIn) {
+                    { recognizedLanguage -> viewModel.translate(recognizedLanguage, languages.target) }
+                } else {
+                    null
+                }
+            if (source == AUTO_DETECT_LANGUAGE) {
                 viewModel.recognizeWithAutoDetect(languages.autoDetectCandidates, onDetected, translateAfter)
             } else {
-                viewModel.recognize(languages.source, translateAfter)
+                viewModel.recognize(source, translateAfter?.let { translate -> { translate(source) } })
             }
         },
         onCamera = { capture.showSourceDialog = true },

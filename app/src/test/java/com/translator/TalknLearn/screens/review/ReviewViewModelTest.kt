@@ -3,6 +3,7 @@ package com.translator.TalknLearn.screens.review
 import androidx.lifecycle.SavedStateHandle
 import com.translator.TalknLearn.data.settings.SharedSettingsDataSource
 import com.translator.TalknLearn.data.user.FirebaseAuthRepository
+import com.translator.TalknLearn.data.wordbank.CustomWordsSnapshot
 import com.translator.TalknLearn.data.wordbank.FirestoreCustomWordsRepository
 import com.translator.TalknLearn.data.wordbank.FirestoreWordBankRepository
 import com.translator.TalknLearn.domain.learning.FakeLearningProgressRepository
@@ -92,7 +93,8 @@ class ReviewViewModelTest {
     private suspend fun givenWords(vararg ids: String, custom: List<CustomWord> = emptyList()) {
         val bank = WordBank(primaryLanguageCode = "en-US", targetLanguageCode = "ja-JP", words = ids.map(::word))
         whenever(wordBankRepo.getWordBank("u1", "en-US", "ja-JP")).thenReturn(bank)
-        whenever(customWordsRepo.getAllCustomWordsOnce("u1")).thenReturn(custom)
+        whenever(customWordsRepo.readCustomWordsSnapshot("u1"))
+            .thenReturn(CustomWordsSnapshot(custom, isComplete = true))
     }
 
     private val progressRepo = FakeLearningProgressRepository()
@@ -202,7 +204,8 @@ class ReviewViewModelTest {
     @Test
     fun `no words shows the empty state`() = runTest(dispatcher) {
         whenever(wordBankRepo.getWordBank("u1", "en-US", "ja-JP")).thenReturn(null)
-        whenever(customWordsRepo.getAllCustomWordsOnce("u1")).thenReturn(emptyList())
+        whenever(customWordsRepo.readCustomWordsSnapshot("u1"))
+            .thenReturn(CustomWordsSnapshot(emptyList(), isComplete = true))
         val vm = viewModel(FakeReviewRepository())
         advanceUntilIdle()
         assertEquals(ReviewPhase.NoWords, vm.uiState.value.phase)
@@ -240,8 +243,31 @@ class ReviewViewModelTest {
     }
 
     @Test
-    fun `custom word cards are kept when no custom words loaded`() = runTest(dispatcher) {
+    fun `custom word cards are kept when the custom words read fails`() = runTest(dispatcher) {
         givenWords("1")
+        whenever(customWordsRepo.readCustomWordsSnapshot("u1")).thenThrow(IllegalStateException("offline"))
+        val repo = FakeReviewRepository(mapOf("c_mine" to ReviewCard(dueEpochDay = today + 5)))
+        viewModel(repo)
+        advanceUntilIdle()
+        assertTrue(repo.removed.isEmpty())
+    }
+
+    @Test
+    fun `deleting the last custom word prunes its card even with an empty deck`() = runTest(dispatcher) {
+        whenever(customWordsRepo.readCustomWordsSnapshot("u1"))
+            .thenReturn(CustomWordsSnapshot(emptyList(), isComplete = true))
+        val repo = FakeReviewRepository(mapOf("c_mine" to ReviewCard(dueEpochDay = today + 5)))
+        val vm = viewModel(repo)
+        advanceUntilIdle()
+        assertEquals(listOf("c_mine"), repo.removed)
+        assertEquals(ReviewPhase.NoWords, vm.uiState.value.phase)
+    }
+
+    @Test
+    fun `custom word cards are kept when the custom word snapshot is incomplete`() = runTest(dispatcher) {
+        givenWords("1")
+        whenever(customWordsRepo.readCustomWordsSnapshot("u1"))
+            .thenReturn(CustomWordsSnapshot(emptyList(), isComplete = false))
         val repo = FakeReviewRepository(mapOf("c_mine" to ReviewCard(dueEpochDay = today + 5)))
         viewModel(repo)
         advanceUntilIdle()

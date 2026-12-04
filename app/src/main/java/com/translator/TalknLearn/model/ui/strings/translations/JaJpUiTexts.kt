@@ -988,6 +988,7 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "バージョン：{version}",
     UiTextKey.NavSignInToUse to "{feature}を使うにはログインしてください。",
     UiTextKey.NavSignInAction to "ログイン",
+    UiTextKey.NavTabLocked to "ロック中",
     UiTextKey.HomeRecentTitle to "最近の翻訳",
     UiTextKey.HomeRecentEmpty to "最新の翻訳がここに表示されます。",
     UiTextKey.HomeSeeAll to "すべて表示",

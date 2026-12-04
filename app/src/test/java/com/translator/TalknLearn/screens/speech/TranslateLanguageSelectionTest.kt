@@ -88,4 +88,15 @@ class TranslateLanguageSelectionTest {
         assertEquals("ja-JP", languages.source)
         assertEquals("en-US", languages.target)
     }
+
+    @Test
+    fun `a target chosen before DataStore loads survives restore`() {
+        val languages = selection(AUTO_DETECT_LANGUAGE, "zh-HK")
+        languages.selectTarget("ko-KR")
+
+        languages.restore(TranslateLanguages("ja-JP", "en-US"))
+
+        assertEquals(AUTO_DETECT_LANGUAGE, languages.source)
+        assertEquals("ko-KR", languages.target)
+    }
 }

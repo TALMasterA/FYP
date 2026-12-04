@@ -85,7 +85,6 @@ internal data class WordBankGenerateState(
     val enabled: Boolean = true,
     val recordsNeeded: Int = 0,
     val progress: Float = 0f,
-    val error: String? = null,
 )
 
 /**
@@ -100,7 +99,6 @@ internal fun wordBankGenerateState(
     newRecordCount: Int,
     currentHistoryCount: Int,
     minRecords: Int,
-    error: String? = null,
 ): WordBankGenerateState {
     val isFirst = !hasWordBank
     val enabled = !isGenerating && (isFirst || canRegenerate)
@@ -113,6 +111,5 @@ internal fun wordBankGenerateState(
         enabled = enabled,
         recordsNeeded = needed,
         progress = progress,
-        error = error,
     )
 }

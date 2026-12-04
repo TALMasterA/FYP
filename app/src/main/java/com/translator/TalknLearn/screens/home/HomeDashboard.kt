@@ -32,22 +32,19 @@ internal fun buildHomeUiState(
     records: List<TranslationRecord>,
     progress: LearningProgress? = null,
     today: Long = LocalDate.now().toEpochDay(),
+    translationDays: List<Long>? = null,
 ): HomeUiState {
     val loggedIn = authState is AuthState.LoggedIn
     return HomeUiState(
         authState = authState,
         recentTranslations = if (loggedIn) recentTranslations(records) else emptyList(),
-        summary = if (loggedIn && progress != null) {
-            LearningStreak.summarize(progress, translationDays(records), today)
+        summary = if (loggedIn && progress != null && translationDays != null) {
+            LearningStreak.summarize(progress, translationDays, today)
         } else {
             null
         },
     )
 }
-
-/** The local day of each loaded translation, for the streak and the daily goal. */
-internal fun translationDays(records: List<TranslationRecord>): List<Long> =
-    records.map { LearningStreak.epochDayOf(it.timestamp.toDate().time) }
 
 /** The newest [limit] records that have both a source and a translation. */
 internal fun recentTranslations(

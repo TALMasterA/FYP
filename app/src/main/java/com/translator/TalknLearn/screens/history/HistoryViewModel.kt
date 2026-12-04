@@ -41,8 +41,8 @@ data class HistoryUiState(
     val isLoading: Boolean = true,
     /** Raw error text from the data layer (already a message, shown as is). */
     val error: String? = null,
-    /** Localized error; the screen turns it into text with `t(...)`. */
     val errorKey: UiTextKey? = null,
+    val actionErrorKey: UiTextKey? = null,
     val records: List<TranslationRecord> = emptyList(),
     val sessionNames: Map<String, String> = emptyMap(),
     val coinStats: UserCoinStats = UserCoinStats(),
@@ -59,7 +59,7 @@ data class HistoryUiState(
     val ttsStatus: StatusText? = null,
     val favoriteLimitExceeded: Boolean = false
 ) {
-    val hasError: Boolean get() = error != null || errorKey != null
+    val hasLoadError: Boolean get() = records.isEmpty() && (error != null || errorKey != null)
 }
 
 /**
@@ -143,7 +143,7 @@ class HistoryViewModel @Inject constructor(
             runCatching { deleteHistoryRecord(uid, record.id, record.sourceLang, record.targetLang) }
                 .onFailure { e ->
                     AppLogger.e("HistoryViewModel", "deleteRecord failed", e)
-                    _uiState.value = _uiState.value.copy(errorKey = UiTextKey.HistoryErrorDeleteFailed)
+                    _uiState.value = _uiState.value.copy(actionErrorKey = UiTextKey.HistoryErrorDeleteFailed)
                 }
         }
     }
@@ -156,7 +156,7 @@ class HistoryViewModel @Inject constructor(
             runCatching { renameSession(UserId(uid), SessionId(sessionId), name) }
                 .onFailure { e ->
                     AppLogger.e("HistoryViewModel", "renameSession failed", e)
-                    _uiState.value = _uiState.value.copy(errorKey = UiTextKey.HistoryErrorRenameFailed)
+                    _uiState.value = _uiState.value.copy(actionErrorKey = UiTextKey.HistoryErrorRenameFailed)
                 }
         }
     }
@@ -169,7 +169,7 @@ class HistoryViewModel @Inject constructor(
             runCatching { this@HistoryViewModel.deleteSession.invoke(uid, sessionId) }
                 .onFailure { e ->
                     AppLogger.e("HistoryViewModel", "deleteSession failed", e)
-                    _uiState.value = _uiState.value.copy(errorKey = UiTextKey.HistoryErrorDeleteSessionFailed)
+                    _uiState.value = _uiState.value.copy(actionErrorKey = UiTextKey.HistoryErrorDeleteSessionFailed)
                 }
         }
     }
@@ -209,7 +209,7 @@ class HistoryViewModel @Inject constructor(
                 AppLogger.e("HistoryViewModel", "loadMoreHistory failed", e)
                 _uiState.value = _uiState.value.copy(
                     isLoadingMore = false,
-                    errorKey = UiTextKey.HistoryErrorLoadMoreFailed
+                    actionErrorKey = UiTextKey.HistoryErrorLoadMoreFailed
                 )
             }
         }
@@ -242,7 +242,7 @@ class HistoryViewModel @Inject constructor(
                         .onFailure {
                             _uiState.value = _uiState.value.copy(
                                 addingFavoriteId = null,
-                                errorKey = UiTextKey.HistoryErrorRemoveFavoriteFailed
+                                actionErrorKey = UiTextKey.HistoryErrorRemoveFavoriteFailed
                             )
                         }
                 } else {
@@ -271,7 +271,7 @@ class HistoryViewModel @Inject constructor(
                     }.onFailure {
                         _uiState.value = _uiState.value.copy(
                             addingFavoriteId = null,
-                            errorKey = UiTextKey.HistoryErrorAddFavoriteFailed
+                            actionErrorKey = UiTextKey.HistoryErrorAddFavoriteFailed
                         )
                     }
                 }
@@ -329,7 +329,7 @@ class HistoryViewModel @Inject constructor(
             }.onFailure {
                 _uiState.value = _uiState.value.copy(
                     favouritingSessionId = null,
-                    errorKey = UiTextKey.HistoryErrorFavoriteSessionFailed
+                    actionErrorKey = UiTextKey.HistoryErrorFavoriteSessionFailed
                 )
             }
         }
@@ -357,7 +357,7 @@ class HistoryViewModel @Inject constructor(
                     .onFailure {
                         _uiState.value = _uiState.value.copy(
                             favouritingSessionId = null,
-                            errorKey = UiTextKey.HistoryErrorUnfavoriteSessionFailed
+                            actionErrorKey = UiTextKey.HistoryErrorUnfavoriteSessionFailed
                         )
                     }
             } else {
@@ -479,8 +479,8 @@ class HistoryViewModel @Inject constructor(
         loadFavouritedSessionIds(userId)
     }
 
-    fun clearError() {
-        _uiState.value = _uiState.value.copy(error = null, errorKey = null)
+    fun clearActionError() {
+        _uiState.value = _uiState.value.copy(actionErrorKey = null)
     }
 
     fun clearFavoriteLimitExceeded() {

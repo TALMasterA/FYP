@@ -988,6 +988,7 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "版本：{version}",
     UiTextKey.NavSignInToUse to "登入後才能使用{feature}。",
     UiTextKey.NavSignInAction to "登入",
+    UiTextKey.NavTabLocked to "已鎖定",
     UiTextKey.HomeRecentTitle to "最近翻譯",
     UiTextKey.HomeRecentEmpty to "你最新的翻譯會顯示在這裡。",
     UiTextKey.HomeSeeAll to "查看全部",

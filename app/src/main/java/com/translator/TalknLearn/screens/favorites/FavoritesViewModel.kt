@@ -233,6 +233,7 @@ class FavoritesViewModel @Inject constructor(
                             if (it.id == favoriteId) it.copy(note = clean) else it
                         },
                         message = StatusText(UiTextKey.FavoritesNoteSaved),
+                        error = null,
                     )
                 },
                 onFailure = {

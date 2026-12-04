@@ -33,8 +33,8 @@ after(async () => {
 
 test("owner can create and read valid settings", async () => {
   const ref = environment.authenticatedContext("owner").firestore().doc(document);
-  await ref.set({historyViewLimit: 45, fontSizeScale: 1.2});
-  assert.equal((await ref.get()).data().historyViewLimit, 45);
+  await ref.set({historyViewLimit: 30, fontSizeScale: 1.2});
+  assert.equal((await ref.get()).data().fontSizeScale, 1.2);
 });
 
 test("other accounts cannot read or write owner settings", async () => {
@@ -46,6 +46,24 @@ test("other accounts cannot read or write owner settings", async () => {
 test("owner cannot write out-of-range settings", async () => {
   const ref = environment.authenticatedContext("owner").firestore().doc(document);
   await assertFails(ref.set({historyViewLimit: 61}));
+});
+
+test("only the server can write purchase entitlements", async () => {
+  const ref = environment.authenticatedContext("owner").firestore().doc(document);
+  await assertFails(ref.update({historyViewLimit: 45}));
+  await assertFails(ref.update({unlockedPalettes: ["default", "ocean"]}));
+  await assertFails(ref.update({colorPaletteId: "ocean"}));
+  await assertFails(ref.delete());
+
+  await getFirestore(app).doc(document).set({
+    historyViewLimit: 45,
+    unlockedPalettes: ["default", "ocean"],
+  }, {merge: true});
+  await ref.update({colorPaletteId: "ocean", fontSizeScale: 1.3});
+  const settings = (await ref.get()).data();
+  assert.equal(settings.historyViewLimit, 45);
+  assert.equal(settings.colorPaletteId, "ocean");
+  assert.equal(settings.fontSizeScale, 1.3);
 });
 
 test("clients cannot read or write allowance, usage, claim or rate-limit documents", async () => {

@@ -210,7 +210,7 @@ class HistoryViewModelTest {
 
         vm.favouriteSession("sess1", listOf(TranslationRecord(id = "r1")))
 
-        assertEquals(UiTextKey.HistoryErrorFavoriteSessionFailed, vm.uiState.value.errorKey)
+        assertEquals(UiTextKey.HistoryErrorFavoriteSessionFailed, vm.uiState.value.actionErrorKey)
         assertFalse(vm.uiState.value.favouritedSessionIds.contains("sess1"))
     }
 
@@ -368,15 +368,14 @@ class HistoryViewModelTest {
     // ── Error handling ──
 
     @Test
-    fun `clearError removes error`() = runTest {
+    fun `clearing action feedback leaves the full-screen load error in place`() = runTest {
         val vm = buildViewModel()
         authStateFlow.value = AuthState.LoggedOut
-        assertTrue(vm.uiState.value.hasError)
 
-        vm.clearError()
-        assertNull(vm.uiState.value.error)
-        assertNull(vm.uiState.value.errorKey)
-        assertFalse(vm.uiState.value.hasError)
+        vm.clearActionError()
+
+        assertEquals(UiTextKey.ErrorNotLoggedIn, vm.uiState.value.errorKey)
+        assertTrue(vm.uiState.value.hasLoadError)
     }
 
     @Test
@@ -393,7 +392,10 @@ class HistoryViewModelTest {
             sourceLang = "en", targetLang = "es"
         ))
 
-        assertEquals(UiTextKey.HistoryErrorDeleteFailed, vm.uiState.value.errorKey)
+        assertEquals(UiTextKey.HistoryErrorDeleteFailed, vm.uiState.value.actionErrorKey)
+        assertFalse(vm.uiState.value.hasLoadError)
+        vm.clearActionError()
+        assertNull(vm.uiState.value.actionErrorKey)
     }
 
     // ── Retry ──

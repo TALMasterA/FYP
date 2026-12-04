@@ -224,12 +224,12 @@ class SpeechViewModel @Inject constructor(
      * Uses Azure's auto-detect feature with a list of candidate languages.
      * @param candidateLanguages List of possible languages (max 4 for Azure)
      * @param onDetectedLanguage Callback with the detected language code
-     * @param onRecognized Runs after a non-blank result, once the language is known
+     * @param onRecognized Receives the detected language after a non-blank result
      */
     fun recognizeWithAutoDetect(
         candidateLanguages: List<String>,
         onDetectedLanguage: (String) -> Unit,
-        onRecognized: (() -> Unit)? = null,
+        onRecognized: ((String) -> Unit)? = null,
     ) {
         viewModelScope.launch {
             speechState = speechState.copy(
@@ -248,7 +248,9 @@ class SpeechViewModel @Inject constructor(
                     )
                     scheduleDetectedStatusAutoClear()
                     onDetectedLanguage(result.detectedLanguage)
-                    if (result.text.isNotBlank()) onRecognized?.invoke()
+                    if (result.text.isNotBlank() && result.detectedLanguage.isNotBlank()) {
+                        onRecognized?.invoke(result.detectedLanguage)
+                    }
                 }
                 .onFailure { error ->
                     speechState = speechState.copy(

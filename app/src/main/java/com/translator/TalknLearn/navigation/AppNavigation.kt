@@ -53,6 +53,7 @@ import com.translator.TalknLearn.core.validateScale
 import com.translator.TalknLearn.data.azure.AzureLanguageConfig
 import com.translator.TalknLearn.data.azure.LanguageDisplayNames
 import com.translator.TalknLearn.data.ui.rememberUiLanguageState
+import com.translator.TalknLearn.model.ui.BaseUiTexts
 import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.navigation.AppBottomBar
 import com.translator.TalknLearn.navigation.BottomNavItem
@@ -129,6 +130,7 @@ fun AppNavigation(onStartDestinationReady: () -> Unit = {}) {
 
     // Application-level ViewModel for cross-cutting concerns (used for side effects)
     val appViewModel: AppViewModel = hiltViewModel()
+    val authState by appViewModel.authState.collectAsStateWithLifecycle()
     val pendingFriendRequestCount by appViewModel.pendingFriendRequestCount.collectAsStateWithLifecycle()
     val hasUnreadMessages by appViewModel.hasUnreadMessages.collectAsStateWithLifecycle()
     val hasUnseenSharedItems by appViewModel.hasUnseenSharedItems.collectAsStateWithLifecycle()
@@ -289,12 +291,13 @@ fun AppNavigation(onStartDestinationReady: () -> Unit = {}) {
                         if (showBottomNav) {
                             AppBottomBar(
                                 currentRoute = currentRoute,
-                                isLoggedIn = settingsUiState.uid != null,
+                                authState = authState,
                                 friendsBadgeCount = pendingFriendRequestCount +
                                     unreadMessageCount +
                                     unseenSharedItemsCount,
                                 label = tabLabel,
-                                lockedDescription = lockedTabMessage,
+                                lockedDescription = appLanguageState.uiTexts[UiTextKey.NavTabLocked]
+                                    ?: BaseUiTexts[UiTextKey.NavTabLocked.ordinal],
                                 onTabClick = { item, isLocked ->
                                     if (!isLocked) {
                                         navigateToTab(navController, item.route)

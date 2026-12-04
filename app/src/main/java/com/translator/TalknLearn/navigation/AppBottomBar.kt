@@ -14,8 +14,11 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.translator.TalknLearn.AppScreen
+import com.translator.TalknLearn.model.user.AuthState
 
 private val LockBadgeIconSize = 10.dp
 
@@ -30,10 +33,10 @@ private val LockBadgeIconSize = 10.dp
 @Composable
 internal fun AppBottomBar(
     currentRoute: String?,
-    isLoggedIn: Boolean,
+    authState: AuthState,
     friendsBadgeCount: Int,
     label: (BottomNavItem) -> String,
-    lockedDescription: (BottomNavItem) -> String,
+    lockedDescription: String,
     onTabClick: (item: BottomNavItem, isLocked: Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -45,11 +48,17 @@ internal fun AppBottomBar(
     ) {
         bottomNavItems.forEach { item ->
             val isSelected = currentRoute == item.route
-            val isLocked = isTabLocked(item.route, isLoggedIn)
+            val isLocked = isTabLocked(item.route, authState)
             // Friends shows all three social counts: friend requests,
             // unread messages and unseen shared items.
             val badgeCount = if (item.route == AppScreen.Friends.route) friendsBadgeCount else 0
             NavigationBarItem(
+                enabled = !isTabAwaitingAuth(item.route, authState),
+                modifier = if (isLocked) {
+                    Modifier.semantics { stateDescription = lockedDescription }
+                } else {
+                    Modifier
+                },
                 icon = {
                     BadgedBox(
                         badge = {
@@ -66,7 +75,7 @@ internal fun AppBottomBar(
                     ) {
                         Icon(
                             imageVector = item.icon,
-                            contentDescription = if (isLocked) lockedDescription(item) else label(item),
+                            contentDescription = null,
                         )
                     }
                 },

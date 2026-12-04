@@ -1,10 +1,14 @@
 package com.translator.TalknLearn.navigation
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.translator.TalknLearn.AppScreen
+import com.translator.TalknLearn.model.user.AuthState
+import com.translator.TalknLearn.model.user.User
 import com.translator.TalknLearn.screenshots.ScreenshotTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -37,12 +41,12 @@ class NavigationShellTest {
 
     @Test
     fun guest_canOpenOnlyHomeAndSettings() {
-        assertFalse(isTabLocked(AppScreen.Home.route, isLoggedIn = false))
-        assertFalse(isTabLocked(AppScreen.Settings.route, isLoggedIn = false))
-        assertTrue(isTabLocked(AppScreen.Speech.route, isLoggedIn = false))
-        assertTrue(isTabLocked(AppScreen.Learning.route, isLoggedIn = false))
-        assertTrue(isTabLocked(AppScreen.Friends.route, isLoggedIn = false))
-        tabRootRoutes.forEach { assertFalse(isTabLocked(it, isLoggedIn = true)) }
+        assertFalse(isTabLocked(AppScreen.Home.route, authState = AuthState.LoggedOut))
+        assertFalse(isTabLocked(AppScreen.Settings.route, authState = AuthState.LoggedOut))
+        assertTrue(isTabLocked(AppScreen.Speech.route, authState = AuthState.LoggedOut))
+        assertTrue(isTabLocked(AppScreen.Learning.route, authState = AuthState.LoggedOut))
+        assertTrue(isTabLocked(AppScreen.Friends.route, authState = AuthState.LoggedOut))
+        tabRootRoutes.forEach { assertFalse(isTabLocked(it, authState = AuthState.LoggedIn(User(uid = "user")))) }
     }
 
     @Test
@@ -64,21 +68,22 @@ class NavigationShellTest {
     fun guest_tappingLockedTab_explainsInsteadOfNavigating() {
         val opened = mutableListOf<String>()
         val locked = mutableListOf<String>()
-        setBar(isLoggedIn = false, opened = opened, locked = locked)
+        setBar(authState = AuthState.LoggedOut, opened = opened, locked = locked)
 
         composeRule.onNodeWithText("Learn").performClick()
         composeRule.onNodeWithText("Settings").performClick()
 
         assertEquals(listOf(AppScreen.Learning.route), locked)
         assertEquals(listOf(AppScreen.Settings.route), opened)
-        composeRule.onNodeWithContentDescription("Locked: Learn", useUnmergedTree = true).assertExists()
+        composeRule.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Locked"))
+            .fetchSemanticsNodes().also { assertEquals(3, it.size) }
     }
 
     @Test
     fun signedIn_tappingTab_navigates_andSelectedTabDoesNothing() {
         val opened = mutableListOf<String>()
         val locked = mutableListOf<String>()
-        setBar(isLoggedIn = true, opened = opened, locked = locked)
+        setBar(authState = AuthState.LoggedIn(User(uid = "user")), opened = opened, locked = locked)
 
         composeRule.onNodeWithText("Home").performClick()
         composeRule.onNodeWithText("Friends").performClick()
@@ -88,15 +93,28 @@ class NavigationShellTest {
         composeRule.onNodeWithText("3", useUnmergedTree = true).assertExists()
     }
 
-    private fun setBar(isLoggedIn: Boolean, opened: MutableList<String>, locked: MutableList<String>) {
+    @Test
+    fun restoringAuth_disablesAccountTabsWithoutShowingGuestLocks() {
+        setBar(AuthState.Loading, opened = mutableListOf(), locked = mutableListOf())
+
+        listOf("Translate", "Learn", "Friends").forEach { label ->
+            composeRule.onNodeWithText(label).assertIsNotEnabled()
+        }
+        assertTrue(
+            composeRule.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Locked"))
+                .fetchSemanticsNodes().isEmpty(),
+        )
+    }
+
+    private fun setBar(authState: AuthState, opened: MutableList<String>, locked: MutableList<String>) {
         composeRule.setContent {
             ScreenshotTheme(darkTheme = false) {
                 AppBottomBar(
                     currentRoute = AppScreen.Home.route,
-                    isLoggedIn = isLoggedIn,
+                    authState = authState,
                     friendsBadgeCount = 3,
                     label = BottomNavItem::defaultLabel,
-                    lockedDescription = { "Locked: ${it.defaultLabel}" },
+                    lockedDescription = "Locked",
                     onTabClick = { item, isLocked -> if (isLocked) locked += item.route else opened += item.route },
                 )
             }

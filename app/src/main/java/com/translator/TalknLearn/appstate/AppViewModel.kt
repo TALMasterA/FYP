@@ -52,6 +52,8 @@ class AppViewModel @Inject constructor(
     private val wordBankCacheDataStore: WordBankCacheDataStore,
 ) : AndroidViewModel(application) {
 
+    val authState = authRepository.currentUserState.stateIn(viewModelScope, SharingStarted.Eagerly, AuthState.Loading)
+
     private var lastInitializedUserId: String? = null
 
     // ── Notification state (read-only for UI) ──────────────────────────────
@@ -100,7 +102,7 @@ class AppViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            authRepository.currentUserState.collect { authState ->
+            authState.collect { authState ->
                 when (authState) {
                     is AuthState.LoggedIn -> {
                         val userId = authState.user.uid

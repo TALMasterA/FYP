@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.translator.TalknLearn.core.UiConstants
 import com.translator.TalknLearn.data.settings.SharedSettingsDataSource
 import com.translator.TalknLearn.data.user.FirebaseAuthRepository
+import com.translator.TalknLearn.data.wordbank.CustomWordsSnapshot
 import com.translator.TalknLearn.data.wordbank.FirestoreCustomWordsRepository
 import com.translator.TalknLearn.data.wordbank.FirestoreWordBankRepository
 import com.translator.TalknLearn.domain.learning.LearningProgressRepository
@@ -117,10 +118,10 @@ class ReviewViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 val wordBank = wordBankRepo.getWordBank(userId, primaryCode, targetCode)
-                val customWords = customWordsRepo.getAllCustomWordsOnce(userId)
+                val customWords = loadCustomWords(userId)
                 val saved = reviewRepo.getCards(UserId(userId), LanguageCode(primaryCode), LanguageCode(targetCode))
-                val deck = buildReviewDeck(wordBank, customWords, primaryCode, targetCode)
-                startSession(userId, deck, saved, wordBank, hasCustomWords = customWords.isNotEmpty())
+                val deck = buildReviewDeck(wordBank, customWords.words, primaryCode, targetCode)
+                startSession(userId, deck, saved, wordBank, canPruneCustomWords = customWords.isComplete)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -130,22 +131,32 @@ class ReviewViewModel @Inject constructor(
         }
     }
 
+    @Suppress("TooGenericExceptionCaught")
+    private suspend fun loadCustomWords(userId: String): CustomWordsSnapshot = try {
+        customWordsRepo.readCustomWordsSnapshot(userId)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        android.util.Log.w(TAG, "Loading custom words for review failed", e)
+        CustomWordsSnapshot(emptyList(), isComplete = false)
+    }
+
     private fun startSession(
         userId: String,
         deck: List<ReviewItem>,
         saved: Map<String, ReviewCard>,
         wordBank: WordBank?,
-        hasCustomWords: Boolean,
+        canPruneCustomWords: Boolean,
     ) {
         today = LocalDate.now().toEpochDay()
         cards.clear()
         cards.putAll(saved)
         queue.clear()
+        removeDeletedWords(userId, deck, wordBank, canPruneCustomWords)
         if (deck.isEmpty()) {
             _uiState.value = ReviewUiState(phase = ReviewPhase.NoWords)
             return
         }
-        removeDeletedWords(userId, deck, wordBank, hasCustomWords)
         val keys = deck.map { it.key }
         val byKey = deck.associateBy { it.key }
         ReviewScheduler.pickSession(keys, cards, today).mapNotNullTo(queue) { byKey[it] }
@@ -161,20 +172,19 @@ class ReviewViewModel @Inject constructor(
     }
 
     /**
-     * Drops saved cards whose word was deleted. A source is only checked
-     * when it loaded words, so a failed custom-words read never wipes them.
+     * Drops saved cards missing from the loaded word bank or a complete custom-word snapshot.
      */
     private fun removeDeletedWords(
         userId: String,
         deck: List<ReviewItem>,
         wordBank: WordBank?,
-        hasCustomWords: Boolean,
+        canPruneCustomWords: Boolean,
     ) {
         val deckKeys = deck.mapTo(HashSet()) { it.key }
         val stale = cards.keys.filter { key ->
             key !in deckKeys && (
                 (key.startsWith(WORD_BANK_KEY_PREFIX) && wordBank != null) ||
-                    (key.startsWith(CUSTOM_WORD_KEY_PREFIX) && hasCustomWords)
+                    (key.startsWith(CUSTOM_WORD_KEY_PREFIX) && canPruneCustomWords)
                 )
         }
         if (stale.isEmpty()) return

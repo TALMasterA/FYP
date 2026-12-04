@@ -1,13 +1,19 @@
 package com.translator.TalknLearn.data.wordbank
 
 import android.util.Log
-import com.translator.TalknLearn.model.CustomWord
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
+import com.translator.TalknLearn.model.CustomWord
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 import javax.inject.Singleton
+
+internal data class CustomWordsSnapshot(
+    val words: List<CustomWord>,
+    val isComplete: Boolean,
+)
 
 @Singleton
 class FirestoreCustomWordsRepository @Inject constructor(
@@ -126,15 +132,27 @@ class FirestoreCustomWordsRepository @Inject constructor(
      * Get all custom words once (not real-time)
      */
     suspend fun getAllCustomWordsOnce(userId: String): List<CustomWord> = try {
+        readCustomWordsSnapshot(userId).words
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Log.w("FirestoreCustomWordsRepository", "Failed to get all custom words for user $userId", e)
+        emptyList()
+    }
+
+    /** Review can use cached words, but can prune cards only from a complete server snapshot. */
+    internal suspend fun readCustomWordsSnapshot(userId: String): CustomWordsSnapshot {
         val snapshot = colRef(userId)
             .orderBy("createdAt", Query.Direction.DESCENDING)
             .limit(QUERY_LIMIT)
             .get()
             .await()
-        snapshot.toObjects(CustomWord::class.java)
-    } catch (e: Exception) {
-        Log.w("FirestoreCustomWordsRepository", "Failed to get all custom words for user $userId", e)
-        emptyList()
+        return CustomWordsSnapshot(
+            words = snapshot.toObjects(CustomWord::class.java),
+            isComplete = !snapshot.metadata.isFromCache &&
+                !snapshot.metadata.hasPendingWrites() &&
+                snapshot.size().toLong() < QUERY_LIMIT,
+        )
     }
 
     /**

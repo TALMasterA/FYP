@@ -5,6 +5,7 @@ import com.translator.TalknLearn.data.history.SharedHistoryDataSource
 import com.translator.TalknLearn.data.settings.SharedSettingsDataSource
 import com.translator.TalknLearn.data.user.FirebaseAuthRepository
 import com.translator.TalknLearn.domain.learning.*
+import com.translator.TalknLearn.domain.learning.PromptRecordSelector
 import com.translator.TalknLearn.model.GeneratedLearningContent
 import com.translator.TalknLearn.model.LanguageCode
 import com.translator.TalknLearn.model.TranslationRecord
@@ -81,6 +82,7 @@ class LearningViewModelTest {
             on { historyCount } doReturn MutableStateFlow(0)
             onBlocking { forceRefreshLanguageCounts(any()) } doAnswer {}
             onBlocking { refreshLanguageCounts(any()) } doAnswer {}
+            onBlocking { getRecordsForLanguage(any(), any(), any()) } doReturn emptyList()
         }
         sharedSettings = mock { on { settings } doReturn settingsFlow }
         generateLearningMaterials = mock()
@@ -208,16 +210,18 @@ class LearningViewModelTest {
     // ── generateFor success ─────────────────────────────────────────
 
     @Test
-    fun `generateFor success updates state`() = runTest(testDispatcher.scheduler) {
+    fun `generateFor uses matching history outside the display window`() = runTest(testDispatcher.scheduler) {
         languageCountsFlow.value = mapOf("ja" to 25)
-        historyRecordsFlow.value = listOf(
-            TranslationRecord(
-                id = "1", userId = "u1",
-                sourceText = "hello", targetText = "こんにちは",
-                sourceLang = "en-US", targetLang = "ja",
-                mode = "discrete"
-            )
+        val olderRecord = TranslationRecord(
+            id = "older",
+            userId = "u1",
+            sourceText = "hello",
+            targetText = "こんにちは",
+            sourceLang = "en-US",
+            targetLang = "ja",
         )
+        whenever(sharedHistoryDataSource.getRecordsForLanguage("u1", "ja", PromptRecordSelector.LEARNING_SHEET_LIMIT))
+            .thenReturn(listOf(olderRecord))
 
         // Use raw values to avoid inline value class boxing mismatch with eq() matchers
         whenever(sheetsRepo.getBatchSheetMetadata(UserId("u1"), LanguageCode("en-US"), listOf("ja")))
@@ -238,6 +242,12 @@ class LearningViewModelTest {
         // After generation, generatingLanguageCode should be null
         assertNull(vm.uiState.value.generatingLanguageCode)
         assertEquals("ja", vm.uiState.value.sheetGenerationCompleted)
+        verify(generateLearningMaterials).invoke(
+            com.translator.TalknLearn.core.AiConfig.DEFAULT_DEPLOYMENT,
+            "en-US",
+            "ja",
+            listOf(olderRecord),
+        )
         verify(sheetsRepo).upsertSheet(
             uid = UserId("u1"),
             primary = LanguageCode("en-US"),

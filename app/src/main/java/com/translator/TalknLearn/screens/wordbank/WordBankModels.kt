@@ -37,6 +37,7 @@ data class WordBank(
 data class WordBankUiState(
     val isLoading: Boolean = true,
     val error: StatusText? = null,
+    val loadError: StatusText? = null,
     val languageClusters: List<WordBankLanguageCluster> = emptyList(),
     val selectedLanguageCode: String? = null,
     val currentWordBank: WordBank? = null,

@@ -42,8 +42,9 @@ class HomeViewModel @Inject constructor(
             authRepository.currentUserState,
             sharedHistoryDataSource.historyRecords,
             progressFor(authRepository.currentUserState, progressRepository),
-        ) { auth, records, progress ->
-            buildHomeUiState(auth, records, progress, LocalDate.now().toEpochDay())
+            sharedHistoryDataSource.translationDays,
+        ) { auth, records, progress, days ->
+            buildHomeUiState(auth, records, progress, LocalDate.now().toEpochDay(), days)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), HomeUiState())
 
     private companion object {

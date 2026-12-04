@@ -996,6 +996,7 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "Versione: {version}",
     UiTextKey.NavSignInToUse to "Accedi per usare {feature}.",
     UiTextKey.NavSignInAction to "Accedi",
+    UiTextKey.NavTabLocked to "Bloccato",
     UiTextKey.HomeRecentTitle to "Traduzioni recenti",
     UiTextKey.HomeRecentEmpty to "Le tue ultime traduzioni appariranno qui.",
     UiTextKey.HomeSeeAll to "Vedi tutto",

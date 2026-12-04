@@ -988,6 +988,7 @@ val CantoneseUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpVersionTemplate to "版本：{version}",
     UiTextKey.NavSignInToUse to "登入之後先可以用{feature}。",
     UiTextKey.NavSignInAction to "登入",
+    UiTextKey.NavTabLocked to "已鎖定",
     UiTextKey.HomeRecentTitle to "最近翻譯",
     UiTextKey.HomeRecentEmpty to "你最新嘅翻譯會喺呢度顯示。",
     UiTextKey.HomeSeeAll to "睇晒",

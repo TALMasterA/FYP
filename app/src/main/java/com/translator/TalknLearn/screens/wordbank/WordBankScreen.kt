@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.translator.TalknLearn.core.StandardScreenScaffold
-import com.translator.TalknLearn.core.UiConstants
 import com.translator.TalknLearn.core.rememberUiTextFunctions
 import com.translator.TalknLearn.domain.learning.GenerationEligibility
 import com.translator.TalknLearn.model.ui.AppLanguageState
@@ -25,7 +24,6 @@ import com.translator.TalknLearn.ui.components.AppSnackbarEffect
 import com.translator.TalknLearn.ui.components.ErrorStateView
 import com.translator.TalknLearn.ui.components.FriendSelectorDialog
 import com.translator.TalknLearn.ui.components.WordBankItemSkeleton
-import kotlinx.coroutines.delay
 
 // Word Bank Screen - Main entry point for word bank feature
 @OptIn(ExperimentalMaterial3Api::class)
@@ -50,21 +48,16 @@ fun WordBankScreen(
     var showInfoDialog by remember { mutableStateOf(false) }
 
 
-    LaunchedEffect(uiState.error) {
-        if (uiState.error != null) {
-            delay(UiConstants.ERROR_AUTO_DISMISS_MS)
-            viewModel.clearError()
-        }
-    }
-
     // Feedback goes to the app-wide snackbar host, so the detail view can no
     // longer cover it. Custom word errors: validation, duplicates, translation.
+    AppSnackbarEffect(uiState.error?.resolve(t), isError = true, onShown = viewModel::clearError)
     AppSnackbarEffect(customWordsState.error?.resolve(t), isError = true) { customWordsViewModel.clearError() }
     AppSnackbarEffect(uiState.shareSuccessKey?.let(t)) { viewModel.clearShareMessages() }
     AppSnackbarEffect(uiState.shareError?.resolve(t), isError = true) { viewModel.clearShareMessages() }
 
     val selectedLanguage = uiState.selectedLanguageCode
     val currentWordBank = uiState.currentWordBank
+    val isSignedOut = uiState.loadError?.key == UiTextKey.ErrorNotLoggedIn
 
     // Info dialog
     if (showInfoDialog) {
@@ -100,12 +93,14 @@ fun WordBankScreen(
         },
         backContentDescription = t(UiTextKey.NavBack),
         actions = {
-            IconButton(onClick = { viewModel.refreshLanguageCounts() }) {
-                Icon(
-                    imageVector = Icons.Default.Refresh,
-                    contentDescription = t(UiTextKey.ErrorRetryButton),
-                    tint = MaterialTheme.colorScheme.primary
-                )
+            if (!isSignedOut) {
+                IconButton(onClick = { viewModel.refreshLanguageCounts() }) {
+                    Icon(
+                        imageVector = Icons.Default.Refresh,
+                        contentDescription = t(UiTextKey.ErrorRetryButton),
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                }
             }
             IconButton(onClick = { showInfoDialog = true }) {
                 Icon(
@@ -135,11 +130,15 @@ fun WordBankScreen(
                         }
                     }
                 }
-                uiState.error != null && selectedLanguage == null && !uiState.isCustomWordBankSelected && !uiState.isGenerating -> {
+                uiState.loadError != null -> {
                     ErrorStateView(
-                        message = uiState.error?.resolve(t).orEmpty(),
+                        message = uiState.loadError?.resolve(t).orEmpty(),
                         retryLabel = t(UiTextKey.ErrorRetryButton),
-                        onRetry = { viewModel.refreshLanguageCounts() },
+                        onRetry = when {
+                            isSignedOut -> null
+                            selectedLanguage != null -> { { viewModel.selectLanguage(selectedLanguage) } }
+                            else -> viewModel::refreshLanguageCounts
+                        },
                         modifier = Modifier.align(Alignment.Center),
                     )
                 }
@@ -207,7 +206,6 @@ fun WordBankScreen(
                             newRecordCount = viewModel.getNewRecordCount(selectedLanguage),
                             currentHistoryCount = viewModel.getCurrentHistoryCount(selectedLanguage),
                             minRecords = GenerationEligibility.MIN_RECORDS_FOR_REGEN,
-                            error = uiState.error?.resolve(t),
                         ),
                         speaking = WordBankSpeaking(
                             isSpeaking = uiState.isSpeaking,
