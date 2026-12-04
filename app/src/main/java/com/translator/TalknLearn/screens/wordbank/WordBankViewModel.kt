@@ -22,9 +22,11 @@ import com.translator.TalknLearn.model.user.AuthState
 import com.translator.TalknLearn.model.user.UserSettings
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -71,6 +73,7 @@ class WordBankViewModel @Inject constructor(
     private var currentUserId: String? = null
     private var userSettings = UserSettings()
     private var historyJob: Job? = null
+    private var wordBankLoadJob: Job? = null
     private var settingsJob: Job? = null
     private var friendsJob: Job? = null
     private var primaryLanguageCode: String = "en-US"
@@ -120,6 +123,7 @@ class WordBankViewModel @Inject constructor(
                         val switchedUser = currentUserId != null && currentUserId != auth.user.uid
                         currentUserId = auth.user.uid
                         if (switchedUser) {
+                            wordBankLoadJob?.cancel()
                             historyJob?.cancel()
                             wordBankExistsCache.clear()
                             cachedCustomWordsCount = null
@@ -151,6 +155,7 @@ class WordBankViewModel @Inject constructor(
                         }
                     }
                     AuthState.LoggedOut -> {
+                        wordBankLoadJob?.cancel()
                         currentUserId = null
                         userSettings = UserSettings()
                         historyJob?.cancel()
@@ -220,6 +225,7 @@ class WordBankViewModel @Inject constructor(
 
     fun setPrimaryLanguageCode(code: String) {
         if (primaryLanguageCode != code) {
+            wordBankLoadJob?.cancel()
             primaryLanguageCode = code
             wordBankExistsCache.clear()
             cachedCustomWordsCount = null
@@ -349,8 +355,10 @@ class WordBankViewModel @Inject constructor(
     }
 
     fun selectLanguage(languageCode: String) {
-        viewModelScope.launch {
-            val uid = currentUserId ?: return@launch
+        val uid = currentUserId ?: return
+        val primary = primaryLanguageCode
+        wordBankLoadJob?.cancel()
+        wordBankLoadJob = viewModelScope.launch {
 
             _uiState.value = _uiState.value.copy(
                 selectedLanguageCode = languageCode,
@@ -361,9 +369,10 @@ class WordBankViewModel @Inject constructor(
             )
 
             try {
-                val wordBank = wordBankRepo.getWordBank(uid, primaryLanguageCode, languageCode)
+                val wordBank = wordBankRepo.getWordBank(uid, primary, languageCode)
 
-                val customWords = customWordsRepo.getCustomWordsOnce(uid, primaryLanguageCode, languageCode)
+                val customWords = customWordsRepo.getCustomWordsOnce(uid, primary, languageCode)
+                ensureActive()
                 val customWordItems = customWords.map { cw ->
                     WordBankItem(
                         id = "custom_${cw.id}",
@@ -380,7 +389,7 @@ class WordBankViewModel @Inject constructor(
                     wordBank.copy(words = wordBank.words + customWordItems)
                 } else if (customWordItems.isNotEmpty()) {
                     WordBank(
-                        primaryLanguageCode = primaryLanguageCode,
+                        primaryLanguageCode = primary,
                         targetLanguageCode = languageCode,
                         words = customWordItems
                     )
@@ -392,6 +401,8 @@ class WordBankViewModel @Inject constructor(
                     currentWordBank = mergedWordBank,
                     isLoading = false
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
@@ -402,7 +413,9 @@ class WordBankViewModel @Inject constructor(
     }
 
     fun clearSelection() {
+        wordBankLoadJob?.cancel()
         _uiState.value = _uiState.value.copy(
+            isLoading = _uiState.value.isLoading && _uiState.value.selectedLanguageCode == null,
             loadError = _uiState.value.loadError?.takeIf { it.key == UiTextKey.ErrorNotLoggedIn },
             selectedLanguageCode = null,
             currentWordBank = null,
