@@ -1,10 +1,10 @@
 package com.translator.TalknLearn.data.wordbank
 
 import android.util.Log
-import com.translator.TalknLearn.model.CustomWord
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
+import com.translator.TalknLearn.model.CustomWord
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.tasks.await
 import javax.inject.Inject

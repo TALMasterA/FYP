@@ -188,7 +188,7 @@ class WordBankViewModelTest {
     // ── selectLanguage failure ──────────────────────────────────────
 
     @Test
-    fun `selectLanguage failure sets error`() = runTest {
+    fun `selectLanguage failure stays until retry or leaving the bank`() = runTest {
         whenever(wordBankRepo.getWordBank(any(), any(), any()))
             .thenThrow(RuntimeException("Firestore unavailable"))
 
@@ -197,8 +197,12 @@ class WordBankViewModelTest {
 
         vm.selectLanguage("ja")
 
-        assertNotNull(vm.uiState.value.error)
+        assertNotNull(vm.uiState.value.loadError)
         assertFalse(vm.uiState.value.isLoading)
+        vm.clearError()
+        assertNotNull(vm.uiState.value.loadError)
+        vm.clearSelection()
+        assertNull(vm.uiState.value.loadError)
     }
 
     // ── clearSelection ──────────────────────────────────────────────

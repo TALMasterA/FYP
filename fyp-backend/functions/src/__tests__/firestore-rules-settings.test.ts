@@ -22,10 +22,9 @@ describe("firestore.rules settings validation", () => {
     });
   });
 
-  it("keeps numeric guards for historyViewLimit and fontSizeScale", () => {
-    expect(rules).toContain("request.resource.data.historyViewLimit is int");
-    expect(rules).toContain("request.resource.data.historyViewLimit >= 30");
-    expect(rules).toContain("request.resource.data.historyViewLimit <= 60");
+  it("reserves history upgrades for the server and validates font size", () => {
+    expect(rules).toContain("request.resource.data.get('historyViewLimit', 30) == 30");
+    expect(rules).toContain("!changed.hasAny(['historyViewLimit', 'unlockedPalettes'])");
 
     expect(rules).toContain("request.resource.data.fontSizeScale is number");
     expect(rules).toContain("request.resource.data.fontSizeScale >= 0.5");

@@ -1,18 +1,21 @@
 package com.translator.TalknLearn.data.history
 
-import com.translator.TalknLearn.core.NetworkRetry
-import com.translator.TalknLearn.domain.history.HistoryRepository
-import com.translator.TalknLearn.domain.learning.LearningStreak
-import com.translator.TalknLearn.model.LanguageCode
-import com.translator.TalknLearn.model.RecordId
-import com.translator.TalknLearn.model.SessionId
-import com.translator.TalknLearn.model.TranslationRecord
-import com.translator.TalknLearn.model.UserId
+import android.util.Log
+import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.Filter
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.Source
+import com.translator.TalknLearn.core.NetworkRetry
+import com.translator.TalknLearn.domain.history.HistoryRepository
+import com.translator.TalknLearn.domain.learning.LearningStreak
+import com.translator.TalknLearn.model.HistorySession
+import com.translator.TalknLearn.model.LanguageCode
+import com.translator.TalknLearn.model.RecordId
+import com.translator.TalknLearn.model.SessionId
+import com.translator.TalknLearn.model.TranslationRecord
+import com.translator.TalknLearn.model.UserId
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -23,9 +26,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 import javax.inject.Singleton
-import com.translator.TalknLearn.model.HistorySession
-import com.google.firebase.Timestamp
-import android.util.Log
 
 @Singleton
 class FirestoreHistoryRepository @Inject constructor(

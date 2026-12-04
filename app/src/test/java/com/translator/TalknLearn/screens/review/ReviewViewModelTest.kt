@@ -93,7 +93,8 @@ class ReviewViewModelTest {
     private suspend fun givenWords(vararg ids: String, custom: List<CustomWord> = emptyList()) {
         val bank = WordBank(primaryLanguageCode = "en-US", targetLanguageCode = "ja-JP", words = ids.map(::word))
         whenever(wordBankRepo.getWordBank("u1", "en-US", "ja-JP")).thenReturn(bank)
-        whenever(customWordsRepo.readCustomWordsSnapshot("u1")).thenReturn(CustomWordsSnapshot(custom, isComplete = true))
+        whenever(customWordsRepo.readCustomWordsSnapshot("u1"))
+            .thenReturn(CustomWordsSnapshot(custom, isComplete = true))
     }
 
     private val progressRepo = FakeLearningProgressRepository()
@@ -203,7 +204,8 @@ class ReviewViewModelTest {
     @Test
     fun `no words shows the empty state`() = runTest(dispatcher) {
         whenever(wordBankRepo.getWordBank("u1", "en-US", "ja-JP")).thenReturn(null)
-        whenever(customWordsRepo.readCustomWordsSnapshot("u1")).thenReturn(CustomWordsSnapshot(emptyList(), isComplete = true))
+        whenever(customWordsRepo.readCustomWordsSnapshot("u1"))
+            .thenReturn(CustomWordsSnapshot(emptyList(), isComplete = true))
         val vm = viewModel(FakeReviewRepository())
         advanceUntilIdle()
         assertEquals(ReviewPhase.NoWords, vm.uiState.value.phase)
