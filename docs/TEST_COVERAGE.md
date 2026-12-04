@@ -21,6 +21,8 @@ Measured on 2026-11-28 HKT. Baseline `13d37d3d4c84590fc56429782d159ec890f92df6`.
 | Backend lines | 94.85% | 95.61% |
 | Firestore emulator | No executed suite | 5 passed |
 
+**Current Android count (2026-12-04):** `testDebugUnitTest` reports **242 suites and 2,780 tests**, including 64 screenshot tests. The history tests now exercise the shared data source and verify that a delayed request from an old account cannot populate the new account's state.
+
 **Current Firestore emulator check (2026-12-04):** 6 passed. The settings tests cover normal preference changes, account isolation, and the server boundary for paid entitlements.
 
 **Latest count (Phase 6 part 4, 2026-12-03):** `LargeFontScreenshotTest` is new (4 screenshots at 200% system font: `font200_onboarding_language`, `font200_onboarding_info`, `font200_login`, `font200_home`). `word_bank_light`, `word_bank_dark` and `word_bank_filtered_light` were re-recorded with 48 dp icon buttons. `testDebugUnitTest` reports **242 suites and 2,782 tests**, with 0 failures, 0 errors and 0 skipped. There are now 64 screenshot baselines.

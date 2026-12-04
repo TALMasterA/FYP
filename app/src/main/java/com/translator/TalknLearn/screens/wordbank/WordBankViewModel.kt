@@ -359,7 +359,6 @@ class WordBankViewModel @Inject constructor(
         val primary = primaryLanguageCode
         wordBankLoadJob?.cancel()
         wordBankLoadJob = viewModelScope.launch {
-
             _uiState.value = _uiState.value.copy(
                 selectedLanguageCode = languageCode,
                 currentWordBank = null,
