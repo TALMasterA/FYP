@@ -5,7 +5,7 @@ This is a code-grounded checklist of what must be fixed or prepared before the a
 Current verified baseline:
 
 - [app/build.gradle.kts](../app/build.gradle.kts) uses `namespace = "com.translator.TalknLearn"` and `applicationId = "com.translator.TalknLearn"`.
-- [app/build.gradle.kts](../app/build.gradle.kts) sets `versionCode = 56`, `versionName = "2.3.0"`, `compileSdk = 36`, `targetSdk = 36`, and `minSdk = 26`.
+- [app/build.gradle.kts](../app/build.gradle.kts) sets `versionCode = 57`, `versionName = "3.0.0"`, `compileSdk = 36`, `targetSdk = 36`, and `minSdk = 26`.
 - [app/build.gradle.kts](../app/build.gradle.kts) has no `signingConfigs.release` block.
 - [app/build.gradle.kts](../app/build.gradle.kts) disables release minification and resource shrinking: `isMinifyEnabled = false`, `isShrinkResources = false`.
 - [app/build.gradle.kts](../app/build.gradle.kts) enables ABI APK splits and a universal APK, but Play uploads must use the AAB from `:app:bundleRelease`.

@@ -22,7 +22,8 @@ the FYP was graded. Keep the status table up to date in every PR.
 | 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | Done |
 | 5 | Social: chat, friends, sharing | Done |
 | 6 | Settings, account, onboarding, accessibility pass, docs | Done |
-| After the plan | Known-issue fixes (mic permission, palette label, 200% font, error text) | In review |
+| After the plan | Known-issue fixes (mic permission, palette label, 200% font, error text) | Done (#115) |
+| Release | Version 3.0.0 (versionCode 57); Firestore rules and indexes deployed 2026-12-04 | In review |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -485,6 +486,13 @@ These fix the known issues listed in the phases above. They are client-only, lik
 - The mic still cannot be stopped mid-recognition (see the Phase 3 decision).
 - The rest of the screens were not checked at 200% font.
 
+## Release 3.0.0
+
+- `versionName` 2.3.0 → **3.0.0**, `versionCode` 56 → **57**.
+- The Firestore settings rules and history indexes were deployed to `isa-fyp` on 2026-12-04, so the "Deploy the updated settings rules" item below is done.
+
+**Decision — a major version for the redesign.** Onboarding shows again only when the major number changes (Phase 2d). The redesign changed onboarding itself (language picker, permission explanations), so users who update from 2.x should see it once.
+
 ## Later (needs a backend deploy or paid calls)
 
 These items are out of scope for now:
@@ -495,4 +503,4 @@ These items are out of scope for now:
 - Pronunciation scoring.
 - Building prompts on the server.
 - Re-enabling email sign-up.
-- Deploy the updated settings rules that reserve palette and history entitlements for the server.
+- ~~Deploy the updated settings rules that reserve palette and history entitlements for the server.~~ Done 2026-12-04.
