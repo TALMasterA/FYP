@@ -124,14 +124,12 @@ jest.mock("../helpers.js", () => ({
   getFirestore: jest.fn(() => mockFirestore),
 }));
 
-jest.mock("firebase-admin", () => ({
-  firestore: {
-    Timestamp: {
-      fromDate: jest.fn((date: Date) => ({toDate: () => date})),
-    },
-    FieldValue: {
-      delete: jest.fn(() => "DELETE_SENTINEL"),
-    },
+jest.mock("firebase-admin/firestore", () => ({
+  Timestamp: {
+    fromDate: jest.fn((date: Date) => ({toDate: () => date})),
+  },
+  FieldValue: {
+    delete: jest.fn(() => "DELETE_SENTINEL"),
   },
 }));
 

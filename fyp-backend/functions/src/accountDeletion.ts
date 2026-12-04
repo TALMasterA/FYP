@@ -5,7 +5,8 @@
  * so Firestore cleanup and Firebase Auth deletion happen with Admin privileges.
  */
 import {HttpsError} from "firebase-functions/v2/https";
-import * as admin from "firebase-admin";
+import {getAuth} from "firebase-admin/auth";
+import {CollectionReference, FieldValue, Timestamp} from "firebase-admin/firestore";
 import {onAppCheckCall} from "./functionWrappers.js";
 import {getFirestore, requireAuth} from "./helpers.js";
 import {logger} from "./logger.js";
@@ -40,7 +41,7 @@ function accountDeletionEmailEnabled(): boolean {
   return process.env.ACCOUNT_DELETION_EMAIL_ENABLED === "true";
 }
 
-async function deleteCollection(ref: admin.firestore.CollectionReference, childName?: string): Promise<number> {
+async function deleteCollection(ref: CollectionReference, childName?: string): Promise<number> {
   let deleted = 0;
 
   while (true) {
@@ -104,7 +105,7 @@ async function deleteUsernameLookupDocs(uid: string): Promise<number> {
 async function queueDeletionConfirmationEmail(email: string | undefined): Promise<boolean> {
   if (!email || !accountDeletionEmailEnabled()) return false;
 
-  const ttlAt = admin.firestore.Timestamp.fromDate(
+  const ttlAt = Timestamp.fromDate(
     new Date(Date.now() + MAIL_TTL_DAYS * 24 * 60 * 60 * 1000)
   );
 
@@ -114,7 +115,7 @@ async function queueDeletionConfirmationEmail(email: string | undefined): Promis
       subject: "TalknLearn account deleted",
       text: "Your TalknLearn account and app data have been deleted. If you did not request this, contact support immediately.",
     },
-    createdAt: admin.firestore.FieldValue.serverTimestamp(),
+    createdAt: FieldValue.serverTimestamp(),
     ttlAt,
     type: "account_deletion_confirmation",
   });
@@ -136,7 +137,7 @@ export const deleteAccountAndData = onAppCheckCall(
 
     let email: string | undefined;
     try {
-      const userRecord = await admin.auth().getUser(uid);
+      const userRecord = await getAuth().getUser(uid);
       email = userRecord.email;
     } catch (error: any) {
       logger.error("deleteAccountAndData: failed to read Auth user", {
@@ -150,7 +151,7 @@ export const deleteAccountAndData = onAppCheckCall(
       await deleteProfileDocs(uid);
       const deletedLookupDocs = await deleteUsernameLookupDocs(uid);
       await getFirestore().collection("users").doc(uid).delete();
-      await admin.auth().deleteUser(uid);
+      await getAuth().deleteUser(uid);
 
       let confirmationEmailQueued = false;
       try {

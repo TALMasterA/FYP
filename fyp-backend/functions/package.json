@@ -9,32 +9,41 @@
     "start": "npm run shell",
     "deploy": "firebase deploy --only functions",
     "logs": "firebase functions:log",
-    "test": "jest",
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
     "test:emulator": "node --test test/firestore-emulator.cjs",
-    "test:coverage": "jest --coverage --collectCoverageFrom=\"src/**/*.ts\" --coverageReporters=text-summary --coverageReporters=lcov --coverageReporters=json-summary"
+    "test:coverage": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --coverage --collectCoverageFrom=\"src/**/*.ts\" --coverageReporters=text-summary --coverageReporters=lcov --coverageReporters=json-summary"
   },
   "engines": {
     "node": "24"
   },
   "main": "lib/index.js",
   "dependencies": {
-    "firebase-admin": "^13.7.0",
-    "firebase-functions": "^7.2.5",
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0",
     "node-fetch": "^2.7.0"
   },
   "devDependencies": {
-    "@firebase/rules-unit-testing": "^5.0.0",
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@types/jest": "^30.0.0",
     "@types/node-fetch": "^2.6.13",
-    "@typescript-eslint/eslint-plugin": "^5.12.0",
-    "@typescript-eslint/parser": "^5.12.0",
-    "eslint": "^8.9.0",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^8.57.1",
     "eslint-config-google": "^0.14.0",
     "eslint-plugin-import": "^2.25.4",
-    "firebase-functions-test": "^3.4.1",
-    "jest": "^30.3.0",
-    "ts-jest": "^29.4.6",
-    "typescript": "^5.7.3"
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.9.3"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "test-exclude": {
+      "minimatch": "^11.0.10"
+    },
+    "@grpc/grpc-js": "^1.14.7",
+    "glob@>=9 <14.0.6": {
+      ".": "^14.0.6",
+      "minimatch": "^11.0.10"
+    }
+  }
 }

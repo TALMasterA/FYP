@@ -5,7 +5,7 @@
  * expired rate-limit documents.
  */
 import {onSchedule} from "firebase-functions/v2/scheduler";
-import * as admin from "firebase-admin";
+import {FieldValue, QueryDocumentSnapshot, Timestamp} from "firebase-admin/firestore";
 import {getFirestore} from "./helpers.js";
 import {logger} from "./logger.js";
 
@@ -23,13 +23,13 @@ export const pruneStaleTokens = onSchedule(
   },
   async () => {
     const SIXTY_DAYS_MS = 60 * 24 * 60 * 60 * 1000;
-    const cutoff = admin.firestore.Timestamp.fromDate(
+    const cutoff = Timestamp.fromDate(
       new Date(Date.now() - SIXTY_DAYS_MS)
     );
     const firestore = getFirestore();
     const PAGE_SIZE = 500;
     let pruned = 0;
-    let lastDoc: admin.firestore.QueryDocumentSnapshot | null = null;
+    let lastDoc: QueryDocumentSnapshot | null = null;
 
     // Paginate through users to avoid loading all at once
     while (true) {
@@ -77,13 +77,13 @@ export const pruneStaleRateLimits = onSchedule(
   },
   async () => {
     const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
-    const cutoff = admin.firestore.Timestamp.fromDate(
+    const cutoff = Timestamp.fromDate(
       new Date(Date.now() - THIRTY_DAYS_MS)
     );
     const firestore = getFirestore();
     const PAGE_SIZE = 500;
     let pruned = 0;
-    let lastDoc: admin.firestore.QueryDocumentSnapshot | null = null;
+    let lastDoc: QueryDocumentSnapshot | null = null;
 
     while (true) {
       let query = firestore
@@ -152,7 +152,7 @@ export const repairFriendsData = onSchedule(
     // ---- 2) Repair malformed user_search docs ----
     let repairedUserSearchDocs = 0;
     let forcedPrivateProfiles = 0;
-    let lastDoc: admin.firestore.QueryDocumentSnapshot | null = null;
+    let lastDoc: QueryDocumentSnapshot | null = null;
 
     while (true) {
       let query = firestore.collection("user_search").limit(PAGE_SIZE);
@@ -186,7 +186,7 @@ export const repairFriendsData = onSchedule(
             needsPatch = true;
           }
           if (usernameLower) {
-            patch.username_lowercase = admin.firestore.FieldValue.delete();
+            patch.username_lowercase = FieldValue.delete();
             needsPatch = true;
           }
 
@@ -212,7 +212,7 @@ export const repairFriendsData = onSchedule(
             }
 
             if (hasLegacyDiscoverable) {
-              profilePatch.discoverable = admin.firestore.FieldValue.delete();
+              profilePatch.discoverable = FieldValue.delete();
               patchProfile = true;
             }
 

@@ -17,8 +17,8 @@ const mockBatchDelete = jest.fn();
 const mockBatchCommit = jest.fn();
 const mockSendEachForMulticast = jest.fn();
 
-jest.mock("firebase-admin", () => ({
-  firestore: jest.fn(() => ({
+jest.mock("firebase-admin/firestore", () => ({
+  getFirestore: jest.fn(() => ({
     collection: jest.fn(() => ({
       doc: jest.fn(() => ({
         collection: jest.fn(() => ({
@@ -34,8 +34,10 @@ jest.mock("firebase-admin", () => ({
     })),
     batch: jest.fn(() => ({delete: mockBatchDelete, commit: mockBatchCommit})),
   })),
-  initializeApp: jest.fn(),
-  messaging: jest.fn(() => ({
+}));
+
+jest.mock("firebase-admin/messaging", () => ({
+  getMessaging: jest.fn(() => ({
     sendEachForMulticast: mockSendEachForMulticast,
   })),
 }));

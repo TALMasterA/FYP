@@ -126,6 +126,8 @@ Install the x86_64 debug APK and instrumentation APK on that emulator. Target it
 adb -s <emulator-serial> shell am instrument -w -r -e class com.translator.TalknLearn.screens.login.LoginScreenSmokeTest com.translator.TalknLearn.test/com.translator.TalknLearn.HiltTestRunner
 ```
 
+**Firebase Admin 14 check (2026-12-04):** 18 Jest suites and 213 tests passed. Backend coverage was 94.83% statements, 81.06% branches, 94.73% functions and 95.62% lines.
+
 ## Backend files with partial coverage
 
 No production backend file has zero lines. Each Jest run reports the exact uncovered lines and branches in LCOV.

@@ -78,19 +78,20 @@ jest.mock("../helpers.js", () => ({
   }),
 }));
 
-jest.mock("firebase-admin", () => ({
-  auth: jest.fn(() => ({
+jest.mock("firebase-admin/firestore", () => ({
+  FieldValue: {
+    serverTimestamp: jest.fn(() => "SERVER_TIMESTAMP"),
+  },
+  Timestamp: {
+    fromDate: jest.fn((date: Date) => ({toDate: () => date})),
+  },
+}));
+
+jest.mock("firebase-admin/auth", () => ({
+  getAuth: jest.fn(() => ({
     getUser: mockGetUser,
     deleteUser: mockDeleteUser,
   })),
-  firestore: {
-    FieldValue: {
-      serverTimestamp: jest.fn(() => "SERVER_TIMESTAMP"),
-    },
-    Timestamp: {
-      fromDate: jest.fn((date: Date) => ({toDate: () => date})),
-    },
-  },
 }));
 
 jest.mock("../logger.js", () => ({

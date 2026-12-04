@@ -7,7 +7,7 @@
 import {HttpsError} from "firebase-functions/v2/https";
 import {onDocumentWritten} from "firebase-functions/v2/firestore";
 import fetch from "node-fetch";
-import * as admin from "firebase-admin";
+import {FieldValue} from "firebase-admin/firestore";
 import {
   requireAuth,
   requireString,
@@ -121,7 +121,7 @@ export const syncQuizVersionFromLearningSheet = onDocumentWritten(
       targetLanguageCode: targetCode,
       historyCount,
       sourceSheetId: sheetId,
-      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp(),
     }, {merge: true});
   }
 );

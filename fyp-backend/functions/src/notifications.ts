@@ -5,7 +5,8 @@
  * chat messages, friend requests, request acceptances, and shared inbox items.
  */
 import {onDocumentCreated, onDocumentUpdated} from "firebase-functions/v2/firestore";
-import * as admin from "firebase-admin";
+import {Timestamp} from "firebase-admin/firestore";
+import {getMessaging, MulticastMessage} from "firebase-admin/messaging";
 import {getFirestore, checkWriteRateLimit, logUid, logChat} from "./helpers.js";
 import {logger} from "./logger.js";
 
@@ -91,13 +92,13 @@ async function sendFcmToUser(
 
   if (tokens.length === 0) return;
 
-  const fcmMessage: admin.messaging.MulticastMessage = {
+  const fcmMessage: MulticastMessage = {
     tokens,
     data: fcmData,
     android: {priority},
   };
 
-  const response = await admin.messaging().sendEachForMulticast(fcmMessage);
+  const response = await getMessaging().sendEachForMulticast(fcmMessage);
   logger.info(
     `${logTag}: sent to ${tokens.length} tokens, ` +
     `success=${response.successCount}, failure=${response.failureCount}`
@@ -237,7 +238,7 @@ export const sendFriendRequestNotification = onDocumentCreated(
         .collection("friend_requests")
         .where("fromUserId", "==", senderId)
         .where("status", "==", "PENDING")
-        .where("createdAt", ">", admin.firestore.Timestamp.fromDate(oneHourAgo))
+        .where("createdAt", ">", Timestamp.fromDate(oneHourAgo))
         .get();
 
       // This query includes the just-created request that triggered this function.

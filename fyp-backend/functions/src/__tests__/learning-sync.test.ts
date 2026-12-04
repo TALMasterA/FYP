@@ -68,11 +68,9 @@ jest.mock("firebase-functions/v2/firestore", () => ({
   onDocumentWritten: mockOnDocumentWritten,
 }));
 
-jest.mock("firebase-admin", () => ({
-  firestore: {
-    FieldValue: {
-      serverTimestamp: mockServerTimestamp,
-    },
+jest.mock("firebase-admin/firestore", () => ({
+  FieldValue: {
+    serverTimestamp: mockServerTimestamp,
   },
 }));
 

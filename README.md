@@ -41,6 +41,8 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
   - Some English text still bypasses the 17-language system: the speech, translation and OCR error mappers, and error details that come straight from a service (for example the AI server's message).
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
 
+Dependency maintenance keeps the current Android Gradle plugin, SDK and Kotlin versions. The backend uses Firebase Admin 14 with its modular imports. Jest uses Node VM modules for the SDK’s ESM dependencies. See [AGENTS.md](AGENTS.md) for the Android upgrade boundary.
+
 --------------------------------------------------------------
 
 ## 📸 Screenshots
@@ -211,7 +213,7 @@ See [Important files](docs/treeOfImportantfiles.txt) for the project map.
 **Prerequisites:**
 - Android Studio (latest)
 - JDK 17 and Android SDK Platform 36. The minimum device version is API 26.
-- Node 24 and npm for backend checks.
+- Node 24.12 or later in the Node 24 series and npm for backend checks.
 - For live demo setup, see the [installation guide](INSTALLATION_GUIDE.md).
 
 **Configuration:**

@@ -5,10 +5,10 @@
  * function from its domain module.
  */
 import {setGlobalOptions} from "firebase-functions/v2";
-import * as admin from "firebase-admin";
+import {initializeApp} from "firebase-admin/app";
 
 // Initialize Firebase Admin at module load time (required for Cloud Functions v2)
-admin.initializeApp();
+initializeApp();
 
 setGlobalOptions({maxInstances: 10});
 

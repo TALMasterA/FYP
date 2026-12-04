@@ -89,15 +89,16 @@ jest.mock("firebase-functions/v2/firestore", () => ({
   }),
 }));
 
-jest.mock("firebase-admin", () => ({
-  messaging: jest.fn(() => ({
+jest.mock("firebase-admin/firestore", () => ({
+  Timestamp: {
+    fromDate: jest.fn((d: Date) => d),
+  },
+}));
+
+jest.mock("firebase-admin/messaging", () => ({
+  getMessaging: jest.fn(() => ({
     sendEachForMulticast: mockSendEachForMulticast,
   })),
-  firestore: {
-    Timestamp: {
-      fromDate: jest.fn((d: Date) => d),
-    },
-  },
 }));
 
 jest.mock("../helpers.js", () => ({
