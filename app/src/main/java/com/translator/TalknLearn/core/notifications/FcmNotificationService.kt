@@ -107,7 +107,7 @@ class FcmNotificationService : FirebaseMessagingService() {
         )
 
         val notification = NotificationCompat.Builder(this, CHANNEL_ID_CHAT)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_notification)
             .setContentTitle(senderUsername)
             .setContentText(messagePreview)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -132,7 +132,7 @@ class FcmNotificationService : FirebaseMessagingService() {
         )
 
         val notification = NotificationCompat.Builder(this, CHANNEL_ID_CHAT)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_notification)
             .setContentTitle("New Friend Request")
             .setContentText("$senderUsername sent you a friend request")
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
@@ -155,7 +155,7 @@ class FcmNotificationService : FirebaseMessagingService() {
         )
 
         val notification = NotificationCompat.Builder(this, CHANNEL_ID_CHAT)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_notification)
             .setContentTitle("Friend Request Accepted")
             .setContentText("$friendUsername accepted your friend request!")
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
@@ -178,7 +178,7 @@ class FcmNotificationService : FirebaseMessagingService() {
         )
 
         val notification = NotificationCompat.Builder(this, CHANNEL_ID_CHAT)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_notification)
             .setContentTitle("$senderUsername shared with you")
             .setContentText(title)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)

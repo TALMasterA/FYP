@@ -23,7 +23,8 @@ the FYP was graded. Keep the status table up to date in every PR.
 | 5 | Social: chat, friends, sharing | Done |
 | 6 | Settings, account, onboarding, accessibility pass, docs | Done |
 | After the plan | Known-issue fixes (mic permission, palette label, 200% font, error text) | Done (#115) |
-| Release | Version 3.0.0 (versionCode 57); Firestore rules and indexes deployed 2026-12-04 | In review |
+| Release | Version 3.0.0 (versionCode 57); Firestore rules and indexes deployed 2026-12-04 | Done (#116) |
+| App icon | Redrawn launcher icon, themed icon, splash logo and notification icon | In review |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -492,6 +493,20 @@ These fix the known issues listed in the phases above. They are client-only, lik
 - The Firestore settings rules and history indexes were deployed to `isa-fyp` on 2026-12-04, so the "Deploy the updated settings rules" item below is done.
 
 **Decision — a major version for the redesign.** Onboarding shows again only when the major number changes (Phase 2d). The redesign changed onboarding itself (language picker, permission explanations), so users who update from 2.x should see it once.
+
+## App icon redraw
+
+- The old icon put the bubbles and sparkles outside the adaptive-icon safe zone, so launchers cut them off. Its letters were rough hand-made paths, and its themed icon reused the colour foreground, so on Android 13+ it became one flat blob.
+- New art: a white bubble with "A", a light-blue bubble with "文" and a gold sparkle, on a navy gradient. The letters are cut out of the bubbles, so the background shows through.
+- New files: `ic_launcher_monochrome.xml` (themed icon) and `ic_stat_notification.xml` (notification small icon). The splash logo uses the same art.
+- Removed: the `mipmap-*dpi` WebP icons. `minSdk` is 26, so every device uses the adaptive icon in `mipmap-anydpi-v26` and the WebPs were never shown.
+- The 512 px Play Store icon is `design/icon/store-icon-512.png`.
+
+**Decision — generate every icon from one script.** `design/icon/generate_icon.py` (Python, `skia-pathops` + `fonttools`) draws the shapes once and writes the launcher, themed, splash and notification drawables plus SVG previews. The letters are drawn as round-capped strokes, not taken from a font, so there is no font licence question. Change the script, not the XML.
+
+**Decision — a separate notification icon.** Android draws a notification small icon as a white silhouette. The launcher icon is full colour, so it showed as a white square. `FcmNotificationService` now uses `ic_stat_notification`.
+
+**Decision — splash letters are filled navy.** The dark-mode splash circle is a lighter blue (`#586BD4`), so letters cut out of the bubbles would be hard to read on the light-blue bubble. The splash draws them in navy instead.
 
 ## Later (needs a backend deploy or paid calls)
 
