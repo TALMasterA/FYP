@@ -2,7 +2,6 @@ package com.translator.TalknLearn.screens.learning
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -29,6 +28,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import com.translator.TalknLearn.model.ui.UiTextKey
+import com.translator.TalknLearn.ui.components.StackOnLargeFont
 import com.translator.TalknLearn.ui.theme.AppCorners
 import com.translator.TalknLearn.ui.theme.AppSpacing
 
@@ -131,26 +131,23 @@ private fun LearnCardActions(
     onCancel: () -> Unit,
     onOpenSheet: () -> Unit,
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(AppSpacing.small),
-    ) {
+    StackOnLargeFont { item ->
         if (card.hasSheet) {
-            Button(onClick = onOpenSheet, enabled = card.canOpenSheet, modifier = Modifier.weight(1f)) {
+            Button(onClick = onOpenSheet, enabled = card.canOpenSheet, modifier = item) {
                 Text(t(UiTextKey.LearningCardOpenSheet))
             }
         }
         when {
             card.status == LearnCardStatus.Generating ->
-                OutlinedButton(onClick = onCancel, modifier = Modifier.weight(1f)) {
+                OutlinedButton(onClick = onCancel, modifier = item) {
                     Text(t(UiTextKey.ActionCancel))
                 }
             card.hasSheet ->
-                OutlinedButton(onClick = onGenerate, enabled = card.canGenerate, modifier = Modifier.weight(1f)) {
+                OutlinedButton(onClick = onGenerate, enabled = card.canGenerate, modifier = item) {
                     Text(t(UiTextKey.LearningRegenerate))
                 }
             else ->
-                Button(onClick = onGenerate, enabled = card.canGenerate, modifier = Modifier.weight(1f)) {
+                Button(onClick = onGenerate, enabled = card.canGenerate, modifier = item) {
                     Text(t(UiTextKey.LearningGenerate))
                 }
         }

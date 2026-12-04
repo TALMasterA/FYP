@@ -4,7 +4,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import com.google.firebase.Timestamp
 import com.translator.TalknLearn.model.QuizAnswer
 import com.translator.TalknLearn.model.QuizAttempt
@@ -34,6 +37,18 @@ internal fun ScreenshotTheme(darkTheme: Boolean, content: @Composable () -> Unit
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             content()
         }
+    }
+}
+
+/** The largest font check: 200%, like the biggest font size setting on a phone. */
+internal const val LARGE_FONT_SCALE = 2f
+
+/** Renders [content] with every `sp` size doubled (200% font). Text must wrap or scroll, never be cut off. */
+@Composable
+internal fun LargeFont(content: @Composable () -> Unit) {
+    val density = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = LARGE_FONT_SCALE)) {
+        content()
     }
 }
 

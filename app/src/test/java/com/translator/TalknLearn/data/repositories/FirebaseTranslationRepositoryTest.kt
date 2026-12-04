@@ -139,7 +139,7 @@ class FirebaseTranslationRepositoryTest {
         val result = repository.translate(text, from, to)
 
         assertTrue(result is SpeechResult.Error)
-        // mapTranslationError maps "Network error" -> "Network connection failed..."
+        // translationErrorKey maps "Network error" -> "Network connection failed..."
         // or falls back to "Translation failed. Please try again."
         val errorMessage = (result as SpeechResult.Error).message
         assertTrue(

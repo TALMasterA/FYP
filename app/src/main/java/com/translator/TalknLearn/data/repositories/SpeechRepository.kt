@@ -27,7 +27,7 @@ interface SpeechRepository {
         languageCode: String,
         onPartial: (String) -> Unit,
         onFinal: (String) -> Unit,
-        onError: (String) -> Unit
+        onError: (SpeechResult.Error) -> Unit
     ): SpeechRecognizer
 
     suspend fun stopContinuous(recognizer: SpeechRecognizer?)

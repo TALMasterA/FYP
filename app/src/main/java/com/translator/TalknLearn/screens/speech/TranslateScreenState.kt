@@ -1,6 +1,7 @@
 package com.translator.TalknLearn.screens.speech
 
 import android.net.Uri
+import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -179,7 +180,9 @@ internal fun ImageCaptureHost(
             },
             onError = { error ->
                 state.showCamera = false
-                state.errorMessage = error.message ?: "Image recognition failed. Please try again."
+                // The camera's own message is technical English, so log it and show a localized one.
+                Log.w("TranslateCamera", "Camera capture failed", error)
+                state.errorMessage = t(UiTextKey.ErrOcrFailed)
             },
             onCancel = { state.showCamera = false },
             captureContentDesc = t(UiTextKey.CameraCaptureContentDesc),

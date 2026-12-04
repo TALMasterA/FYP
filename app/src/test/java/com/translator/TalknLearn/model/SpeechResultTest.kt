@@ -1,5 +1,8 @@
 package com.translator.TalknLearn.model
 
+import com.translator.TalknLearn.model.ui.BaseUiTexts
+import com.translator.TalknLearn.model.ui.StatusText
+import com.translator.TalknLearn.model.ui.UiTextKey
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -54,5 +57,15 @@ class SpeechResultTest {
         
         assertEquals(error1, error2)
         assertNotEquals(error1, error3)
+    }
+
+    @Test
+    fun `Error from a key keeps the English text for logs and the key for the screen`() {
+        val error = SpeechResult.Error(UiTextKey.ErrSpeechNoMatch)
+        assertEquals(BaseUiTexts[UiTextKey.ErrSpeechNoMatch.ordinal], error.message)
+        assertEquals(
+            StatusText(UiTextKey.SpeechStatusRecognitionError, keyArgs = mapOf("detail" to UiTextKey.ErrSpeechNoMatch)),
+            error.status(UiTextKey.SpeechStatusRecognitionError),
+        )
     }
 }

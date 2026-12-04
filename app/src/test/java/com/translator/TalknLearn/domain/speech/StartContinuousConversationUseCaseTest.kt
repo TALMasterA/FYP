@@ -1,7 +1,8 @@
 package com.translator.TalknLearn.domain.speech
 
-import com.translator.TalknLearn.data.repositories.SpeechRepository
 import com.microsoft.cognitiveservices.speech.SpeechRecognizer
+import com.translator.TalknLearn.data.repositories.SpeechRepository
+import com.translator.TalknLearn.model.SpeechResult
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
@@ -36,7 +37,7 @@ class StartContinuousConversationUseCaseTest {
         val mockRecognizer: SpeechRecognizer = mock()
         val onPartial: (String) -> Unit = {}
         val onFinal: (String) -> Unit = {}
-        val onError: (String) -> Unit = {}
+        val onError: (SpeechResult.Error) -> Unit = {}
 
         whenever(speechRepository.startContinuous(
             languageCode = eq("en-US"),

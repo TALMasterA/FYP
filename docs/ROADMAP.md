@@ -21,7 +21,8 @@ the FYP was graded. Keep the status table up to date in every PR.
 | 3 | Home dashboard and translation tools | Done |
 | 4 | Learning loop: review (SRS), streak, daily goal, stats, quiz feedback | Done |
 | 5 | Social: chat, friends, sharing | Done |
-| 6 | Settings, account, onboarding, accessibility pass, docs | Parts 1–4 in review (one PR) |
+| 6 | Settings, account, onboarding, accessibility pass, docs | Done |
+| After the plan | Known-issue fixes (mic permission, palette label, 200% font, error text) | In review |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -431,7 +432,7 @@ Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes 
 
 **Known issues:**
 - If the user closes the Android dialog without answering on the first try, Android reports it like a "don't ask again". The card then shows "Open settings", although asking again would work. Accepted: the Settings button still lets the user allow it.
-- The whole Translate screen waits for the mic permission, so typing a translation is blocked without it. This is older than this phase; deferred.
+- The whole Translate screen waits for the mic permission, so typing a translation is blocked without it. This is older than this phase; deferred. (Fixed after the plan, see below.)
 
 **Part 4 — accessibility pass and final docs (merged in #107):**
 - **Touch targets:** 10 icon buttons were smaller than 48 dp (word bank cards and custom words: 24–40 dp; History conversation bubbles: 32 dp). They now use the `IconButton` default of 48 dp; the icons keep their size.
@@ -452,8 +453,37 @@ Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes 
 **Decision — the 200% check uses a `LocalDensity` with `fontScale = 2f`,** not a Robolectric qualifier. It is the value Compose reads for `sp`, so it matches what a phone at 200% does to Compose text.
 
 **Known issues:**
-- Only 4 screens have a 200% screenshot. The others were not checked at 200%; please spot-check on a device with the largest font and TalkBack on.
-- The selected palette's label still says "Unlocked" (an old key). TalkBack says "selected" from the role, so the meaning is there, but the visible word could be clearer.
+- Only 4 screens have a 200% screenshot. The others were not checked at 200%; please spot-check on a device with the largest font and TalkBack on. (4 more added after the plan, see below.)
+- The selected palette's label still says "Unlocked" (an old key). TalkBack says "selected" from the role, so the meaning is there, but the visible word could be clearer. (Fixed after the plan, see below.)
+
+## After the plan — known-issue fixes
+
+These fix the known issues listed in the phases above. They are client-only, like the rest of the plan.
+
+- **Translate works without the mic permission.** The screen-wide permission wall is gone, so typing and the camera work without the microphone. Tapping the mic explains why it is needed (a dialog from `rememberMicrophonePermissionGate` in `core/permissions/PermissionUi.kt`), and recognition starts as soon as the user allows it. When the permission is blocked, the dialog opens the phone's settings.
+- **The selected palette says "In use"** with a check icon. The old key `SettingsColorAlreadyUnlocked` was renamed to `SettingsColorInUse` in all 17 languages.
+- **4 more screens at 200% font:** Translate, Learn hub, Settings and the Review card back (`font200_translate`, `font200_learn_hub`, `font200_settings`, `font200_review_back`). Fixes:
+  - The Translate language bar stacks the two pickers with a vertical swap button, so language names are not cut.
+  - The Learn hub card buttons and the Settings theme-mode cards stack one per row (`StackOnLargeFont` in `ui/components/LargeFontLayout.kt`).
+  - The Settings text-size preview scales its line height with the font, so wrapped lines no longer overlap.
+- **Speech, translation and OCR errors are in the user's language.** 15 new keys (`ErrSpeech*`, `ErrTranslation*`, `ErrServiceBusy`, `ErrLanguageNotSupported`, `ErrOcr*`, `ErrTts*`) in all 17 languages. The mappers now return keys: `speechRecognitionErrorKey`, `translationErrorKey` and `ocrErrorKey` replace the old English `map*Error` functions.
+- **Bug fix — Live Conversation stops on rate limits again.** It looked for "rate limit" in the error text, but the mapped text never contained those words, so it kept retrying. It now checks the error key (`ErrServiceBusy`).
+- **Camera errors** are logged and the user sees a localized message, not the camera library's English text.
+
+**Decision — errors carry a `UiTextKey`, not English text.** `SpeechResult.Error` and `OcrResult.Error` have an optional `key`; the constructor that takes a key also fills `message` with the English text for logs and tests. Code that returns a `Result` uses `LocalizedException(key)`. Raw detail from a service (no key) is still shown as it is, because there is nothing to translate it to.
+
+**Decision — `StatusText.keyArgs`.** A status line like "Translation error: {detail}" can now take another key as its detail. The detail is translated when the line is shown, so changing the app language also changes old status lines. `StatusText.withDetail(template, message, key)` picks the key when there is one and the raw text when there is not.
+
+**Decision — rate limits are detected by key, not by text.** Text checks break when the wording or the language changes; the key does not.
+
+**Decision — Translate asks for the mic on the mic tap.** Asking when the user wants the mic explains itself; a wall on the whole screen blocked typing and the camera, which do not need the mic.
+
+**Decision — `StackOnLargeFont` for side-by-side controls.** At a font scale of 1.3 or more (the same threshold as Home), a `Row` of buttons or cards becomes a `Column`. New screens with side-by-side controls should use it.
+
+**Known issues:**
+- Raw error detail from a service with no key (for example the AI server's own message) is still shown in English.
+- The mic still cannot be stopped mid-recognition (see the Phase 3 decision).
+- The rest of the screens were not checked at 200% font.
 
 ## Later (needs a backend deploy or paid calls)
 

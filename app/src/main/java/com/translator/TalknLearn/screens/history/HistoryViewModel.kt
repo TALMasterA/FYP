@@ -515,7 +515,7 @@ class HistoryViewModel @Inject constructor(
                         delay(UiConstants.TTS_START_DELAY_MS)
                     }
                     is SpeechResult.Error -> {
-                        _uiState.value = _uiState.value.copy(ttsStatus = StatusText(UiTextKey.TtsError, mapOf("detail" to result.message)))
+                        _uiState.value = _uiState.value.copy(ttsStatus = result.status(UiTextKey.TtsError))
                         delay(UiConstants.TTS_ERROR_WAIT_MS)
                     }
                 }

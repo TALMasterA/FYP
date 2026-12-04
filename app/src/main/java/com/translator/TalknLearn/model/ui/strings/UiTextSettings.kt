@@ -30,8 +30,8 @@ val SettingsScreenTexts: List<String> = listOf(
     // SettingsColorSelectButton
     "Select",
 
-    // SettingsColorAlreadyUnlocked
-    "Unlocked",
+    // SettingsColorInUse
+    "In use",
 
     // SettingsPreviewHeadline
     "Headline: Large text preview",

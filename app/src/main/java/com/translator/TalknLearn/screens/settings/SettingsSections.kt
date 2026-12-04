@@ -43,7 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.text.TextStyle
 import com.translator.TalknLearn.BuildConfig
 import com.translator.TalknLearn.core.AppLanguageDropdown
 import com.translator.TalknLearn.core.LanguageDropdownField
@@ -59,6 +59,7 @@ import com.translator.TalknLearn.ui.components.ChoiceCard
 import com.translator.TalknLearn.ui.components.ListGroup
 import com.translator.TalknLearn.ui.components.ListRow
 import com.translator.TalknLearn.ui.components.SectionHeader
+import com.translator.TalknLearn.ui.components.StackOnLargeFont
 import com.translator.TalknLearn.ui.theme.AppSizes
 import com.translator.TalknLearn.ui.theme.AppSpacing
 import kotlin.math.roundToInt
@@ -293,7 +294,7 @@ private fun ThemeSection(state: SettingsUiState, t: (UiTextKey) -> String, onSel
 }
 
 /**
- * The four theme modes as radio cards in a 2 × 2 grid. "Scheduled" is
+ * The four theme modes as radio cards in a 2 × 2 grid (one column at a large font size). "Scheduled" is
  * stored as a flag, so the other three are selected only when it is off.
  */
 @Composable
@@ -312,17 +313,15 @@ private fun ThemeModeChoices(
         verticalArrangement = Arrangement.spacedBy(AppSpacing.medium),
     ) {
         rows.forEach { row ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(AppSpacing.medium),
-            ) {
+            // One card per row at a large font size, so "Scheduled" is not cut in two.
+            StackOnLargeFont(spacing = AppSpacing.medium) { item ->
                 row.forEach { (mode, key) ->
                     val selected = if (mode == "scheduled") autoThemeEnabled else !autoThemeEnabled && themeMode == mode
                     ChoiceCard(
                         text = t(key),
                         selected = selected,
                         onClick = { onSelect(mode) },
-                        modifier = Modifier.weight(1f),
+                        modifier = item,
                     )
                 }
             }
@@ -361,9 +360,9 @@ private fun FontSizeSection(savedScale: Float, t: (UiTextKey) -> String, onScale
                 modifier = Modifier.padding(AppSpacing.medium),
                 verticalArrangement = Arrangement.spacedBy(AppSpacing.small),
             ) {
-                PreviewLine(t(UiTextKey.SettingsPreviewHeadline), BaseTypography.headlineSmall.fontSize, sliderValue)
-                PreviewLine(t(UiTextKey.SettingsPreviewBody), BaseTypography.bodyMedium.fontSize, sliderValue)
-                PreviewLine(t(UiTextKey.SettingsPreviewLabel), BaseTypography.labelSmall.fontSize, sliderValue)
+                PreviewLine(t(UiTextKey.SettingsPreviewHeadline), BaseTypography.headlineSmall, sliderValue)
+                PreviewLine(t(UiTextKey.SettingsPreviewBody), BaseTypography.bodyMedium, sliderValue)
+                PreviewLine(t(UiTextKey.SettingsPreviewLabel), BaseTypography.labelSmall, sliderValue)
             }
         }
         Text(text = percentText, style = MaterialTheme.typography.labelLarge)
@@ -391,8 +390,9 @@ private fun FontSizeSection(savedScale: Float, t: (UiTextKey) -> String, onScale
 
 /** One preview line: [baseSize] from the unscaled type scale, times [scale]. */
 @Composable
-private fun PreviewLine(text: String, baseSize: TextUnit, scale: Float) {
-    Text(text = text, style = MaterialTheme.typography.bodyMedium.copy(fontSize = baseSize * scale))
+private fun PreviewLine(text: String, base: TextStyle, scale: Float) {
+    // Scale the line height too, or wrapped lines of the bigger samples overlap.
+    Text(text = text, style = base.copy(fontSize = base.fontSize * scale, lineHeight = base.lineHeight * scale))
 }
 
 @Composable

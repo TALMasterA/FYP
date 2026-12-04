@@ -201,7 +201,7 @@ class FavoritesViewModel @Inject constructor(
                 is SpeechResult.Error -> {
                     _uiState.value = _uiState.value.copy(
                         speakingId = null,
-                        error = StatusText.raw(result.message)
+                        error = result.status(UiTextKey.StatusRaw)
                     )
                 }
             }

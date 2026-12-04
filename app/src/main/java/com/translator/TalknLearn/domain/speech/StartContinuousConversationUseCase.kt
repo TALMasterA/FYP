@@ -1,7 +1,8 @@
 package com.translator.TalknLearn.domain.speech
 
-import com.translator.TalknLearn.data.repositories.SpeechRepository
 import com.microsoft.cognitiveservices.speech.SpeechRecognizer
+import com.translator.TalknLearn.data.repositories.SpeechRepository
+import com.translator.TalknLearn.model.SpeechResult
 
 class StartContinuousConversationUseCase(
     private val speechRepository: SpeechRepository
@@ -11,7 +12,7 @@ class StartContinuousConversationUseCase(
         languageCode: String,
         onPartial: (String) -> Unit,
         onFinal: (String) -> Unit,
-        onError: (String) -> Unit
+        onError: (SpeechResult.Error) -> Unit
     ): SpeechRecognizer {
         return speechRepository.startContinuous(
             languageCode = languageCode,

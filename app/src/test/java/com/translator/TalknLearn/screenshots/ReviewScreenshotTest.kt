@@ -1,5 +1,6 @@
 package com.translator.TalknLearn.screenshots
 
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -66,10 +67,19 @@ class ReviewScreenshotTest {
         darkTheme = false,
     )
 
-    private fun capture(name: String, state: ReviewUiState, darkTheme: Boolean) {
+    @Test
+    fun reviewBackLargeFont() =
+        capture("font200_review_back", front.copy(isFlipped = true), darkTheme = false, largeFont = true)
+
+    private fun capture(name: String, state: ReviewUiState, darkTheme: Boolean, largeFont: Boolean = false) {
         val t: (UiTextKey) -> String = { BaseUiTexts[it.ordinal] }
         composeRule.setContent {
-            ScreenshotTheme(darkTheme = darkTheme) { ReviewContent(state = state, t = t, actions = ReviewActions()) }
+            val content = @Composable {
+                ScreenshotTheme(darkTheme = darkTheme) {
+                    ReviewContent(state = state, t = t, actions = ReviewActions())
+                }
+            }
+            if (largeFont) LargeFont(content) else content()
         }
         // Let the flip animation settle so the back is shown.
         composeRule.mainClock.advanceTimeBy(1_000)

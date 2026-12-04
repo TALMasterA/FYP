@@ -34,11 +34,13 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
   - Phase 6 part 2: Login polish. Errors show under the field they are about and stay until you edit it; keyboard Next / Done; autofill for password managers; a loading button; a Google sign-in button with the "G" mark.
   - Phase 6 part 3: Onboarding starts with a language picker (each language in its own words). The microphone, camera and notification permissions are each explained before Android asks, with an "Open settings" button when blocked. The Shop explains how to earn and spend coins.
   - Phase 6 part 4: accessibility pass. Every icon button is at least 48 dp; tappable cards tell TalkBack what they do (button, checkbox or radio); a 200% font-size check for the first screens, where the Home shortcuts now stack instead of cutting words.
+- **In review — known-issue fixes:** Translate works without the mic permission (the mic button asks when tapped); the selected palette says "In use"; Translate, Learn hub, Settings and Review checked at 200% font and fixed; speech, translation and OCR errors are shown in the user's language (15 new keys in all 17 languages); Live Conversation stops on rate limits again.
 - **Maintenance:** Learning activity and generation use history beyond the display limit. The app also handles review cleanup, authentication loading, Translate preferences, recoverable errors and the dark splash. Firestore rules protect purchased settings.
 - **Release order:** Deploy the history indexes and settings rules with `firebase deploy --only firestore:indexes,firestore:rules` from `fyp-backend/`. Wait for both history indexes to finish building before releasing the Android update.
 - **Known problems** (each one is tracked in the roadmap):
-  - Some English text still bypasses the 17-language system: the speech, translation and OCR error mappers, and error details that come straight from a service (for example the AI server's message).
+  - Error details that come straight from a service with no matching key (for example the AI server's own message) are still shown in English.
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
+  - Only 8 screens have a 200% font screenshot; the others need a check on a device.
 
 Dependency maintenance keeps the current Android Gradle plugin, SDK and Kotlin versions. The backend uses Firebase Admin 14 with its modular imports. Jest uses Node VM modules for the SDK’s ESM dependencies. See [AGENTS.md](AGENTS.md) for the Android upgrade boundary.
 
@@ -314,7 +316,7 @@ gh pr checkout "PR number"
 ## 🧪 Testing
 
 **Coverage:**
-- **Android:** 242 test suites, 2,780 unit tests (from the latest `testDebugUnitTest` report, including 64 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
+- **Android:** 242 test suites, 2,788 unit tests (from the latest `testDebugUnitTest` report, including 68 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
 - **Backend:** 18 Jest suites, 213 tests plus 6 Firestore emulator cases
 
 See `docs/TEST_COVERAGE.md` for detailed breakdown, including Kover tasks (`koverHtmlReportDebug`, `koverXmlReportDebug`, `koverVerifyDebug`) and the `:macrobenchmark` startup benchmark module (run locally with `:macrobenchmark:connectedBenchmarkAndroidTest`; CI assembles only).
