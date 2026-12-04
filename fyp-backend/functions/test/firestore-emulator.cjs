@@ -2,7 +2,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const {after, before, test} = require("node:test");
 const {assertFails, initializeTestEnvironment} = require("@firebase/rules-unit-testing");
-const admin = require("firebase-admin");
+const {initializeApp} = require("firebase-admin/app");
+const {getFirestore} = require("firebase-admin/firestore");
 
 const projectId = "demo-talknlearn";
 if (!/^127\.0\.0\.1:\d+$/.test(process.env.FIRESTORE_EMULATOR_HOST ?? "")) {
@@ -21,7 +22,7 @@ before(async () => {
     projectId,
     firestore: {rules: fs.readFileSync("../firestore.rules", "utf8")},
   });
-  app = admin.initializeApp({projectId});
+  app = initializeApp({projectId});
   ({reserveProviderAllowance: reserve} = require("../lib/providerAllowance.js"));
 });
 
@@ -54,7 +55,7 @@ test("only the server can write purchase entitlements", async () => {
   await assertFails(ref.update({colorPaletteId: "ocean"}));
   await assertFails(ref.delete());
 
-  await admin.firestore().doc(document).set({
+  await getFirestore(app).doc(document).set({
     historyViewLimit: 45,
     unlockedPalettes: ["default", "ocean"],
   }, {merge: true});
@@ -74,7 +75,7 @@ test("clients cannot read or write allowance, usage, claim or rate-limit documen
 });
 
 test("shared monthly reservation remains atomic across users and duplicate retries", async () => {
-  const db = admin.firestore();
+  const db = getFirestore(app);
   await db.doc(policy).set({
     budgetNanodollars: 100,
     translatorCharacters: {maxUnits: 100, nanodollarsPerUnit: 1},
