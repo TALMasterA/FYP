@@ -8,11 +8,10 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Splash screen colors (matching pen-file design) -->
+    <!-- Splash screen colors. The splash logo art is in drawable/ic_splash_logo.xml. -->
     <color name="splash_background">#FAFAFA</color>
-    <color name="splash_icon_bg">#1565C0</color>
+    <color name="splash_icon_bg">@color/splash_logo_circle</color>
     <color name="splash_logo_circle">#1A237E</color>
-    <color name="splash_logo_secondary_glyph">#FFFFFF</color>
 
     <!-- App brand colors -->
     <color name="brand_primary">#1565C0</color>
