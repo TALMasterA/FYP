@@ -29,6 +29,7 @@ A blank starter is in [`0000-template.md`](0000-template.md).
 | 6   | [Roborazzi JVM screenshot tests and private previews](0006-roborazzi-screenshot-tests.md) | Accepted |
 | 7   | [Build every colour role from the palette seed with MaterialKolor](0007-materialkolor-seed-color-scheme.md) | Accepted |
 | 8   | [Keep spaced-repetition review state on the client, in `user_stats`](0008-client-only-review-state.md) | Accepted |
+| 8   | [Keep spaced-repetition review state on the client, in `user_stats`](0008-client-only-review-state.md) | Accepted |
 
 ## Adding a new ADR
 

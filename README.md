@@ -8,6 +8,13 @@ Poster Showcase: [Click here](https://fyp.comp.hkbu.edu.hk/poster/2025/poster.ph
 
 **For AI agents and contributors:** read [AGENTS.md](AGENTS.md) first. It holds the rules, the checks to run and the invariants.
 
+**Quick start**
+- **Install:** JDK 17, Android SDK Platform 36, Node 24. Copy `ci/google-services-mock.json` to `app/google-services.json`. Full steps: [installation guide](INSTALLATION_GUIDE.md).
+- **Run:** open the root folder in Android Studio and run the `app` module on an emulator or device (API 26+). Live sign-in and data need the operator's Firebase config and an App Check debug token (see [Development Setup](#-development-setup)).
+- **Test:** `./gradlew :app:testDebugUnitTest :app:detekt :app:verifyRoborazziDebug`; backend: `cd fyp-backend/functions && npm ci && npm run lint && npm run build && npm run test:coverage -- --runInBand`.
+- **Build:** `./gradlew :app:assembleDebug`.
+- **Deploy:** the backend with `firebase deploy --only <target> --project <project-id>`, only with the owner's approval ([demo spending](docs/DEMO_SPENDING.md)); the Android app through the [Google Play release checklist](docs/GOOGLE_PLAY_RELEASE_CHECKLIST.md).
+
 --------------------------------------------------------------
 
 ## 📌 Current status
@@ -43,6 +50,8 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
   - Error details that come straight from a service with no matching key (for example the AI server's own message) are still shown in English.
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
   - Only 8 screens have a 200% font screenshot; the others need a check on a device.
+- **In progress:** nothing on `main`. Open work is in draft pull requests on GitHub.
+- **Next:** release 3.0.0 on Google Play once both history indexes show "Enabled" ([release checklist](docs/GOOGLE_PLAY_RELEASE_CHECKLIST.md)). After that, the "Later" items in the [roadmap](docs/ROADMAP.md) (they need a backend deploy or paid calls, so only with the owner's approval).
 
 Dependency maintenance keeps the current Android Gradle plugin, SDK and Kotlin versions. The backend uses Firebase Admin 14 with its modular imports. Jest uses Node VM modules for the SDK’s ESM dependencies. See [AGENTS.md](AGENTS.md) for the Android upgrade boundary.
 
@@ -99,6 +108,25 @@ These images are the Roborazzi reference screenshots, rendered on the JVM from t
 **Demo access:** The app disables email/password registration in its ViewModel. Google Sign-In can create a Firebase account when project signup is enabled.
 
 **Language Pair Visibility:** When there are no related translation records, the Learning screen and Word Bank screen will NOT show that language/sheet pair for generation. Users must first create translation history for a language pair before it becomes visible for learning content generation.
+
+--------------------------------------------------------------
+
+## 🧭 Decisions
+
+Big decisions are ADRs in [docs/adr/](docs/adr/README.md). To change one, write a new ADR that replaces it; do not edit an accepted one.
+
+| ADR | What | Why (short) |
+| --- | --- | --- |
+| [0001](docs/adr/0001-jetpack-compose.md) | Jetpack Compose for all UI | Less glue code than XML layouts; easy theming and font scaling |
+| [0002](docs/adr/0002-hilt-di.md) | Hilt for dependency injection | One shared instance of each client, and fakes in tests |
+| [0003](docs/adr/0003-firestore-only-data-layer.md) | Firestore is the only data layer (no Room) | Data is multi-device; Firestore already syncs and caches, so no own sync engine |
+| [0004](docs/adr/0004-azure-openai-for-generation.md) | AI generation stays on the server | Student credit and HK region; the key stays on the server |
+| [0005](docs/adr/0005-hardcoded-ui-translations.md) | UI text in hardcoded Kotlin maps (17 languages) | Switch language inside the app instantly, with no API calls |
+| [0006](docs/adr/0006-roborazzi-screenshot-tests.md) | Roborazzi JVM screenshot tests | Every UI change can be seen without an emulator |
+| [0007](docs/adr/0007-materialkolor-seed-color-scheme.md) | Colour roles built from each palette seed (MaterialKolor) | All 11 palettes pass WCAG contrast |
+| [0008](docs/adr/0008-client-only-review-state.md) | Review (SM-2) state on the client, in `user_stats` | No new paid calls and no backend deploy |
+
+Smaller decisions are in the "Decisions" parts of [docs/ROADMAP.md](docs/ROADMAP.md).
 
 --------------------------------------------------------------
 

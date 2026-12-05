@@ -11,6 +11,9 @@ a final-year project (FYP). The FYP is already graded. The current work is
 portfolio polish: a UI/UX redesign plus client-only learning features. Phase 6 merged in #107. See
 [`docs/ROADMAP.md`](docs/ROADMAP.md) for the plan and the status of each phase.
 
+- **Current status** (done, in progress, next, known problems): the "Current status" section of [`README.md`](README.md#-current-status). Keep it current in every PR.
+- **Decisions:** the ADRs in §9 and the "Decisions" parts of `docs/ROADMAP.md`. Also listed in the README "Decisions" section.
+
 - **Android app:** `app/`, package `com.translator.TalknLearn`.
 - **Backend:** `fyp-backend/`, holding Firebase Cloud Functions (TypeScript) and the Firestore rules.
 - **Startup benchmark:** `macrobenchmark/`.
@@ -132,6 +135,12 @@ cd fyp-backend/functions && npm ci && npm run lint && npm run build && npm run t
 ## 8. Things not to change (invariants)
 
 These rules are explained in full in [`docs/ARCHITECTURE_NOTES.md`](docs/ARCHITECTURE_NOTES.md). Breaking one costs money, opens a cheat, or loses data.
+
+**Account sync (signed-in data is shared across devices)**
+- **Fetch the newest server state before the user can play or edit.** Account data lives in Firestore, and the app keeps a 50 MB on-device cache (`provideFirestore()` in `data/di/DaggerModule.kt`), so a read can return an old copy from another session. For a one-shot read that a screen edits or plays from, use `get(Source.SERVER)` and fall back to the cache only when that fails (offline), as `FirestoreUserSettingsRepository.fetchUserSettings` and `FirestoreLearningSheetsRepository` do. Keep edit controls off while the UI state is loading (for example `SettingsUiState.isLoading`).
+- A snapshot listener can send the cached copy first. Do not delete or prune data from such a copy: check `metadata.isFromCache` and `hasPendingWrites()` first, as `FirestoreCustomWordsRepository.readCustomWordsSnapshot` does before review cards are pruned.
+- Write only the fields that changed (`update()` with dot-notation, or a merge-set), so an older copy on one device does not overwrite newer fields from another.
+- Coins, palettes and limits always come from the server, never from DataStore (see §44 below).
 
 **Strings and language**
 - **UiText alignment (§1):** `UiTextKey` ordinals map 1-to-1 onto `BaseUiTexts`. Add new keys only at the end of their group, keep the order, and never reorder existing keys.
