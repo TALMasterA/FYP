@@ -14,14 +14,16 @@ Measured on 2026-11-28 HKT. Baseline `13d37d3d4c84590fc56429782d159ec890f92df6`.
 | Android Kover methods | 60.72% | 60.72% |
 | Android Kover classes | 71.43% | 71.43% |
 | Backend Jest suites | 17 | 18 |
-| Backend Jest tests | 195 | 213 |
+| Backend Jest tests | 195 | 214 |
 | Backend statements | 94.00% | 94.82% |
 | Backend branches | 79.68% | 81.06% |
 | Backend functions | 93.40% | 94.73% |
 | Backend lines | 94.85% | 95.61% |
 | Firestore emulator | No executed suite | 5 passed |
 
-**Current Android count (2026-12-06, performance pass):** `testDebugUnitTest` reports **243 suites and 2,791 tests**, with 0 failures, 0 errors and 0 skipped, including 68 screenshot tests. New: `TranslationCacheTest` (3 Robolectric tests: a cached entry is readable at once, it reaches disk in the background, and `clearAll` wins over a pending disk write). No screenshot changed.
+**Current Android count (2026-12-06, cost pass):** `testDebugUnitTest` reports **243 suites and 2,795 tests**, with 0 failures, 0 errors and 0 skipped, including 68 screenshot tests. New: in `SharedHistoryDataSourceExtendedLogicTest`, merging new records without a second full history read (and the 6-hour refresh) and dropping deleted records; in `SharedFriendsDataSourceTest`, the retry delays and restarting only the failed listener. No screenshot changed.
+
+**Previous count (2026-12-06, performance pass):** `testDebugUnitTest` reports **243 suites and 2,791 tests**, with 0 failures, 0 errors and 0 skipped, including 68 screenshot tests. New: `TranslationCacheTest` (3 Robolectric tests: a cached entry is readable at once, it reaches disk in the background, and `clearAll` wins over a pending disk write). No screenshot changed.
 
 **Previous Android count (2026-12-04, known-issue fixes):** `testDebugUnitTest` reports **242 suites and 2,788 tests**, with 0 failures, 0 errors and 0 skipped, including 68 screenshot tests. New: 4 screenshots at 200% font (`font200_translate`, `font200_learn_hub`, `font200_settings`, `font200_review_back`); `StatusTextTest` gains 2 tests (a key detail is translated at display time; `withDetail` prefers the key and falls back to the raw text); `SpeechResultTest` gains 1 (an error built from a key has the English message and the key); `ContinuousConversationControllerTest` gains 1 (a rate-limited translation shows the rate-limit status and stops). `ErrorMessageMapperTest` and `ErrorHandlingTest` now test the key-returning mappers through their English text. `settings_light`, `settings_dark` and `settings_guest_light` were re-recorded for the text-size preview line height and the "In use" palette label.
 
