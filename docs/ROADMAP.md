@@ -24,8 +24,9 @@ the FYP was graded. Keep the status table up to date in every PR.
 | 6 | Settings, account, onboarding, accessibility pass, docs | Done |
 | After the plan | Known-issue fixes (mic permission, palette label, 200% font, error text) | Done (#115) |
 | Release | Version 3.0.0 (versionCode 57); Firestore rules and indexes deployed 2026-12-04 | Done (#116) |
-| App icon | Redrawn launcher icon, themed icon, splash logo and notification icon | In review |
-| Performance pass | Slow work off the main thread: translation caches write to disk in the background, speech token restore and history listeners off the main thread, memoized History lists ([ARCHITECTURE_NOTES §45](ARCHITECTURE_NOTES.md)) | In review |
+| App icon | Redrawn launcher icon, themed icon, splash logo and notification icon | Done (#117) |
+| Performance pass | Slow work off the main thread: translation caches write to disk in the background, speech token restore and history listeners off the main thread, memoized History lists ([ARCHITECTURE_NOTES §45](ARCHITECTURE_NOTES.md)) | Done (#121) |
+| Cost pass | Background Firestore reads and server instances can no longer grow without limit: the streak calendar no longer re-reads all history on every change, friends listeners back off, the public health check runs on one instance ([ARCHITECTURE_NOTES §46](ARCHITECTURE_NOTES.md)) | In review |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -518,6 +519,25 @@ A scan for slow spots found work on the main thread or between a result and the 
 - **History:** the snapshot listeners for records and sessions (up to 1,000 documents) run on one background thread. The History screen keeps its filtered, sorted and grouped lists in `remember`, so typing in the filter or a TTS status change no longer rebuilds them.
 
 **Decision — R8 stays off in this pass.** Turning on R8 (code shrinking and optimisation) for release builds is the biggest remaining speed-up for a Compose app, but `app/build.gradle.kts` keeps it off on purpose ("demo-safe release"). It needs keep rules for the Firestore model classes and the Azure Speech SDK and a test on a real device, which cannot be done in a cloud session. Do it as its own change, with a baseline profile from the `:macrobenchmark` module.
+
+## Cost pass
+
+An audit of what the running app can cost, apart from the provider calls (those are already capped by the monthly allowance in [DEMO_SPENDING.md](DEMO_SPENDING.md)). The rules are in [ARCHITECTURE_NOTES §46](ARCHITECTURE_NOTES.md).
+
+| Area | Finding | Status |
+| --- | --- | --- |
+| Provider calls (Azure Translator, Speech, GenAI) | Each call reserves its maximum cost in a monthly allowance (below US$2) before it runs, and fails closed | Already capped |
+| Scaling | Global `maxInstances` 10; translation and learning callables 2 | Already capped |
+| Scheduled jobs | 3 jobs (the first 3 per billing account are free) | Already capped |
+| Streak calendar | Every history change for a user with 30 or more records re-read the **whole** history from the server (one read per record) | Fixed: one full read per 6 hours, changes merged in between |
+| Friends listeners | Any listener error restarted all three listeners every 5 seconds, forever (≈ 720 restarts an hour) | Fixed: only the failed listener restarts, waits 5 s doubling to 5 min |
+| `healthcheck` | Public, no sign-in, could scale to 10 instances | Fixed: `maxInstances: 1` (needs a functions deploy) |
+| Daily `pruneStaleTokens` | Reads every user once a day | Fine at demo size; revisit above a few thousand users |
+| Budget alerts, `provider_requests` TTL, Azure tiers | Set in the cloud consoles, not in code | Owner action (see [DEMO_SPENDING.md](DEMO_SPENDING.md)) |
+
+**Decision — refresh the full activity every 6 hours, not never.** Merging snapshots keeps new and recently deleted records exact. A record deleted from far back in history (older than the newest 30) stays counted until the next full read. Six hours keeps that error short and still cuts the full reads from one per translation to at most 4 a day.
+
+**Decision — friends listeners back off but never give up.** A `PERMISSION_DENIED` right after sign-in can be temporary, so stopping for good could leave the friends list empty until the app restarts. Backing off to one try every 5 minutes costs about 12 tries an hour in the worst case.
 
 ## Later (needs a backend deploy or paid calls)
 

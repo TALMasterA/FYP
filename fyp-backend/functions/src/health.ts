@@ -10,10 +10,18 @@ import {
 } from "./helpers.js";
 import {logger} from "./logger.js";
 
+/**
+ * Public and unauthenticated, so it is capped at one instance: a flood of
+ * requests is answered by one small server instead of scaling up to the
+ * global limit. It makes no paid provider calls and no Firestore reads.
+ */
+export const HEALTHCHECK_OPTIONS = {
+  secrets: [GENAI_BASE_URL, GENAI_API_VERSION, GENAI_API_KEY],
+  maxInstances: 1,
+};
+
 export const healthcheck = onPublicRequest(
-  {
-    secrets: [GENAI_BASE_URL, GENAI_API_VERSION, GENAI_API_KEY],
-  },
+  HEALTHCHECK_OPTIONS,
   async (request, response) => {
     if (request.method !== "GET") {
       response.status(405).json({

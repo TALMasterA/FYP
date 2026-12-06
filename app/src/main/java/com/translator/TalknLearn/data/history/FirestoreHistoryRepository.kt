@@ -9,7 +9,6 @@ import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.Source
 import com.translator.TalknLearn.core.NetworkRetry
 import com.translator.TalknLearn.domain.history.HistoryRepository
-import com.translator.TalknLearn.domain.learning.LearningStreak
 import com.translator.TalknLearn.model.HistorySession
 import com.translator.TalknLearn.model.LanguageCode
 import com.translator.TalknLearn.model.RecordId
@@ -214,14 +213,20 @@ class FirestoreHistoryRepository @Inject constructor(
     }
 
     /** Reads one bounded page per request, keeping only the local dates needed for learning stats. */
-    internal suspend fun getTranslationDays(userId: UserId): List<Long> = buildList {
+    /**
+     * Reads the time of every history record (document id → epoch millis).
+     * This reads the whole history, so [SharedHistoryDataSource] calls it at most
+     * once per [SharedHistoryDataSource.FULL_ACTIVITY_REFRESH_MS] and merges new
+     * records from the live listener in between (ARCHITECTURE_NOTES §46).
+     */
+    internal suspend fun getTranslationTimes(userId: UserId): Map<String, Long> = buildMap {
         val query = orderedHistory(userId).limit(DEFAULT_HISTORY_LIMIT)
         var cursor: DocumentSnapshot? = null
         do {
             val pageQuery = cursor?.let { query.startAfter(it) } ?: query
             val page = pageQuery.get(Source.SERVER).await()
-            page.documents.mapNotNullTo(this) { document ->
-                document.getTimestamp("timestamp")?.let { LearningStreak.epochDayOf(it.toDate().time) }
+            page.documents.forEach { document ->
+                document.getTimestamp("timestamp")?.let { put(document.id, it.toDate().time) }
             }
             cursor = page.documents.lastOrNull().takeIf { page.size().toLong() == DEFAULT_HISTORY_LIMIT }
         } while (cursor != null)

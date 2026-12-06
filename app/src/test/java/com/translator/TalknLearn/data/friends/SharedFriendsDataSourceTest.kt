@@ -2,15 +2,21 @@ package com.translator.TalknLearn.data.friends
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.translator.TalknLearn.model.UserId
 import com.translator.TalknLearn.model.friends.FriendRelation
 import com.translator.TalknLearn.model.friends.FriendRequest
 import com.translator.TalknLearn.model.friends.SharedItem
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -22,6 +28,8 @@ import org.junit.Test
 import org.mockito.kotlin.any
 import org.mockito.kotlin.anyOrNull
 import org.mockito.kotlin.mock
+import org.mockito.kotlin.times
+import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 
 /**
@@ -537,5 +545,54 @@ class SharedFriendsDataSourceTest {
 
         assertEquals("Alice", ds.getCachedUsername("friend1"))
         assertEquals("Bob", ds.getCachedUsername("friend2"))
+    }
+
+    // ── Listener restarts ───────────────────────────────────────────────────
+
+    @Test
+    fun `retry delay doubles from 5 seconds and stops at 5 minutes`() {
+        assertEquals(5_000L, SharedFriendsDataSource.retryDelayMs(1))
+        assertEquals(10_000L, SharedFriendsDataSource.retryDelayMs(2))
+        assertEquals(160_000L, SharedFriendsDataSource.retryDelayMs(6))
+        assertEquals(300_000L, SharedFriendsDataSource.retryDelayMs(7))
+        assertEquals(300_000L, SharedFriendsDataSource.retryDelayMs(1_000))
+    }
+
+    @Test
+    fun `a failing listener restarts alone with growing waits`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        var friendCalls = 0
+        whenever(mockFriendsRepo.observeFriends(UserId("u1"))).thenAnswer {
+            friendCalls += 1
+            flow<List<FriendRelation>> { throw IllegalStateException("denied") }
+        }
+        whenever(mockFriendsRepo.observeIncomingRequests(UserId("u1"))).thenReturn(MutableStateFlow(emptyList()))
+        whenever(mockSharingRepo.observeSharedInbox(UserId("u1"))).thenReturn(MutableStateFlow(emptyList()))
+        val source = SharedFriendsDataSource(mockContext, mockFriendsRepo, mockSharingRepo)
+
+        source.startObserving("u1")
+        // Seen-state is restored on Dispatchers.IO (a real thread) before the listeners start.
+        val deadline = System.currentTimeMillis() + 5_000
+        while (friendCalls == 0 && System.currentTimeMillis() < deadline) {
+            Thread.sleep(5)
+            runCurrent()
+        }
+        assertEquals(1, friendCalls)
+
+        advanceTimeBy(5_001)
+        assertEquals(2, friendCalls)
+        advanceTimeBy(5_000) // the second wait is 10 s, so no restart yet
+        assertEquals(2, friendCalls)
+        advanceTimeBy(5_001)
+        assertEquals(3, friendCalls)
+
+        // The other listeners were not restarted.
+        verify(mockFriendsRepo, times(1)).observeIncomingRequests(UserId("u1"))
+        verify(mockSharingRepo, times(1)).observeSharedInbox(UserId("u1"))
+
+        source.stopObserving()
+        advanceTimeBy(600_000)
+        assertEquals(3, friendCalls)
     }
 }
