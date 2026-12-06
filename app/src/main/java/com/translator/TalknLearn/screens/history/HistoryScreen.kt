@@ -99,22 +99,29 @@ fun HistoryScreen(
 
     val keyword = rememberDebouncedValue(filterKeyword.trim(), 300L)
 
-    val filteredRecords = uiState.records.filter { rec ->
-        val langOk = filterLanguageCode.isBlank() ||
-                rec.sourceLang == filterLanguageCode || rec.targetLang == filterLanguageCode
+    // Filter, sort and group only when the records or the filter change, not on
+    // every recomposition (typing, TTS status, dialogs). This also keeps `sessions`
+    // the same list between recompositions, so the LaunchedEffect below does not restart.
+    val filteredRecords = remember(uiState.records, filterLanguageCode, keyword) {
+        uiState.records.filter { rec ->
+            val langOk = filterLanguageCode.isBlank() ||
+                    rec.sourceLang == filterLanguageCode || rec.targetLang == filterLanguageCode
 
-        val keywordOk = keyword.isBlank() ||
-                rec.sourceText.contains(keyword, ignoreCase = true) ||
-                rec.targetText.contains(keyword, ignoreCase = true)
+            val keywordOk = keyword.isBlank() ||
+                    rec.sourceText.contains(keyword, ignoreCase = true) ||
+                    rec.targetText.contains(keyword, ignoreCase = true)
 
-        langOk && keywordOk
+            langOk && keywordOk
+        }
     }
 
-    val discreteRecords = filteredRecords
-        .filter { it.mode == "discrete" }
-        .sortedByDescending { it.timestamp }
+    val discreteRecords = remember(filteredRecords) {
+        filteredRecords
+            .filter { it.mode == "discrete" }
+            .sortedByDescending { it.timestamp }
+    }
 
-    val sessions = groupContinuousSessions(filteredRecords)
+    val sessions = remember(filteredRecords) { groupContinuousSessions(filteredRecords) }
 
     var selectedSessionId by remember { mutableStateOf<String?>(null) }
 

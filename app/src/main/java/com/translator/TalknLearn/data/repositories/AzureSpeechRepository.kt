@@ -21,6 +21,8 @@ import com.translator.TalknLearn.model.ui.BaseUiTexts
 import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.utils.ErrorMessageMapper
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.util.concurrent.TimeUnit
 
@@ -60,8 +62,20 @@ class AzureSpeechRepository(
     private var cachedRegion: String? = null
     private var cachedTokenTimeMs: Long = 0L
 
-    init {
-        // Restore any persisted session token on startup
+    // One token check at a time: two calls at once (speak + listen) share one token fetch.
+    private val tokenLock = Mutex()
+    private var restoredFromStorage = false
+
+    /**
+     * Restores a persisted session token the first time a token is needed.
+     * This runs on [Dispatchers.IO] (every caller of [getSpeechConfig] is inside
+     * `withContext(Dispatchers.IO)`), not in the constructor: Hilt builds this
+     * singleton on the main thread, and opening [SecureStorage] (encrypted prefs
+     * backed by the Android Keystore) there made the first open of Translate slow.
+     */
+    private fun restoreTokenOnce() {
+        if (restoredFromStorage) return
+        restoredFromStorage = true
         secureStorage?.let { storage ->
             val token = storage.getString(SecureStorage.KEY_SESSION_TOKEN)
             val region = storage.getString(SecureStorage.KEY_SESSION_TOKEN_REGION)
@@ -93,7 +107,8 @@ class AzureSpeechRepository(
      *
      * @return Configured SpeechConfig instance
      */
-    private suspend fun getSpeechConfig(): SpeechConfig {
+    private suspend fun getSpeechConfig(): SpeechConfig = tokenLock.withLock {
+        restoreTokenOnce()
         val now = System.currentTimeMillis()
         // Refresh token 30 seconds before expiry to prevent failures during use
         val tokenValid =
@@ -114,7 +129,7 @@ class AzureSpeechRepository(
             }
         }
 
-        return AzureSpeechProvider.speechConfigFromToken(
+        AzureSpeechProvider.speechConfigFromToken(
             cachedToken!!,
             cachedRegion!!
         )

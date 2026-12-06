@@ -548,7 +548,8 @@ FYP/
 │       │   │   │   ├── CloudGenAiClientTest.kt            ← GenAI client logic tests
 │       │   │   │   ├── CloudQuizClientTest.kt             ← Quiz client logic tests
 │       │   │   │   ├── LanguageDetectionCacheDataTest.kt  ← Cache data model tests
-│       │   │   │   └── TranslationCacheDataTest.kt        ← Cache data model tests
+│       │   │   │   ├── TranslationCacheDataTest.kt        ← Cache data model tests
+│       │   │   │   └── TranslationCacheTest.kt            ← Background disk write, clearAll wins (Robolectric)
 │       │   │   ├── feedback/
 │       │   │   │   └── FirestoreFeedbackRepositoryTest.kt ← Feedback repository tests
 │       │   │   ├── friends/
