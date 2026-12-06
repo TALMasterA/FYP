@@ -44,6 +44,7 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
 - **Known-issue fixes (merged in #115):** Translate works without the mic permission (the mic button asks when tapped); the selected palette says "In use"; Translate, Learn hub, Settings and Review checked at 200% font and fixed; speech, translation and OCR errors are shown in the user's language (15 new keys in all 17 languages); Live Conversation stops on rate limits again.
 - **Maintenance:** Learning activity and generation use history beyond the display limit. The app also handles review cleanup, authentication loading, Translate preferences, recoverable errors and the dark splash. Firestore rules protect purchased settings.
 - **New app icon (in review):** two speech bubbles ("A" and "文") on a navy background, redrawn to fit Android's safe zone. It adds a themed (monochrome) icon for Android 13+, a matching splash logo, and a proper white notification icon. All of them come from one script, `design/icon/generate_icon.py`; see [design/icon/README.md](design/icon/README.md).
+- **Performance pass (in review):** a new translation shows without waiting for the translation cache to be saved to disk (that write now runs in the background). Opening Translate no longer reads encrypted storage on the main thread. History snapshots are turned into objects on a background thread, and the History screen no longer re-filters and re-sorts its list on every redraw. See [ARCHITECTURE_NOTES §45](docs/ARCHITECTURE_NOTES.md).
 - **Version 3.0.0** (versionCode 57): the first version with the full redesign. It is a major version, so users who update from 2.x see onboarding once more (language picker and permission explanations).
 - **Backend deploy (done 2026-12-04):** the history indexes and the settings rules were deployed to `isa-fyp` with `firebase deploy --only firestore:indexes,firestore:rules`. Do not release the Android update until both history indexes show "Enabled" in the Firebase console (Firestore > Indexes). Deploy again only when `fyp-backend/firestore.rules` or `firestore.indexes.json` changes.
 - **Known problems** (each one is tracked in the roadmap):
@@ -346,7 +347,7 @@ gh pr checkout "PR number"
 ## 🧪 Testing
 
 **Coverage:**
-- **Android:** 242 test suites, 2,788 unit tests (from the latest `testDebugUnitTest` report, including 68 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
+- **Android:** 243 test suites, 2,791 unit tests (from the latest `testDebugUnitTest` report, including 68 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
 - **Backend:** 18 Jest suites, 213 tests plus 6 Firestore emulator cases
 
 See `docs/TEST_COVERAGE.md` for detailed breakdown, including Kover tasks (`koverHtmlReportDebug`, `koverXmlReportDebug`, `koverVerifyDebug`) and the `:macrobenchmark` startup benchmark module (run locally with `:macrobenchmark:connectedBenchmarkAndroidTest`; CI assembles only).

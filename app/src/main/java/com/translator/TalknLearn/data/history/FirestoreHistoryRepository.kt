@@ -24,6 +24,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.Executor
+import java.util.concurrent.Executors
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -38,7 +41,15 @@ class FirestoreHistoryRepository @Inject constructor(
         const val DEFAULT_HISTORY_LIMIT = 200L
     }
 
-    private val cachedRecords = mutableMapOf<String, List<TranslationRecord>>()
+    // Written by the snapshot listener thread and read by delete(): thread-safe map.
+    private val cachedRecords = ConcurrentHashMap<String, List<TranslationRecord>>()
+
+    // Snapshot listeners run on this one background thread instead of the main
+    // thread, so turning documents into objects (up to 1,000 sessions) never
+    // blocks the UI. One thread keeps the events in order.
+    private val listenerExecutor: Executor = Executors.newSingleThreadExecutor { runnable ->
+        Thread(runnable, "history-snapshots").apply { isDaemon = true }
+    }
 
     // Background scope for non-blocking cache maintenance tasks
     private val backgroundScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -181,7 +192,7 @@ class FirestoreHistoryRepository @Inject constructor(
             .collection("history")
             .orderBy("timestamp", Query.Direction.DESCENDING)
             .limit(limit)
-            .addSnapshotListener { snapshot, error ->
+            .addSnapshotListener(listenerExecutor) { snapshot, error ->
                 if (error != null) {
                     Log.e("FirestoreHistoryRepository", "History snapshot listener error for user $uid", error)
                     close(error)
@@ -442,7 +453,7 @@ class FirestoreHistoryRepository @Inject constructor(
             .document(userId.value)
             .collection("sessions")
             .limit(1_000)
-            .addSnapshotListener { snapshot, error ->
+            .addSnapshotListener(listenerExecutor) { snapshot, error ->
                 if (error != null) {
                     Log.e("FirestoreHistoryRepository", "Sessions snapshot listener error", error)
                     close(error)

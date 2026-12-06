@@ -175,7 +175,9 @@ fun AppNavigation(onStartDestinationReady: () -> Unit = {}) {
     val customWordsViewModel: com.translator.TalknLearn.screens.wordbank.CustomWordsViewModel = hiltViewModel()
 
     val fontSizeScale = validateScale(settingsUiState.settings.fontSizeScale)
-    val scaledTypography = createScaledTypography(AppTypography, fontSizeScale)
+    // The root recomposes whenever a shared ViewModel state changes; build the
+    // scaled type scale (15 text styles) only when the font size changes.
+    val scaledTypography = remember(fontSizeScale) { createScaledTypography(AppTypography, fontSizeScale) }
 
     // Use ThemeHelper to determine dark theme based on settings and time
     val systemDarkTheme = isSystemInDarkTheme()

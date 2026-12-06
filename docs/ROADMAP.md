@@ -25,6 +25,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | After the plan | Known-issue fixes (mic permission, palette label, 200% font, error text) | Done (#115) |
 | Release | Version 3.0.0 (versionCode 57); Firestore rules and indexes deployed 2026-12-04 | Done (#116) |
 | App icon | Redrawn launcher icon, themed icon, splash logo and notification icon | In review |
+| Performance pass | Slow work off the main thread: translation caches write to disk in the background, speech token restore and history listeners off the main thread, memoized History lists ([ARCHITECTURE_NOTES §45](ARCHITECTURE_NOTES.md)) | In review |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -507,6 +508,16 @@ These fix the known issues listed in the phases above. They are client-only, lik
 **Decision — a separate notification icon.** Android draws a notification small icon as a white silhouette. The launcher icon is full colour, so it showed as a white square. `FcmNotificationService` now uses `ic_stat_notification`.
 
 **Decision — splash letters are filled navy.** The dark-mode splash circle is a lighter blue (`#586BD4`), so letters cut out of the bubbles would be hard to read on the light-blue bubble. The splash draws them in navy instead.
+
+## Performance pass
+
+A scan for slow spots found work on the main thread or between a result and the screen. The fixes and their rules are in [ARCHITECTURE_NOTES §45](ARCHITECTURE_NOTES.md).
+
+- **Translate:** a new translation used to wait for the whole translation cache (up to 1,000 entries) to be encoded to JSON and written to disk. Now the cache updates memory and returns; the disk write runs in the background, merged with other writes. The language-detection cache works the same way.
+- **First open of Translate:** the saved speech token was read from encrypted storage (Android Keystore) in a constructor that Hilt calls on the main thread. It is now read on the first token request, on a background thread.
+- **History:** the snapshot listeners for records and sessions (up to 1,000 documents) run on one background thread. The History screen keeps its filtered, sorted and grouped lists in `remember`, so typing in the filter or a TTS status change no longer rebuilds them.
+
+**Decision — R8 stays off in this pass.** Turning on R8 (code shrinking and optimisation) for release builds is the biggest remaining speed-up for a Compose app, but `app/build.gradle.kts` keeps it off on purpose ("demo-safe release"). It needs keep rules for the Firestore model classes and the Azure Speech SDK and a test on a real device, which cannot be done in a cloud session. Do it as its own change, with a baseline profile from the `:macrobenchmark` module.
 
 ## Later (needs a backend deploy or paid calls)
 

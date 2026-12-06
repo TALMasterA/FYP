@@ -7,8 +7,17 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.channels.consumeEach
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -38,6 +47,11 @@ data class TranslationCacheData(
  * Local translation cache using DataStore.
  * Caches translations to reduce API calls and improve responsiveness.
  * Uses a two-tier cache: in-memory for fast access, DataStore for persistence.
+ *
+ * Writes return as soon as the in-memory copy is updated. The disk write
+ * (JSON of up to [MAX_CACHE_SIZE] entries) runs later on [Dispatchers.IO], so a
+ * new translation is shown without waiting for it. Bursts of writes are merged
+ * into one disk write.
  */
 @Singleton
 class TranslationCache @Inject constructor(
@@ -53,8 +67,23 @@ class TranslationCache @Inject constructor(
     private val json = Json { ignoreUnknownKeys = true }
 
     // Full in-memory mirror of the DataStore blob — avoids re-reading/deserialising on every write.
-    // Null means "not yet loaded"; cleared on invalidation (clearAll).
+    // Null means "not yet loaded". clearAll() sets it to an empty blob, so a write that follows
+    // a clear never reloads the old entries from disk.
     @Volatile private var memCache: TranslationCacheData? = null
+
+    // Guards the read-modify-write of memCache, so two writes at once do not lose an entry.
+    private val stateLock = Mutex()
+
+    // Serialises disk writes with clearAll(), so an old snapshot is never written after a clear.
+    private val diskLock = Mutex()
+
+    // Disk writes run here, off the caller's thread. CONFLATED: many requests, one write.
+    private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val persistRequests = Channel<Unit>(Channel.CONFLATED)
+
+    init {
+        ioScope.launch { persistRequests.consumeEach { persistLatest() } }
+    }
 
     // In-memory cache for frequently accessed translations (LRU-style)
     private val inMemoryCache = object : LinkedHashMap<String, CachedTranslation>(
@@ -136,18 +165,7 @@ class TranslationCache @Inject constructor(
             inMemoryCache[key] = entry
         }
 
-        val cacheData = loadCache()
-        val newEntries = cacheData.entries.toMutableMap()
-        newEntries[key] = entry
-
-        // Evict least-recently-used entries if cache is full
-        if (newEntries.size > MAX_CACHE_SIZE) {
-            val sortedEntries = newEntries.entries.sortedBy { it.value.lastAccessedAt }
-            val entriesToRemove = sortedEntries.take(newEntries.size - MAX_CACHE_SIZE)
-            entriesToRemove.forEach { newEntries.remove(it.key) }
-        }
-
-        saveCache(TranslationCacheData(newEntries))
+        updateEntries { entries -> entries[key] = entry }
     }
 
     /**
@@ -211,71 +229,84 @@ class TranslationCache @Inject constructor(
     ) {
         if (translations.isEmpty()) return
 
-        val cacheData = loadCache()
-        val newEntries = cacheData.entries.toMutableMap()
         val now = System.currentTimeMillis()
-
-        for ((sourceText, translatedText) in translations) {
-            val key = cacheKey(sourceText, sourceLang, targetLang)
-            val entry = CachedTranslation(
+        val newEntries = translations.map { (sourceText, translatedText) ->
+            cacheKey(sourceText, sourceLang, targetLang) to CachedTranslation(
                 sourceText = sourceText.trim(),
                 translatedText = translatedText,
                 sourceLang = sourceLang,
                 targetLang = targetLang,
                 timestamp = now
             )
-            newEntries[key] = entry
-            synchronized(inMemoryCache) {
-                inMemoryCache[key] = entry
+        }
+        synchronized(inMemoryCache) {
+            newEntries.forEach { (key, entry) -> inMemoryCache[key] = entry }
+        }
+
+        updateEntries { entries -> entries.putAll(newEntries) }
+    }
+
+    /**
+     * Applies [change] to the in-memory mirror, evicts the least-recently-used
+     * entries past [MAX_CACHE_SIZE], and asks for a disk write. Returns without
+     * waiting for the disk.
+     */
+    private suspend fun updateEntries(change: (MutableMap<String, CachedTranslation>) -> Unit) {
+        withContext(Dispatchers.Default) {
+            stateLock.withLock {
+                val entries = loadCache().entries.toMutableMap()
+                change(entries)
+                if (entries.size > MAX_CACHE_SIZE) {
+                    entries.entries
+                        .sortedBy { it.value.lastAccessedAt }
+                        .take(entries.size - MAX_CACHE_SIZE)
+                        .forEach { entries.remove(it.key) }
+                }
+                memCache = TranslationCacheData(entries)
             }
         }
-
-        // Evict least-recently-used entries if cache is full
-        if (newEntries.size > MAX_CACHE_SIZE) {
-            val sortedEntries = newEntries.entries.sortedBy { it.value.lastAccessedAt }
-            val entriesToRemove = sortedEntries.take(newEntries.size - MAX_CACHE_SIZE)
-            entriesToRemove.forEach { newEntries.remove(it.key) }
-        }
-
-        saveCache(TranslationCacheData(newEntries))
+        persistRequests.trySend(Unit)
     }
 
     private suspend fun loadCache(): TranslationCacheData {
         // Serve from the in-memory mirror when available — avoids DataStore + JSON overhead.
         memCache?.let { return it }
-        return try {
-            context.translationCacheDataStore.data
-                .map { prefs ->
-                    val jsonString = prefs[CACHE_KEY]
-                    if (jsonString != null) {
-                        json.decodeFromString<TranslationCacheData>(jsonString)
-                    } else {
-                        TranslationCacheData()
+        // The blob can hold 1,000 entries: read and decode it off the main thread.
+        return withContext(Dispatchers.IO) {
+            try {
+                context.translationCacheDataStore.data
+                    .map { prefs ->
+                        val jsonString = prefs[CACHE_KEY]
+                        if (jsonString != null) {
+                            json.decodeFromString<TranslationCacheData>(jsonString)
+                        } else {
+                            TranslationCacheData()
+                        }
                     }
-                }
-                .first()
-                .also { memCache = it }
-        } catch (e: Exception) {
-            TranslationCacheData()
+                    .first()
+                    .also { memCache = it }
+            } catch (e: Exception) {
+                TranslationCacheData()
+            }
         }
     }
 
-    private suspend fun saveCache(data: TranslationCacheData) {
-        try {
-            context.translationCacheDataStore.edit { prefs ->
-                prefs[CACHE_KEY] = json.encodeToString(data)
+    /** Writes the newest in-memory snapshot to disk. Runs on [ioScope] only. */
+    private suspend fun persistLatest() {
+        diskLock.withLock {
+            val snapshot = memCache ?: return
+            try {
+                context.translationCacheDataStore.edit { prefs ->
+                    prefs[CACHE_KEY] = json.encodeToString(snapshot)
+                }
+            } catch (e: Exception) {
+                // Ignore cache save errors: the in-memory copy still serves this session.
             }
-            memCache = data          // update mirror only after successful disk write
-        } catch (e: Exception) {
-            // Ignore cache save errors
         }
     }
 
     private suspend fun removeEntry(key: String) {
-        val cacheData = loadCache()
-        val newEntries = cacheData.entries.toMutableMap()
-        newEntries.remove(key)
-        saveCache(TranslationCacheData(newEntries))
+        updateEntries { entries -> entries.remove(key) }
     }
 
     /**
@@ -288,13 +319,15 @@ class TranslationCache @Inject constructor(
         synchronized(inMemoryCache) {
             inMemoryCache.clear()
         }
-        memCache = null
-        try {
-            context.translationCacheDataStore.edit { prefs ->
-                prefs.remove(CACHE_KEY)
+        diskLock.withLock {
+            stateLock.withLock { memCache = TranslationCacheData() }
+            try {
+                context.translationCacheDataStore.edit { prefs ->
+                    prefs.remove(CACHE_KEY)
+                }
+            } catch (e: Exception) {
+                android.util.Log.w("TranslationCache", "Failed to clear translation cache", e)
             }
-        } catch (e: Exception) {
-            android.util.Log.w("TranslationCache", "Failed to clear translation cache", e)
         }
     }
 }
