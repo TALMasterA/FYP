@@ -27,7 +27,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | App icon | Redrawn launcher icon, themed icon, splash logo and notification icon | Done (#117) |
 | Performance pass | Slow work off the main thread: translation caches write to disk in the background, speech token restore and history listeners off the main thread, memoized History lists ([ARCHITECTURE_NOTES §45](ARCHITECTURE_NOTES.md)) | Done (#121) |
 | Cost pass | Background Firestore reads and server instances can no longer grow without limit: the streak calendar no longer re-reads all history on every change, friends listeners back off, the public health check runs on one instance ([ARCHITECTURE_NOTES §46](ARCHITECTURE_NOTES.md)) | Done (#125) |
-| Open-issue fixes | Logout during the first cache load could restore the previous user's cache (#122); detection-cache tests (#123); doc fixes (#119, #120, #124) | In review |
+| Open-issue fixes | Logout during the first cache load could restore the previous user's cache (#122); detection-cache tests (#123); doc fixes (#119, #120, #124) | Done (#127) |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -250,7 +250,7 @@ One PR for the phase; each part is a commit.
 
 One PR for the phase; each part is a commit.
 
-**Part 1 — learning sheet and quiz feedback (in review):**
+**Part 1 — learning sheet and quiz feedback:**
 - **The learning sheet is formatted Markdown.** `ui/components/MarkdownBlock.kt` splits the AI text into blocks (headings, bullets with nesting, numbered items, quotes, dividers, table rows, paragraphs) and styles inline `**bold**`, `*italic*`, `` `code` `` and `[links](url)` (shown as text). `MarkdownText` draws the blocks. Unclosed markers, `snake_case` and `\*` stay as typed.
 - **A sticky "Start quiz" bar** stays at the bottom while the sheet scrolls. The regenerate rules moved into `sheetRegenState` (a pure function) and the body into a stateless `LearningSheetBody`, so screenshot tests can show it. The unused `uiLanguages` and `onUpdateAppLanguage` parameters were removed.
 - **Quiz answers lock and show feedback.** The first tap on an option locks the question: the right option is marked correct, a wrong pick is marked wrong (icon and text, not colour alone), and a card shows "Correct!" or "Not quite", the right answer and the explanation. A screen-reader live region reads it out. Haptics: confirm for right, reject for wrong.
@@ -267,7 +267,7 @@ One PR for the phase; each part is a commit.
 
 **Deferred:** `StatTile` and `ProgressRing` come with the streak and stats (part 4, done), so no component is unused.
 
-**Part 2 — Learn hub cards (in review):**
+**Part 2 — Learn hub cards:**
 - **One card per language** (`screens/learning/LearnHubCard.kt`): the language name, its translation count, a status line and one main action. With a sheet, the main action is "Open sheet" and Regenerate is the second button; without one, it is Generate. While generating, the second button is Cancel.
 - **The card says why Generate is off:** "Generating…", "Another sheet is being generated. Please wait.", or "N more translations needed" with a progress bar toward the next sheet. When it is on, it says "Ready to generate your first sheet" or "Enough new translations for a new sheet". The status line is a live region, so TalkBack reads changes.
 - **The rules are a pure function**, `learnCardState()` in `LearnHub.kt`, with `LearnCardStatus` (Loading, Generating, WaitingForOther, NeedMoreRecords, Ready). The list is a stateless `LearnHubList`, so screenshot tests can show it.
@@ -278,7 +278,7 @@ One PR for the phase; each part is a commit.
 
 **Decision — "N more needed" counts from the saved count.** It is `saved + 5 − now`. If the user deleted history after the last sheet, the number is larger than 5 and tells the truth, instead of a message that never goes away.
 
-**Part 3 — spaced-repetition review (in review):**
+**Part 3 — spaced-repetition review:**
 - **"Review words"** on each Learn hub card opens `review/{primary}/{target}` (`screens/review/`).
 - **The deck** is the pair's word bank plus the custom words for that pair, in either direction (`buildReviewDeck`). The front is always the target-language word; duplicates (same front) are shown once.
 - **The card flips** with a 3D turn (tap the card or "Show answer"). The back shows the pronunciation, the meaning and the example. The speaker button reads the front with the user's chosen voice (`SpeakTextUseCase`).
@@ -296,7 +296,7 @@ One PR for the phase; each part is a commit.
 
 **Decision — cleanup never runs on a failed read.** Saved cards for deleted words are removed only for a source that loaded words. An empty custom-words list (which is also what a failed read returns) never removes custom-word cards.
 
-**Part 4 — streak, daily goal and stats (in review):**
+**Part 4 — streak, daily goal and stats:**
 - **What counts:** each translation, each review card graded and each real quiz answer counts as 1. Practice rounds do not count. The goal is 10 by default; the user can pick 5, 10, 20 or 30 on the Stats screen.
 - **The maths** is pure (`domain/learning/LearningProgress.kt`, `LearningStreak`): the current streak, the best streak, today's count, the last 7 days and the last 84 days.
 - **Storage:** `FirestoreLearningProgressRepository` (`data/progress/`), one document `user_stats/learning_progress` with `dailyGoal` and a `days` map (ADR 0008 follow-up). Review and the quiz call `recordActivity`, a merge-write of `FieldValue.increment` that does not wait for the server.
@@ -313,7 +313,7 @@ One PR for the phase; each part is a commit.
 
 **Decision — day labels are the day of the month.** Numbers need no translation, so the chart is right in all 17 languages without date-format code.
 
-**Part 5 — word bank filters and one list (in review):**
+**Part 5 — word bank filters and one list:**
 - **Search and filter chips on the screen**, not in a dialog. A search field (word, translation or example, ignoring case; 300 ms debounce) and one chip row: "All", the levels (Beginner, Intermediate, Advanced, then any other level the AI wrote) and the categories. Tapping a selected chip clears it.
 - **The search and chips stay pinned** at the top while the words scroll (`stickyHeader`). With a filter on, a line says "2 of 4 words" (a live region) with "Clear filters"; with no match it says so.
 - **One list, no pages.** The word bank and the custom words are each one `LazyColumn`; the 10-per-page `PaginationRow` was removed from both. Cards animate when the filter changes (`animateItem`).
@@ -334,7 +334,7 @@ One PR for the phase; each part is a commit.
 
 Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes on one branch.
 
-**Part 1 — chat redesign (in review):**
+**Part 1 — chat redesign:**
 - **Day headers.** A pill before the first message of each day: "Today", "Yesterday", or the date in the app language (`DateFormat.getBestDateTimePattern`, with the year only when it is not this year). The old English-only "Yesterday" text is gone.
 - **Grouped bubbles.** Messages from the same sender on the same day, at most 5 minutes apart, form a group: small gaps, a 4 dp corner where bubbles join, and the time only on the last bubble. Mine use `primaryContainer`, the friend's `surfaceContainerHigh`.
 - **Original next to the translation.** A translated message shows "Show original" / "Hide original" under it, and its footer says "Translated · 9:31 AM". The open originals are kept across rotation (`rememberSaveable`).
@@ -349,7 +349,7 @@ Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes 
 
 **Decision — the input stays enabled while sending.** Disabling it took focus away and closed the keyboard after each message. The Send button still blocks a second send.
 
-**Part 2 — friends list and shared inbox redesign (in review):**
+**Part 2 — friends list and shared inbox redesign:**
 - **Friends.** One scrolling list: a "Find people by username" pill opens search; the shared inbox row shows a count; then Requests (with a "New" pill, Accept All / Reject All, and per-row Reject / Accept), Sent (Pending, Cancel request) and Friends. Each friend row shows "{count} unread" and has a "More" menu with Block. Delete mode shows checkboxes and "Remove ({count})".
 - **Shared inbox.** Each card has an initial avatar, "From: user", the type and time ("9:31 AM" today, else the day label from the chat), a "New" pill, and a preview: a word shows source → target with the languages; a sheet shows its languages and the first lines without Markdown. Words have Dismiss and "Add to my words"; sheets have Delete and View.
 - The bodies are stateless `FriendsContent` (`FriendsComponents.kt`) and `SharedInboxList` (`SharedInboxComponents.kt`); preview rules are pure in `SharedItemPreview.kt`. The old `FriendCard.kt` and `FriendRequestCards.kt` were removed.
@@ -365,7 +365,7 @@ Phase 5 is in the same PR as Phase 4: that PR was not merged yet, and work goes 
 
 **Decision — Cancel in the "remove friends" dialog keeps delete mode.** Before, it also left delete mode and lost the selection.
 
-**Part 3 — "Send to friend" from Translate and History (in review):**
+**Part 3 — "Send to friend" from Translate and History:**
 - **Translate.** A "Send to friend" chip under the result, next to "Save to favorites" and "Add to my words". It is enabled when Save is (a known source language, not saving).
 - **History.** Each record in the list and in a conversation session has a Send icon next to the favorite heart.
 - Both open the existing `FriendSelectorDialog`. Picking a friend sends the translation as a word item (`ShareWordUseCase`); the snackbar says "Sent to {username}", or the error.
