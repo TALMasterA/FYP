@@ -1,6 +1,7 @@
 package com.translator.TalknLearn.data.cloud
 
 import android.content.Context
+import androidx.annotation.VisibleForTesting
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
@@ -85,6 +86,14 @@ class LanguageDetectionCache @Inject constructor(
     // Serialises disk writes with clearAll(), so an old snapshot is never written after a clear.
     private val diskLock = Mutex()
 
+    // Bumped by clearAll(). A write that started before a clear must not publish
+    // its result after it (logout privacy, ARCHITECTURE_NOTES §45 item 2).
+    @Volatile private var generation = 0L
+
+    /** Test seam: runs between the first disk read and its publish, to recreate the logout race. */
+    @VisibleForTesting
+    internal var afterDiskReadForTest: (suspend () -> Unit)? = null
+
     // Disk writes run here, off the caller's thread. CONFLATED: many requests, one write.
     private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val persistRequests = Channel<Unit>(Channel.CONFLATED)
@@ -133,6 +142,7 @@ class LanguageDetectionCache @Inject constructor(
      * @param result The detected language information
      */
     suspend fun cache(text: String, result: DetectedLanguage) {
+        val startGeneration = generation
         val key = cacheKey(text)
         val entry = CachedDetection(
             text = text.trim().take(MAX_KEY_TEXT_LENGTH),
@@ -141,16 +151,21 @@ class LanguageDetectionCache @Inject constructor(
             isTranslationSupported = result.isTranslationSupported
         )
 
-        updateEntries { entries -> entries[key] = entry }
+        updateEntries(startGeneration) { entries -> entries[key] = entry }
     }
 
     /**
      * Applies [change] to the in-memory mirror, evicts the oldest entries past
      * [MAX_CACHE_SIZE], and asks for a disk write. Returns without waiting for the disk.
+     * Does nothing if [clearAll] ran after [startGeneration].
      */
-    private suspend fun updateEntries(change: (MutableMap<String, CachedDetection>) -> Unit) {
-        stateLock.withLock {
-            val entries = loadCache().entries.toMutableMap()
+    private suspend fun updateEntries(
+        startGeneration: Long,
+        change: (MutableMap<String, CachedDetection>) -> Unit,
+    ) {
+        val changed = stateLock.withLock {
+            if (generation != startGeneration) return@withLock false
+            val entries = loadCacheLocked().entries.toMutableMap()
             change(entries)
             if (entries.size > MAX_CACHE_SIZE) {
                 entries.entries
@@ -159,30 +174,40 @@ class LanguageDetectionCache @Inject constructor(
                     .forEach { entries.remove(it.key) }
             }
             memCache = LanguageDetectionCacheData(entries)
+            true
         }
-        persistRequests.trySend(Unit)
+        if (changed) persistRequests.trySend(Unit)
     }
 
+    /**
+     * Returns the in-memory mirror, loading it from disk the first time. The disk
+     * read runs without the lock; the result is published under [stateLock] only if
+     * the mirror is still empty, so a [clearAll] during the read is never undone.
+     */
     private suspend fun loadCache(): LanguageDetectionCacheData {
-        // Serve from the in-memory mirror when available — avoids DataStore + JSON overhead.
         memCache?.let { return it }
-        // Read and decode the blob off the main thread.
-        return withContext(Dispatchers.IO) {
-            try {
-                context.languageDetectionCacheDataStore.data
-                    .map { prefs ->
-                        val jsonString = prefs[CACHE_KEY]
-                        if (jsonString != null) {
-                            json.decodeFromString<LanguageDetectionCacheData>(jsonString)
-                        } else {
-                            LanguageDetectionCacheData()
-                        }
-                    }
-                    .first()
-                    .also { memCache = it }
-            } catch (e: Exception) {
-                LanguageDetectionCacheData()
-            }
+        val loaded = readFromDisk()
+        afterDiskReadForTest?.invoke()
+        return stateLock.withLock {
+            memCache ?: loaded?.also { memCache = it } ?: LanguageDetectionCacheData()
+        }
+    }
+
+    /** Same as [loadCache] for a caller that already holds [stateLock] (Mutex is not reentrant). */
+    private suspend fun loadCacheLocked(): LanguageDetectionCacheData =
+        memCache ?: (readFromDisk() ?: LanguageDetectionCacheData()).also { memCache = it }
+
+    /** Reads and decodes the blob on [Dispatchers.IO]. Null on error. */
+    private suspend fun readFromDisk(): LanguageDetectionCacheData? = withContext(Dispatchers.IO) {
+        try {
+            context.languageDetectionCacheDataStore.data
+                .map { prefs ->
+                    prefs[CACHE_KEY]?.let { json.decodeFromString<LanguageDetectionCacheData>(it) }
+                        ?: LanguageDetectionCacheData()
+                }
+                .first()
+        } catch (e: Exception) {
+            null
         }
     }
 
@@ -201,7 +226,7 @@ class LanguageDetectionCache @Inject constructor(
     }
 
     private suspend fun removeEntry(key: String) {
-        updateEntries { entries -> entries.remove(key) }
+        updateEntries(generation) { entries -> entries.remove(key) }
     }
 
     /**
@@ -212,7 +237,10 @@ class LanguageDetectionCache @Inject constructor(
      */
     suspend fun clearAll() {
         diskLock.withLock {
-            stateLock.withLock { memCache = LanguageDetectionCacheData() }
+            stateLock.withLock {
+                memCache = LanguageDetectionCacheData()
+                generation += 1
+            }
             try {
                 context.languageDetectionCacheDataStore.edit { prefs ->
                     prefs.remove(CACHE_KEY)

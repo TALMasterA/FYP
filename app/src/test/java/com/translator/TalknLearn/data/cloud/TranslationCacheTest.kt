@@ -1,5 +1,8 @@
 package com.translator.TalknLearn.data.cloud
 
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -13,7 +16,8 @@ import org.robolectric.RuntimeEnvironment
 /**
  * [TranslationCache] writes to memory at once and to disk in the background.
  * These tests check that a cached entry is readable straight away, reaches disk
- * later, and never comes back from disk after [TranslationCache.clearAll].
+ * later, and never comes back from memory or disk after [TranslationCache.clearAll],
+ * even when the clear runs during the first disk load (issue #122).
  */
 @RunWith(RobolectricTestRunner::class)
 class TranslationCacheTest {
@@ -59,6 +63,37 @@ class TranslationCacheTest {
         assertNull(cache.getCached("Thank you", "en-US", "es-ES"))
         assertNull(TranslationCache(context).getCached("Thank you", "en-US", "es-ES"))
         assertNull(TranslationCache(context).getCached("Yes", "en-US", "es-ES"))
+    }
+
+    @Test
+    fun clearAll_duringTheFirstDiskLoad_neverBringsOldEntriesBack() = runBlocking {
+        TranslationCache(context).apply {
+            clearAll()
+            cache("Good night", "Buenas noches", "en-US", "es-ES")
+        }
+        withTimeout(DISK_WAIT_MS) {
+            while (TranslationCache(context).getCached("Good night", "en-US", "es-ES") == null) {
+                delay(POLL_MS)
+            }
+        }
+
+        // Pause the first load after it has read the old entries, log out, then let it finish.
+        val fresh = TranslationCache(context)
+        val readDone = CompletableDeferred<Unit>()
+        val release = CompletableDeferred<Unit>()
+        fresh.afterDiskReadForTest = {
+            readDone.complete(Unit)
+            release.await()
+        }
+        val read = async(Dispatchers.Default) { fresh.getCached("Good night", "en-US", "es-ES") }
+        readDone.await()
+        fresh.clearAll()
+        release.complete(Unit)
+        read.await()
+        delay(SETTLE_MS)
+
+        assertNull(fresh.getCached("Good night", "en-US", "es-ES"))
+        assertNull(TranslationCache(context).getCached("Good night", "en-US", "es-ES"))
     }
 
     private companion object {

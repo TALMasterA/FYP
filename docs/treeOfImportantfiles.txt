@@ -549,7 +549,8 @@ FYP/
 │       │   │   │   ├── CloudQuizClientTest.kt             ← Quiz client logic tests
 │       │   │   │   ├── LanguageDetectionCacheDataTest.kt  ← Cache data model tests
 │       │   │   │   ├── TranslationCacheDataTest.kt        ← Cache data model tests
-│       │   │   │   └── TranslationCacheTest.kt            ← Background disk write, clearAll wins (Robolectric)
+│       │   │   │   ├── LanguageDetectionCacheTest.kt      ← Same contract for detection; clear during first load (Robolectric)
+│       │   │   │   └── TranslationCacheTest.kt            ← Background disk write, clearAll wins, clear during first load (Robolectric)
 │       │   │   ├── feedback/
 │       │   │   │   └── FirestoreFeedbackRepositoryTest.kt ← Feedback repository tests
 │       │   │   ├── friends/

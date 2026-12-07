@@ -904,14 +904,14 @@ The following components cannot be unit tested due to Android framework dependen
 **Invariant:** slow work (disk, JSON, the Android Keystore, turning many Firestore documents into objects) never runs on the main thread, and never sits between a result and the screen that shows it.
 
 1. **Translation and detection caches** (`TranslationCache`, `LanguageDetectionCache`): `cache()`, `cacheBatch()` and expired-entry removal update the in-memory copy (under `stateLock`) and return. The disk write runs later on `Dispatchers.IO`; a `CONFLATED` channel merges a burst of writes into one. Before this, `FirebaseTranslationRepository.translate()` waited for a JSON encode and disk write of up to 1,000 entries before it returned the result. Decoding the blob on first use also runs on `Dispatchers.IO`.
-2. **Logout privacy still holds:** `clearAll()` takes `diskLock` (the same lock as the disk write), sets the memory copy to an empty blob and removes the key. A queued write after the clear writes the empty blob, never the old entries.
+2. **Logout privacy still holds:** `clearAll()` takes `diskLock` (the same lock as the disk write), sets the memory copy to an empty blob, bumps `generation` and removes the key. A queued write after the clear writes the empty blob, never the old entries. The first disk load reads without a lock but publishes under `stateLock` only if the memory copy is still null, so a clear during that load is never undone (issue #122). A write or an LRU insert that started before the clear sees a new `generation` and is dropped. Inside `updateEntries` (which holds `stateLock`) use `loadCacheLocked()`: `Mutex` is not reentrant.
 3. **Speech token restore** (`AzureSpeechRepository`): the saved session token is read from `SecureStorage` (encrypted prefs backed by the Android Keystore) on the first `getSpeechConfig()` call, which runs on `Dispatchers.IO`, not in the constructor (Hilt builds the singleton on the main thread). `tokenLock` makes two calls at once share one token fetch.
 4. **History listeners** (`FirestoreHistoryRepository.getHistory`, `listenSessions`): the snapshot listeners run on one background thread (`listenerExecutor`), so `toObjects()` for up to 1,000 sessions does not block the UI. One thread keeps events in order. `cachedRecords` is a `ConcurrentHashMap` because the listener thread writes it.
 5. **Composition:** derived lists are built inside `remember(keys)` (`HistoryScreen` filtering, sorting and session grouping; the scaled `Typography` in `AppNavigation`), not on every recomposition.
 
 **Rule:** a new cache or store must not make its caller wait for a disk write. Do not move these listeners back to the default (main-thread) overload.
 
-**Guard:** `TranslationCacheTest` (readable at once, reaches disk in the background, `clearAll` wins over a pending write), `FirebaseTranslationRepositoryTest`.
+**Guard:** `TranslationCacheTest` and `LanguageDetectionCacheTest` (readable at once, reaches disk in the background, `clearAll` wins over a pending write, a clear during the first disk load never brings old entries back; the last test pauses the load with the `afterDiskReadForTest` seam), `FirebaseTranslationRepositoryTest`.
 
 ## 46. Background Cost Guards
 
