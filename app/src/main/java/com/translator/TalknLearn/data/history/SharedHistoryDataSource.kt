@@ -34,9 +34,12 @@ import javax.inject.Singleton
  * All now share this single data source.
  */
 @Singleton
-class SharedHistoryDataSource @Inject constructor(
-    private val historyRepo: FirestoreHistoryRepository
+class SharedHistoryDataSource internal constructor(
+    private val historyRepo: FirestoreHistoryRepository,
+    private val clock: () -> Long,
 ) {
+    @Inject constructor(historyRepo: FirestoreHistoryRepository) : this(historyRepo, System::currentTimeMillis)
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private var currentUserId: String? = null
@@ -47,6 +50,11 @@ class SharedHistoryDataSource @Inject constructor(
     // Cached history records - shared across all subscribers
     private val _historyRecords = MutableStateFlow<List<TranslationRecord>>(emptyList())
     val historyRecords: StateFlow<List<TranslationRecord>> = _historyRecords.asStateFlow()
+
+    // Time of every history record (id → epoch millis) from the last full read,
+    // kept up to date from listener snapshots. Null until the first read.
+    private var activityTimes: Map<String, Long>? = null
+    private var activityLoadedAt = 0L
 
     private val _translationDays = MutableStateFlow<List<Long>?>(null)
     val translationDays: StateFlow<List<Long>?> = _translationDays.asStateFlow()
@@ -102,21 +110,48 @@ class SharedHistoryDataSource @Inject constructor(
         }
     }
 
+    /**
+     * Keeps [translationDays] up to date without re-reading the whole history on
+     * every change. The full read runs once per user, then again only after
+     * [FULL_ACTIVITY_REFRESH_MS]. In between, each listener snapshot is merged into
+     * the last full result with [mergeActivityTimes], which costs no reads.
+     */
     private suspend fun refreshTranslationDays(userId: String, limit: Long, records: List<TranslationRecord>) {
-        val visibleDays = records.map { LearningStreak.epochDayOf(it.timestamp.toDate().time) }
         if (records.size.toLong() < limit) {
-            _translationDays.value = visibleDays
+            // The listener holds the whole history, so it is already complete.
+            activityTimes = records.associate { it.id to it.timestamp.toDate().time }
+            activityLoadedAt = clock()
+            publishActivity()
+            return
+        }
+        val baseline = activityTimes
+        if (baseline != null && clock() - activityLoadedAt < FULL_ACTIVITY_REFRESH_MS) {
+            activityTimes = mergeActivityTimes(baseline, records)
+            publishActivity()
             return
         }
         try {
             delay(ACTIVITY_REFRESH_DEBOUNCE_MS)
-            _translationDays.value = historyRepo.getTranslationDays(UserId(userId))
+            // A switch of account cancels this job (stopObserving), so the result is this user's.
+            val full = historyRepo.getTranslationTimes(UserId(userId))
+            activityTimes = mergeActivityTimes(full, records)
+            activityLoadedAt = clock()
+            publishActivity()
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            if (_translationDays.value == null) _translationDays.value = visibleDays
+            activityTimes = baseline?.let { mergeActivityTimes(it, records) }
+            if (activityTimes != null) {
+                publishActivity()
+            } else if (_translationDays.value == null) {
+                _translationDays.value = records.map { LearningStreak.epochDayOf(it.timestamp.toDate().time) }
+            }
             Log.w("SharedHistoryDataSource", "Failed to load translation activity", e)
         }
+    }
+
+    private fun publishActivity() {
+        _translationDays.value = activityTimes.orEmpty().values.map(LearningStreak::epochDayOf)
     }
 
     // Debounce cache to prevent excessive Firestore reads when multiple ViewModels trigger refresh
@@ -126,6 +161,25 @@ class SharedHistoryDataSource @Inject constructor(
     companion object {
         private const val COUNT_REFRESH_DEBOUNCE_MS = 5_000L // 5-second debounce
         private const val ACTIVITY_REFRESH_DEBOUNCE_MS = 750L
+
+        /** How long a full history read stays fresh. Between reads, snapshots are merged in. */
+        internal const val FULL_ACTIVITY_REFRESH_MS = 6 * 60 * 60 * 1000L
+
+        /**
+         * Merges a listener snapshot into [baseline] (id → epoch millis).
+         * [visible] holds the newest records, so any baseline record newer than the
+         * oldest visible one that is missing from [visible] was deleted, and is
+         * dropped. Older records keep their baseline value.
+         */
+        internal fun mergeActivityTimes(
+            baseline: Map<String, Long>,
+            visible: List<TranslationRecord>,
+        ): Map<String, Long> {
+            if (visible.isEmpty()) return baseline
+            val visibleTimes = visible.associate { it.id to it.timestamp.toDate().time }
+            val oldestVisible = visibleTimes.values.min()
+            return baseline.filterValues { it <= oldestVisible } + visibleTimes
+        }
     }
 
     /**
@@ -183,6 +237,8 @@ class SharedHistoryDataSource @Inject constructor(
         _isLoading.value = false
         _error.value = null
         _translationDays.value = null
+        activityTimes = null
+        activityLoadedAt = 0L
         _languageCounts.value = emptyMap()
         lastCountRefreshTime = 0
         ++countRequest

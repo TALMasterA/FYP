@@ -195,7 +195,7 @@ The optional `model` field contains the model ID reported by the provider.
 Readiness endpoint for backend configuration validation.
 
 **Stability:** stable
-**Type:** HTTP function (`onRequest`)
+**Type:** HTTP function (`onRequest`), public, `maxInstances: 1` (see ARCHITECTURE_NOTES §46)
 **Method:** `GET`
 **Auth:** Not required
 

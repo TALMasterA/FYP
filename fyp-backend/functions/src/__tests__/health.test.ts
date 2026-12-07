@@ -26,9 +26,13 @@ jest.mock("../logger.js", () => ({
   },
 }));
 
-import {healthcheck} from "../health.js";
+import {HEALTHCHECK_OPTIONS, healthcheck} from "../health.js";
 
 describe("healthcheck", () => {
+  it("is capped at one instance because it is public", () => {
+    expect(HEALTHCHECK_OPTIONS.maxInstances).toBe(1);
+  });
+
   beforeEach(() => {
     jest.clearAllMocks();
     mockValidateGenAiConfig.mockReturnValue({

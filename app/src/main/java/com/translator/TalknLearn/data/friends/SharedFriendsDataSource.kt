@@ -12,11 +12,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -273,14 +274,15 @@ class SharedFriendsDataSource @Inject constructor(
             if (currentUserId != userId || observeGeneration != generation) {
                 return@launch
             }
-            startListeners(userId, uid)
+            startListeners(uid)
         }
     }
 
-    private fun startListeners(userId: String, uid: UserId) {
+    private fun startListeners(uid: UserId) {
         friendsJob = scope.launch {
-            try {
+            listenWithBackoff("Friends") { markHealthy ->
                 friendsRepository.observeFriends(uid).collect { list ->
+                    markHealthy()
                     _friends.value = list
                     list.forEach { rel ->
                         if (rel.friendUsername.isNotBlank()) {
@@ -288,31 +290,25 @@ class SharedFriendsDataSource @Inject constructor(
                         }
                     }
                 }
-            } catch (e: Exception) {
-                Log.w("SharedFriendsDS", "Friends listener error, restarting in 5s", e)
-                kotlinx.coroutines.delay(5000)
-                if (currentUserId == userId) startObserving(userId)
             }
         }
     
         requestsJob = scope.launch {
-            try {
+            listenWithBackoff("Requests") { markHealthy ->
                 friendsRepository.observeIncomingRequests(uid).collect { list ->
+                    markHealthy()
                     _incomingRequests.value = list
                     val currentRequestIds = list.map { it.requestId }.toSet()
                     // Remove IDs from seenSet that are no longer pending (accepted/rejected)
                     _seenFriendRequestIds.value = _seenFriendRequestIds.value.intersect(currentRequestIds)
                 }
-            } catch (e: Exception) {
-                Log.w("SharedFriendsDS", "Requests listener error, restarting in 5s", e)
-                kotlinx.coroutines.delay(5000)
-                if (currentUserId == userId) startObserving(userId)
             }
         }
 
         inboxJob = scope.launch {
-            try {
+            listenWithBackoff("Shared inbox") { markHealthy ->
                 sharingRepository.observeSharedInbox(uid).collect { list ->
+                    markHealthy()
                     // Resolve missing usernames from the in-memory cache (populated from friends list).
                     // This ensures items shared by friends display the correct sender name,
                     // even if the item document didn't store fromUsername (older format).
@@ -329,10 +325,30 @@ class SharedFriendsDataSource @Inject constructor(
                     // Remove IDs from seenSet that are no longer pending (accepted/dismissed)
                     _seenSharedItemIds.value = _seenSharedItemIds.value.intersect(currentIds)
                 }
+            }
+        }
+    }
+
+    /**
+     * Runs one listener and, if it fails, restarts only that listener after
+     * [retryDelayMs]: 5 s, 10 s, 20 s ... up to 5 minutes. The wait resets once the
+     * listener delivers data again. A listener that keeps failing (for example a
+     * rules error) therefore costs a few reads an hour, not one every 5 seconds.
+     * [stopObserving] cancels the job, which ends the loop.
+     */
+    private suspend fun listenWithBackoff(name: String, listen: suspend (markHealthy: () -> Unit) -> Unit) {
+        var failures = 0
+        while (true) {
+            try {
+                listen { failures = 0 }
+                return
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                Log.w("SharedFriendsDS", "Shared inbox listener error, restarting in 5s", e)
-                kotlinx.coroutines.delay(5000)
-                if (currentUserId == userId) startObserving(userId)
+                failures += 1
+                val wait = retryDelayMs(failures)
+                Log.w("SharedFriendsDS", "$name listener error, retrying in ${wait / 1000}s", e)
+                delay(wait)
             }
         }
     }
@@ -383,6 +399,17 @@ class SharedFriendsDataSource @Inject constructor(
             _friends.value = updated
             // Also update the username cache
             updates.forEach { (uid, name) -> if (name.isNotBlank()) usernameCache[uid] = name }
+        }
+    }
+
+    internal companion object {
+        private const val FIRST_RETRY_MS = 5_000L
+        private const val MAX_RETRY_MS = 5 * 60 * 1000L
+
+        /** The wait before restart number [failures] (1-based): doubles from 5 s, capped at 5 minutes. */
+        fun retryDelayMs(failures: Int): Long {
+            val doublings = (failures - 1).coerceIn(0, 10)
+            return (FIRST_RETRY_MS shl doublings).coerceAtMost(MAX_RETRY_MS)
         }
     }
 }

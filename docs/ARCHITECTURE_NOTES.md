@@ -912,3 +912,15 @@ The following components cannot be unit tested due to Android framework dependen
 **Rule:** a new cache or store must not make its caller wait for a disk write. Do not move these listeners back to the default (main-thread) overload.
 
 **Guard:** `TranslationCacheTest` (readable at once, reaches disk in the background, `clearAll` wins over a pending write), `FirebaseTranslationRepositoryTest`.
+
+## 46. Background Cost Guards
+
+**Invariant:** nothing the app does in the background can make Firestore reads or server instances grow without limit. Provider calls are capped separately by the monthly allowance (§1.3.2, `docs/DEMO_SPENDING.md`).
+
+1. **Streak calendar activity** (`SharedHistoryDataSource.refreshTranslationDays`): the Home and Stats calendars count translations per day from history (§43). When the live listener does not hold the whole history (30 or more records), `FirestoreHistoryRepository.getTranslationTimes` reads every record (one read each). It runs once per user, then again only after `FULL_ACTIVITY_REFRESH_MS` (6 hours). In between, `mergeActivityTimes` merges each listener snapshot into the last result by record id, which costs no reads. The listener holds the newest records, so a baseline record newer than the oldest visible one that is missing from the snapshot was deleted and is dropped. Before this, every new translation re-read the whole history.
+2. **Friends listeners** (`SharedFriendsDataSource.listenWithBackoff`): a failed friends, requests or inbox listener restarts only itself, after 5 s, 10 s, 20 s ... up to 5 minutes (`retryDelayMs`). The wait resets when the listener delivers data. Before this, any error restarted all three listeners (and cleared their state) every 5 seconds with no limit.
+3. **Public endpoint** (`health.ts`): `healthcheck` needs no sign-in, so `HEALTHCHECK_OPTIONS` sets `maxInstances: 1`. It makes no Firestore reads and no provider calls.
+
+**Rule:** a new full-collection read must be cached or rate-limited, a new listener must retry with backoff, and a new public function must set a low `maxInstances`.
+
+**Guard:** `SharedHistoryDataSourceExtendedLogicTest` (merging without a second full read, the 6-hour refresh, dropping deleted records), `SharedFriendsDataSourceTest` (retry delays; only the failed listener restarts; no restart after `stopObserving`), `health.test.ts` (instance cap).
