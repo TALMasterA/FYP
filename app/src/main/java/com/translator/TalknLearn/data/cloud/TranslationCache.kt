@@ -1,6 +1,7 @@
 package com.translator.TalknLearn.data.cloud
 
 import android.content.Context
+import androidx.annotation.VisibleForTesting
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
@@ -77,6 +78,14 @@ class TranslationCache @Inject constructor(
     // Serialises disk writes with clearAll(), so an old snapshot is never written after a clear.
     private val diskLock = Mutex()
 
+    // Bumped by clearAll(). A read or write that started before a clear must not
+    // publish its result after it (logout privacy, ARCHITECTURE_NOTES §45 item 2).
+    @Volatile private var generation = 0L
+
+    /** Test seam: runs between the first disk read and its publish, to recreate the logout race. */
+    @VisibleForTesting
+    internal var afterDiskReadForTest: (suspend () -> Unit)? = null
+
     // Disk writes run here, off the caller's thread. CONFLATED: many requests, one write.
     private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val persistRequests = Channel<Unit>(Channel.CONFLATED)
@@ -112,6 +121,7 @@ class TranslationCache @Inject constructor(
     ): String? {
         val key = cacheKey(sourceText, sourceLang, targetLang)
         val now = System.currentTimeMillis()
+        val startGeneration = generation
 
         // Check in-memory cache first (fast path)
         synchronized(inMemoryCache) {
@@ -135,9 +145,9 @@ class TranslationCache @Inject constructor(
         // Update lastAccessedAt in memory only (disk write deferred to next cache() call)
         val updatedEntry = entry.copy(lastAccessedAt = now)
 
-        // Add to in-memory cache for future fast access
+        // Add to in-memory cache for future fast access, unless a clear ran meanwhile.
         synchronized(inMemoryCache) {
-            inMemoryCache[key] = updatedEntry
+            if (generation == startGeneration) inMemoryCache[key] = updatedEntry
         }
 
         return entry.translatedText
@@ -160,12 +170,14 @@ class TranslationCache @Inject constructor(
             targetLang = targetLang
         )
 
+        val startGeneration = generation
+
         // Update in-memory cache immediately
         synchronized(inMemoryCache) {
-            inMemoryCache[key] = entry
+            if (generation == startGeneration) inMemoryCache[key] = entry
         }
 
-        updateEntries { entries -> entries[key] = entry }
+        updateEntries(startGeneration) { entries -> entries[key] = entry }
     }
 
     /**
@@ -181,6 +193,7 @@ class TranslationCache @Inject constructor(
         val found = mutableMapOf<String, String>()
         val notFound = mutableListOf<String>()
         val pendingDiskLookup = mutableListOf<String>()
+        val startGeneration = generation
 
         // Fast path: in-memory LRU first.
         synchronized(inMemoryCache) {
@@ -208,7 +221,7 @@ class TranslationCache @Inject constructor(
             if (entry != null && (now - entry.timestamp <= CACHE_TTL_MS)) {
                 found[text] = entry.translatedText
                 synchronized(inMemoryCache) {
-                    inMemoryCache[key] = entry.copy(lastAccessedAt = now)
+                    if (generation == startGeneration) inMemoryCache[key] = entry.copy(lastAccessedAt = now)
                 }
             } else {
                 notFound.add(text)
@@ -230,6 +243,7 @@ class TranslationCache @Inject constructor(
         if (translations.isEmpty()) return
 
         val now = System.currentTimeMillis()
+        val startGeneration = generation
         val newEntries = translations.map { (sourceText, translatedText) ->
             cacheKey(sourceText, sourceLang, targetLang) to CachedTranslation(
                 sourceText = sourceText.trim(),
@@ -240,21 +254,25 @@ class TranslationCache @Inject constructor(
             )
         }
         synchronized(inMemoryCache) {
-            newEntries.forEach { (key, entry) -> inMemoryCache[key] = entry }
+            if (generation == startGeneration) newEntries.forEach { (key, entry) -> inMemoryCache[key] = entry }
         }
 
-        updateEntries { entries -> entries.putAll(newEntries) }
+        updateEntries(startGeneration) { entries -> entries.putAll(newEntries) }
     }
 
     /**
      * Applies [change] to the in-memory mirror, evicts the least-recently-used
      * entries past [MAX_CACHE_SIZE], and asks for a disk write. Returns without
-     * waiting for the disk.
+     * waiting for the disk. Does nothing if [clearAll] ran after [startGeneration].
      */
-    private suspend fun updateEntries(change: (MutableMap<String, CachedTranslation>) -> Unit) {
-        withContext(Dispatchers.Default) {
+    private suspend fun updateEntries(
+        startGeneration: Long,
+        change: (MutableMap<String, CachedTranslation>) -> Unit,
+    ) {
+        val changed = withContext(Dispatchers.Default) {
             stateLock.withLock {
-                val entries = loadCache().entries.toMutableMap()
+                if (generation != startGeneration) return@withLock false
+                val entries = loadCacheLocked().entries.toMutableMap()
                 change(entries)
                 if (entries.size > MAX_CACHE_SIZE) {
                     entries.entries
@@ -263,31 +281,42 @@ class TranslationCache @Inject constructor(
                         .forEach { entries.remove(it.key) }
                 }
                 memCache = TranslationCacheData(entries)
+                true
             }
         }
-        persistRequests.trySend(Unit)
+        if (changed) persistRequests.trySend(Unit)
     }
 
+    /**
+     * Returns the in-memory mirror, loading it from disk the first time.
+     * The disk read runs without the lock; the result is published under
+     * [stateLock] only if the mirror is still empty. A [clearAll] during the read
+     * has already set the mirror, so the old entries are never put back.
+     */
     private suspend fun loadCache(): TranslationCacheData {
-        // Serve from the in-memory mirror when available — avoids DataStore + JSON overhead.
         memCache?.let { return it }
-        // The blob can hold 1,000 entries: read and decode it off the main thread.
-        return withContext(Dispatchers.IO) {
-            try {
-                context.translationCacheDataStore.data
-                    .map { prefs ->
-                        val jsonString = prefs[CACHE_KEY]
-                        if (jsonString != null) {
-                            json.decodeFromString<TranslationCacheData>(jsonString)
-                        } else {
-                            TranslationCacheData()
-                        }
-                    }
-                    .first()
-                    .also { memCache = it }
-            } catch (e: Exception) {
-                TranslationCacheData()
-            }
+        val loaded = readFromDisk()
+        afterDiskReadForTest?.invoke()
+        return stateLock.withLock {
+            memCache ?: loaded?.also { memCache = it } ?: TranslationCacheData()
+        }
+    }
+
+    /** Same as [loadCache] for a caller that already holds [stateLock] (Mutex is not reentrant). */
+    private suspend fun loadCacheLocked(): TranslationCacheData =
+        memCache ?: (readFromDisk() ?: TranslationCacheData()).also { memCache = it }
+
+    /** Reads and decodes the blob on [Dispatchers.IO] (it can hold 1,000 entries). Null on error. */
+    private suspend fun readFromDisk(): TranslationCacheData? = withContext(Dispatchers.IO) {
+        try {
+            context.translationCacheDataStore.data
+                .map { prefs ->
+                    prefs[CACHE_KEY]?.let { json.decodeFromString<TranslationCacheData>(it) }
+                        ?: TranslationCacheData()
+                }
+                .first()
+        } catch (e: Exception) {
+            null
         }
     }
 
@@ -306,7 +335,7 @@ class TranslationCache @Inject constructor(
     }
 
     private suspend fun removeEntry(key: String) {
-        updateEntries { entries -> entries.remove(key) }
+        updateEntries(generation) { entries -> entries.remove(key) }
     }
 
     /**
@@ -316,11 +345,16 @@ class TranslationCache @Inject constructor(
      * translations.
      */
     suspend fun clearAll() {
-        synchronized(inMemoryCache) {
-            inMemoryCache.clear()
-        }
         diskLock.withLock {
-            stateLock.withLock { memCache = TranslationCacheData() }
+            stateLock.withLock {
+                // Empty the mirror before bumping the generation: a reader that sees the
+                // new generation then also sees the empty mirror.
+                memCache = TranslationCacheData()
+                synchronized(inMemoryCache) {
+                    inMemoryCache.clear()
+                    generation += 1
+                }
+            }
             try {
                 context.translationCacheDataStore.edit { prefs ->
                     prefs.remove(CACHE_KEY)
