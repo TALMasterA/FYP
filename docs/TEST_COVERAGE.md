@@ -21,7 +21,9 @@ Measured on 2026-11-28 HKT. Baseline `13d37d3d4c84590fc56429782d159ec890f92df6`.
 | Backend lines | 94.85% | 95.61% |
 | Firestore emulator | No executed suite | 5 passed |
 
-**Current Android count (2026-12-06, cost pass):** `testDebugUnitTest` reports **243 suites and 2,795 tests**, with 0 failures, 0 errors and 0 skipped, including 68 screenshot tests. New: in `SharedHistoryDataSourceExtendedLogicTest`, merging new records without a second full history read (and the 6-hour refresh) and dropping deleted records; in `SharedFriendsDataSourceTest`, the retry delays and restarting only the failed listener. No screenshot changed.
+**Current Android count (2026-12-07, open-issue fixes):** `testDebugUnitTest` reports **244 suites and 2,800 tests**, with 0 failures, 0 errors and 0 skipped, including 68 screenshot tests. New: `LanguageDetectionCacheTest` (4 Robolectric tests, the same contract as `TranslationCacheTest`), and both suites gain a regression test for a `clearAll()` during the first disk load (issue #122). No screenshot changed.
+
+**Previous count (2026-12-06, cost pass):** `testDebugUnitTest` reports **243 suites and 2,795 tests**, with 0 failures, 0 errors and 0 skipped, including 68 screenshot tests. New: in `SharedHistoryDataSourceExtendedLogicTest`, merging new records without a second full history read (and the 6-hour refresh) and dropping deleted records; in `SharedFriendsDataSourceTest`, the retry delays and restarting only the failed listener. No screenshot changed.
 
 **Previous count (2026-12-06, performance pass):** `testDebugUnitTest` reports **243 suites and 2,791 tests**, with 0 failures, 0 errors and 0 skipped, including 68 screenshot tests. New: `TranslationCacheTest` (3 Robolectric tests: a cached entry is readable at once, it reaches disk in the background, and `clearAll` wins over a pending disk write). No screenshot changed.
 
