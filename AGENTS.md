@@ -11,7 +11,7 @@ a final-year project (FYP). The FYP is already graded. The current work is
 portfolio polish: a UI/UX redesign plus client-only learning features. Phase 6 merged in #107. See
 [`docs/ROADMAP.md`](docs/ROADMAP.md) for the plan and the status of each phase.
 
-- **Current status** (done, in progress, next, known problems): the "Current status" section of [`README.md`](README.md#-current-status). Keep it current in every PR.
+- **Current status** (done, in progress, next, known problems): the "Current status" section of [`README.md`](README.md#-current-status). Keep it current in every PR. Readers see this text after the PR merges, so once the PR is open and has a number, write its own entry as merged (`Done (#N)` in the ROADMAP table, "merged in #N" in README), not "in review". "In review" text goes stale on merge and has needed a follow-up issue every time (#120, #124, #126).
 - **Decisions:** the ADRs in §9 and the "Decisions" parts of `docs/ROADMAP.md`. Also listed in the README "Decisions" section.
 
 - **Android app:** `app/`, package `com.translator.TalknLearn`.
