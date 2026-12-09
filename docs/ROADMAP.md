@@ -29,7 +29,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | Cost pass | Background Firestore reads and server instances can no longer grow without limit: the streak calendar no longer re-reads all history on every change, friends listeners back off, the public health check runs on one instance ([ARCHITECTURE_NOTES §46](ARCHITECTURE_NOTES.md)) | Done (#125) |
 | Open-issue fixes | Logout during the first cache load could restore the previous user's cache (#122); detection-cache tests (#123); doc fixes (#119, #120, #124) | Done (#127) |
 | Learning screen fix | Learning and Word bank showed no languages on app open, and refresh reported an error ([ARCHITECTURE_NOTES §47](ARCHITECTURE_NOTES.md)) | Done (#137) |
-| Release | Version 3.1.0 (versionCode 58); debug build sent to testers through Firebase App Distribution | Done (#PRNUM) |
+| Release | Version 3.1.0 (versionCode 58); debug build sent to testers through Firebase App Distribution | Done (#138) |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
