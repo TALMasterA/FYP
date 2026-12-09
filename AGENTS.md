@@ -149,6 +149,7 @@ These rules are explained in full in [`docs/ARCHITECTURE_NOTES.md`](docs/ARCHITE
 **Firestore cost**
 - **History limit (§7):** keep the display listener capped and new history reads bounded per query. Learning activity uses the shared history source. AI prompts query the target language before limiting records.
 - **Shared listeners (§6, `SharedHistoryDataSource`):** keep one shared listener. Do not add per-screen listeners on history or friends.
+- **Shared language counts (§47):** collect `SharedHistoryDataSource.languageCounts`; never read `.value` once after your own refresh (only the newest request publishes, so the read can be empty). In a `catch (e: Exception)` around a suspend call, rethrow `CancellationException` first.
 
 **Coins and anti-cheat**
 - **Coins (§5, §28):** coins are awarded only by the server. The client's eligibility logic must match the server's.
