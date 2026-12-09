@@ -477,8 +477,10 @@ class LearningViewModelTest {
 
     @Test
     fun `cards appear when another screen loads the shared counts later`() = runTest(testDispatcher.scheduler) {
-        whenever(sheetsRepo.getBatchSheetMetadata(UserId("u1"), LanguageCode("en-US"), listOf("ja"))).thenReturn(emptyMap())
-        whenever(quizRepo.getBatchQuizMetadata(UserId("u1"), LanguageCode("en-US"), listOf("ja"))).thenReturn(emptyMap())
+        whenever(sheetsRepo.getBatchSheetMetadata(UserId("u1"), LanguageCode("en-US"), listOf("ja")))
+            .thenReturn(emptyMap())
+        whenever(quizRepo.getBatchQuizMetadata(UserId("u1"), LanguageCode("en-US"), listOf("ja")))
+            .thenReturn(emptyMap())
 
         val vm = buildViewModel()
         authStateFlow.value = AuthState.LoggedIn(testUser)
@@ -498,11 +500,13 @@ class LearningViewModelTest {
 
     @Test
     fun `manual refresh that replaces a running metadata load shows no error`() = runTest(testDispatcher.scheduler) {
-        whenever(sheetsRepo.getBatchSheetMetadata(UserId("u1"), LanguageCode("en-US"), listOf("ja"))).doSuspendableAnswer {
-            kotlinx.coroutines.delay(1_000)
-            mapOf("ja" to SheetMetadata(exists = true, historyCountAtGenerate = 5))
-        }
-        whenever(quizRepo.getBatchQuizMetadata(UserId("u1"), LanguageCode("en-US"), listOf("ja"))).thenReturn(emptyMap())
+        whenever(sheetsRepo.getBatchSheetMetadata(UserId("u1"), LanguageCode("en-US"), listOf("ja")))
+            .doSuspendableAnswer {
+                kotlinx.coroutines.delay(1_000)
+                mapOf("ja" to SheetMetadata(exists = true, historyCountAtGenerate = 5))
+            }
+        whenever(quizRepo.getBatchQuizMetadata(UserId("u1"), LanguageCode("en-US"), listOf("ja")))
+            .thenReturn(emptyMap())
         languageCountsFlow.value = mapOf("ja" to 5)
 
         val vm = buildViewModel()
