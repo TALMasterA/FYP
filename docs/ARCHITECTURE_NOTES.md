@@ -924,3 +924,13 @@ The following components cannot be unit tested due to Android framework dependen
 **Rule:** a new full-collection read must be cached or rate-limited, a new listener must retry with backoff, and a new public function must set a low `maxInstances`.
 
 **Guard:** `SharedHistoryDataSourceExtendedLogicTest` (merging without a second full read, the 6-hour refresh, dropping deleted records), `SharedFriendsDataSourceTest` (retry delays; only the failed listener restarts; no restart after `stopObserving`), `health.test.ts` (instance cap).
+
+## 47. Shared Language Counts — Collect, Do Not Read Once
+
+**Invariant:** a screen that shows `SharedHistoryDataSource.languageCounts` collects the flow and rebuilds when it changes. It never reads `languageCounts.value` once after its own `refreshLanguageCounts` / `forceRefreshLanguageCounts` call and trusts that.
+
+1. **Why:** the counts are shared by `LearningViewModel`, `WordBankViewModel` and `StatsViewModel`, and only the newest count request publishes (`countRequest`). At launch `AppNavigation` creates `LearningViewModel` and then `WordBankViewModel`; both force a request. Learning's finished first but was no longer the newest, so it was dropped, and Learning read the empty start value and never looked again. The Learning screen showed no languages on every app open until a manual refresh (#137).
+2. **How:** `LearningViewModel` has a `countsJob` that collects `languageCounts` and calls `refreshClusters()`. `WordBankViewModel` collects it (skipping the start value) inside its `historyJob`.
+3. **Cancellation is not an error:** a new `refreshSheetMetaForClusters` cancels the running `sheetMetaJob`. Any `catch (e: Exception)` around a suspend call must first `catch (ce: CancellationException) { throw ce }`, or a replaced load reports "Load failed" and writes a partial result. `FirestoreHistoryRepository.getLanguageCounts` and its fallback `rebuildLanguageCountsCache` rethrow it too, so a cancel never publishes empty counts.
+
+**Guard:** `LearningViewModelTest` (`cards appear when another screen loads the shared counts later`, `manual refresh that replaces a running metadata load shows no error`), `WordBankViewModelTest` (`clusters appear when another screen loads the shared counts later`).

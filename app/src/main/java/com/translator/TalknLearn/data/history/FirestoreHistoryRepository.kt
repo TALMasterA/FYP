@@ -15,6 +15,7 @@ import com.translator.TalknLearn.model.RecordId
 import com.translator.TalknLearn.model.SessionId
 import com.translator.TalknLearn.model.TranslationRecord
 import com.translator.TalknLearn.model.UserId
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -336,6 +337,9 @@ class FirestoreHistoryRepository @Inject constructor(
             // Fallback: if cache doesn't exist, compute from history records and update cache
             Log.w("FirestoreHistoryRepository", "Language counts cache missing for user ${userId.value}, rebuilding...")
             rebuildLanguageCountsCache(userId.value)
+        } catch (e: CancellationException) {
+            // A cancelled caller must not publish an empty map as the counts.
+            throw e
         } catch (e: Exception) {
             Log.w("FirestoreHistoryRepository", "Failed to get language counts for user ${userId.value}", e)
             emptyMap()
@@ -447,6 +451,9 @@ class FirestoreHistoryRepository @Inject constructor(
             }
 
             counts
+        } catch (e: CancellationException) {
+            // Same as getLanguageCounts: a cancel must not become empty counts.
+            throw e
         } catch (e: Exception) {
             Log.w("FirestoreHistoryRepository", "Failed to rebuild language counts cache for user $userId", e)
             emptyMap()
