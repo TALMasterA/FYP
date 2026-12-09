@@ -107,6 +107,7 @@ class LearningViewModel @Inject constructor(
     private val json = Json { ignoreUnknownKeys = true }
     private var uid: String? = null
     private var historyJob: Job? = null
+    private var countsJob: Job? = null
     private var settingsJob: Job? = null
     private var generationJob: Job? = null
     private var quizGenerationJob: Job? = null
@@ -151,11 +152,13 @@ class LearningViewModel @Inject constructor(
 
     private fun stopJobs() {
         historyJob?.cancel()
+        countsJob?.cancel()
         settingsJob?.cancel()
         generationJob?.cancel()
         quizGenerationJob?.cancel()
         sheetMetaJob?.cancel()
         historyJob = null
+        countsJob = null
         settingsJob = null
         generationJob = null
         quizGenerationJob = null
@@ -206,11 +209,18 @@ class LearningViewModel @Inject constructor(
         // Use shared history data source (single listener shared across ViewModels)
         sharedHistoryDataSource.startObserving(uid)
 
-        // OPTIMIZATION: Force initial load of language counts to show data immediately
-        // This ensures the screen isn't empty on first launch
+        // Rebuild the language cards whenever the shared counts change, whoever loaded them.
+        // The counts are shared with WordBankViewModel and StatsViewModel, and only the newest
+        // count request may publish its result. Reading `languageCounts.value` once after our own
+        // request could see the empty start value when another screen's request was newer, and
+        // the cards stayed empty until a manual refresh.
+        countsJob = viewModelScope.launch {
+            sharedHistoryDataSource.languageCounts.collect { refreshClusters() }
+        }
+
+        // Force the first load of the counts; countsJob shows them when they arrive.
         viewModelScope.launch {
             sharedHistoryDataSource.forceRefreshLanguageCounts(_uiState.value.primaryLanguageCode)
-            refreshClusters()
         }
 
         // Refresh generation metadata when the shared history changes.
@@ -219,6 +229,7 @@ class LearningViewModel @Inject constructor(
                 _uiState.value = _uiState.value.copy(isLoading = false)
                 // Debounced (5 s) — guards against back-to-back reads from co-running WordBankViewModel
                 sharedHistoryDataSource.refreshLanguageCounts(_uiState.value.primaryLanguageCode)
+                // Also retries sheet metadata that failed to load last time.
                 refreshClusters()
             }
         }
@@ -343,6 +354,10 @@ class LearningViewModel @Inject constructor(
                                     lastAwardedCount = quiz?.lastAwardedCount
                                 )
                             }
+                        } catch (ce: CancellationException) {
+                            // A newer refresh replaced this one. That is not a load error,
+                            // and this job must stop here without writing its partial result.
+                            throw ce
                         } catch (e: Exception) {
                             if (firstError == null) firstError = ErrorMessages.statusFromException(e, UiTextKey.LearningMsgLoadFailed)
                         }
@@ -579,8 +594,8 @@ class LearningViewModel @Inject constructor(
     fun refreshLanguageCounts() {
         viewModelScope.launch {
             sharedHistoryDataSource.forceRefreshLanguageCounts(_uiState.value.primaryLanguageCode)
+            // One rebuild is enough: refreshClusters() also refreshes the sheet metadata.
             refreshClusters()
-            refreshSheetMetaForClusters()
         }
     }
 

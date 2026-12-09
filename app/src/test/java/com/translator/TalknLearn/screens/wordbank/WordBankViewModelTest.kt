@@ -315,6 +315,18 @@ class WordBankViewModelTest {
     }
 
     @Test
+    fun `clusters appear when another screen loads the shared counts later`() = runTest {
+        val vm = buildViewModel()
+        authStateFlow.value = AuthState.LoggedIn(testUser)
+        // A newer count request from another screen owns the result, so nothing is shown yet.
+        assertTrue(vm.uiState.value.languageClusters.isEmpty())
+
+        languageCountsFlow.value = mapOf("ja-JP" to 4)
+
+        assertEquals(listOf("ja-JP"), vm.uiState.value.languageClusters.map { it.languageCode })
+    }
+
+    @Test
     fun `account switch invalidates cached custom words count`() = runTest {
         val otherUser = User(uid = "u2", email = "other@test.com")
         languageCountsFlow.value = mapOf("ja-JP" to 1)

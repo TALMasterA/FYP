@@ -30,6 +30,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
@@ -256,6 +257,10 @@ class WordBankViewModel @Inject constructor(
         }
 
         historyJob = viewModelScope.launch {
+            // The counts are shared with LearningViewModel and StatsViewModel, and only the
+            // newest count request publishes its result, so rebuild whenever they change
+            // instead of trusting one read of `languageCounts.value` after our own request.
+            launch { sharedHistoryDataSource.languageCounts.drop(1).collect { refreshClusters() } }
             sharedHistoryDataSource.historyRecords
                 .collect {
                     sharedHistoryDataSource.refreshLanguageCounts(primaryLanguageCode)
