@@ -28,6 +28,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | Performance pass | Slow work off the main thread: translation caches write to disk in the background, speech token restore and history listeners off the main thread, memoized History lists ([ARCHITECTURE_NOTES §45](ARCHITECTURE_NOTES.md)) | Done (#121) |
 | Cost pass | Background Firestore reads and server instances can no longer grow without limit: the streak calendar no longer re-reads all history on every change, friends listeners back off, the public health check runs on one instance ([ARCHITECTURE_NOTES §46](ARCHITECTURE_NOTES.md)) | Done (#125) |
 | Open-issue fixes | Logout during the first cache load could restore the previous user's cache (#122); detection-cache tests (#123); doc fixes (#119, #120, #124) | Done (#127) |
+| Release | Version 3.1.0 (versionCode 58); debug build sent to testers through Firebase App Distribution | In review |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -539,6 +540,14 @@ An audit of what the running app can cost, apart from the provider calls (those 
 **Decision — refresh the full activity every 6 hours, not never.** Merging snapshots keeps new and recently deleted records exact. A record deleted from far back in history (older than the newest 30) stays counted until the next full read. Six hours keeps that error short and still cuts the full reads from one per translation to at most 4 a day.
 
 **Decision — friends listeners back off but never give up.** A `PERMISSION_DENIED` right after sign-in can be temporary, so stopping for good could leave the friends list empty until the app restarts. Backing off to one try every 5 minutes costs about 12 tries an hour in the worst case.
+
+## Release 3.1.0
+
+- `versionName` 3.0.0 → **3.1.0**, `versionCode` 57 → **58**. It ships the app icon redraw, the performance pass, the cost pass and the open-issue fixes.
+- A debug build (`3.1.0-dev`) went to testers through Firebase App Distribution on 2026-12-09.
+- The Dependabot PRs #130–#135 were closed on 2026-12-09, like #94–#100. Each needed compileSdk 37 and AGP 9.1, a newer Kotlin compiler (Kotlin 2.4+ metadata, KGP 2.5), or TypeScript 7, which the stack in AGENTS.md §2 does not allow.
+
+**Decision — a minor version.** Nothing in this release changes onboarding, and onboarding shows again only when the major number changes, so 3.0.0 users go straight to Home.
 
 ## Later (needs a backend deploy or paid calls)
 
