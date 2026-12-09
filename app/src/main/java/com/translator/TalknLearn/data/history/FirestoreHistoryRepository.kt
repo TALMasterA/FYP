@@ -451,6 +451,9 @@ class FirestoreHistoryRepository @Inject constructor(
             }
 
             counts
+        } catch (e: CancellationException) {
+            // Same as getLanguageCounts: a cancel must not become empty counts.
+            throw e
         } catch (e: Exception) {
             Log.w("FirestoreHistoryRepository", "Failed to rebuild language counts cache for user $userId", e)
             emptyMap()
