@@ -47,6 +47,7 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
 - **Performance pass (merged in #121):** a new translation shows without waiting for the translation cache to be saved to disk (that write now runs in the background). Opening Translate no longer reads encrypted storage on the main thread. History snapshots are turned into objects on a background thread, and the History screen no longer re-filters and re-sorts its list on every redraw. See [ARCHITECTURE_NOTES §45](docs/ARCHITECTURE_NOTES.md).
 - **Cost pass (merged in #125):** the paid AI and Azure calls were already capped by a monthly allowance under US$2. This pass closes the other ways cost could grow: the streak calendar no longer re-reads the whole history after every translation, a failing friends listener retries slowly (5 s doubling to 5 min) instead of every 5 seconds, and the public health check runs on at most one server instance. The health-check change needs a functions deploy. See [ARCHITECTURE_NOTES §46](docs/ARCHITECTURE_NOTES.md) and [DEMO_SPENDING.md](docs/DEMO_SPENDING.md).
 - **Open-issue fixes (merged in #127):** logging out while the translation or language-detection cache was still loading from disk could put the previous user's entries back (#122); both caches now keep a clear, and `LanguageDetectionCacheTest` covers them (#123). Doc fixes: #119, #120, #124.
+- **Learning screen fix (merged in #137):** on app open the Learning screen showed no languages (so no learning sheets) until you pulled to refresh, and that refresh showed an error. Learning and Word bank now follow the shared language counts and update when they arrive, and a refresh that replaces a running load no longer reports an error. See [ARCHITECTURE_NOTES §47](docs/ARCHITECTURE_NOTES.md).
 - **Version 3.0.0** (versionCode 57): the first version with the full redesign. It is a major version, so users who update from 2.x see onboarding once more (language picker and permission explanations).
 - **Backend deploy (done 2026-12-04):** the history indexes and the settings rules were deployed to `isa-fyp` with `firebase deploy --only firestore:indexes,firestore:rules`. Do not release the Android update until both history indexes show "Enabled" in the Firebase console (Firestore > Indexes). Deploy again only when `fyp-backend/firestore.rules` or `firestore.indexes.json` changes.
 - **Known problems** (each one is tracked in the roadmap):
@@ -349,7 +350,7 @@ gh pr checkout "PR number"
 ## 🧪 Testing
 
 **Coverage:**
-- **Android:** 244 test suites, 2,800 unit tests (from the latest `testDebugUnitTest` report, including 68 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
+- **Android:** 244 test suites, 2,803 unit tests (from the latest `testDebugUnitTest` report, including 68 Roborazzi screenshot tests); Kover line coverage 82.93% (35% CI floor, non-blocking)
 - **Backend:** 18 Jest suites, 214 tests plus 6 Firestore emulator cases
 
 See `docs/TEST_COVERAGE.md` for detailed breakdown, including Kover tasks (`koverHtmlReportDebug`, `koverXmlReportDebug`, `koverVerifyDebug`) and the `:macrobenchmark` startup benchmark module (run locally with `:macrobenchmark:connectedBenchmarkAndroidTest`; CI assembles only).
