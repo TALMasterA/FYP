@@ -35,8 +35,8 @@ android {
         applicationId = "com.translator.TalknLearn"
         minSdk = 26
         targetSdk = 36
-        versionCode = 57
-        versionName = "3.0.0"
+        versionCode = 58
+        versionName = "3.1.0"
 
         testInstrumentationRunner = "com.translator.TalknLearn.HiltTestRunner"
     }
