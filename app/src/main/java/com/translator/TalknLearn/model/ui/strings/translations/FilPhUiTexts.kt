@@ -52,7 +52,6 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Speech
     UiTextKey.SpeechInputPlaceholder to "Mag-type dito o gamitin ang mikropono...",
-    UiTextKey.SpeechTranslatedPlaceholder to "Dito lalabas ang salin...",
 
     // Pagination
     UiTextKey.PaginationPrevLabel to "Nakaraan",
@@ -228,13 +227,11 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppVersion to "Talk & Learn Translator v",
     UiTextKey.SettingsSyncInfo to "Naka-log in. Awtomatikong naka-save at naka-sync ang settings",
     UiTextKey.SettingsThemeTitle to "Tema",
-    UiTextKey.SettingsThemeDesc to "Pumili ng tema: System, Maliwanag, Madilim, o Naka-schedule",
     UiTextKey.SettingsThemeSystem to "System",
     UiTextKey.SettingsThemeLight to "Maliwanag",
     UiTextKey.SettingsThemeDark to "Madilim",
     UiTextKey.SettingsThemeScheduled to "Naka-schedule",
     UiTextKey.SettingsResetPW to "I-reset ang password",
-    UiTextKey.SettingsQuickLinks to "Iba pang settings",
     UiTextKey.SettingsNotLoggedInWarning to "Mag-log in para makita ang account settings. Maaaring baguhin ang wika ng app nang hindi naka-log in",
     UiTextKey.SettingsVoiceLanguageLabel to "Wika",
     UiTextKey.SettingsVoiceSelectLabel to "Boses",
@@ -247,7 +244,6 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.LearningGenerate to "Lumikha",
     UiTextKey.LearningRegenerate to "Muling lumikha",
     UiTextKey.LearningGenerating to "Lumilikha...",
-    UiTextKey.LearningOpenSheetTemplate to "Materyal {speclanguage}",
     UiTextKey.LearningSheetTitleTemplate to "Materyal sa pag-aaral {speclanguage}",
     UiTextKey.LearningSheetPrimaryTemplate to "Pangunahing wika: {speclanguage}",
     UiTextKey.LearningSheetHistoryCountTemplate to "Kasalukuyang bilang: {nowCount} (noong lumikha: {savedCount})",
@@ -263,7 +259,6 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Quiz
     UiTextKey.QuizTitleTemplate to "Pagsusulit: {language}",
-    UiTextKey.QuizOpenButton to "📝 Pagsusulit",
     UiTextKey.QuizGenerateButton to "🔄 Lumikha ng pagsusulit",
     UiTextKey.QuizGenerating to "⏳ Lumilikha...",
     UiTextKey.QuizBlocked to "🚫 Na-block",
@@ -411,7 +406,6 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Friends
     UiTextKey.FriendsTitle to "Mga Kaibigan",
-    UiTextKey.FriendsAddButton to "Magdagdag ng kaibigan",
     UiTextKey.FriendsSearchTitle to "Maghanap ng gumagamit",
     UiTextKey.FriendsSearchPlaceholder to "Username o ID...",
     UiTextKey.FriendsSearchNoResults to "Walang nahanap na gumagamit",
@@ -427,7 +421,6 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSentRequestsSection to "Mga naipadala ({count})",
     UiTextKey.FriendsPendingStatus to "Naghihintay",
     UiTextKey.FriendsCancelRequestButton to "Kanselahin ang kahilingan",
-    UiTextKey.FriendsUnreadMessageDesc to "Magpadala ng mensahe",
     UiTextKey.FriendsDeleteModeButton to "Burahin ang kaibigan",
     UiTextKey.FriendsDeleteMultipleTitle to "Burahin ang kaibigan",
     UiTextKey.FriendsDeleteMultipleMessage to "Burahin ang {count} na napiling kaibigan?",
@@ -459,7 +452,6 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ShareSelectFriendTitle to "Pumili ng kaibigan",
     UiTextKey.ShareSelectFriendMessage to "Pumili ng kaibigan na pagbabahagian:",
     UiTextKey.ShareSuccess to "Matagumpay na naibahagi!",
-    UiTextKey.ShareAcceptButton to "Tanggapin",
     UiTextKey.ShareDismissButton to "I-dismiss",
     UiTextKey.ShareTypeWord to "Salita",
     UiTextKey.ShareTypeLearningSheet to "Materyal sa pag-aaral",
@@ -549,11 +541,6 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Accessibility
     UiTextKey.AccessibilityDismiss to "I-dismiss",
-    UiTextKey.AccessibilityNewMessages to "Bagong mga mensahe",
-    UiTextKey.AccessibilityNewReleasesIcon to "Indicator ng bagong item",
-    UiTextKey.AccessibilitySuccessIcon to "Tagumpay",
-    UiTextKey.AccessibilityErrorIcon to "Error",
-    UiTextKey.AccessibilitySharedItemTypeIcon to "Uri ng ibinahaging item",
     UiTextKey.AccessibilityWordBankExists to "May bangko na ng salita",
 
     // Settings hardcoded
@@ -763,7 +750,6 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yInstructions to "Mga tagubilin",
     UiTextKey.A11yClearText to "I-clear ang text",
     UiTextKey.A11yAddCustomWords to "Magdagdag ng sariling salita",
-    UiTextKey.A11yFilter to "I-filter",
     UiTextKey.A11ySpeakOriginal to "Bigkasin ang orihinal",
     UiTextKey.A11ySpeakTranslation to "Bigkasin ang salin",
     UiTextKey.A11ySpeakExample to "Bigkasin ang halimbawa",
@@ -867,8 +853,6 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsMsgUnblocked to "Na-unblock ang user.",
     UiTextKey.FriendsMsgUnblockFailed to "Nabigong i-unblock ang user. Pakisubukang muli.",
     UiTextKey.ChatMsgLoadFailed to "Nabigong i-load ang mga mensahe. Pakisubukang muli.",
-    UiTextKey.ChatMsgBlockFailed to "Nabigong i-block ang user.",
-    UiTextKey.ChatMsgUnblockFailed to "Nabigong i-unblock ang user.",
     UiTextKey.ChatMsgTooLong to "Hindi dapat lumampas sa {max} character ang mensahe",
     UiTextKey.ChatMsgTooFast to "Masyadong mabilis ang pagpapadala mo ng mensahe. Maghintay sandali.",
     UiTextKey.ChatMsgSendFailed to "Nabigong ipadala ang mensahe",

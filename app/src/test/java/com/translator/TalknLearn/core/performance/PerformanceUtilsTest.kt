@@ -6,7 +6,7 @@ import org.junit.Test
 
 /**
  * Tests for PerformanceUtils non-Composable utilities:
- * [generateStableKeys], [TimedCache], and [OperationBatcher].
+ * [generateStableKeys] and [OperationBatcher].
  *
  * Composable helpers (rememberDebouncedValue, ThrottledLaunchedEffect, rememberMemoized)
  * require a Compose test rule and are covered separately in instrumentation tests.
@@ -40,85 +40,6 @@ class PerformanceUtilsTest {
         val keyMap = generateStableKeys(items) { "key_$it" }
 
         assertEquals("key_alpha", keyMap["alpha"])
-    }
-
-    // ── TimedCache ─────────────────────────────────────────────────
-
-    @Test
-    fun `timedCache - put and get returns value`() {
-        val cache = TimedCache<String, Int>(ttlMillis = 60_000L)
-        cache.put("a", 1)
-        assertEquals(1, cache.get("a"))
-    }
-
-    @Test
-    fun `timedCache - missing key returns null`() {
-        val cache = TimedCache<String, Int>(ttlMillis = 60_000L)
-        assertNull(cache.get("missing"))
-    }
-
-    @Test
-    fun `timedCache - expired entry returns null`() {
-        // Use a larger TTL (50ms) and longer sleep (150ms) to avoid flakiness
-        // from Windows System.currentTimeMillis() granularity (~15ms)
-        val cache = TimedCache<String, Int>(ttlMillis = 50L)
-        cache.put("a", 1)
-        Thread.sleep(150)
-        assertNull(cache.get("a"))
-    }
-
-    @Test
-    fun `timedCache - remove deletes entry`() {
-        val cache = TimedCache<String, Int>(ttlMillis = 60_000L)
-        cache.put("a", 1)
-        cache.remove("a")
-        assertNull(cache.get("a"))
-    }
-
-    @Test
-    fun `timedCache - clear removes all entries`() {
-        val cache = TimedCache<String, Int>(ttlMillis = 60_000L)
-        cache.put("a", 1)
-        cache.put("b", 2)
-        cache.clear()
-        assertNull(cache.get("a"))
-        assertNull(cache.get("b"))
-    }
-
-    @Test
-    fun `timedCache - overwrite updates value`() {
-        val cache = TimedCache<String, Int>(ttlMillis = 60_000L)
-        cache.put("a", 1)
-        cache.put("a", 2)
-        assertEquals(2, cache.get("a"))
-    }
-
-    @Test
-    fun `timedCache - non-expired entry still valid`() {
-        val cache = TimedCache<String, Int>(ttlMillis = 60_000L)
-        cache.put("a", 42)
-        Thread.sleep(10)
-        assertEquals(42, cache.get("a"))
-    }
-
-    @Test
-    fun `timedCache - re-put after expiration returns new value`() {
-        val cache = TimedCache<String, Int>(ttlMillis = 50L)
-        cache.put("a", 1)
-        Thread.sleep(150)
-        assertNull(cache.get("a"))
-        cache.put("a", 99)
-        assertEquals(99, cache.get("a"))
-    }
-
-    @Test
-    fun `timedCache - multiple keys independent expiry`() {
-        val cache = TimedCache<String, Int>(ttlMillis = 60_000L)
-        cache.put("a", 1)
-        cache.put("b", 2)
-        cache.remove("a")
-        assertNull(cache.get("a"))
-        assertEquals(2, cache.get("b"))
     }
 
     @Test

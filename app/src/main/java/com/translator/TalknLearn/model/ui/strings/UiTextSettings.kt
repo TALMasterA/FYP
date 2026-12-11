@@ -54,9 +54,6 @@ val SettingsScreenTexts: List<String> = listOf(
     // SettingsThemeTitle
     "Theme",
 
-    // SettingsThemeDesc
-    "Choose how the app appearance is applied: Follow system, Light, Dark, or Scheduled.",
-
     // SettingsThemeSystem
     "Follow system",
 
@@ -71,9 +68,6 @@ val SettingsScreenTexts: List<String> = listOf(
 
     // SettingsResetPW
     "Reset password here",
-
-    // SettingsQuickLinks
-    "Detailed Settings",
 
     // SettingsNotLoggedInWarning
     "Sign in to access account settings. You can still change the app language.",

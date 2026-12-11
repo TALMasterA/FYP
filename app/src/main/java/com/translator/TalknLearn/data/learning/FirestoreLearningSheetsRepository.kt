@@ -24,14 +24,6 @@ data class LearningSheetDoc(
     val generatedModel: String? = null
 )
 
-data class QuizVersionDoc(
-    val primaryLanguageCode: String = "",
-    val targetLanguageCode: String = "",
-    val historyCount: Int = 0,
-    val sourceSheetId: String = "",
-    val updatedAt: Timestamp? = null
-)
-
 class FirestoreLearningSheetsRepository @Inject constructor(
     private val db: FirebaseFirestore
 ) : LearningSheetsRepository {

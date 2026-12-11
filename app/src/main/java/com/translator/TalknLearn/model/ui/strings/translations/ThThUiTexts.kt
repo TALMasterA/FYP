@@ -52,7 +52,6 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Speech
     UiTextKey.SpeechInputPlaceholder to "พิมพ์ที่นี่หรือใช้ไมโครโฟน...",
-    UiTextKey.SpeechTranslatedPlaceholder to "คำแปลจะแสดงที่นี่...",
 
     // Pagination
     UiTextKey.PaginationPrevLabel to "หน้าก่อน",
@@ -228,13 +227,11 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppVersion to "Talk & Learn Translator v",
     UiTextKey.SettingsSyncInfo to "เข้าสู่ระบบแล้ว ตั้งค่าบันทึกและซิงค์อัตโนมัติ",
     UiTextKey.SettingsThemeTitle to "ธีม",
-    UiTextKey.SettingsThemeDesc to "เลือกธีม: ระบบ, สว่าง, มืด, หรือตามเวลา",
     UiTextKey.SettingsThemeSystem to "ระบบ",
     UiTextKey.SettingsThemeLight to "สว่าง",
     UiTextKey.SettingsThemeDark to "มืด",
     UiTextKey.SettingsThemeScheduled to "ตามเวลา",
     UiTextKey.SettingsResetPW to "รีเซ็ตรหัสผ่าน",
-    UiTextKey.SettingsQuickLinks to "ตั้งค่าเพิ่มเติม",
     UiTextKey.SettingsNotLoggedInWarning to "เข้าสู่ระบบเพื่อดูตั้งค่าบัญชี ภาษาแอปเปลี่ยนได้โดยไม่ต้องเข้าสู่ระบบ",
     UiTextKey.SettingsVoiceLanguageLabel to "ภาษา",
     UiTextKey.SettingsVoiceSelectLabel to "เสียง",
@@ -247,7 +244,6 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.LearningGenerate to "สร้าง",
     UiTextKey.LearningRegenerate to "สร้างใหม่",
     UiTextKey.LearningGenerating to "กำลังสร้าง...",
-    UiTextKey.LearningOpenSheetTemplate to "สื่อ {speclanguage}",
     UiTextKey.LearningSheetTitleTemplate to "สื่อการเรียน {speclanguage}",
     UiTextKey.LearningSheetPrimaryTemplate to "ภาษาหลัก: {speclanguage}",
     UiTextKey.LearningSheetHistoryCountTemplate to "รายการปัจจุบัน: {nowCount} (ตอนสร้าง: {savedCount})",
@@ -263,7 +259,6 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Quiz
     UiTextKey.QuizTitleTemplate to "แบบทดสอบ: {language}",
-    UiTextKey.QuizOpenButton to "📝 แบบทดสอบ",
     UiTextKey.QuizGenerateButton to "🔄 สร้างแบบทดสอบ",
     UiTextKey.QuizGenerating to "⏳ กำลังสร้าง...",
     UiTextKey.QuizBlocked to "🚫 ถูกบล็อก",
@@ -411,7 +406,6 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Friends
     UiTextKey.FriendsTitle to "เพื่อน",
-    UiTextKey.FriendsAddButton to "เพิ่มเพื่อน",
     UiTextKey.FriendsSearchTitle to "ค้นหาผู้ใช้",
     UiTextKey.FriendsSearchPlaceholder to "ชื่อผู้ใช้หรือ ID...",
     UiTextKey.FriendsSearchNoResults to "ไม่พบผู้ใช้",
@@ -427,7 +421,6 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSentRequestsSection to "คำขอที่ส่ง ({count})",
     UiTextKey.FriendsPendingStatus to "รอดำเนินการ",
     UiTextKey.FriendsCancelRequestButton to "ยกเลิกคำขอ",
-    UiTextKey.FriendsUnreadMessageDesc to "ส่งข้อความ",
     UiTextKey.FriendsDeleteModeButton to "ลบเพื่อน",
     UiTextKey.FriendsDeleteMultipleTitle to "ลบเพื่อน",
     UiTextKey.FriendsDeleteMultipleMessage to "ลบ {count} เพื่อนที่เลือก?",
@@ -459,7 +452,6 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ShareSelectFriendTitle to "เลือกเพื่อน",
     UiTextKey.ShareSelectFriendMessage to "เลือกเพื่อนเพื่อแชร์:",
     UiTextKey.ShareSuccess to "แชร์สำเร็จ!",
-    UiTextKey.ShareAcceptButton to "รับ",
     UiTextKey.ShareDismissButton to "ข้าม",
     UiTextKey.ShareTypeWord to "คำ",
     UiTextKey.ShareTypeLearningSheet to "สื่อการเรียน",
@@ -549,11 +541,6 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Accessibility
     UiTextKey.AccessibilityDismiss to "ปิด",
-    UiTextKey.AccessibilityNewMessages to "ข้อความใหม่",
-    UiTextKey.AccessibilityNewReleasesIcon to "ตัวบ่งชี้รายการใหม่",
-    UiTextKey.AccessibilitySuccessIcon to "สำเร็จ",
-    UiTextKey.AccessibilityErrorIcon to "ข้อผิดพลาด",
-    UiTextKey.AccessibilitySharedItemTypeIcon to "ประเภทรายการแชร์",
     UiTextKey.AccessibilityWordBankExists to "คลังคำมีอยู่",
 
     // Settings hardcoded
@@ -763,7 +750,6 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yInstructions to "วิธีใช้",
     UiTextKey.A11yClearText to "ล้างข้อความ",
     UiTextKey.A11yAddCustomWords to "เพิ่มคำที่กำหนดเอง",
-    UiTextKey.A11yFilter to "ตัวกรอง",
     UiTextKey.A11ySpeakOriginal to "อ่านต้นฉบับ",
     UiTextKey.A11ySpeakTranslation to "อ่านคำแปล",
     UiTextKey.A11ySpeakExample to "อ่านตัวอย่าง",
@@ -862,8 +848,6 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsMsgUnblocked to "เลิกบล็อกผู้ใช้แล้ว",
     UiTextKey.FriendsMsgUnblockFailed to "เลิกบล็อกผู้ใช้ไม่สำเร็จ โปรดลองอีกครั้ง",
     UiTextKey.ChatMsgLoadFailed to "โหลดข้อความไม่สำเร็จ โปรดลองอีกครั้ง",
-    UiTextKey.ChatMsgBlockFailed to "บล็อกผู้ใช้ไม่สำเร็จ",
-    UiTextKey.ChatMsgUnblockFailed to "เลิกบล็อกผู้ใช้ไม่สำเร็จ",
     UiTextKey.ChatMsgTooLong to "ข้อความต้องไม่เกิน {max} ตัวอักษร",
     UiTextKey.ChatMsgTooFast to "คุณส่งข้อความเร็วเกินไป โปรดรอสักครู่",
     UiTextKey.ChatMsgSendFailed to "ส่งข้อความไม่สำเร็จ",

@@ -1,6 +1,6 @@
 ---
 name: docs-accuracy-audit
-description: 'Audit existing documentation accuracy against the live codebase before closing any task. Checks test counts, UI string values, function names, architecture notes, and tree file entries against actual code state. Use before finalizing any repository-changing task, or when asked to verify docs are aligned with the codebase.'
+description: 'Audit existing documentation accuracy against the live codebase before closing any task. Checks test counts, UI string values, function names, architecture notes, and file paths named in the docs against actual code state. Use before finalizing any repository-changing task, or when asked to verify docs are aligned with the codebase.'
 argument-hint: 'Scope of change (e.g., all docs, test counts only, UI strings + locales, backend API, architecture notes)'
 user-invocable: true
 ---
@@ -128,30 +128,23 @@ Select-String -Path "app\src\main\java\**\*.kt" -Pattern "class SymbolName|fun S
 
 ---
 
-### Check 6 — Tree File Alignment
+### Check 6 — Doc Path Alignment
 
-**File to verify:** `docs/treeOfImportantfiles.txt`
+**Files to verify:** `README.md`, `AGENTS.md` and `docs/*.md`
 
-**Step 1 — Check for files listed in the tree that no longer exist:**
-
-```powershell
-Get-Content docs\treeOfImportantfiles.txt |
-  Where-Object { $_ -match "\." -and $_ -notmatch "#" } |
-  ForEach-Object {
-    $p = $_.Trim() -replace "^[│├└─\s]+"
-    if ($p -ne "" -and !(Test-Path $p)) { "MISSING: $p" }
-  }
-```
-
-**Step 2 — Gitignore guard:**
+**Step 1 — Check that every file path written in backticks still exists:**
 
 ```powershell
-Select-String -Path "docs\treeOfImportantfiles.txt" -Pattern "google-services\.json|local\.properties|firebase-sa\.json"
+Select-String -Path README.md,AGENTS.md,docs\*.md -Pattern '`([\w./-]+\.(kt|kts|ts|md|yml|json|xml|py))`' -AllMatches |
+  ForEach-Object { $_.Matches } | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique |
+  Where-Object { $_ -match "/" -and !(Test-Path $_) } | ForEach-Object { "CHECK: $_" }
 ```
 
-The above must return **zero matches**.
+A path relative to the main package (for example `core/ui/CommonUi.kt`) is reported too; check those by hand under `app/src/main/java/com/translator/TalknLearn/`.
 
-**Rule:** No file listed in the tree may be absent from the workspace. The three gitignored secrets (`google-services.json`, `local.properties`, `firebase-sa.json`) must never appear in the tree. If any structural drift is found, update the tree file in the same task.
+**Step 2 — Folder table:** the folders in the AGENTS.md §3 table still exist.
+
+**Rule:** No doc may name a file that is gone. The three gitignored secrets (`google-services.json`, `local.properties`, `firebase-sa.json`) are only ever named as files not to commit. If any drift is found, fix the doc in the same task.
 
 ---
 
@@ -204,7 +197,7 @@ Report the result of every applicable check in the final task summary:
 | 3. Security constant matches all locale UI strings | PASS / FAIL / N/A |
 | 4. CLOUD_FUNCTIONS_API.md matches actual index.ts exports | PASS / FAIL / N/A |
 | 5. ARCHITECTURE_NOTES.md symbols still exist in codebase | PASS / FAIL / N/A |
-| 6. treeOfImportantfiles.txt — no missing or gitignored files | PASS / FAIL / N/A |
+| 6. File paths named in the docs exist; AGENTS.md §3 folders exist | PASS / FAIL / N/A |
 | 7. UiTextCompletenessTest GREEN (all locales × all keys) | PASS / FAIL / N/A |
 | 8. Numeric comments match actual constant values | PASS / FAIL / N/A |
 | 9. README commands and versions are accurate | PASS / FAIL / N/A |

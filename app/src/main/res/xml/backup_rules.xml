@@ -13,7 +13,8 @@
         tokens, FCM token cache, persistent rate-limit history.
       - *.preferences_pb: DataStore caches for translation, language
         detection, and word-bank metadata.
-      - http_cache directory: OkHttp disk cache.
+      - http_cache directory: the OkHttp disk cache from versions up to 3.1.0,
+        which may still be on a device after an update.
 -->
 <full-backup-content>
     <exclude domain="sharedpref" path="secure_prefs.xml" />

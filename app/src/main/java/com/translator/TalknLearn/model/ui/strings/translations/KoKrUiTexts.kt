@@ -52,7 +52,6 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Speech
     UiTextKey.SpeechInputPlaceholder to "여기에 입력하거나 마이크 사용...",
-    UiTextKey.SpeechTranslatedPlaceholder to "번역 결과가 여기에 표시됩니다...",
 
     // Pagination
     UiTextKey.PaginationPrevLabel to "이전 페이지",
@@ -228,13 +227,11 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppVersion to "Talk & Learn Translator v",
     UiTextKey.SettingsSyncInfo to "로그인하면 설정이 자동으로 계정에 저장·동기화됩니다.",
     UiTextKey.SettingsThemeTitle to "테마",
-    UiTextKey.SettingsThemeDesc to "외관 적용 방식 선택: 시스템, 라이트, 다크 또는 예약.",
     UiTextKey.SettingsThemeSystem to "시스템",
     UiTextKey.SettingsThemeLight to "라이트",
     UiTextKey.SettingsThemeDark to "다크",
     UiTextKey.SettingsThemeScheduled to "예약",
     UiTextKey.SettingsResetPW to "비밀번호 재설정",
-    UiTextKey.SettingsQuickLinks to "상세 설정",
     UiTextKey.SettingsNotLoggedInWarning to "계정 설정을 사용하려면 로그인하세요. 앱 언어는 변경 가능합니다.",
     UiTextKey.SettingsVoiceLanguageLabel to "언어",
     UiTextKey.SettingsVoiceSelectLabel to "음성",
@@ -247,7 +244,6 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.LearningGenerate to "생성",
     UiTextKey.LearningRegenerate to "재생성",
     UiTextKey.LearningGenerating to "생성 중...",
-    UiTextKey.LearningOpenSheetTemplate to "{speclanguage} 학습 시트",
     UiTextKey.LearningSheetTitleTemplate to "{speclanguage} 학습 시트",
     UiTextKey.LearningSheetPrimaryTemplate to "주요 언어: {speclanguage}",
     UiTextKey.LearningSheetHistoryCountTemplate to "현재 기록 수: {nowCount} (생성 시: {savedCount})",
@@ -263,7 +259,6 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Quiz
     UiTextKey.QuizTitleTemplate to "퀴즈: {language}",
-    UiTextKey.QuizOpenButton to "📝 퀴즈",
     UiTextKey.QuizGenerateButton to "🔄 퀴즈 생성",
     UiTextKey.QuizGenerating to "⏳ 생성 중...",
     UiTextKey.QuizBlocked to "🚫 차단됨",
@@ -411,7 +406,6 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Friends
     UiTextKey.FriendsTitle to "친구",
-    UiTextKey.FriendsAddButton to "친구 추가",
     UiTextKey.FriendsSearchTitle to "사용자 검색",
     UiTextKey.FriendsSearchPlaceholder to "사용자명 또는 사용자 ID 입력...",
     UiTextKey.FriendsSearchNoResults to "사용자를 찾을 수 없습니다",
@@ -427,7 +421,6 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSentRequestsSection to "보낸 요청 ({count})",
     UiTextKey.FriendsPendingStatus to "대기 중",
     UiTextKey.FriendsCancelRequestButton to "요청 취소",
-    UiTextKey.FriendsUnreadMessageDesc to "메시지 보내기",
     UiTextKey.FriendsDeleteModeButton to "친구 삭제",
     UiTextKey.FriendsDeleteMultipleTitle to "친구 삭제",
     UiTextKey.FriendsDeleteMultipleMessage to "선택한 {count} 명의 친구를 삭제하시겠습니까?",
@@ -459,7 +452,6 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ShareSelectFriendTitle to "친구 선택",
     UiTextKey.ShareSelectFriendMessage to "공유할 친구를 선택하세요:",
     UiTextKey.ShareSuccess to "공유 성공!",
-    UiTextKey.ShareAcceptButton to "수락",
     UiTextKey.ShareDismissButton to "무시",
     UiTextKey.ShareTypeWord to "단어",
     UiTextKey.ShareTypeLearningSheet to "학습 시트",
@@ -549,11 +541,6 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Accessibility
     UiTextKey.AccessibilityDismiss to "닫기",
-    UiTextKey.AccessibilityNewMessages to "새 메시지",
-    UiTextKey.AccessibilityNewReleasesIcon to "새 항목 표시",
-    UiTextKey.AccessibilitySuccessIcon to "성공",
-    UiTextKey.AccessibilityErrorIcon to "오류",
-    UiTextKey.AccessibilitySharedItemTypeIcon to "공유 항목 유형",
     UiTextKey.AccessibilityWordBankExists to "단어장 존재",
 
     // Settings hardcoded
@@ -763,7 +750,6 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yInstructions to "사용 방법",
     UiTextKey.A11yClearText to "텍스트 지우기",
     UiTextKey.A11yAddCustomWords to "사용자 단어 추가",
-    UiTextKey.A11yFilter to "필터",
     UiTextKey.A11ySpeakOriginal to "원문 읽기",
     UiTextKey.A11ySpeakTranslation to "번역 읽기",
     UiTextKey.A11ySpeakExample to "예문 읽기",
@@ -858,8 +844,6 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsMsgUnblocked to "사용자 차단을 해제했습니다.",
     UiTextKey.FriendsMsgUnblockFailed to "차단을 해제하지 못했습니다. 다시 시도해 주세요.",
     UiTextKey.ChatMsgLoadFailed to "메시지를 불러오지 못했습니다. 다시 시도해 주세요.",
-    UiTextKey.ChatMsgBlockFailed to "사용자를 차단하지 못했습니다.",
-    UiTextKey.ChatMsgUnblockFailed to "차단을 해제하지 못했습니다.",
     UiTextKey.ChatMsgTooLong to "메시지는 {max}자를 넘을 수 없습니다",
     UiTextKey.ChatMsgTooFast to "메시지를 너무 빨리 보내고 있습니다. 잠시 기다려 주세요.",
     UiTextKey.ChatMsgSendFailed to "메시지를 보내지 못했습니다",

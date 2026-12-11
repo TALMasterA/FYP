@@ -80,7 +80,7 @@ fun `new feature handles error gracefully`() { ... }
    - `docs/TEST_COVERAGE.md` — if test counts changed
    - `docs/CLOUD_FUNCTIONS_API.md` — if backend contracts changed
    - `README.md` — if user-visible behavior changed
-   - `docs/treeOfImportantfiles.txt` — if files added/removed/renamed
+   - AGENTS.md §3 folder table — if folders added/removed/moved
 
 2. **Update relevant docs in the same task** — Never defer doc updates
 
@@ -110,7 +110,7 @@ Before finalizing, confirm:
 - [ ] Documentation updated if behavior changed
 - [ ] `testDebugUnitTest` passes
 - [ ] `assembleDebug` passes
-- [ ] Tree file updated (if files changed)
+- [ ] AGENTS.md §3 folder table updated (if folders changed)
 
 ## Quality Gates — Required Outcomes
 
@@ -166,5 +166,5 @@ At task completion, report:
 ### Verification Results
 - testDebugUnitTest: PASS/FAIL
 - assembleDebug: PASS/FAIL
-- Tree file: Updated/Not needed
+- Folder table: Updated/Not needed
 ```

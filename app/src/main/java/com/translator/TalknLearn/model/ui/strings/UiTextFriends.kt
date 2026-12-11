@@ -5,8 +5,6 @@ val FriendsScreenTexts: List<String> = listOf(
     // --- Friends System ---
     // FriendsTitle
     "Friends",
-    // FriendsAddButton
-    "Add Friends",
     // FriendsSearchTitle
     "Search Users",
     // FriendsSearchPlaceholder
@@ -38,8 +36,6 @@ val FriendsScreenTexts: List<String> = listOf(
     "Pending",
     // FriendsCancelRequestButton
     "Cancel request",
-    // FriendsUnreadMessageDesc
-    "Send message",
     // FriendsDeleteModeButton
     "Delete friends",
     // FriendsDeleteMultipleTitle
@@ -101,8 +97,6 @@ val FriendsScreenTexts: List<String> = listOf(
     "Choose a friend to share with:",
     // ShareSuccess
     "Successfully shared!",
-    // ShareAcceptButton
-    "Accept",
     // ShareDismissButton
     "Dismiss",
     // ShareTypeWord

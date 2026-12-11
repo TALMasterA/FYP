@@ -73,17 +73,6 @@ class TranslationCacheDataTest {
         assertEquals("prueba", data.entries["key1"]?.translatedText)
     }
 
-    // ── CacheStats ──────────────────────────────────────────────────
-
-    @Test
-    fun `CacheStats computes correctly`() {
-        val stats = CacheStats(totalEntries = 100, validEntries = 80, expiredEntries = 20)
-
-        assertEquals(100, stats.totalEntries)
-        assertEquals(80, stats.validEntries)
-        assertEquals(20, stats.expiredEntries)
-    }
-
     // ── BatchCacheResult ────────────────────────────────────────────
 
     @Test

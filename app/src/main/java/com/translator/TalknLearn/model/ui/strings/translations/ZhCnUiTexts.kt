@@ -52,7 +52,6 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Speech
     UiTextKey.SpeechInputPlaceholder to "在此输入或使用麦克风...",
-    UiTextKey.SpeechTranslatedPlaceholder to "翻译结果将在此显示...",
 
     // Pagination
     UiTextKey.PaginationPrevLabel to "上一页",
@@ -228,13 +227,11 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppVersion to "Talk & Learn Translator v",
     UiTextKey.SettingsSyncInfo to "登录后，您的设置会自动保存并同步到账号。",
     UiTextKey.SettingsThemeTitle to "主题",
-    UiTextKey.SettingsThemeDesc to "选择外观应用方式：跟随系统、浅色、深色或定时。",
     UiTextKey.SettingsThemeSystem to "跟随系统",
     UiTextKey.SettingsThemeLight to "浅色",
     UiTextKey.SettingsThemeDark to "深色",
     UiTextKey.SettingsThemeScheduled to "定时",
     UiTextKey.SettingsResetPW to "点此重置密码",
-    UiTextKey.SettingsQuickLinks to "详细设置",
     UiTextKey.SettingsNotLoggedInWarning to "请先登录以使用账号设置。您仍然可以更改应用语言。",
     UiTextKey.SettingsVoiceLanguageLabel to "语言",
     UiTextKey.SettingsVoiceSelectLabel to "声音",
@@ -247,7 +244,6 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.LearningGenerate to "生成",
     UiTextKey.LearningRegenerate to "重新生成",
     UiTextKey.LearningGenerating to "生成中...",
-    UiTextKey.LearningOpenSheetTemplate to "{speclanguage} 学习表",
     UiTextKey.LearningSheetTitleTemplate to "{speclanguage} 学习表",
     UiTextKey.LearningSheetPrimaryTemplate to "主要语言：{speclanguage}",
     UiTextKey.LearningSheetHistoryCountTemplate to "当前记录数：{nowCount}（生成时：{savedCount}）",
@@ -263,7 +259,6 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Quiz
     UiTextKey.QuizTitleTemplate to "测验：{language}",
-    UiTextKey.QuizOpenButton to "📝 测验",
     UiTextKey.QuizGenerateButton to "🔄 生成测验",
     UiTextKey.QuizGenerating to "⏳ 生成中...",
     UiTextKey.QuizBlocked to "🚫 已阻止",
@@ -411,7 +406,6 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Friends
     UiTextKey.FriendsTitle to "好友",
-    UiTextKey.FriendsAddButton to "添加好友",
     UiTextKey.FriendsSearchTitle to "搜索用户",
     UiTextKey.FriendsSearchPlaceholder to "输入用户名或用户 ID...",
     UiTextKey.FriendsSearchNoResults to "未找到用户",
@@ -427,7 +421,6 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSentRequestsSection to "已发送的请求（{count}）",
     UiTextKey.FriendsPendingStatus to "等待处理",
     UiTextKey.FriendsCancelRequestButton to "取消请求",
-    UiTextKey.FriendsUnreadMessageDesc to "发送消息",
     UiTextKey.FriendsDeleteModeButton to "删除好友",
     UiTextKey.FriendsDeleteMultipleTitle to "移除好友",
     UiTextKey.FriendsDeleteMultipleMessage to "移除所选 {count} 位好友？",
@@ -459,7 +452,6 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ShareSelectFriendTitle to "选择好友",
     UiTextKey.ShareSelectFriendMessage to "选择要分享的好友：",
     UiTextKey.ShareSuccess to "分享成功！",
-    UiTextKey.ShareAcceptButton to "接受",
     UiTextKey.ShareDismissButton to "忽略",
     UiTextKey.ShareTypeWord to "单词",
     UiTextKey.ShareTypeLearningSheet to "学习表",
@@ -549,11 +541,6 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Accessibility
     UiTextKey.AccessibilityDismiss to "忽略",
-    UiTextKey.AccessibilityNewMessages to "新消息",
-    UiTextKey.AccessibilityNewReleasesIcon to "新项目指示",
-    UiTextKey.AccessibilitySuccessIcon to "成功",
-    UiTextKey.AccessibilityErrorIcon to "错误",
-    UiTextKey.AccessibilitySharedItemTypeIcon to "共享项目类型",
     UiTextKey.AccessibilityWordBankExists to "词库已存在",
 
     // Settings hardcoded
@@ -763,7 +750,6 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yInstructions to "使用说明",
     UiTextKey.A11yClearText to "清除文字",
     UiTextKey.A11yAddCustomWords to "添加自定义单词",
-    UiTextKey.A11yFilter to "筛选",
     UiTextKey.A11ySpeakOriginal to "朗读原文",
     UiTextKey.A11ySpeakTranslation to "朗读译文",
     UiTextKey.A11ySpeakExample to "朗读例句",
@@ -858,8 +844,6 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsMsgUnblocked to "已解除屏蔽用户。",
     UiTextKey.FriendsMsgUnblockFailed to "解除屏蔽失败，请重试。",
     UiTextKey.ChatMsgLoadFailed to "加载消息失败，请重试。",
-    UiTextKey.ChatMsgBlockFailed to "屏蔽用户失败。",
-    UiTextKey.ChatMsgUnblockFailed to "解除屏蔽失败。",
     UiTextKey.ChatMsgTooLong to "消息不能超过 {max} 个字符",
     UiTextKey.ChatMsgTooFast to "您发送消息太快了，请稍候。",
     UiTextKey.ChatMsgSendFailed to "发送消息失败",

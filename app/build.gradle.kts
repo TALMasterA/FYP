@@ -146,9 +146,6 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
 
-    // Networking
-    implementation(libs.okhttp)
-
     // Azure/Speech
     implementation(libs.azure.speech.sdk)
     implementation(libs.accompanist.permissions)
@@ -169,7 +166,6 @@ dependencies {
     implementation(libs.kotlinx.coroutines.play.services)
     implementation(libs.firebase.perf)
     implementation(libs.firebase.messaging)
-    implementation(libs.firebase.config)
     implementation(libs.firebase.appcheck.playintegrity)
     debugImplementation(libs.firebase.appcheck.debug)
     debugImplementation(libs.firebase.appdistribution)

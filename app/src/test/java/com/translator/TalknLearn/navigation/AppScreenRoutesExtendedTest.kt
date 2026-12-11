@@ -86,7 +86,6 @@ class AppScreenRoutesExtendedTest {
             AppScreen.Profile.route,
             AppScreen.Favorites.route,
             AppScreen.Shop.route,
-            AppScreen.VoiceSettings.route,
             AppScreen.Feedback.route,
             AppScreen.Friends.route,
             AppScreen.MyProfile.route,

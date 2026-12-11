@@ -289,34 +289,6 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    fun blockFriend() {
-        val userId = currentUserId ?: return
-        viewModelScope.launch {
-            friendsRepository.blockUser(userId, friendId).fold(
-                onSuccess = {
-                    updateUiState { it.copy(isBlocked = true, error = null) }
-                },
-                onFailure = {
-                    updateUiState { it.copy(error = StatusText(UiTextKey.ChatMsgBlockFailed)) }
-                }
-            )
-        }
-    }
-
-    fun unblockFriend() {
-        val userId = currentUserId ?: return
-        viewModelScope.launch {
-            friendsRepository.unblockUser(userId, friendId).fold(
-                onSuccess = {
-                    updateUiState { it.copy(isBlocked = false, error = null) }
-                },
-                onFailure = {
-                    updateUiState { it.copy(error = StatusText(UiTextKey.ChatMsgUnblockFailed)) }
-                }
-            )
-        }
-    }
-
     fun onMessageTextChange(text: String) {
         updateUiState { it.copy(messageText = text) }
         savedStateHandle["draft_message"] = text

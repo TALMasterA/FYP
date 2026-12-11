@@ -60,10 +60,6 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import okhttp3.Cache
-import okhttp3.OkHttpClient
-import java.io.File
-import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
 @Module
@@ -91,26 +87,6 @@ object AppModule {
         }
 
         return firestore
-    }
-
-    @Provides @Singleton
-    fun provideOkHttpClient(@ApplicationContext context: Context): OkHttpClient {
-        // Configure disk cache for network assets (Priority 3 #17: Image/Audio Asset Caching)
-        // Cache size: 50 MB for audio/image assets
-        val cacheDir = File(context.cacheDir, "http_cache")
-        val cache = Cache(
-            directory = cacheDir,
-            maxSize = 50L * 1024L * 1024L // 50 MB
-        )
-
-        return OkHttpClient.Builder()
-            .cache(cache)
-            .addInterceptor(com.translator.TalknLearn.data.network.RequestIdInterceptor()) // §5.1: per-request correlation header
-            .addInterceptor(com.translator.TalknLearn.data.network.CacheInterceptor()) // Add cache interceptor
-            .connectTimeout(30, TimeUnit.SECONDS)
-            .readTimeout(30, TimeUnit.SECONDS)
-            .writeTimeout(30, TimeUnit.SECONDS)
-            .build()
     }
 
     @Provides @Singleton

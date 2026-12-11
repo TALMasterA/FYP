@@ -52,7 +52,6 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Speech
     UiTextKey.SpeechInputPlaceholder to "Saisissez ici ou utilisez le micro...",
-    UiTextKey.SpeechTranslatedPlaceholder to "La traduction apparaîtra ici...",
 
     // Pagination
     UiTextKey.PaginationPrevLabel to "Page précédente",
@@ -228,13 +227,11 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppVersion to "Talk & Learn Translator v",
     UiTextKey.SettingsSyncInfo to "Connecté, les paramètres sont automatiquement sauvegardés et synchronisés.",
     UiTextKey.SettingsThemeTitle to "Thème",
-    UiTextKey.SettingsThemeDesc to "Choisissez l'apparence : Système, Clair, Sombre ou Programmé.",
     UiTextKey.SettingsThemeSystem to "Système",
     UiTextKey.SettingsThemeLight to "Clair",
     UiTextKey.SettingsThemeDark to "Sombre",
     UiTextKey.SettingsThemeScheduled to "Programmé",
     UiTextKey.SettingsResetPW to "Réinitialiser le mot de passe",
-    UiTextKey.SettingsQuickLinks to "Paramètres détaillés",
     UiTextKey.SettingsNotLoggedInWarning to "Connectez-vous pour accéder aux paramètres du compte. Vous pouvez toujours changer la langue de l'app.",
     UiTextKey.SettingsVoiceLanguageLabel to "Langue",
     UiTextKey.SettingsVoiceSelectLabel to "Voix",
@@ -247,7 +244,6 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.LearningGenerate to "Générer",
     UiTextKey.LearningRegenerate to "Régénérer",
     UiTextKey.LearningGenerating to "Génération en cours...",
-    UiTextKey.LearningOpenSheetTemplate to "Fiche de {speclanguage}",
     UiTextKey.LearningSheetTitleTemplate to "Fiche d'apprentissage {speclanguage}",
     UiTextKey.LearningSheetPrimaryTemplate to "Langue principale : {speclanguage}",
     UiTextKey.LearningSheetHistoryCountTemplate to "Enregistrements actuels : {nowCount} (à la génération : {savedCount})",
@@ -263,7 +259,6 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Quiz
     UiTextKey.QuizTitleTemplate to "Quiz : {language}",
-    UiTextKey.QuizOpenButton to "📝 Quiz",
     UiTextKey.QuizGenerateButton to "🔄 Générer un quiz",
     UiTextKey.QuizGenerating to "⏳ Génération...",
     UiTextKey.QuizBlocked to "🚫 Bloqué",
@@ -411,7 +406,6 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Friends
     UiTextKey.FriendsTitle to "Amis",
-    UiTextKey.FriendsAddButton to "Ajouter un ami",
     UiTextKey.FriendsSearchTitle to "Rechercher un utilisateur",
     UiTextKey.FriendsSearchPlaceholder to "Nom d'utilisateur ou ID...",
     UiTextKey.FriendsSearchNoResults to "Aucun utilisateur trouvé",
@@ -427,7 +421,6 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSentRequestsSection to "Demandes envoyées ({count})",
     UiTextKey.FriendsPendingStatus to "En attente",
     UiTextKey.FriendsCancelRequestButton to "Annuler la demande",
-    UiTextKey.FriendsUnreadMessageDesc to "Envoyer un message",
     UiTextKey.FriendsDeleteModeButton to "Supprimer des amis",
     UiTextKey.FriendsDeleteMultipleTitle to "Supprimer des amis",
     UiTextKey.FriendsDeleteMultipleMessage to "Supprimer les {count} amis sélectionnés ?",
@@ -459,7 +452,6 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ShareSelectFriendTitle to "Choisir un ami",
     UiTextKey.ShareSelectFriendMessage to "Sélectionnez un ami pour partager :",
     UiTextKey.ShareSuccess to "Partagé avec succès !",
-    UiTextKey.ShareAcceptButton to "Accepter",
     UiTextKey.ShareDismissButton to "Ignorer",
     UiTextKey.ShareTypeWord to "Mot",
     UiTextKey.ShareTypeLearningSheet to "Fiche d'apprentissage",
@@ -549,11 +541,6 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Accessibility
     UiTextKey.AccessibilityDismiss to "Fermer",
-    UiTextKey.AccessibilityNewMessages to "Nouveaux messages",
-    UiTextKey.AccessibilityNewReleasesIcon to "Indicateur de nouveaux éléments",
-    UiTextKey.AccessibilitySuccessIcon to "Succès",
-    UiTextKey.AccessibilityErrorIcon to "Erreur",
-    UiTextKey.AccessibilitySharedItemTypeIcon to "Type d'élément partagé",
     UiTextKey.AccessibilityWordBankExists to "Banque de mots existante",
 
     // Settings hardcoded
@@ -763,7 +750,6 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yInstructions to "Instructions",
     UiTextKey.A11yClearText to "Effacer le texte",
     UiTextKey.A11yAddCustomWords to "Ajouter des mots personnalisés",
-    UiTextKey.A11yFilter to "Filtrer",
     UiTextKey.A11ySpeakOriginal to "Lire l'original",
     UiTextKey.A11ySpeakTranslation to "Lire la traduction",
     UiTextKey.A11ySpeakExample to "Lire l'exemple",
@@ -865,8 +851,6 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsMsgUnblocked to "Utilisateur débloqué.",
     UiTextKey.FriendsMsgUnblockFailed to "Échec du déblocage de l'utilisateur. Veuillez réessayer.",
     UiTextKey.ChatMsgLoadFailed to "Échec du chargement des messages. Veuillez réessayer.",
-    UiTextKey.ChatMsgBlockFailed to "Échec du blocage de l'utilisateur.",
-    UiTextKey.ChatMsgUnblockFailed to "Échec du déblocage de l'utilisateur.",
     UiTextKey.ChatMsgTooLong to "Le message ne doit pas dépasser {max} caractères",
     UiTextKey.ChatMsgTooFast to "Vous envoyez des messages trop vite. Patientez un instant.",
     UiTextKey.ChatMsgSendFailed to "Échec de l'envoi du message",

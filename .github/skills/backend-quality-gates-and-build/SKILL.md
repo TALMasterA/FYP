@@ -40,4 +40,4 @@ npm run build
 - Coverage gate passed or explicitly documented as blocked.
 - Build gate passed or explicitly documented as blocked.
 - Docs updated when API/behavior/test metrics changed.
-- Tree file updated if skill/test/doc files were added or renamed.
+- AGENTS.md §3 folder table updated if folders were added or moved.

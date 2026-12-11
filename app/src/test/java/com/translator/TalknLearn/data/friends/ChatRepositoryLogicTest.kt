@@ -140,11 +140,6 @@ class ChatRepositoryLogicTest {
         assertTrue(content.length > 2000)
     }
 
-    @Test
-    fun `empty string message is blank`() {
-        assertTrue("".isBlank())
-    }
-
     // ── Unread count math ─────────────────────────────────────────────
 
     @Test

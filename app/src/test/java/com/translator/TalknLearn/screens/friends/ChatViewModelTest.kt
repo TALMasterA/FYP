@@ -45,12 +45,10 @@ import org.mockito.kotlin.*
  * 7. Rate limiter blocks rapid message sends
  * 8. sendMessage over 2000 chars rejected
  * 9. Blocked by friend prevents sending
- * 10. blockFriend updates isBlocked state
- * 11. unblockFriend updates isBlocked state
- * 12. clearError clears error field
- * 13. toggleTranslation flips showTranslation
- * 14. clearConversation empties messages
- * 15. onMessageTextChange updates messageText
+ * 10. clearError clears error field
+ * 11. toggleTranslation flips showTranslation
+ * 12. clearConversation empties messages
+ * 13. onMessageTextChange updates messageText
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class ChatViewModelTest {
@@ -283,34 +281,6 @@ class ChatViewModelTest {
 
         assertNotNull(vm.uiState.value.error)
         assertTrue(vm.uiState.value.error.english()!!.contains("cannot send", ignoreCase = true))
-    }
-
-    // ── blockFriend ─────────────────────────────────────────────────
-
-    @Test
-    fun `blockFriend updates isBlocked state`() = runTest {
-        whenever(friendsRepository.blockUser(eq(UserId("user1")), eq(UserId(friendId)), any())).thenReturn(Result.success(Unit))
-
-        val vm = buildViewModel()
-        authStateFlow.value = AuthState.LoggedIn(testUser)
-
-        vm.blockFriend()
-
-        assertTrue(vm.uiState.value.isBlocked)
-    }
-
-    // ── unblockFriend ───────────────────────────────────────────────
-
-    @Test
-    fun `unblockFriend updates isBlocked state`() = runTest {
-        whenever(friendsRepository.unblockUser(UserId("user1"), UserId(friendId))).thenReturn(Result.success(Unit))
-
-        val vm = buildViewModel()
-        authStateFlow.value = AuthState.LoggedIn(testUser)
-
-        vm.unblockFriend()
-
-        assertFalse(vm.uiState.value.isBlocked)
     }
 
     // ── clearError ──────────────────────────────────────────────────

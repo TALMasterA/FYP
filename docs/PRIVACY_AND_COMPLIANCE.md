@@ -28,7 +28,6 @@ windows, processors, lawful basis, and the right-to-erasure procedure.
 | FCM tokens (server) | 60 days inactive | Cloud Function pruning; see `docs/CLOUD_FUNCTIONS_API.md` |
 | Login / password-reset rate-limit counters | 30 days sliding window | `core/security/RateLimiter` (in-memory, LRU-capped) |
 | Translation + language-detection caches | Cleared on signOut/account-deletion | `SessionDataCleaner.clearSessionData()` |
-| OkHttp HTTP cache (`50 MB`) | Cleared on signOut/account-deletion | `okHttpClient.cache.evictAll()` |
 | Word-bank DataStore | Cleared on `AuthState.LoggedOut` | `AppViewModel` → `wordBankCacheDataStore.invalidateAllForUser` |
 | Audit logs (`AuditLogger`) | Logcat-only (not persisted) | n/a |
 | Firestore subcollection rotation | Until user deletes | manual or via account deletion |

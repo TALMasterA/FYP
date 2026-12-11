@@ -52,7 +52,6 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Speech
     UiTextKey.SpeechInputPlaceholder to "Hier eingeben oder Mikrofon verwenden...",
-    UiTextKey.SpeechTranslatedPlaceholder to "Übersetzung erscheint hier...",
 
     // Pagination
     UiTextKey.PaginationPrevLabel to "Vorherige Seite",
@@ -228,13 +227,11 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppVersion to "Talk & Learn Translator v",
     UiTextKey.SettingsSyncInfo to "Angemeldet, Einstellungen werden automatisch gespeichert und synchronisiert.",
     UiTextKey.SettingsThemeTitle to "Design",
-    UiTextKey.SettingsThemeDesc to "Erscheinungsbild wählen: System, Hell, Dunkel oder Geplant.",
     UiTextKey.SettingsThemeSystem to "System",
     UiTextKey.SettingsThemeLight to "Hell",
     UiTextKey.SettingsThemeDark to "Dunkel",
     UiTextKey.SettingsThemeScheduled to "Geplant",
     UiTextKey.SettingsResetPW to "Passwort zurücksetzen",
-    UiTextKey.SettingsQuickLinks to "Detaillierte Einstellungen",
     UiTextKey.SettingsNotLoggedInWarning to "Melden Sie sich an, um die Kontoeinstellungen zu sehen. Die App-Sprache können Sie weiterhin ändern.",
     UiTextKey.SettingsVoiceLanguageLabel to "Sprache",
     UiTextKey.SettingsVoiceSelectLabel to "Stimme",
@@ -247,7 +244,6 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.LearningGenerate to "Generieren",
     UiTextKey.LearningRegenerate to "Neu generieren",
     UiTextKey.LearningGenerating to "Wird generiert...",
-    UiTextKey.LearningOpenSheetTemplate to "Blatt für {speclanguage}",
     UiTextKey.LearningSheetTitleTemplate to "Lernblatt {speclanguage}",
     UiTextKey.LearningSheetPrimaryTemplate to "Hauptsprache: {speclanguage}",
     UiTextKey.LearningSheetHistoryCountTemplate to "Aktuelle Einträge: {nowCount} (bei Erstellung: {savedCount})",
@@ -263,7 +259,6 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Quiz
     UiTextKey.QuizTitleTemplate to "Quiz: {language}",
-    UiTextKey.QuizOpenButton to "📝 Quiz",
     UiTextKey.QuizGenerateButton to "🔄 Quiz generieren",
     UiTextKey.QuizGenerating to "⏳ Generierung...",
     UiTextKey.QuizBlocked to "🚫 Blockiert",
@@ -411,7 +406,6 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Friends
     UiTextKey.FriendsTitle to "Freunde",
-    UiTextKey.FriendsAddButton to "Freund hinzufügen",
     UiTextKey.FriendsSearchTitle to "Benutzer suchen",
     UiTextKey.FriendsSearchPlaceholder to "Benutzername oder ID...",
     UiTextKey.FriendsSearchNoResults to "Kein Benutzer gefunden",
@@ -427,7 +421,6 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSentRequestsSection to "Gesendete Anfragen ({count})",
     UiTextKey.FriendsPendingStatus to "Ausstehend",
     UiTextKey.FriendsCancelRequestButton to "Anfrage zurückziehen",
-    UiTextKey.FriendsUnreadMessageDesc to "Nachricht senden",
     UiTextKey.FriendsDeleteModeButton to "Freunde löschen",
     UiTextKey.FriendsDeleteMultipleTitle to "Freunde löschen",
     UiTextKey.FriendsDeleteMultipleMessage to "Die {count} ausgewählten Freunde löschen?",
@@ -459,7 +452,6 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ShareSelectFriendTitle to "Freund wählen",
     UiTextKey.ShareSelectFriendMessage to "Wählen Sie einen Freund zum Teilen:",
     UiTextKey.ShareSuccess to "Erfolgreich geteilt!",
-    UiTextKey.ShareAcceptButton to "Annehmen",
     UiTextKey.ShareDismissButton to "Verwerfen",
     UiTextKey.ShareTypeWord to "Wort",
     UiTextKey.ShareTypeLearningSheet to "Lernblatt",
@@ -549,11 +541,6 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Accessibility
     UiTextKey.AccessibilityDismiss to "Schließen",
-    UiTextKey.AccessibilityNewMessages to "Neue Nachrichten",
-    UiTextKey.AccessibilityNewReleasesIcon to "Neue Elemente Anzeige",
-    UiTextKey.AccessibilitySuccessIcon to "Erfolg",
-    UiTextKey.AccessibilityErrorIcon to "Fehler",
-    UiTextKey.AccessibilitySharedItemTypeIcon to "Art des geteilten Elements",
     UiTextKey.AccessibilityWordBankExists to "Wortbank vorhanden",
 
     // Settings hardcoded
@@ -763,7 +750,6 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yInstructions to "Anleitung",
     UiTextKey.A11yClearText to "Text löschen",
     UiTextKey.A11yAddCustomWords to "Eigene Wörter hinzufügen",
-    UiTextKey.A11yFilter to "Filter",
     UiTextKey.A11ySpeakOriginal to "Original vorlesen",
     UiTextKey.A11ySpeakTranslation to "Übersetzung vorlesen",
     UiTextKey.A11ySpeakExample to "Beispiel vorlesen",
@@ -868,8 +854,6 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsMsgUnblocked to "Blockierung aufgehoben.",
     UiTextKey.FriendsMsgUnblockFailed to "Blockierung konnte nicht aufgehoben werden. Bitte erneut versuchen.",
     UiTextKey.ChatMsgLoadFailed to "Nachrichten konnten nicht geladen werden. Bitte erneut versuchen.",
-    UiTextKey.ChatMsgBlockFailed to "Benutzer konnte nicht blockiert werden.",
-    UiTextKey.ChatMsgUnblockFailed to "Blockierung konnte nicht aufgehoben werden.",
     UiTextKey.ChatMsgTooLong to "Die Nachricht darf höchstens {max} Zeichen lang sein",
     UiTextKey.ChatMsgTooFast to "Sie senden Nachrichten zu schnell. Bitte warten Sie kurz.",
     UiTextKey.ChatMsgSendFailed to "Nachricht konnte nicht gesendet werden",

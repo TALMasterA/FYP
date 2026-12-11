@@ -24,7 +24,7 @@ explain why it does not apply.
 
 ### Tree & docs
 
-- [ ] `docs/treeOfImportantfiles.txt` updated (or N/A — no files added / removed / renamed).
+- [ ] AGENTS.md §3 folder table updated (or N/A — no folders added / removed / moved).
 - [ ] `docs/ARCHITECTURE_NOTES.md` updated when invariants or architecture changed (or N/A).
 - [ ] `docs/TEST_COVERAGE.md` and `README.md` test counts match the latest test reports (or N/A if counts are unchanged).
 - [ ] `docs/CLOUD_FUNCTIONS_API.md` matches the named exports in `fyp-backend/functions/src/index.ts` (or N/A — backend API unchanged).
@@ -41,10 +41,10 @@ explain why it does not apply.
 - [ ] `./gradlew :app:assembleDebug` — PASS
 - [ ] If backend changed: `npm run lint`, `npm run test:coverage -- --runInBand`, `npm run build` in `fyp-backend/functions` — PASS
 
-### Dead-code & report truthfulness
+### Dead code & docs truthfulness
 
 - [ ] Every new file / function / dependency is wired into a production code path (no dead code).
-- [ ] No code referenced in the submitted coursework report was removed without an equivalent replacement.
+- [ ] No doc describes a feature that does not actually work.
 
 ## Test counts
 

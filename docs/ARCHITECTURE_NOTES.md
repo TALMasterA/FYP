@@ -53,7 +53,7 @@ graph LR
 **Invariant:** For any prompt that changes repository files, completion requires tree maintenance, docs audit/update, and Android verification.
 
 **Rule:** Follow the end-of-task checklist in `AGENTS.md` §7, the single rules file for agents, before finalizing:
-1. Update `docs/treeOfImportantfiles.txt` when files, structure or important entries change.
+1. Update the AGENTS.md §3 folder table when the folder structure changes.
 2. Update the affected files in `docs/` and `README.md`.
 3. Run `./gradlew :app:testDebugUnitTest`, `:app:assembleDebug`, `:app:detekt` and `:app:verifyRoborazziDebug`.
 4. Report the outcomes in the summary.
@@ -280,8 +280,6 @@ ThrottledLaunchedEffect(key = refreshTrigger, intervalMillis = 1000L) { refreshD
 **App Check enforcement (§2.3):** `FYPApplication.onCreate()` installs Firebase App Check before any Firestore/Functions client is built. Release builds use the Play Integrity provider; debug builds (`BuildConfig.DEBUG`) use the Debug provider. The debug secret is read from gitignored `local.properties` (`appCheckDebugToken`) or CI's `APP_CHECK_DEBUG_TOKEN`, emitted as `BuildConfig.APP_CHECK_DEBUG_TOKEN`, and supplied to Firebase through `DebugAppCheckSecretRegistrar` / `InternalDebugSecretProvider`. If no token is configured, the Firebase SDK falls back to a generated debug secret that must be registered in the Firebase console. All 8 v2 callable Cloud Functions (`getSpeechToken`, `translateText`, `translateTexts`, `detectLanguage`, `generateLearningContent`, `awardQuizCoins`, `spendCoins`, `deleteAccountAndData`) are created through `onAppCheckCall`, which injects `enforceAppCheck: true`; `app-check-wrapper.test.ts` blocks direct production imports of `onCall` / `onRequest`.
 
 **Audit logging PII:** `AuditLogger.logLoginFailed()` and `logPasswordResetRequested()` obfuscate email addresses before logging to Crashlytics (first 2 chars + domain only).
-
-**CacheInterceptor safety:** `CacheInterceptor` skips caching for requests carrying an `Authorization` header to avoid persisting sensitive authenticated responses.
 
 **Encoding order in `escapeForDisplay()`:** `&` → `&amp;` (FIRST), then `<`, `>`, `"`, `'`, `/`. Backward-compatible reader-side `decodeLegacyHtml()` reverses entities in the OPPOSITE order (`&amp;` LAST) to safely unwrap data that was double-encoded by the pre-§2.7 `sanitizeInput`. It is applied at `ChatViewModel.loadMessages` and `CustomWordsViewModel.loadCustomWords`.
 
@@ -833,7 +831,7 @@ The following components cannot be unit tested due to Android framework dependen
 3. **FirestoreHistoryRepository.save() / saveBatch():** Defensive repository-level guard that logs a warning and silently drops records where `sourceLang == targetLang`.
 4. **rebuildLanguageCountsCache:** Uses `setOf(sourceLang, targetLang)` (not `listOf`) to prevent double-counting if a same-language record exists in Firestore from before this guard.
 
-**Guard:** `SpeechViewModelTest.translate with same from and to language does not save history`, `SpeechViewModelTest.translate auto-detect resolving to target language does not save history`, `FirestoreHistoryRepositoryLogicTest.rebuild counts does not double-count when sourceLang equals targetLang`.
+**Guard:** `SpeechViewModelTest.translate with same from and to language does not save history`, `SpeechViewModelTest.translate auto-detect resolving to target language does not save history`. Rule 4 has no unit test: the old one checked a copy of the counting code, not `FirestoreHistoryRepository` itself, and was removed in the cleanup pass.
 
 ---
 

@@ -19,7 +19,6 @@ sealed class AppScreen(val route: String) {
     object Profile : AppScreen("profile")
     object Favorites : AppScreen("favorites")
     object Shop : AppScreen("shop")
-    object VoiceSettings : AppScreen("voice_settings")
     object Feedback : AppScreen("feedback")
     object Friends : AppScreen("friends")
     object MyProfile : AppScreen("my_profile")

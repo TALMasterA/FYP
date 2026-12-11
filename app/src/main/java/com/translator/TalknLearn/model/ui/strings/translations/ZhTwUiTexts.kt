@@ -52,7 +52,6 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Speech
     UiTextKey.SpeechInputPlaceholder to "在此輸入或使用麥克風...",
-    UiTextKey.SpeechTranslatedPlaceholder to "翻譯結果將顯示於此...",
 
     // Pagination
     UiTextKey.PaginationPrevLabel to "上一頁",
@@ -228,13 +227,11 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppVersion to "Talk & Learn Translator v",
     UiTextKey.SettingsSyncInfo to "登入後，您的設定會自動儲存並同步至帳號。",
     UiTextKey.SettingsThemeTitle to "主題",
-    UiTextKey.SettingsThemeDesc to "選擇外觀套用方式：跟隨系統、淺色、深色或排程。",
     UiTextKey.SettingsThemeSystem to "跟隨系統",
     UiTextKey.SettingsThemeLight to "淺色",
     UiTextKey.SettingsThemeDark to "深色",
     UiTextKey.SettingsThemeScheduled to "排程",
     UiTextKey.SettingsResetPW to "在此重設密碼",
-    UiTextKey.SettingsQuickLinks to "詳細設定",
     UiTextKey.SettingsNotLoggedInWarning to "請先登入以使用帳號設定。您仍可更改應用程式語言。",
     UiTextKey.SettingsVoiceLanguageLabel to "語言",
     UiTextKey.SettingsVoiceSelectLabel to "語音",
@@ -247,7 +244,6 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.LearningGenerate to "生成",
     UiTextKey.LearningRegenerate to "重新生成",
     UiTextKey.LearningGenerating to "生成中...",
-    UiTextKey.LearningOpenSheetTemplate to "{speclanguage} 學習表",
     UiTextKey.LearningSheetTitleTemplate to "{speclanguage} 學習表",
     UiTextKey.LearningSheetPrimaryTemplate to "主要語言：{speclanguage}",
     UiTextKey.LearningSheetHistoryCountTemplate to "目前紀錄數：{nowCount}（生成時：{savedCount}）",
@@ -263,7 +259,6 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Quiz
     UiTextKey.QuizTitleTemplate to "測驗：{language}",
-    UiTextKey.QuizOpenButton to "📝 測驗",
     UiTextKey.QuizGenerateButton to "🔄 生成測驗",
     UiTextKey.QuizGenerating to "⏳ 生成中...",
     UiTextKey.QuizBlocked to "🚫 已封鎖",
@@ -411,7 +406,6 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Friends
     UiTextKey.FriendsTitle to "好友",
-    UiTextKey.FriendsAddButton to "新增好友",
     UiTextKey.FriendsSearchTitle to "搜尋用戶",
     UiTextKey.FriendsSearchPlaceholder to "輸入用戶名稱或用戶 ID...",
     UiTextKey.FriendsSearchNoResults to "找不到用戶",
@@ -427,7 +421,6 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSentRequestsSection to "已送出的請求（{count}）",
     UiTextKey.FriendsPendingStatus to "待處理",
     UiTextKey.FriendsCancelRequestButton to "取消請求",
-    UiTextKey.FriendsUnreadMessageDesc to "發送訊息",
     UiTextKey.FriendsDeleteModeButton to "刪除好友",
     UiTextKey.FriendsDeleteMultipleTitle to "移除好友",
     UiTextKey.FriendsDeleteMultipleMessage to "移除所選 {count} 位好友？",
@@ -459,7 +452,6 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ShareSelectFriendTitle to "選擇好友",
     UiTextKey.ShareSelectFriendMessage to "選擇要分享的好友：",
     UiTextKey.ShareSuccess to "分享成功！",
-    UiTextKey.ShareAcceptButton to "接受",
     UiTextKey.ShareDismissButton to "忽略",
     UiTextKey.ShareTypeWord to "單字",
     UiTextKey.ShareTypeLearningSheet to "學習表",
@@ -549,11 +541,6 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Accessibility
     UiTextKey.AccessibilityDismiss to "忽略",
-    UiTextKey.AccessibilityNewMessages to "新訊息",
-    UiTextKey.AccessibilityNewReleasesIcon to "新項目指示器",
-    UiTextKey.AccessibilitySuccessIcon to "成功",
-    UiTextKey.AccessibilityErrorIcon to "錯誤",
-    UiTextKey.AccessibilitySharedItemTypeIcon to "共享項目類型",
     UiTextKey.AccessibilityWordBankExists to "單字庫已存在",
 
     // Settings hardcoded
@@ -763,7 +750,6 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yInstructions to "使用說明",
     UiTextKey.A11yClearText to "清除文字",
     UiTextKey.A11yAddCustomWords to "新增自訂單字",
-    UiTextKey.A11yFilter to "篩選",
     UiTextKey.A11ySpeakOriginal to "朗讀原文",
     UiTextKey.A11ySpeakTranslation to "朗讀翻譯",
     UiTextKey.A11ySpeakExample to "朗讀例句",
@@ -858,8 +844,6 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsMsgUnblocked to "已解除封鎖用戶。",
     UiTextKey.FriendsMsgUnblockFailed to "解除封鎖失敗，請再試一次。",
     UiTextKey.ChatMsgLoadFailed to "載入訊息失敗，請再試一次。",
-    UiTextKey.ChatMsgBlockFailed to "封鎖用戶失敗。",
-    UiTextKey.ChatMsgUnblockFailed to "解除封鎖失敗。",
     UiTextKey.ChatMsgTooLong to "訊息不可超過 {max} 個字元",
     UiTextKey.ChatMsgTooFast to "您傳送訊息太快了，請稍候。",
     UiTextKey.ChatMsgSendFailed to "傳送訊息失敗",

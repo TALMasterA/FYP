@@ -79,8 +79,8 @@ Every created skill should usually include:
 
 When a new shared repo skill is created:
 
-1. Update `docs/MCP_SKILLS_PLAYBOOK.md` if the skill changes the recommended skill/tooling workflow.
-2. Update `docs/treeOfImportantfiles.txt` when files are added, removed, or renamed.
+1. Update AGENTS.md if the skill changes the recommended workflow.
+2. Update the AGENTS.md §3 folder table when folders are added, removed, or moved.
 3. Review whether `README.md` or another docs file also needs an update.
 4. Run required repository verification before finalizing:
 ```bash

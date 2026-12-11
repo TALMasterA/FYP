@@ -52,7 +52,6 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Speech
     UiTextKey.SpeechInputPlaceholder to "Taip di sini atau guna mikrofon...",
-    UiTextKey.SpeechTranslatedPlaceholder to "Terjemahan akan muncul di sini...",
 
     // Pagination
     UiTextKey.PaginationPrevLabel to "Sebelum",
@@ -228,13 +227,11 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppVersion to "Talk & Learn Translator v",
     UiTextKey.SettingsSyncInfo to "Log masuk. Tetapan disimpan dan diselaraskan secara auto",
     UiTextKey.SettingsThemeTitle to "Tema",
-    UiTextKey.SettingsThemeDesc to "Pilih tema: Sistem, Cerah, Gelap, atau Berjadual",
     UiTextKey.SettingsThemeSystem to "Sistem",
     UiTextKey.SettingsThemeLight to "Cerah",
     UiTextKey.SettingsThemeDark to "Gelap",
     UiTextKey.SettingsThemeScheduled to "Berjadual",
     UiTextKey.SettingsResetPW to "Tetapkan semula kata laluan",
-    UiTextKey.SettingsQuickLinks to "Tetapan lain",
     UiTextKey.SettingsNotLoggedInWarning to "Log masuk untuk melihat tetapan akaun. Bahasa aplikasi boleh ditukar tanpa log masuk",
     UiTextKey.SettingsVoiceLanguageLabel to "Bahasa",
     UiTextKey.SettingsVoiceSelectLabel to "Suara",
@@ -247,7 +244,6 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.LearningGenerate to "Jana",
     UiTextKey.LearningRegenerate to "Jana semula",
     UiTextKey.LearningGenerating to "Menjana...",
-    UiTextKey.LearningOpenSheetTemplate to "Bahan {speclanguage}",
     UiTextKey.LearningSheetTitleTemplate to "Bahan pembelajaran {speclanguage}",
     UiTextKey.LearningSheetPrimaryTemplate to "Bahasa utama: {speclanguage}",
     UiTextKey.LearningSheetHistoryCountTemplate to "Kiraan semasa: {nowCount} (semasa jana: {savedCount})",
@@ -263,7 +259,6 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Quiz
     UiTextKey.QuizTitleTemplate to "Kuiz: {language}",
-    UiTextKey.QuizOpenButton to "📝 Kuiz",
     UiTextKey.QuizGenerateButton to "🔄 Jana kuiz",
     UiTextKey.QuizGenerating to "⏳ Menjana...",
     UiTextKey.QuizBlocked to "🚫 Disekat",
@@ -411,7 +406,6 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Friends
     UiTextKey.FriendsTitle to "Kawan",
-    UiTextKey.FriendsAddButton to "Tambah kawan",
     UiTextKey.FriendsSearchTitle to "Cari pengguna",
     UiTextKey.FriendsSearchPlaceholder to "Nama pengguna atau ID...",
     UiTextKey.FriendsSearchNoResults to "Tiada pengguna ditemui",
@@ -427,7 +421,6 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSentRequestsSection to "Dihantar ({count})",
     UiTextKey.FriendsPendingStatus to "Menunggu",
     UiTextKey.FriendsCancelRequestButton to "Batal permintaan",
-    UiTextKey.FriendsUnreadMessageDesc to "Hantar mesej",
     UiTextKey.FriendsDeleteModeButton to "Padam kawan",
     UiTextKey.FriendsDeleteMultipleTitle to "Padam kawan",
     UiTextKey.FriendsDeleteMultipleMessage to "Padam {count} kawan terpilih?",
@@ -459,7 +452,6 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ShareSelectFriendTitle to "Pilih kawan",
     UiTextKey.ShareSelectFriendMessage to "Pilih kawan untuk berkongsi:",
     UiTextKey.ShareSuccess to "Berjaya dikongsi!",
-    UiTextKey.ShareAcceptButton to "Terima",
     UiTextKey.ShareDismissButton to "Tolak",
     UiTextKey.ShareTypeWord to "Perkataan",
     UiTextKey.ShareTypeLearningSheet to "Bahan pembelajaran",
@@ -549,11 +541,6 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Accessibility
     UiTextKey.AccessibilityDismiss to "Tolak",
-    UiTextKey.AccessibilityNewMessages to "Mesej baru",
-    UiTextKey.AccessibilityNewReleasesIcon to "Penunjuk item baru",
-    UiTextKey.AccessibilitySuccessIcon to "Berjaya",
-    UiTextKey.AccessibilityErrorIcon to "Ralat",
-    UiTextKey.AccessibilitySharedItemTypeIcon to "Jenis item berkongsi",
     UiTextKey.AccessibilityWordBankExists to "Bank perkataan wujud",
 
     // Settings hardcoded
@@ -763,7 +750,6 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yInstructions to "Arahan",
     UiTextKey.A11yClearText to "Kosongkan teks",
     UiTextKey.A11yAddCustomWords to "Tambah perkataan sendiri",
-    UiTextKey.A11yFilter to "Tapis",
     UiTextKey.A11ySpeakOriginal to "Sebut teks asal",
     UiTextKey.A11ySpeakTranslation to "Sebut terjemahan",
     UiTextKey.A11ySpeakExample to "Sebut contoh",
@@ -864,8 +850,6 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsMsgUnblocked to "Pengguna dinyahsekat.",
     UiTextKey.FriendsMsgUnblockFailed to "Gagal menyahsekat pengguna. Sila cuba lagi.",
     UiTextKey.ChatMsgLoadFailed to "Gagal memuatkan mesej. Sila cuba lagi.",
-    UiTextKey.ChatMsgBlockFailed to "Gagal menyekat pengguna.",
-    UiTextKey.ChatMsgUnblockFailed to "Gagal menyahsekat pengguna.",
     UiTextKey.ChatMsgTooLong to "Mesej tidak boleh melebihi {max} aksara",
     UiTextKey.ChatMsgTooFast to "Anda menghantar mesej terlalu cepat. Sila tunggu sebentar.",
     UiTextKey.ChatMsgSendFailed to "Gagal menghantar mesej",

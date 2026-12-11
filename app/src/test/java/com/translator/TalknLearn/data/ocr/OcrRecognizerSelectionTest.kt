@@ -1,175 +1,149 @@
 package com.translator.TalknLearn.data.ocr
 
+import com.translator.TalknLearn.model.OcrScript
+import org.junit.Assert.assertEquals
 import org.junit.Test
-import org.junit.Assert.*
 
 /**
- * Tests for MLKitOcrRepository's script recognizer selection logic.
- *
- * The recognizer selection maps language code prefixes (first 2 chars)
- * to one of four recognizer types: Latin, Chinese, Japanese, Korean.
- *
- * Since the actual ML Kit recognizers are Android-dependent, we test
- * the mapping logic independently.
+ * Tests the language-to-script choice that `MLKitOcrRepository` uses to pick
+ * its ML Kit recognizer ([OcrScript.forLanguage]).
  */
 class OcrRecognizerSelectionTest {
-
-    companion object {
-        private const val LANGUAGE_PREFIX_LENGTH = 2
-    }
-
-    /**
-     * Replicate the recognizer selection logic from MLKitOcrRepository.
-     * Returns the recognizer name as a string for testing purposes.
-     */
-    private fun selectRecognizer(languageCode: String?): String {
-        return when (languageCode?.lowercase()?.take(LANGUAGE_PREFIX_LENGTH)) {
-            "zh" -> "chinese"
-            "ja" -> "japanese"
-            "ko" -> "korean"
-            else -> "latin"
-        }
-    }
 
     // --- Chinese script ---
 
     @Test
     fun `zh-HK selects Chinese recognizer`() {
-        assertEquals("chinese", selectRecognizer("zh-HK"))
+        assertEquals(OcrScript.CHINESE, OcrScript.forLanguage("zh-HK"))
     }
 
     @Test
     fun `zh-TW selects Chinese recognizer`() {
-        assertEquals("chinese", selectRecognizer("zh-TW"))
+        assertEquals(OcrScript.CHINESE, OcrScript.forLanguage("zh-TW"))
     }
 
     @Test
     fun `zh-CN selects Chinese recognizer`() {
-        assertEquals("chinese", selectRecognizer("zh-CN"))
+        assertEquals(OcrScript.CHINESE, OcrScript.forLanguage("zh-CN"))
     }
 
     @Test
     fun `zh lowercase selects Chinese recognizer`() {
-        assertEquals("chinese", selectRecognizer("zh"))
+        assertEquals(OcrScript.CHINESE, OcrScript.forLanguage("zh"))
     }
 
     // --- Japanese script ---
 
     @Test
     fun `ja-JP selects Japanese recognizer`() {
-        assertEquals("japanese", selectRecognizer("ja-JP"))
+        assertEquals(OcrScript.JAPANESE, OcrScript.forLanguage("ja-JP"))
     }
 
     @Test
     fun `ja lowercase selects Japanese recognizer`() {
-        assertEquals("japanese", selectRecognizer("ja"))
+        assertEquals(OcrScript.JAPANESE, OcrScript.forLanguage("ja"))
     }
 
     // --- Korean script ---
 
     @Test
     fun `ko-KR selects Korean recognizer`() {
-        assertEquals("korean", selectRecognizer("ko-KR"))
+        assertEquals(OcrScript.KOREAN, OcrScript.forLanguage("ko-KR"))
     }
 
     @Test
     fun `ko lowercase selects Korean recognizer`() {
-        assertEquals("korean", selectRecognizer("ko"))
+        assertEquals(OcrScript.KOREAN, OcrScript.forLanguage("ko"))
     }
 
     // --- Latin script (default) ---
 
     @Test
     fun `en-US selects Latin recognizer`() {
-        assertEquals("latin", selectRecognizer("en-US"))
+        assertEquals(OcrScript.LATIN, OcrScript.forLanguage("en-US"))
     }
 
     @Test
     fun `fr-FR selects Latin recognizer`() {
-        assertEquals("latin", selectRecognizer("fr-FR"))
+        assertEquals(OcrScript.LATIN, OcrScript.forLanguage("fr-FR"))
     }
 
     @Test
     fun `de-DE selects Latin recognizer`() {
-        assertEquals("latin", selectRecognizer("de-DE"))
+        assertEquals(OcrScript.LATIN, OcrScript.forLanguage("de-DE"))
     }
 
     @Test
     fun `es-ES selects Latin recognizer`() {
-        assertEquals("latin", selectRecognizer("es-ES"))
+        assertEquals(OcrScript.LATIN, OcrScript.forLanguage("es-ES"))
     }
 
     @Test
     fun `id-ID selects Latin recognizer`() {
-        assertEquals("latin", selectRecognizer("id-ID"))
+        assertEquals(OcrScript.LATIN, OcrScript.forLanguage("id-ID"))
     }
 
     @Test
     fun `vi-VN selects Latin recognizer`() {
-        assertEquals("latin", selectRecognizer("vi-VN"))
+        assertEquals(OcrScript.LATIN, OcrScript.forLanguage("vi-VN"))
     }
 
     @Test
     fun `th-TH selects Latin recognizer`() {
-        assertEquals("latin", selectRecognizer("th-TH"))
+        assertEquals(OcrScript.LATIN, OcrScript.forLanguage("th-TH"))
     }
 
     @Test
     fun `pt-BR selects Latin recognizer`() {
-        assertEquals("latin", selectRecognizer("pt-BR"))
+        assertEquals(OcrScript.LATIN, OcrScript.forLanguage("pt-BR"))
     }
 
     // --- Edge cases ---
 
     @Test
     fun `null language code defaults to Latin`() {
-        assertEquals("latin", selectRecognizer(null))
+        assertEquals(OcrScript.LATIN, OcrScript.forLanguage(null))
     }
 
     @Test
     fun `empty language code defaults to Latin`() {
-        assertEquals("latin", selectRecognizer(""))
+        assertEquals(OcrScript.LATIN, OcrScript.forLanguage(""))
     }
 
     @Test
     fun `case insensitive - uppercase ZH selects Chinese`() {
-        assertEquals("chinese", selectRecognizer("ZH-HK"))
+        assertEquals(OcrScript.CHINESE, OcrScript.forLanguage("ZH-HK"))
     }
 
     @Test
     fun `case insensitive - uppercase JA selects Japanese`() {
-        assertEquals("japanese", selectRecognizer("JA-JP"))
+        assertEquals(OcrScript.JAPANESE, OcrScript.forLanguage("JA-JP"))
     }
 
     @Test
     fun `case insensitive - uppercase KO selects Korean`() {
-        assertEquals("korean", selectRecognizer("KO-KR"))
+        assertEquals(OcrScript.KOREAN, OcrScript.forLanguage("KO-KR"))
     }
 
     @Test
     fun `unknown language code defaults to Latin`() {
-        assertEquals("latin", selectRecognizer("xx-YY"))
-    }
-
-    @Test
-    fun `LANGUAGE_PREFIX_LENGTH is 2`() {
-        assertEquals(2, LANGUAGE_PREFIX_LENGTH)
+        assertEquals(OcrScript.LATIN, OcrScript.forLanguage("xx-YY"))
     }
 
     @Test
     fun `all 17 supported languages map to correct recognizer`() {
         val expectedMappings = mapOf(
-            "en-US" to "latin",
-            "zh-TW" to "chinese", "zh-HK" to "chinese", "zh-CN" to "chinese",
-            "ja-JP" to "japanese",
-            "ko-KR" to "korean",
-            "fr-FR" to "latin", "de-DE" to "latin", "es-ES" to "latin",
-            "id-ID" to "latin", "vi-VN" to "latin", "th-TH" to "latin",
-            "fil-PH" to "latin", "ms-MY" to "latin",
-            "pt-BR" to "latin", "it-IT" to "latin", "ru-RU" to "latin"
+            "en-US" to OcrScript.LATIN,
+            "zh-TW" to OcrScript.CHINESE, "zh-HK" to OcrScript.CHINESE, "zh-CN" to OcrScript.CHINESE,
+            "ja-JP" to OcrScript.JAPANESE,
+            "ko-KR" to OcrScript.KOREAN,
+            "fr-FR" to OcrScript.LATIN, "de-DE" to OcrScript.LATIN, "es-ES" to OcrScript.LATIN,
+            "id-ID" to OcrScript.LATIN, "vi-VN" to OcrScript.LATIN, "th-TH" to OcrScript.LATIN,
+            "fil-PH" to OcrScript.LATIN, "ms-MY" to OcrScript.LATIN,
+            "pt-BR" to OcrScript.LATIN, "it-IT" to OcrScript.LATIN, "ru-RU" to OcrScript.LATIN
         )
         expectedMappings.forEach { (code, expected) ->
-            assertEquals("$code should use $expected recognizer", expected, selectRecognizer(code))
+            assertEquals("$code should use $expected", expected, OcrScript.forLanguage(code))
         }
     }
 }
