@@ -68,7 +68,7 @@ The deletion path has three Android regression guards.
 2. `BackupRulesGuardTest` asserts backup and device-transfer XML excludes still
    cover `secure_prefs.xml`, DataStore caches, and the HTTP cache.
 3. `SessionDataCleanerRegistrationTest` asserts the on-device cleanup
-   target list (currently `secureStorage`, `okHttpClient`, `translationCache`,
+   target list (`secureStorage`, `translationCache`, and
    `languageDetectionCache`) is complete.
 
 Server-side deletion processes the enumerated user subcollections, including nested payloads under existing inbox items, then removes profile documents, lookup documents, the user document and the Firebase Auth account. Shared chat threads, copies previously sent to other accounts, historical orphaned inbox payloads, feedback, provider records and retained logs need separate retention handling. The app runs session cleanup after logout and successful deletion.

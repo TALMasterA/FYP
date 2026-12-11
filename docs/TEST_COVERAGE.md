@@ -21,7 +21,9 @@ Measured on 2026-11-28 HKT. Baseline `13d37d3d4c84590fc56429782d159ec890f92df6`.
 | Backend lines | 94.85% | 95.61% |
 | Firestore emulator | No executed suite | 5 passed |
 
-**Current Android count (2026-12-11, cleanup pass):** `testDebugUnitTest` reports **220 suites and 2,333 tests**, including 68 screenshot tests, now run with `-Proborazzi.test.verify=true` in CI. 470 tests were removed: 457 checked a copy of the logic inside the test (or a fake, or a constant against itself) instead of the app code, and 13 tested the removed OkHttp interceptors. See the roadmap "Cleanup pass". The Kover figures in the table above are from before this pass.
+**Current Android count (2026-12-11, cleanup follow-up #143).** `testDebugUnitTest` reports **221 suites and 2,334 tests**, with 0 failures, 0 errors and 0 skipped. `PersistentRateLimiterTest` checks the four production scope names stored on devices. CI verifies the 68 screenshot tests with `-Proborazzi.test.verify=true`.
+
+**Previous Android count (2026-12-11, cleanup pass):** `testDebugUnitTest` reports **220 suites and 2,333 tests**, including 68 screenshot tests, now run with `-Proborazzi.test.verify=true` in CI. 470 tests were removed: 457 checked a copy of the logic inside the test (or a fake, or a constant against itself) instead of the app code, and 13 tested the removed OkHttp interceptors. See the roadmap "Cleanup pass". The Kover figures in the table above are from before this pass.
 
 **Previous count (2026-12-09, Learning screen fix #137):** `testDebugUnitTest` reports **244 suites and 2,803 tests**, with 0 failures, 0 errors and 0 skipped, including 68 screenshot tests. New: `LearningViewModelTest` gains `cards appear when another screen loads the shared counts later` and `manual refresh that replaces a running metadata load shows no error`; `WordBankViewModelTest` gains `clusters appear when another screen loads the shared counts later`. No screenshot changed.
 

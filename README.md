@@ -125,7 +125,7 @@ Backend callables are created through `functionWrappers.ts`, so App Check stays 
 cd fyp-backend/functions && npm ci && npm run lint && npm run build && npm run test:coverage -- --runInBand
 ```
 
-- **Android:** 220 test suites, 2,333 unit tests (from the latest `testDebugUnitTest` report, including 68 Roborazzi screenshot tests that CI checks against the saved images); Kover line coverage 82.93% when last measured on 2026-11-28 (35% CI floor, non-blocking).
+- **Android:** 221 test suites, 2,334 unit tests (from the latest `testDebugUnitTest` report, including 68 Roborazzi screenshot tests that CI checks against the saved images). Kover line coverage was 82.93% when last measured on 2026-11-28 (35% CI floor, non-blocking).
 - **Backend:** 18 Jest suites, 214 tests plus 6 Firestore emulator cases.
 - **CI (`ci.yml`)** runs the Android tests with the screenshot check, Detekt, the debug APK build, and the backend lint, build, Jest coverage (90/78/90/90 threshold) and Firestore emulator tests. Pull requests build with the mock Firebase config. **CodeQL (`codeql.yml`)** runs semantic analysis when enabled.
 - Screenshot tests use Roborazzi with Robolectric, so no emulator is needed ([ADR 0006](docs/adr/0006-roborazzi-screenshot-tests.md)). The tests are in `app/src/test/java/com/translator/TalknLearn/screenshots/` and the images in `app/src/test/screenshots/`.
@@ -145,6 +145,7 @@ The FYP has been graded. The current work is portfolio polish: the redesign plus
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
   - Only 8 screens have a 200% font screenshot; the others need a check on a device.
 - **Cleanup pass (merged in #139):** tests that only checked copies of app logic, the unused OkHttp client, 16 unused UI text keys and four old docs are removed, CI now runs the screenshot check, and this README is reorganised for visitors. See the [roadmap](docs/ROADMAP.md) "Cleanup pass".
+- **Cleanup follow-up (merged in #143).** The rate limiter's persisted scope names have a regression test. The privacy and screenshot testing docs reflect the current cleanup targets and CI settings.
 - **In progress:** nothing on `main`. Open work is in draft pull requests on GitHub.
 - **Next:** release 3.1.0 on Google Play once both history indexes show "Enabled" ([release checklist](docs/GOOGLE_PLAY_RELEASE_CHECKLIST.md)). Two cleanup items need a local Android build: merging the "Profile" and "My profile" screens, and shrinking the old Detekt baseline. After that, the "Later" items in the [roadmap](docs/ROADMAP.md) (they need a backend deploy or paid calls, so only with the owner's approval).
 

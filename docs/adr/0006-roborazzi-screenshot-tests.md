@@ -56,6 +56,6 @@ tests. These tests run on the JVM as part of `testDebugUnitTest`.
 
 ### Follow-ups
 
-- CI runs the screenshot tests as part of `testDebugUnitTest` but does not compare images yet. Once a few PRs show the images are stable on the CI runner, change the CI test step to `verifyRoborazziDebug` and upload the diff images when it fails.
+- CI verifies screenshots with `./gradlew testDebugUnitTest -Proborazzi.test.verify=true` and uploads the diff images on failure. For local verification, use the same flag or run `./gradlew :app:verifyRoborazziDebug`.
 - In Phase 2, add screenshots at 200% font scale once the design system lands.
 - Consider generating screenshots from `@Preview`s automatically (the Roborazzi preview scanner) when there are many previews.
