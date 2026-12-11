@@ -41,10 +41,10 @@ explain why it does not apply.
 - [ ] `./gradlew :app:assembleDebug` — PASS
 - [ ] If backend changed: `npm run lint`, `npm run test:coverage -- --runInBand`, `npm run build` in `fyp-backend/functions` — PASS
 
-### Dead-code & report truthfulness
+### Dead code & docs truthfulness
 
 - [ ] Every new file / function / dependency is wired into a production code path (no dead code).
-- [ ] No code referenced in the submitted coursework report was removed without an equivalent replacement.
+- [ ] No doc describes a feature that does not actually work.
 
 ## Test counts
 

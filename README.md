@@ -1,44 +1,19 @@
-# FYP - Translation & Learning App
+# TalknLearn: speak, translate and learn
 
-An Android-based translation and language learning application with AI-powered features.
+TalknLearn is an Android app that translates speech, typed text and photos, and turns your own translations into lessons: AI-written learning sheets, quizzes, a word bank and spaced-repetition review. Friends can chat with automatic translation and share words with each other. The app itself is available in 17 languages.
 
-Develop in Android Studio, Android ONLY.
+It started as a final year project at Hong Kong Baptist University and has been graded. It is now a portfolio project: a full UI/UX redesign and client-only learning features were added after grading.
 
-Poster Showcase: [Click here](https://fyp.comp.hkbu.edu.hk/poster/2025/poster.php?id=935)
+[Project poster](https://fyp.comp.hkbu.edu.hk/poster/2025/poster.php?id=935) · Android 8.0 (API 26) and later · version 3.1.0
 
-**For AI agents and contributors:** read [AGENTS.md](AGENTS.md) first. It holds the rules, the checks to run and the invariants.
+![CI](https://github.com/TALMasterA/FYP/actions/workflows/ci.yml/badge.svg)
+![CodeQL](https://github.com/TALMasterA/FYP/actions/workflows/codeql.yml/badge.svg)
 
-**Quick start**
-- **Install:** JDK 17, Android SDK Platform 36, Node 24. Copy `ci/google-services-mock.json` to `app/google-services.json`. Full steps: [installation guide](INSTALLATION_GUIDE.md).
-- **Run:** open the root folder in Android Studio and run the `app` module on an emulator or device (API 26+). Live sign-in and data need the operator's Firebase config and an App Check debug token (see [Development Setup](#-development-setup)).
-- **Test:** `./gradlew :app:testDebugUnitTest :app:detekt :app:verifyRoborazziDebug`; backend: `cd fyp-backend/functions && npm ci && npm run lint && npm run build && npm run test:coverage -- --runInBand`.
-- **Build:** `./gradlew :app:assembleDebug`.
-- **Deploy:** the backend with `firebase deploy --only <target> --project <project-id>`, only with the owner's approval ([demo spending](docs/DEMO_SPENDING.md)); the Android app through the [Google Play release checklist](docs/GOOGLE_PLAY_RELEASE_CHECKLIST.md).
+**AI agents and contributors:** read [AGENTS.md](AGENTS.md) first. It holds the rules, the checks to run and the invariants.
 
---------------------------------------------------------------
+## Screenshots
 
-## 📌 Current status
-
-The FYP has been graded. The current work is **portfolio polish**: a full UI/UX redesign plus client-only learning features. Client-only means no new paid AI or Azure calls. The plan and the status of each phase are in [docs/ROADMAP.md](docs/ROADMAP.md).
-
-- **Done:** all of the FYP features listed below, and the whole redesign plan (Phases 0 to 6: theme, component kit, navigation, Home, learning loop, social, Settings, onboarding and accessibility). Each phase, and each pass after it (known-issue fixes #115, app icon #117, performance #121, cost #125, open-issue fixes #127, Learning screen fix #137), is described in the [roadmap](docs/ROADMAP.md) status table.
-- **Version 3.1.0** (versionCode 58): 3.0.0 plus the new app icon, the performance and cost passes, the open-issue fixes and the Learning screen fix above. It is a minor version, so onboarding does not show again for users on 3.0.0. A debug build was sent to testers through Firebase App Distribution on 2026-12-09, before the Learning screen fix was merged, so send a new tester build from `main` before the Play release.
-- **Version 3.0.0** (versionCode 57): the first version with the full redesign. It is a major version, so users who update from 2.x see onboarding once more (language picker and permission explanations).
-- **Backend deploy (done 2026-12-04):** the history indexes and the settings rules were deployed to `isa-fyp` with `firebase deploy --only firestore:indexes,firestore:rules`. Do not release the Android update until both history indexes show "Enabled" in the Firebase console (Firestore > Indexes). Deploy again only when `fyp-backend/firestore.rules` or `firestore.indexes.json` changes.
-- **Known problems** (each one is tracked in the roadmap):
-  - Error details that come straight from a service with no matching key (for example the AI server's own message) are still shown in English.
-  - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
-  - Only 8 screens have a 200% font screenshot; the others need a check on a device.
-- **In progress:** a cleanup pass in a draft pull request: tests that only checked copies of app logic, the unused OkHttp client, 16 unused UI text keys and four old docs are removed, and CI now runs the screenshot check. See the [roadmap](docs/ROADMAP.md) "Cleanup pass".
-- **Next:** release 3.1.0 on Google Play once both history indexes show "Enabled" ([release checklist](docs/GOOGLE_PLAY_RELEASE_CHECKLIST.md)). Two cleanup items need a local Android build: merging the "Profile" and "My profile" screens, and shrinking the old Detekt baseline. After that, the "Later" items in the [roadmap](docs/ROADMAP.md) (they need a backend deploy or paid calls, so only with the owner's approval).
-
-Dependency maintenance keeps the current Android Gradle plugin, SDK and Kotlin versions. The backend uses Firebase Admin 14 with its modular imports. Jest uses Node VM modules for the SDK’s ESM dependencies. See [AGENTS.md](AGENTS.md) for the Android upgrade boundary.
-
---------------------------------------------------------------
-
-## 📸 Screenshots
-
-These images are the Roborazzi reference screenshots, rendered on the JVM from the real Compose code (see [Testing](#-testing)). They update in the same PR as the UI change.
+These are the screenshot-test reference images, rendered on the JVM from the real Compose code. They update in the same PR as any UI change, and CI fails if a screen stops matching them.
 
 | Home | Translate | Learn | Review |
 |---|---|---|---|
@@ -52,45 +27,55 @@ These images are the Roborazzi reference screenshots, rendered on the JVM from t
 |---|---|---|---|
 | ![Onboarding language picker](app/src/test/screenshots/onboarding_language_dark.png) | ![Login](app/src/test/screenshots/login_light.png) | ![Word bank](app/src/test/screenshots/word_bank_dark.png) | ![Home at 200% font](app/src/test/screenshots/font200_home.png) |
 
---------------------------------------------------------------
+## Features
 
-## 🛠️ Tech Stack
+**Translate**
+- **Quick Translate:** speak a short phrase, with auto-detect or a chosen language. Typed input works too, and "Translate after speaking" is on by default.
+- **Live Conversation:** a two-person dialogue that switches speakers (Person A / B) and saves as a session you can rename or delete.
+- **Camera / OCR:** read text from a photo or the gallery with on-device ML Kit.
+- A language bar with a swap button, and result actions: copy, share, save to favorites, add to my words, send to a friend.
+- History with language and keyword filters (30 to 60 records, more with coins), and favorites for single translations or whole conversations.
 
-**Frontend:** Android Studio, Kotlin, Compose
-**Backend:** Firebase Auth, Firestore and Cloud Functions, Azure Speech and Translator, and an OpenAI-compatible learning gateway
-**Key Libraries:** Hilt (DI), Coroutines & Flow, Serialization, DataStore, MaterialKolor (theme colours)
+**Learn**
+- **Learning sheets** written by AI from your own translation history, shown as formatted Markdown, with a "Start quiz" bar.
+- **Quizzes** that lock each answer and explain it. The first attempt on each sheet version earns coins.
+- **Word bank** generated from your history, plus your own custom words, with search and filters.
+- **Review:** spaced-repetition flashcards (SM-2) with Again / Hard / Good / Easy.
+- **Streak and daily goal**, and a Stats screen with translations per language, quiz accuracy, words learned and a streak calendar.
+- Generation needs history first: a sheet needs at least 1 translation in that language and 5 more to regenerate; a quiz regenerates only when its sheet changes; the word bank refreshes after 20 more records and adds words without overwriting.
 
---------------------------------------------------------------
+**Friends**
+- Find friends by username or user ID, with an optional note.
+- Chat that translates each message into your language, with "Show original".
+- Share words and learning sheets; a shared inbox to accept or dismiss them.
+- Block and unblock, enforced by Firestore rules. Friend requests are limited to 5 an hour.
 
-## 🛠️ CI & Quality Checks
+**Make it yours**
+- App language: 17 languages built in (English, Cantonese, Traditional and Simplified Chinese, Japanese, Korean, French, German, Spanish, Indonesian, Vietnamese, Thai, Filipino, Malay, Portuguese, Italian, Russian). Switching is instant, with no API calls.
+- Light, dark or system theme; text size from 80% to 150%; 11 colour palettes (1 free, 10 unlocked with coins).
+- Voice settings per language, push and badge notification settings, and in-app feedback.
+- Your primary (learning) language and your username can each change once every 30 days.
 
-**GitHub Actions workflows:**
-1. **CI (`ci.yml`)**: Android unit tests with the screenshot check (Roborazzi verify), Detekt, debug APK build, backend linting, backend build, Jest coverage (90/78/90/90 threshold), and Firestore emulator tests
-2. **CodeQL (`codeql.yml`)**: Defines scheduled, main-push and PR semantic analysis when the workflow is enabled
+**Accounts, navigation and accessibility**
+- Email or Google sign-in (email sign-up is turned off for the demo), password reset, and account deletion that removes your data on the server. The app signs you out after a version update.
+- Signed-in settings and data sync across devices through Firestore. Guests can still change the app language, theme and text size on the device.
+- A Home dashboard (greeting, daily goal, streak, quick actions, newest translations), a bottom bar with unread badges, an offline banner, and a Help & Notes screen.
+- Onboarding with a language picker, shown on first launch and once per major version. Microphone, camera and notification permissions are explained before Android asks.
+- 48 dp touch targets, TalkBack labels and roles, no meaning shown by colour alone, and layouts checked at 200% font size.
 
-**Status:**
-![CI](https://github.com/TALMasterA/FYP/actions/workflows/ci.yml/badge.svg)
-![CodeQL](https://github.com/TALMasterA/FYP/actions/workflows/codeql.yml/badge.svg)
+## How it works
 
---------------------------------------------------------------
+```
+Compose UI → ViewModel → use cases → repositories → Firestore / Cloud Functions → Azure and the AI gateway
+```
 
-## ⚠️ Development Cautions
+- **Android:** Kotlin, Jetpack Compose (Material 3), Hilt, Coroutines and Flow, DataStore, MaterialKolor for theme colours, ML Kit for OCR. MVVM with Clean Architecture layers.
+- **Backend:** Firebase Auth, Firestore, Cloud Functions (TypeScript) and FCM. Azure Speech and Translator, and an OpenAI-compatible gateway for learning content, are called only from Cloud Functions, so no API key is in the app.
+- **Cost and abuse limits:** every paid call reserves its cost in a monthly allowance (under US$2) before it runs, Firebase App Check guards every callable, and rate limits apply on the client and the server. See [DEMO_SPENDING.md](docs/DEMO_SPENDING.md).
 
-**Firebase in CI:** Pull requests build with the mock configuration. Other CI runs use the authorized configuration when the repository secret is available.
+The folder layout is in [AGENTS.md §3](AGENTS.md). `fyp-backend/functions/` holds the Cloud Functions. Deeper notes are in [ARCHITECTURE_NOTES.md](docs/ARCHITECTURE_NOTES.md), and the Cloud Functions API is in [CLOUD_FUNCTIONS_API.md](docs/CLOUD_FUNCTIONS_API.md).
 
-**USB Debugging:** Enable in Developer Options when testing; disable after (security risk for online banking). Alternatively, use Android Studio emulator.
-
-**Firebase setup:** Use the mock config for a local build or test. Live demo flows require authorized Firebase configuration and App Check.
-
-**Backup/Security Posture:** App manifest sets `android:allowBackup="false"` to avoid unintended cloud/device backup of app data by default.
-
-**Demo access:** The app disables email/password registration in its ViewModel. Google Sign-In can create a Firebase account when project signup is enabled.
-
-**Language Pair Visibility:** When there are no related translation records, the Learning screen and Word Bank screen will NOT show that language/sheet pair for generation. Users must first create translation history for a language pair before it becomes visible for learning content generation.
-
---------------------------------------------------------------
-
-## 🧭 Decisions
+### Decisions
 
 Big decisions are ADRs in [docs/adr/](docs/adr/README.md). To change one, write a new ADR that replaces it; do not edit an accepted one.
 
@@ -107,301 +92,118 @@ Big decisions are ADRs in [docs/adr/](docs/adr/README.md). To change one, write 
 
 Smaller decisions are in the "Decisions" parts of [docs/ROADMAP.md](docs/ROADMAP.md).
 
---------------------------------------------------------------
+## Getting started
 
-## 🎯 Core Features
+**You need:** Android Studio, JDK 17, Android SDK Platform 36, and Node 24 (24.12 or later) with npm for the backend.
 
-**Translation Modes:**
-- **Quick Translate (Discrete):** Real-time voice translation for short phrases with auto-detect or manual language selection
-- **Live Conversation (Continuous):** Multi-turn dialogue with automatic speaker detection (Person A/B)
-- Translation requests now apply a short local cooldown after upstream rate-limit responses, and continuous mode auto-stops on rate-limit errors to prevent repeated failed calls
-- Continuous speaker-toggle restarts are briefly debounced to stabilize microphone/session handoff on some devices
-- **Camera / OCR:** Scan text from images via camera or gallery with language hints
-- Multi-language: English, Cantonese, Traditional/Simplified Chinese, Japanese, and 10+ more via Azure
-- Language bar with a swap button; the chosen languages are remembered on the device
-- Typed input next to speech; "Translate after speaking" setting (on by default)
-- Result actions: copy, share, save to favorites, add to my words, send to a friend; a recent-translations list
+1. Clone the repo and copy `ci/google-services-mock.json` to `app/google-services.json`.
+2. Open the root folder in Android Studio and run the `app` module on an emulator or a device (API 26+).
 
-**Learning System:**
-- AI-generated learning sheets from translation history, shown as formatted Markdown with a sticky "Start quiz" bar
-- Quiz system with coin rewards (anti-cheat verification: first-attempt only); each answer locks and shows right or wrong with the explanation
-- Review: spaced-repetition flashcards (SM-2) over the word bank and custom words, with Again / Hard / Good / Easy
-- Streak and daily goal (set in Settings), with a Stats screen: translations per language, quiz accuracy, words learned and a streak calendar
-- Word bank search plus category and difficulty filters
-- Auto-generated word bank with progress bar toward next regen
-- Learning actions stay disabled until account sheet metadata finishes loading, preventing premature generate/open operations on stale fetch state
-- Learning sheet, word bank, and quiz language pairs are controlled by account primary language (not App UI language)
-- Generation rules (per non-primary language, using your translation history counts):
-  - **Learning sheet:** needs at least 1 translation involving the language; first generate is allowed, regenerate only after 5+ additional records (blocks if counts drop).
-  - **Quiz:** locked to sheet versions; first quiz is allowed, later regeneration only when the sheet’s saved history count changes (one quiz per sheet version).
-  - **Word bank:** needs translation history for the target; first generate is allowed, refresh only after 20+ additional records since last generation and it appends new words without overwriting existing entries.
-- Custom word bank for user-defined vocabulary
-- Favorites for bookmarking translations and saving full conversation sessions (20-record limit; sessions count as N records where N is the number of messages inside)
-- Word/share actions now fail fast on incomplete language payloads and show a retry hint instead of submitting malformed requests
+With the mock config the app builds and the tests run, but sign-in and live data need the operator's Firebase project and an App Check debug token. The full steps are in the [installation guide](INSTALLATION_GUIDE.md).
 
-**Friend System:**
-- Search & add friends by username or User ID with optional note (≤80 chars)
-- Real-time chat with automatic message translation to your language; day headers, grouped bubbles and a "Show original" toggle
-- Chat mark-read uses aggregated unread counters (no per-message read loop)
-- Share words and learning materials with friends
-- Shared inbox for received items with accept/dismiss actions
-- Shared inbox actions are single-flight guarded (rapid repeated taps are ignored while one action is processing)
-- Accepting shared words adds them directly to Custom Words only (no extra bank routing or receiver-side retranslation)
-- Block/unblock users; Firestore rules prevent blocked users from sending requests
-- Client & server friend-request rate limiting: 5 per hour, persisted across app restarts
-- Username changes have 30-day cooldown (same as primary language changes)
-- Red dot badges clear only by viewing their corresponding screen (active/resumed Chat, Shared Inbox, Friends); refresh actions do not clear badges
+**Build:** `./gradlew :app:assembleDebug`
 
-**Customization:**
-- UI language: 17 languages fully hardcoded (English, Cantonese, Traditional Chinese, Simplified Chinese, Japanese, Korean, French, German, Spanish, Indonesian, Vietnamese, Thai, Filipino, Malay, Portuguese, Italian, Russian) — instant switching, no API calls
-- Primary language selector (30-day cooldown) in Settings
-- Theme: Light / Dark / System (smooth animated transitions)
-- Font size: 80%–150%
-- 11 color palettes (1 free + 10 unlockable at 10 coins each)
-- Voice settings per language
-- Custom Words entries can update target language per word, and translation is regenerated for the selected language
-- Word direction is unified across generated and custom banks: top text is the source/original side, bottom text is its translation (including accepted shared words)
-- Changing a custom word's translation language now keeps the original/source text fixed and only refreshes the translated side
-- Notification settings (push + badge toggles) accessible from the Friends bell icon flow
-- Feedback submission is available in `Settings -> Feedback`
+**Deploy:** the backend with `firebase deploy --only <target> --project <project-id>`, only with the owner's approval ([demo spending](docs/DEMO_SPENDING.md)); the Android app through the [Google Play release checklist](docs/GOOGLE_PLAY_RELEASE_CHECKLIST.md). Backend secrets: [SECRETS_ROTATION.md](docs/SECRETS_ROTATION.md).
 
-**History & Organization:**
-- Translation history (30–60 records, configurable)
-- Filter by language/keyword; retry on error; pull-to-refresh
-- Session management for Live Conversation (rename, delete)
-- Cloud sync via Firestore with offline persistence
+<details>
+<summary>Firebase App Check for debug builds</summary>
 
-**Coin System:**
-- Earn coins through quiz performance
-- Unlock color palettes (10 coins each)
-- Expand history limit (1000 coins per 10-record increment)
-- Anti-cheat: history count snapshotted at quiz generation
+Release builds attest with the Play Integrity provider. Debug builds use the Firebase Debug provider. For local debug APKs, keep the registered debug token in gitignored `local.properties` as `appCheckDebugToken=...`, or provide it with the `APP_CHECK_DEBUG_TOKEN` environment variable. Never share a build with an embedded debug token.
 
-**User Accounts:**
-- Email/password authentication via Firebase
-- Google Sign-In (Firebase Auth Google provider; classic `play-services-auth` flow)
-- Profile management (username, server-side account and data deletion)
-- Password reset via email
-- Auto sign-out on app version update
-- Onboarding on first launch and once per major version: a language picker first, then three pages
-- Signed-in settings and data are tied to the account and synced via Firestore. The App UI language, and for guests the theme and text size, are saved on the device
+If no token is configured, the Firebase SDK prints `Enter this debug secret into the allow list in the Firebase Console`; copy that token into **Firebase Console → App Check → Apps → Manage debug tokens**. Without a valid token, every v2 callable function rejects the call with `unauthenticated`.
 
-**Navigation & UI:**
-- Home dashboard: greeting, today's goal ring and streak, quick actions and the 3 newest translations (guests see a sign-in card)
-- Bottom navigation bar (Home, Quick Translate, Learn, Friends, Settings) with unread badge; tabs that need an account show a lock and offer sign-in
-- Microphone, camera and notification permissions are explained before Android asks, with "Open settings" when blocked
-- Accessibility: 48 dp touch targets, TalkBack roles and labels on tappable cards, meaning not shown by colour alone, and a 200% font-size screenshot check
-- Offline banner when connectivity lost
-- Help & Notes screen (Cautions, Features, Tips, Friend System, Privacy)
-- App-wide troubleshooting guidance: if an action stays unavailable after required steps, restart the app and try again
-- Centralized error handling: auto-dismiss (3s), list screens auto-scroll to errors, Crashlytics logging with hashed message metadata only
-- Edge-to-edge display with proper system insets handling
+Backend callables are created through `functionWrappers.ts`, so App Check stays enforced by default. A Jest guard fails CI if production code imports `onCall` / `onRequest` directly.
+</details>
 
---------------------------------------------------------------
+## Testing and CI
 
-## 📂 Project Structure
-
-**MVVM + Clean Architecture**
-
-Key directories:
-- `navigation/` — Compose nav graph with sub-graphs for major features
-- `appstate/` — Top-level app state (auth, badges, offline)
-- `screens/` — UI screens & ViewModels (home, speech, history, learning, wordbank, friends, settings, login, onboarding)
-- `model/` — Data models (TranslationRecord, UserSettings, Quiz, etc.) and UI text system (`UiTextKey` enum + hardcoded translations)
-- `domain/` — Use cases & business logic
-- `data/` — Repositories, Cloud Function clients, caching, Firestore wrappers
-- `core/` — Common utilities (logging, audio, permissions, pagination, security, performance)
-- `ui/` — Theme (colors, typography, dimensions)
-- `fyp-backend/functions/` — Firebase Cloud Functions (TypeScript): translation, speech token, AI generation, FCM, maintenance
-
-See the folder table in [AGENTS.md §3](AGENTS.md) for the project map. Debug builds include LeakCanary, which shows a notification with a leak trace when it finds a memory leak.
-
---------------------------------------------------------------
-
-## 🔧 Development Setup
-
-**Prerequisites:**
-- Android Studio (latest)
-- JDK 17 and Android SDK Platform 36. The minimum device version is API 26.
-- Node 24.12 or later in the Node 24 series and npm for backend checks.
-- For live demo setup, see the [installation guide](INSTALLATION_GUIDE.md).
-
-**Configuration:**
-1. In a clean checkout, copy `ci/google-services-mock.json` to `app/google-services.json`. For live features use the authorized configuration for the current Android package.
-2. Operators configure backend secrets for their explicitly selected Firebase project. See [Secrets rotation](docs/SECRETS_ROTATION.md).
-
-**Backend setup:**
 ```bash
-cd fyp-backend/functions
-npm ci
-npm run lint
-npm run build
-npm run test:coverage -- --runInBand
-```
-
-Keep `fyp-backend/functions/package-lock.json` committed. If Firebase backend dependencies need updating, edit `fyp-backend/functions/package.json` intentionally and run a clean `npm install`; avoid `npm audit fix --force` here because npm can suggest incompatible Firebase package downgrades that break deploy analysis.
-
-See [Demo spending and rollout](docs/DEMO_SPENDING.md) before making production changes.
-
-**Firebase App Check (debug builds):**
-
-Release builds attest with the Play Integrity provider. Debug builds use the
-Firebase Debug provider. For local debug APKs, keep the registered debug token
-in gitignored `local.properties` as `appCheckDebugToken=...`, or provide it in
-private build tooling with the `APP_CHECK_DEBUG_TOKEN` environment variable. Never share a build with an embedded debug token. The debug build wires
-that value through Firebase Component Discovery so callable Functions receive a
-valid App Check token. If no token is configured, the Firebase SDK falls back to
-printing `Enter this debug secret into the allow list in the Firebase Console`;
-copy that generated token into **Firebase Console → App Check → Apps → Manage
-debug tokens**. Without a valid debug token, all v2 callable functions reject
-the call with `unauthenticated` / App Check failure.
-
-Backend callables are created through `functionWrappers.ts` so App Check stays
-enforced by default. The backend Jest suite includes a static guard that fails
-CI if a production source file imports `onCall` / `onRequest` directly.
-
---------------------------------------------------------------
-
-## 💻 Development Workflow
-
-**Adding New UI Text** (full steps in `.github/skills/ui-text-localization/SKILL.md`):
-1. Add the key to `enum class UiTextKey` in `UiTextCore.kt`.
-2. Add the English text to the matching base list, in the same order as the enum.
-3. Use capitalised placeholders (for example `{Coins}`) so translation does not change the tokens.
-4. Add the key to **all 16** locale maps in `model/ui/strings/translations/`, with the same placeholders.
-5. Use it in a composable with `t(UiTextKey.YourKey)`.
-6. Run `UiTextAlignmentTest` and `UiTextCompletenessTest`.
-
-**UI Language System:**
-- All 17 UI languages are hardcoded — switching is instant with zero API calls
-- Dropdown order: English → Cantonese → Traditional Chinese → others
-
-**Data Flow:**
-1. Compose UI → ViewModel → Use Cases → Repositories → Firestore / Cloud Functions → Azure APIs
-
-**Shared Data Pattern:**
-- `SharedHistoryDataSource` provides single Firestore listener shared by History, Learning, WordBank ViewModels
-- Includes language count caching with debounced refresh (5s) to reduce reads
-
-**Agent Completion Policy (mandatory for repository-changing prompts):**
-- The single source is [AGENTS.md](AGENTS.md). `CLAUDE.md` and `.github/copilot-instructions.md` only point to it.
-- Before you finish, follow its end-of-task checklist:
-  - the AGENTS.md §3 folder table, if folders changed;
-  - the docs-accuracy-audit skill;
-  - UI text in all 17 languages;
-  - the unit tests, debug build, Detekt and screenshot checks;
-  - the audit table.
-- If a repeated workflow is likely to recur, create or refine a shared repo skill under `.github/skills/`.
-
---------------------------------------------------------------
-
-## 🚀 Commands
-
-**Build & Test:**
-```bash
-./gradlew compileDebugKotlin
-./gradlew testDebugUnitTest
-./gradlew testDebugUnitTest --tests "com.translator.TalknLearn.domain.learning.GenerationEligibilityTest"
-./gradlew assembleDebug
-./gradlew :app:recordRoborazziDebug   # re-record screenshots after an intended UI change
+./gradlew :app:testDebugUnitTest      # unit and screenshot tests
 ./gradlew :app:verifyRoborazziDebug   # fail if a screen no longer matches its screenshot
+./gradlew :app:recordRoborazziDebug   # re-record screenshots after an intended UI change
+./gradlew :app:detekt                 # static analysis and ktlint
+cd fyp-backend/functions && npm ci && npm run lint && npm run build && npm run test:coverage -- --runInBand
 ```
 
-**Firebase:**
-```bash
-firebase deploy --only functions
-firebase deploy
-```
+- **Android:** 220 test suites, 2,333 unit tests (from the latest `testDebugUnitTest` report, including 68 Roborazzi screenshot tests that CI checks against the saved images); Kover line coverage 82.93% when last measured on 2026-11-28 (35% CI floor, non-blocking).
+- **Backend:** 18 Jest suites, 214 tests plus 6 Firestore emulator cases.
+- **CI (`ci.yml`)** runs the Android tests with the screenshot check, Detekt, the debug APK build, and the backend lint, build, Jest coverage (90/78/90/90 threshold) and Firestore emulator tests. Pull requests build with the mock Firebase config. **CodeQL (`codeql.yml`)** runs semantic analysis when enabled.
+- Screenshot tests use Roborazzi with Robolectric, so no emulator is needed ([ADR 0006](docs/adr/0006-roborazzi-screenshot-tests.md)). The tests are in `app/src/test/java/com/translator/TalknLearn/screenshots/` and the images in `app/src/test/screenshots/`.
 
-**GitHub CLI:**
-```bash
-winget install --id GitHub.cli
-gh auth login
-gh pr checkout "PR number"
-```
+Some of the key suites: `UiTextAlignmentTest` (the enum and the English list stay the same length), `QuizCoinEarningGuardTest` (coin anti-cheat), `GenerationEligibilityTest` (regeneration rules), `OnboardingLogicTest`, `SecurityUtilsTest` and `FriendSystemIntegrationTest`. The full breakdown, Kover tasks and the `:macrobenchmark` startup module are in [TEST_COVERAGE.md](docs/TEST_COVERAGE.md).
 
---------------------------------------------------------------
+## Current status
 
-## 🧪 Testing
+The FYP has been graded. The current work is portfolio polish: the redesign plus client-only learning features, meaning no new paid AI or Azure calls. The plan and the status of each phase are in [docs/ROADMAP.md](docs/ROADMAP.md).
 
-**Coverage:**
-- **Android:** 220 test suites, 2,333 unit tests (from the latest `testDebugUnitTest` report, including 68 Roborazzi screenshot tests that CI checks against the saved images); Kover line coverage 82.93% when last measured on 2026-11-28 (35% CI floor, non-blocking)
-- **Backend:** 18 Jest suites, 214 tests plus 6 Firestore emulator cases
+- **Done:** all of the FYP features, and the whole redesign plan (Phases 0 to 6: theme, component kit, navigation, Home, learning loop, social, Settings, onboarding and accessibility). Each phase, and each pass after it (known-issue fixes #115, app icon #117, performance #121, cost #125, open-issue fixes #127, Learning screen fix #137), is in the [roadmap](docs/ROADMAP.md) status table.
+- **Version 3.1.0** (versionCode 58): 3.0.0 plus the new app icon, the performance and cost passes, the open-issue fixes and the Learning screen fix. It is a minor version, so onboarding does not show again for users on 3.0.0. A debug build went out through Firebase App Distribution on 2026-12-09, before the Learning screen fix, so send a new build from `main` before the Play release.
+- **Version 3.0.0** (versionCode 57): the first version with the full redesign. Users who update from 2.x see onboarding once more.
+- **Backend deploy (done 2026-12-04):** the history indexes and the settings rules were deployed to `isa-fyp` with `firebase deploy --only firestore:indexes,firestore:rules`. Do not release the Android update until both history indexes show "Enabled" in the Firebase console (Firestore > Indexes). Deploy again only when `fyp-backend/firestore.rules` or `firestore.indexes.json` changes.
+- **Known problems** (each one is tracked in the roadmap):
+  - Error details that come straight from a service with no matching key (for example the AI server's own message) are still shown in English.
+  - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
+  - Only 8 screens have a 200% font screenshot; the others need a check on a device.
+- **Cleanup pass (merged in #139):** tests that only checked copies of app logic, the unused OkHttp client, 16 unused UI text keys and four old docs are removed, CI now runs the screenshot check, and this README is reorganised for visitors. See the [roadmap](docs/ROADMAP.md) "Cleanup pass".
+- **In progress:** nothing on `main`. Open work is in draft pull requests on GitHub.
+- **Next:** release 3.1.0 on Google Play once both history indexes show "Enabled" ([release checklist](docs/GOOGLE_PLAY_RELEASE_CHECKLIST.md)). Two cleanup items need a local Android build: merging the "Profile" and "My profile" screens, and shrinking the old Detekt baseline. After that, the "Later" items in the [roadmap](docs/ROADMAP.md) (they need a backend deploy or paid calls, so only with the owner's approval).
 
-See `docs/TEST_COVERAGE.md` for detailed breakdown, including Kover tasks (`koverHtmlReportDebug`, `koverXmlReportDebug`, `koverVerifyDebug`) and the `:macrobenchmark` startup benchmark module (run locally with `:macrobenchmark:connectedBenchmarkAndroidTest`; CI assembles only).
+Dependency maintenance keeps the current Android Gradle plugin, SDK and Kotlin versions. The backend uses Firebase Admin 14 with its modular imports, and Jest uses Node VM modules for the SDK's ESM dependencies. See [AGENTS.md](AGENTS.md) for the Android upgrade boundary.
 
-**Key test suites:**
-- `OnboardingLogicTest` — First-launch & major-version re-show
-- `GenerationEligibilityTest` — Word bank & learning sheet regen rules
-- `QuizCoinEarningGuardTest` — Coin award anti-cheat
-- `UiTextAlignmentTest` — Critical guard: enum count == list count
-- `SecurityUtilsTest` — Input validation & encoding correctness
-- `ChatRepositoryLogicTest` — Chat ID generation, unread math
-- `FriendSystemIntegrationTest` — Full friend workflow rules
-- `DataLayerIntegrationTest` — Cross-repository consistency
+## Contributing
 
-**Screenshot tests:**
-- Roborazzi with Robolectric renders key screens on the JVM, so no emulator is needed ([ADR 0006](docs/adr/0006-roborazzi-screenshot-tests.md)).
-- The tests are in `app/src/test/java/com/translator/TalknLearn/screenshots/`.
-- The reference images are in `app/src/test/screenshots/`.
+- **Rules:** [AGENTS.md](AGENTS.md) is the single source of rules for people and AI agents. `CLAUDE.md` and `.github/copilot-instructions.md` only point to it. Before you finish, follow its end-of-task checklist: the §3 folder table if folders changed, the docs-accuracy-audit skill, UI text in all 17 languages, the unit tests, debug build, Detekt and screenshot checks, and the audit table. A workflow that is likely to recur goes in a shared skill under `.github/skills/`.
+- **Adding UI text** (full steps in `.github/skills/ui-text-localization/SKILL.md`): add the key to `enum class UiTextKey` in `UiTextCore.kt`, add the English text to the matching base list in the same order, use capitalised placeholders such as `{Coins}`, add the key to all 16 locale maps in `model/ui/strings/translations/`, use it with `t(UiTextKey.YourKey)`, and run `UiTextAlignmentTest` and `UiTextCompletenessTest`.
+- **Backend dependencies:** keep `fyp-backend/functions/package-lock.json` committed. Change `package.json` on purpose and run a clean `npm install`; avoid `npm audit fix --force`, which can suggest Firebase downgrades that break deploy analysis.
+- **Good to know:**
+  - The Learning and Word bank screens show a language only after you have translation history in it.
+  - `SharedHistoryDataSource` gives History, Learning and Word bank one shared Firestore listener, with language counts cached and refreshed after 5 seconds of quiet.
+  - The manifest sets `android:allowBackup="false"`, so app data is not backed up to the cloud or another device.
+  - Debug builds include LeakCanary, which shows a notification with a leak trace when it finds a memory leak.
 
-**Running tests:**
-```bash
-./gradlew testDebugUnitTest
-cd fyp-backend/functions && npm test
-```
-
---------------------------------------------------------------
-
-## 📊 Data Models
+<details>
+<summary>Data models and Firestore collections</summary>
 
 **Key entities:**
-- `TranslationRecord` — Single translation (source/target, languages, mode, session, timestamp)
-- `UserSettings` — Preferences (language, font scale, theme, palette, voice, history limit, notifications)
-- `QuizAttempt` — Full quiz with answers, scores, timestamps
-- `FavoriteRecord` / `FavoriteSession` — Bookmarks & saved conversations
-- `CustomWord` — User-defined vocabulary
-- `HistorySession` — Continuous conversation metadata
-- `PublicUserProfile` — Searchable profile (username, `isDiscoverable`)
-- `FriendRequest`, `FriendRelation`, `FriendMessage`, `SharedItem` — Friend system models
+- `TranslationRecord`: one translation (source and target, languages, mode, session, timestamp)
+- `UserSettings`: preferences (language, font scale, theme, palette, voice, history limit, notifications)
+- `QuizAttempt`: a full quiz with answers, scores and timestamps
+- `FavoriteRecord` / `FavoriteSession`: bookmarks and saved conversations
+- `CustomWord`: user-defined vocabulary
+- `HistorySession`: Live Conversation metadata
+- `PublicUserProfile`: searchable profile (username, `isDiscoverable`)
+- `FriendRequest`, `FriendRelation`, `FriendMessage`, `SharedItem`: friend system models
 
 **Firestore collections:**
-- `users/{uid}/history` — Translation records
-- `users/{uid}/sessions` — Continuous sessions
-- `users/{uid}/profile/settings` — User settings (theme, font, language prefs)
-- `users/{uid}/profile/public` — Public profile (username, isDiscoverable)
-- `users/{uid}/learning_sheets/{pair}` — Generated content per language pair
-- `users/{uid}/quiz_attempts/{attemptId}`, `users/{uid}/quiz_stats/{pair}` — Quiz data
-- `users/{uid}/generated_quizzes/{pair}` — Cached quiz questions
-- `users/{uid}/user_stats/coins` — Coin balance
-- `users/{uid}/favorites/{favoriteId}`, `users/{uid}/favorite_sessions/{sessionId}` — Bookmarks
-- `users/{uid}/word_banks/{pair}`, `users/{uid}/custom_words/{wordId}` — Vocabulary
-- `users/{uid}/friends/{friendUid}`, `users/{uid}/shared_inbox/{itemId}`, `users/{uid}/blocked_users/{blockedUid}` — Friend system
-- `users/{uid}/shared_inbox/{itemId}/content/body` — Shared item full-content document
-- `users/{uid}/fcm_tokens/{token}` — Notification tokens (pruned after 60 days)
-- `users/{uid}/last_awarded_quiz/{pair}` — Anti-cheat last quiz award state
-- `users/{uid}/quiz_versions/{pair}` — Server-side quiz version tracking (anti-cheat)
-- `users/{uid}/coin_awards/{versionKey}` — Server-side coin award history (anti-cheat)
-- `users/{uid}/user_stats/language_counts` — Per-user, per-language history record counts cache
-- `usernames/{username}`, `user_search/{uid}` — Username registry & searchable index
-- `friend_requests/{requestId}`, `chats/{chatId}/messages/{messageId}` — Requests & messages
-- `rate_limits/{docId}` — Server-side rate limiting (learning content generation and write throttles)
-- `feedback/{feedbackId}` — User feedback submissions
+- `users/{uid}/history`: translation records
+- `users/{uid}/sessions`: Live Conversation sessions
+- `users/{uid}/profile/settings`: user settings
+- `users/{uid}/profile/public`: public profile (username, isDiscoverable)
+- `users/{uid}/learning_sheets/{pair}`: generated content per language pair
+- `users/{uid}/quiz_attempts/{attemptId}`, `users/{uid}/quiz_stats/{pair}`: quiz data
+- `users/{uid}/generated_quizzes/{pair}`: cached quiz questions
+- `users/{uid}/user_stats/coins`: coin balance
+- `users/{uid}/user_stats/language_counts`: per-language history record counts
+- `users/{uid}/favorites/{favoriteId}`, `users/{uid}/favorite_sessions/{sessionId}`: bookmarks
+- `users/{uid}/word_banks/{pair}`, `users/{uid}/custom_words/{wordId}`: vocabulary
+- `users/{uid}/friends/{friendUid}`, `users/{uid}/shared_inbox/{itemId}`, `users/{uid}/blocked_users/{blockedUid}`: friend system
+- `users/{uid}/shared_inbox/{itemId}/content/body`: a shared item's full content
+- `users/{uid}/fcm_tokens/{token}`: notification tokens (pruned after 60 days)
+- `users/{uid}/last_awarded_quiz/{pair}`, `users/{uid}/quiz_versions/{pair}`, `users/{uid}/coin_awards/{versionKey}`: server-side anti-cheat state
+- `usernames/{username}`, `user_search/{uid}`: username registry and search index
+- `friend_requests/{requestId}`, `chats/{chatId}/messages/{messageId}`: requests and messages
+- `rate_limits/{docId}`: server-side rate limiting
+- `feedback/{feedbackId}`: user feedback
+</details>
 
---------------------------------------------------------------
+## Security and privacy
 
-## 🔐 Security & Privacy
+- Firestore security rules protect all user data; coins, palettes and limits are decided on the server.
+- API keys stay in Cloud Functions and are never in the app; App Check guards every callable.
+- Audio is used only for recognition and is not stored.
+- Signing out and deleting the account clear the on-device caches; account deletion also removes the user's data on the server.
+- Profile visibility (public or private) and blocking, enforced in Firestore rules.
+- FCM tokens are pruned after 60 days, and release builds are obfuscated with ProGuard.
+- More in [PRIVACY_AND_COMPLIANCE.md](docs/PRIVACY_AND_COMPLIANCE.md).
 
-- All user data in Firestore with security rules
-- API keys protected via Cloud Functions (never exposed to client)
-- Audio captured only for recognition, not stored
-- Firebase Authentication for secure login
-- Auto sign-out on app version update
-- Profile visibility setting (Public/Private)
-- Block system (server-side enforcement in Firestore rules)
-- FCM tokens pruned after 60 days
-- ProGuard obfuscation in release builds
-
---------------------------------------------------------------
-
-**Last Updated:** November 28, 2026
+**Last updated:** December 11, 2026

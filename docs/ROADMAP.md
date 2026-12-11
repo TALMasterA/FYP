@@ -30,7 +30,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | Open-issue fixes | Logout during the first cache load could restore the previous user's cache (#122); detection-cache tests (#123); doc fixes (#119, #120, #124) | Done (#127) |
 | Learning screen fix | Learning and Word bank showed no languages on app open, and refresh reported an error ([ARCHITECTURE_NOTES §47](ARCHITECTURE_NOTES.md)) | Done (#137) |
 | Release | Version 3.1.0 (versionCode 58); debug build sent to testers through Firebase App Distribution | Done (#138) |
-| Cleanup pass | Remove tests that only checked copies of app logic, unused code, the unused OkHttp client and Remote Config dependency, 16 unused UI text keys and four old docs; CI checks screenshots | In progress (draft PR) |
+| Cleanup pass | Remove tests that only checked copies of app logic, unused code, the unused OkHttp client and Remote Config dependency, 16 unused UI text keys and four old docs; CI checks screenshots; README reorganised for visitors | Done (#139) |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -561,8 +561,11 @@ A review found code and docs that cost upkeep but do nothing. This pass removes 
 - **OkHttp and Remote Config:** the app makes its calls through Firebase callables and the Azure Speech SDK. The `OkHttpClient`, `RequestIdInterceptor` and `CacheInterceptor` were built but never sent a request, and `firebase-config` had no imports. The backend's request-ID checks are separate (callable data) and stay.
 - **UI text:** 16 keys that no screen used were removed from `UiTextKey`, the English list and all 16 language maps.
 - **Docs:** `KMP_MIGRATION_PLAN.md` (a plan for a branch that is not active), `LEAKCANARY_EXPLANATION.md` (now one line in the README), `MCP_SKILLS_PLAYBOOK.md` and `treeOfImportantfiles.txt` were removed. The README status is shorter and points here.
+- **README:** reorganised for visitors to the public repo: what the app is and its screenshots first, then features, how it works, getting started, testing, status and contributing. Data models and the App Check setup are in collapsed sections.
 - **CI:** the unit test step runs with `-Proborazzi.test.verify=true`, so a screen that no longer matches its saved image fails the build. Differences are uploaded as the `screenshot-diffs` artifact.
 - **Not done yet (needs a local Android build):** merging the "Profile" and "My profile" screens in Settings > Account, and fixing the oldest Detekt baseline entries.
+
+**Decision — the coursework report no longer limits removals.** The owner said on 2026-12-11 that the FYP is graded, so code no longer has to stay because the report describes it. The README is written for visitors to the public repo.
 
 **Decision — no file-by-file map.** `treeOfImportantfiles.txt` (867 lines) had to change in almost every PR and still drifted. The folder table in AGENTS.md §3 covers the layout, and `git ls-files` gives the exact list.
 

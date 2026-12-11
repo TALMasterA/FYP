@@ -11,7 +11,7 @@ a final-year project (FYP). The FYP is already graded. The current work is
 portfolio polish: a UI/UX redesign plus client-only learning features. Phase 6 merged in #107. See
 [`docs/ROADMAP.md`](docs/ROADMAP.md) for the plan and the status of each phase.
 
-- **Current status** (done, in progress, next, known problems): the "Current status" section of [`README.md`](README.md#-current-status). Keep it current in every PR. Readers see this text after the PR merges, so once the PR is open and has a number, write its own entry as merged (`Done (#N)` in the ROADMAP table, "merged in #N" in README), not "in review". "In review" text goes stale on merge and has needed a follow-up issue every time (#120, #124, #126).
+- **Current status** (done, in progress, next, known problems): the "Current status" section of [`README.md`](README.md#current-status). Keep it current in every PR. Readers see this text after the PR merges, so once the PR is open and has a number, write its own entry as merged (`Done (#N)` in the ROADMAP table, "merged in #N" in README), not "in review". "In review" text goes stale on merge and has needed a follow-up issue every time (#120, #124, #126).
 - **Decisions:** the ADRs in §9 and the "Decisions" parts of `docs/ROADMAP.md`. Also listed in the README "Decisions" section.
 
 - **Android app:** `app/`, package `com.translator.TalknLearn`.
@@ -126,9 +126,9 @@ cd fyp-backend/functions && npm ci && npm run lint && npm run build && npm run t
 4. **Quality gates.** Run the checks in §6 and report the results honestly. If something failed or you skipped it, say so.
 5. **Summary.** Put the docs-accuracy-audit table (PASS / FAIL / N/A for each check) in your final summary and in the PR.
 
-**No dead code, and the report stays truthful:**
+**No dead code, and the docs stay truthful:**
 - Every new file, function or class must be called from at least one production code path. `@Preview` functions and test-only code are the exceptions. Check usages with grep before you finish.
-- Do not remove code that the submitted coursework report describes unless you first re-implement the same functionality. If you are unsure, ask the user.
+- The FYP is graded (the owner, 2026-12-11), so the coursework report no longer limits what can be removed. Unused code can go.
 - Never document a feature that does not actually work.
 
 ## 8. Things not to change (invariants)
