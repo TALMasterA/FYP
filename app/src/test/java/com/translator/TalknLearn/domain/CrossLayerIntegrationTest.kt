@@ -3,13 +3,13 @@ package com.translator.TalknLearn.domain
 import com.translator.TalknLearn.data.azure.LanguageDisplayNames
 import com.translator.TalknLearn.domain.learning.CoinEligibility
 import com.translator.TalknLearn.domain.learning.GenerationEligibility
-import com.translator.TalknLearn.model.user.UserSettings
-import com.translator.TalknLearn.model.ui.UiTextKey
-import com.translator.TalknLearn.model.ui.CantoneseUiTexts
-import com.translator.TalknLearn.model.ui.ZhTwUiTexts
 import com.translator.TalknLearn.model.ui.BaseUiTexts
-import org.junit.Test
+import com.translator.TalknLearn.model.ui.CantoneseUiTexts
+import com.translator.TalknLearn.model.ui.UiTextKey
+import com.translator.TalknLearn.model.ui.ZhTwUiTexts
+import com.translator.TalknLearn.model.user.UserSettings
 import org.junit.Assert.*
+import org.junit.Test
 
 /**
  * Cross-layer integration tests that verify invariants spanning

@@ -130,7 +130,6 @@ class OcrRecognizerSelectionTest {
         assertEquals(OcrScript.LATIN, OcrScript.forLanguage("xx-YY"))
     }
 
-
     @Test
     fun `all 17 supported languages map to correct recognizer`() {
         val expectedMappings = mapOf(
