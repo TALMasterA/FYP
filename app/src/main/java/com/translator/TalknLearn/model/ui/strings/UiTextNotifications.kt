@@ -5,16 +5,6 @@ val NotificationsExtrasScreenTexts: List<String> = listOf(
     // --- Accessibility Strings ---
     // AccessibilityDismiss
     "Dismiss",
-    // AccessibilityNewMessages
-    "New messages",
-    // AccessibilityNewReleasesIcon
-    "New items indicator",
-    // AccessibilitySuccessIcon
-    "Success",
-    // AccessibilityErrorIcon
-    "Error",
-    // AccessibilitySharedItemTypeIcon
-    "Shared item type",
     // AccessibilityWordBankExists
     "Word bank exists",
 

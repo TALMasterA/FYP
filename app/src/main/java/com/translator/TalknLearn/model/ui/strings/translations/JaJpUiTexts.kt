@@ -52,7 +52,6 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Speech
     UiTextKey.SpeechInputPlaceholder to "ここに入力またはマイクを使用...",
-    UiTextKey.SpeechTranslatedPlaceholder to "翻訳結果がここに表示されます...",
 
     // Pagination
     UiTextKey.PaginationPrevLabel to "前のページ",
@@ -228,13 +227,11 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppVersion to "Talk & Learn Translator v",
     UiTextKey.SettingsSyncInfo to "ログインすると、設定は自動的にアカウントに保存・同期されます。",
     UiTextKey.SettingsThemeTitle to "テーマ",
-    UiTextKey.SettingsThemeDesc to "外観の適用方法を選択：システム、ライト、ダーク、またはスケジュール。",
     UiTextKey.SettingsThemeSystem to "システム",
     UiTextKey.SettingsThemeLight to "ライト",
     UiTextKey.SettingsThemeDark to "ダーク",
     UiTextKey.SettingsThemeScheduled to "スケジュール",
     UiTextKey.SettingsResetPW to "パスワードをリセット",
-    UiTextKey.SettingsQuickLinks to "詳細設定",
     UiTextKey.SettingsNotLoggedInWarning to "アカウント設定を使用するにはログインしてください。アプリ言語は変更可能です。",
     UiTextKey.SettingsVoiceLanguageLabel to "言語",
     UiTextKey.SettingsVoiceSelectLabel to "音声",
@@ -247,7 +244,6 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.LearningGenerate to "生成",
     UiTextKey.LearningRegenerate to "再生成",
     UiTextKey.LearningGenerating to "生成中...",
-    UiTextKey.LearningOpenSheetTemplate to "{speclanguage} 学習シート",
     UiTextKey.LearningSheetTitleTemplate to "{speclanguage} 学習シート",
     UiTextKey.LearningSheetPrimaryTemplate to "主要言語：{speclanguage}",
     UiTextKey.LearningSheetHistoryCountTemplate to "現在の記録数：{nowCount}（生成時：{savedCount}）",
@@ -263,7 +259,6 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Quiz
     UiTextKey.QuizTitleTemplate to "クイズ：{language}",
-    UiTextKey.QuizOpenButton to "📝 クイズ",
     UiTextKey.QuizGenerateButton to "🔄 クイズを生成",
     UiTextKey.QuizGenerating to "⏳ 生成中...",
     UiTextKey.QuizBlocked to "🚫 ブロック",
@@ -411,7 +406,6 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Friends
     UiTextKey.FriendsTitle to "フレンド",
-    UiTextKey.FriendsAddButton to "フレンドを追加",
     UiTextKey.FriendsSearchTitle to "ユーザーを検索",
     UiTextKey.FriendsSearchPlaceholder to "ユーザー名またはユーザーIDを入力...",
     UiTextKey.FriendsSearchNoResults to "ユーザーが見つかりません",
@@ -427,7 +421,6 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSentRequestsSection to "送信済みリクエスト（{count}）",
     UiTextKey.FriendsPendingStatus to "保留中",
     UiTextKey.FriendsCancelRequestButton to "リクエストをキャンセル",
-    UiTextKey.FriendsUnreadMessageDesc to "メッセージを送信",
     UiTextKey.FriendsDeleteModeButton to "フレンドを削除",
     UiTextKey.FriendsDeleteMultipleTitle to "フレンドを削除",
     UiTextKey.FriendsDeleteMultipleMessage to "選択した {count} 人のフレンドを削除しますか？",
@@ -459,7 +452,6 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ShareSelectFriendTitle to "フレンドを選択",
     UiTextKey.ShareSelectFriendMessage to "共有するフレンドを選択：",
     UiTextKey.ShareSuccess to "共有成功！",
-    UiTextKey.ShareAcceptButton to "承認",
     UiTextKey.ShareDismissButton to "無視",
     UiTextKey.ShareTypeWord to "単語",
     UiTextKey.ShareTypeLearningSheet to "学習シート",
@@ -549,11 +541,6 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Accessibility
     UiTextKey.AccessibilityDismiss to "閉じる",
-    UiTextKey.AccessibilityNewMessages to "新しいメッセージ",
-    UiTextKey.AccessibilityNewReleasesIcon to "新しいアイテムの表示",
-    UiTextKey.AccessibilitySuccessIcon to "成功",
-    UiTextKey.AccessibilityErrorIcon to "エラー",
-    UiTextKey.AccessibilitySharedItemTypeIcon to "共有アイテムの種類",
     UiTextKey.AccessibilityWordBankExists to "単語帳が存在します",
 
     // Settings hardcoded
@@ -763,7 +750,6 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yInstructions to "使い方",
     UiTextKey.A11yClearText to "テキストを消去",
     UiTextKey.A11yAddCustomWords to "カスタム単語を追加",
-    UiTextKey.A11yFilter to "フィルター",
     UiTextKey.A11ySpeakOriginal to "原文を読み上げ",
     UiTextKey.A11ySpeakTranslation to "翻訳を読み上げ",
     UiTextKey.A11ySpeakExample to "例文を読み上げ",
@@ -858,8 +844,6 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsMsgUnblocked to "ユーザーのブロックを解除しました。",
     UiTextKey.FriendsMsgUnblockFailed to "ブロックの解除に失敗しました。もう一度お試しください。",
     UiTextKey.ChatMsgLoadFailed to "メッセージの読み込みに失敗しました。もう一度お試しください。",
-    UiTextKey.ChatMsgBlockFailed to "ユーザーのブロックに失敗しました。",
-    UiTextKey.ChatMsgUnblockFailed to "ブロックの解除に失敗しました。",
     UiTextKey.ChatMsgTooLong to "メッセージは {max} 文字以内にしてください",
     UiTextKey.ChatMsgTooFast to "メッセージの送信が速すぎます。しばらくお待ちください。",
     UiTextKey.ChatMsgSendFailed to "メッセージの送信に失敗しました",

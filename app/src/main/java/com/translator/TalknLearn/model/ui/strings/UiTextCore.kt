@@ -48,7 +48,6 @@ enum class UiTextKey {
 
     // --- Placeholders & Input ---
     SpeechInputPlaceholder,
-    SpeechTranslatedPlaceholder,
 
     // --- Pagination ---
     PaginationPrevLabel,
@@ -195,13 +194,11 @@ enum class UiTextKey {
     SettingsAppVersion,
     SettingsSyncInfo,
     SettingsThemeTitle,
-    SettingsThemeDesc,
     SettingsThemeSystem,
     SettingsThemeLight,
     SettingsThemeDark,
     SettingsThemeScheduled,
     SettingsResetPW,
-    SettingsQuickLinks,
     SettingsNotLoggedInWarning,
     SettingsVoiceLanguageLabel,
     SettingsVoiceSelectLabel,
@@ -214,7 +211,6 @@ enum class UiTextKey {
     LearningGenerate,
     LearningRegenerate,
     LearningGenerating,
-    LearningOpenSheetTemplate,
     LearningSheetTitleTemplate,
     LearningSheetPrimaryTemplate,
     LearningSheetHistoryCountTemplate,
@@ -230,7 +226,6 @@ enum class UiTextKey {
 
     // --- Quiz ---
     QuizTitleTemplate,
-    QuizOpenButton,
     QuizGenerateButton,
     QuizGenerating,
     QuizBlocked,
@@ -383,7 +378,6 @@ enum class UiTextKey {
 
     // --- Friends System ---
     FriendsTitle,
-    FriendsAddButton,
     FriendsSearchTitle,
     FriendsSearchPlaceholder,
     FriendsSearchNoResults,
@@ -399,7 +393,6 @@ enum class UiTextKey {
     FriendsSentRequestsSection,
     FriendsPendingStatus,
     FriendsCancelRequestButton,
-    FriendsUnreadMessageDesc,
     FriendsDeleteModeButton,
     FriendsDeleteMultipleTitle,
     FriendsDeleteMultipleMessage,
@@ -433,7 +426,6 @@ enum class UiTextKey {
     ShareSelectFriendTitle,
     ShareSelectFriendMessage,
     ShareSuccess,
-    ShareAcceptButton,
     ShareDismissButton,
     ShareTypeWord,
     ShareTypeLearningSheet,
@@ -497,11 +489,6 @@ enum class UiTextKey {
 
     // --- Accessibility Strings ---
     AccessibilityDismiss,
-    AccessibilityNewMessages,
-    AccessibilityNewReleasesIcon,
-    AccessibilitySuccessIcon,
-    AccessibilityErrorIcon,
-    AccessibilitySharedItemTypeIcon,
     AccessibilityWordBankExists,
 
     // --- Settings Hard-coded Strings ---
@@ -680,7 +667,6 @@ enum class UiTextKey {
     A11yInstructions,
     A11yClearText,
     A11yAddCustomWords,
-    A11yFilter,
     A11ySpeakOriginal,
     A11ySpeakTranslation,
     A11ySpeakExample,
@@ -775,8 +761,6 @@ enum class UiTextKey {
     FriendsMsgUnblocked,
     FriendsMsgUnblockFailed,
     ChatMsgLoadFailed,
-    ChatMsgBlockFailed,
-    ChatMsgUnblockFailed,
     ChatMsgTooLong,
     ChatMsgTooFast,
     ChatMsgSendFailed,
@@ -1141,8 +1125,6 @@ val CoreUiTexts: List<String> = listOf(
     // --- Placeholders & Input ---
     // SpeechInputPlaceholder
     "Type here or use microphone...",
-    // SpeechTranslatedPlaceholder
-    "The translated result will be shown here.",
 
     // --- Pagination ---
     // PaginationPrevLabel

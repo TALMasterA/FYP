@@ -52,7 +52,6 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Speech
     UiTextKey.SpeechInputPlaceholder to "Nhập tại đây hoặc sử dụng micro...",
-    UiTextKey.SpeechTranslatedPlaceholder to "Bản dịch sẽ hiện tại đây...",
 
     // Pagination
     UiTextKey.PaginationPrevLabel to "Trang trước",
@@ -228,13 +227,11 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppVersion to "Talk & Learn Translator v",
     UiTextKey.SettingsSyncInfo to "Đã đăng nhập, cài đặt được lưu và đồng bộ tự động.",
     UiTextKey.SettingsThemeTitle to "Giao diện",
-    UiTextKey.SettingsThemeDesc to "Chọn giao diện: Hệ thống, Sáng, Tối, hoặc Lên lịch.",
     UiTextKey.SettingsThemeSystem to "Hệ thống",
     UiTextKey.SettingsThemeLight to "Sáng",
     UiTextKey.SettingsThemeDark to "Tối",
     UiTextKey.SettingsThemeScheduled to "Lên lịch",
     UiTextKey.SettingsResetPW to "Khôi phục mật khẩu",
-    UiTextKey.SettingsQuickLinks to "Cài đặt chi tiết",
     UiTextKey.SettingsNotLoggedInWarning to "Đăng nhập để xem cài đặt tài khoản. Ngôn ngữ ứng dụng có thể đổi mà không cần đăng nhập.",
     UiTextKey.SettingsVoiceLanguageLabel to "Ngôn ngữ",
     UiTextKey.SettingsVoiceSelectLabel to "Giọng nói",
@@ -247,7 +244,6 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.LearningGenerate to "Tạo",
     UiTextKey.LearningRegenerate to "Tạo lại",
     UiTextKey.LearningGenerating to "Đang tạo...",
-    UiTextKey.LearningOpenSheetTemplate to "Tài liệu {speclanguage}",
     UiTextKey.LearningSheetTitleTemplate to "Tài liệu học {speclanguage}",
     UiTextKey.LearningSheetPrimaryTemplate to "Ngôn ngữ chính: {speclanguage}",
     UiTextKey.LearningSheetHistoryCountTemplate to "Bản ghi hiện tại: {nowCount} (khi tạo: {savedCount})",
@@ -263,7 +259,6 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Quiz
     UiTextKey.QuizTitleTemplate to "Câu đố: {language}",
-    UiTextKey.QuizOpenButton to "📝 Câu đố",
     UiTextKey.QuizGenerateButton to "🔄 Tạo câu đố",
     UiTextKey.QuizGenerating to "⏳ Đang tạo...",
     UiTextKey.QuizBlocked to "🚫 Bị khóa",
@@ -411,7 +406,6 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Friends
     UiTextKey.FriendsTitle to "Bạn bè",
-    UiTextKey.FriendsAddButton to "Thêm bạn",
     UiTextKey.FriendsSearchTitle to "Tìm người dùng",
     UiTextKey.FriendsSearchPlaceholder to "Tên người dùng hoặc ID...",
     UiTextKey.FriendsSearchNoResults to "Không tìm thấy người dùng",
@@ -427,7 +421,6 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSentRequestsSection to "Lời mời đã gửi ({count})",
     UiTextKey.FriendsPendingStatus to "Đang chờ",
     UiTextKey.FriendsCancelRequestButton to "Hủy lời mời",
-    UiTextKey.FriendsUnreadMessageDesc to "Gửi tin nhắn",
     UiTextKey.FriendsDeleteModeButton to "Xóa bạn",
     UiTextKey.FriendsDeleteMultipleTitle to "Xóa bạn bè",
     UiTextKey.FriendsDeleteMultipleMessage to "Xóa {count} bạn đã chọn?",
@@ -459,7 +452,6 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ShareSelectFriendTitle to "Chọn bạn",
     UiTextKey.ShareSelectFriendMessage to "Chọn bạn để chia sẻ:",
     UiTextKey.ShareSuccess to "Chia sẻ thành công!",
-    UiTextKey.ShareAcceptButton to "Chấp nhận",
     UiTextKey.ShareDismissButton to "Bỏ qua",
     UiTextKey.ShareTypeWord to "Từ",
     UiTextKey.ShareTypeLearningSheet to "Tài liệu học",
@@ -549,11 +541,6 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Accessibility
     UiTextKey.AccessibilityDismiss to "Đóng",
-    UiTextKey.AccessibilityNewMessages to "Tin nhắn mới",
-    UiTextKey.AccessibilityNewReleasesIcon to "Chỉ báo mục mới",
-    UiTextKey.AccessibilitySuccessIcon to "Thành công",
-    UiTextKey.AccessibilityErrorIcon to "Lỗi",
-    UiTextKey.AccessibilitySharedItemTypeIcon to "Loại mục chia sẻ",
     UiTextKey.AccessibilityWordBankExists to "Ngân hàng từ tồn tại",
 
     // Settings hardcoded
@@ -763,7 +750,6 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yInstructions to "Hướng dẫn",
     UiTextKey.A11yClearText to "Xóa văn bản",
     UiTextKey.A11yAddCustomWords to "Thêm từ tùy chỉnh",
-    UiTextKey.A11yFilter to "Lọc",
     UiTextKey.A11ySpeakOriginal to "Đọc bản gốc",
     UiTextKey.A11ySpeakTranslation to "Đọc bản dịch",
     UiTextKey.A11ySpeakExample to "Đọc ví dụ",
@@ -863,8 +849,6 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsMsgUnblocked to "Đã bỏ chặn người dùng.",
     UiTextKey.FriendsMsgUnblockFailed to "Bỏ chặn người dùng thất bại. Vui lòng thử lại.",
     UiTextKey.ChatMsgLoadFailed to "Tải tin nhắn thất bại. Vui lòng thử lại.",
-    UiTextKey.ChatMsgBlockFailed to "Chặn người dùng thất bại.",
-    UiTextKey.ChatMsgUnblockFailed to "Bỏ chặn người dùng thất bại.",
     UiTextKey.ChatMsgTooLong to "Tin nhắn không được vượt quá {max} ký tự",
     UiTextKey.ChatMsgTooFast to "Bạn đang gửi tin nhắn quá nhanh. Vui lòng chờ một lát.",
     UiTextKey.ChatMsgSendFailed to "Gửi tin nhắn thất bại",

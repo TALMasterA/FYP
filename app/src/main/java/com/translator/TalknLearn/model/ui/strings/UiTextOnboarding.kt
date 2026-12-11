@@ -156,8 +156,6 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "Clear text",
     // A11yAddCustomWords
     "Add custom words",
-    // A11yFilter
-    "Filter",
     // A11ySpeakOriginal
     "Speak original",
     // A11ySpeakTranslation
@@ -345,10 +343,6 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "Failed to unblock user. Please try again.",
     // ChatMsgLoadFailed
     "Failed to load messages. Please try again.",
-    // ChatMsgBlockFailed
-    "Failed to block user.",
-    // ChatMsgUnblockFailed
-    "Failed to unblock user.",
     // ChatMsgTooLong
     "Message must not exceed {max} characters",
     // ChatMsgTooFast

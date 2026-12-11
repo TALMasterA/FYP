@@ -52,7 +52,6 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Speech
     UiTextKey.SpeechInputPlaceholder to "Ketik di sini atau gunakan mikrofon...",
-    UiTextKey.SpeechTranslatedPlaceholder to "Terjemahan akan muncul di sini...",
 
     // Pagination
     UiTextKey.PaginationPrevLabel to "Halaman sebelumnya",
@@ -228,13 +227,11 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppVersion to "Talk & Learn Translator v",
     UiTextKey.SettingsSyncInfo to "Sudah masuk, pengaturan disimpan dan disinkronkan otomatis.",
     UiTextKey.SettingsThemeTitle to "Tema",
-    UiTextKey.SettingsThemeDesc to "Pilih tampilan: Sistem, Terang, Gelap, atau Terjadwal.",
     UiTextKey.SettingsThemeSystem to "Sistem",
     UiTextKey.SettingsThemeLight to "Terang",
     UiTextKey.SettingsThemeDark to "Gelap",
     UiTextKey.SettingsThemeScheduled to "Terjadwal",
     UiTextKey.SettingsResetPW to "Pulihkan kata sandi",
-    UiTextKey.SettingsQuickLinks to "Pengaturan detail",
     UiTextKey.SettingsNotLoggedInWarning to "Masuk untuk melihat pengaturan akun. Bahasa aplikasi dapat diganti tanpa masuk.",
     UiTextKey.SettingsVoiceLanguageLabel to "Bahasa",
     UiTextKey.SettingsVoiceSelectLabel to "Suara",
@@ -247,7 +244,6 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.LearningGenerate to "Buat",
     UiTextKey.LearningRegenerate to "Buat ulang",
     UiTextKey.LearningGenerating to "Membuat...",
-    UiTextKey.LearningOpenSheetTemplate to "Lembar {speclanguage}",
     UiTextKey.LearningSheetTitleTemplate to "Lembar belajar {speclanguage}",
     UiTextKey.LearningSheetPrimaryTemplate to "Bahasa utama: {speclanguage}",
     UiTextKey.LearningSheetHistoryCountTemplate to "Catatan saat ini: {nowCount} (saat dibuat: {savedCount})",
@@ -263,7 +259,6 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Quiz
     UiTextKey.QuizTitleTemplate to "Kuis: {language}",
-    UiTextKey.QuizOpenButton to "📝 Kuis",
     UiTextKey.QuizGenerateButton to "🔄 Buat kuis",
     UiTextKey.QuizGenerating to "⏳ Membuat...",
     UiTextKey.QuizBlocked to "🚫 Diblokir",
@@ -411,7 +406,6 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Friends
     UiTextKey.FriendsTitle to "Teman",
-    UiTextKey.FriendsAddButton to "Tambah teman",
     UiTextKey.FriendsSearchTitle to "Cari pengguna",
     UiTextKey.FriendsSearchPlaceholder to "Nama pengguna atau ID...",
     UiTextKey.FriendsSearchNoResults to "Pengguna tidak ditemukan",
@@ -427,7 +421,6 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSentRequestsSection to "Permintaan terkirim ({count})",
     UiTextKey.FriendsPendingStatus to "Menunggu",
     UiTextKey.FriendsCancelRequestButton to "Batalkan permintaan",
-    UiTextKey.FriendsUnreadMessageDesc to "Kirim pesan",
     UiTextKey.FriendsDeleteModeButton to "Hapus teman",
     UiTextKey.FriendsDeleteMultipleTitle to "Hapus teman",
     UiTextKey.FriendsDeleteMultipleMessage to "Hapus {count} teman yang dipilih?",
@@ -459,7 +452,6 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ShareSelectFriendTitle to "Pilih teman",
     UiTextKey.ShareSelectFriendMessage to "Pilih teman untuk berbagi:",
     UiTextKey.ShareSuccess to "Berhasil dibagikan!",
-    UiTextKey.ShareAcceptButton to "Terima",
     UiTextKey.ShareDismissButton to "Abaikan",
     UiTextKey.ShareTypeWord to "Kata",
     UiTextKey.ShareTypeLearningSheet to "Lembar belajar",
@@ -549,11 +541,6 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Accessibility
     UiTextKey.AccessibilityDismiss to "Tutup",
-    UiTextKey.AccessibilityNewMessages to "Pesan baru",
-    UiTextKey.AccessibilityNewReleasesIcon to "Indikator item baru",
-    UiTextKey.AccessibilitySuccessIcon to "Berhasil",
-    UiTextKey.AccessibilityErrorIcon to "Kesalahan",
-    UiTextKey.AccessibilitySharedItemTypeIcon to "Jenis item berbagi",
     UiTextKey.AccessibilityWordBankExists to "Bank kata ada",
 
     // Settings hardcoded
@@ -763,7 +750,6 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yInstructions to "Petunjuk",
     UiTextKey.A11yClearText to "Hapus teks",
     UiTextKey.A11yAddCustomWords to "Tambah kata kustom",
-    UiTextKey.A11yFilter to "Filter",
     UiTextKey.A11ySpeakOriginal to "Ucapkan teks asli",
     UiTextKey.A11ySpeakTranslation to "Ucapkan terjemahan",
     UiTextKey.A11ySpeakExample to "Ucapkan contoh",
@@ -863,8 +849,6 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsMsgUnblocked to "Blokir pengguna dibuka.",
     UiTextKey.FriendsMsgUnblockFailed to "Gagal membuka blokir pengguna. Silakan coba lagi.",
     UiTextKey.ChatMsgLoadFailed to "Gagal memuat pesan. Silakan coba lagi.",
-    UiTextKey.ChatMsgBlockFailed to "Gagal memblokir pengguna.",
-    UiTextKey.ChatMsgUnblockFailed to "Gagal membuka blokir pengguna.",
     UiTextKey.ChatMsgTooLong to "Pesan tidak boleh lebih dari {max} karakter",
     UiTextKey.ChatMsgTooFast to "Anda mengirim pesan terlalu cepat. Tunggu sebentar.",
     UiTextKey.ChatMsgSendFailed to "Gagal mengirim pesan",

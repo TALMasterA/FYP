@@ -21,9 +21,6 @@ val LearningQuizScreenTexts: List<String> = listOf(
     // LearningGenerating
     "Generating...",
 
-    // LearningOpenSheetTemplate
-    "{speclanguage} Sheet",
-
     // LearningSheetTitleTemplate
     "{speclanguage} Sheet",
 
@@ -63,9 +60,6 @@ val LearningQuizScreenTexts: List<String> = listOf(
     // --- Quiz ---
     // QuizTitleTemplate
     "Quiz: {language}",
-
-    // QuizOpenButton
-    "📝 Quiz",
 
     // QuizGenerateButton
     "🔄 Generate Quiz",

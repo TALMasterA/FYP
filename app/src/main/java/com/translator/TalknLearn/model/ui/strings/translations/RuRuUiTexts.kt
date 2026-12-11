@@ -52,7 +52,6 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Speech
     UiTextKey.SpeechInputPlaceholder to "Введите здесь или используйте микрофон...",
-    UiTextKey.SpeechTranslatedPlaceholder to "Перевод появится здесь...",
 
     // Pagination
     UiTextKey.PaginationPrevLabel to "Назад",
@@ -228,13 +227,11 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.SettingsAppVersion to "Talk & Learn Translator v",
     UiTextKey.SettingsSyncInfo to "Подключено. Настройки сохраняются и синхронизируются автоматически",
     UiTextKey.SettingsThemeTitle to "Тема",
-    UiTextKey.SettingsThemeDesc to "Выберите тему: Системная, Светлая, Тёмная или По расписанию",
     UiTextKey.SettingsThemeSystem to "Системная",
     UiTextKey.SettingsThemeLight to "Светлая",
     UiTextKey.SettingsThemeDark to "Тёмная",
     UiTextKey.SettingsThemeScheduled to "По расписанию",
     UiTextKey.SettingsResetPW to "Сбросить пароль",
-    UiTextKey.SettingsQuickLinks to "Другие настройки",
     UiTextKey.SettingsNotLoggedInWarning to "Войдите для доступа к настройкам аккаунта. Язык приложения можно менять без входа",
     UiTextKey.SettingsVoiceLanguageLabel to "Язык",
     UiTextKey.SettingsVoiceSelectLabel to "Голос",
@@ -247,7 +244,6 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.LearningGenerate to "Создать",
     UiTextKey.LearningRegenerate to "Пересоздать",
     UiTextKey.LearningGenerating to "Создание...",
-    UiTextKey.LearningOpenSheetTemplate to "Материал {speclanguage}",
     UiTextKey.LearningSheetTitleTemplate to "Учебный материал {speclanguage}",
     UiTextKey.LearningSheetPrimaryTemplate to "Основной язык: {speclanguage}",
     UiTextKey.LearningSheetHistoryCountTemplate to "Текущий счётчик: {nowCount} (при создании: {savedCount})",
@@ -263,7 +259,6 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Quiz
     UiTextKey.QuizTitleTemplate to "Тест: {language}",
-    UiTextKey.QuizOpenButton to "📝 Тест",
     UiTextKey.QuizGenerateButton to "🔄 Создать тест",
     UiTextKey.QuizGenerating to "⏳ Создание...",
     UiTextKey.QuizBlocked to "🚫 Заблокировано",
@@ -411,7 +406,6 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Friends
     UiTextKey.FriendsTitle to "Друзья",
-    UiTextKey.FriendsAddButton to "Добавить друга",
     UiTextKey.FriendsSearchTitle to "Поиск пользователя",
     UiTextKey.FriendsSearchPlaceholder to "Имя пользователя или ID...",
     UiTextKey.FriendsSearchNoResults to "Пользователь не найден",
@@ -427,7 +421,6 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsSentRequestsSection to "Отправленные ({count})",
     UiTextKey.FriendsPendingStatus to "Ожидание",
     UiTextKey.FriendsCancelRequestButton to "Отменить запрос",
-    UiTextKey.FriendsUnreadMessageDesc to "Отправить сообщение",
     UiTextKey.FriendsDeleteModeButton to "Удаление друзей",
     UiTextKey.FriendsDeleteMultipleTitle to "Удалить друзей",
     UiTextKey.FriendsDeleteMultipleMessage to "Удалить {count} выбранных друзей?",
@@ -459,7 +452,6 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ShareSelectFriendTitle to "Выберите друга",
     UiTextKey.ShareSelectFriendMessage to "Выберите друга для отправки:",
     UiTextKey.ShareSuccess to "Отправлено успешно!",
-    UiTextKey.ShareAcceptButton to "Принять",
     UiTextKey.ShareDismissButton to "Отклонить",
     UiTextKey.ShareTypeWord to "Слово",
     UiTextKey.ShareTypeLearningSheet to "Учебный материал",
@@ -549,11 +541,6 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
 
     // Accessibility
     UiTextKey.AccessibilityDismiss to "Закрыть",
-    UiTextKey.AccessibilityNewMessages to "Новые сообщения",
-    UiTextKey.AccessibilityNewReleasesIcon to "Индикатор новых элементов",
-    UiTextKey.AccessibilitySuccessIcon to "Успех",
-    UiTextKey.AccessibilityErrorIcon to "Ошибка",
-    UiTextKey.AccessibilitySharedItemTypeIcon to "Тип общего элемента",
     UiTextKey.AccessibilityWordBankExists to "Словарь существует",
 
     // Settings hardcoded
@@ -763,7 +750,6 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.A11yInstructions to "Инструкция",
     UiTextKey.A11yClearText to "Очистить текст",
     UiTextKey.A11yAddCustomWords to "Добавить свои слова",
-    UiTextKey.A11yFilter to "Фильтр",
     UiTextKey.A11ySpeakOriginal to "Озвучить оригинал",
     UiTextKey.A11ySpeakTranslation to "Озвучить перевод",
     UiTextKey.A11ySpeakExample to "Озвучить пример",
@@ -862,8 +848,6 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.FriendsMsgUnblocked to "Пользователь разблокирован.",
     UiTextKey.FriendsMsgUnblockFailed to "Не удалось разблокировать пользователя. Попробуйте ещё раз.",
     UiTextKey.ChatMsgLoadFailed to "Не удалось загрузить сообщения. Попробуйте ещё раз.",
-    UiTextKey.ChatMsgBlockFailed to "Не удалось заблокировать пользователя.",
-    UiTextKey.ChatMsgUnblockFailed to "Не удалось разблокировать пользователя.",
     UiTextKey.ChatMsgTooLong to "Сообщение не должно превышать {max} символов",
     UiTextKey.ChatMsgTooFast to "Вы отправляете сообщения слишком быстро. Подождите немного.",
     UiTextKey.ChatMsgSendFailed to "Не удалось отправить сообщение",
