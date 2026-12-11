@@ -21,33 +21,7 @@ Poster Showcase: [Click here](https://fyp.comp.hkbu.edu.hk/poster/2025/poster.ph
 
 The FYP has been graded. The current work is **portfolio polish**: a full UI/UX redesign plus client-only learning features. Client-only means no new paid AI or Azure calls. The plan and the status of each phase are in [docs/ROADMAP.md](docs/ROADMAP.md).
 
-- **Done:**
-  - All of the FYP features listed below.
-  - Phase 0: the agent rules file (`AGENTS.md`), the roadmap, and JVM screenshot tests (Roborazzi).
-  - Phase 1 part 1: correctness fixes (newest same-language records in AI prompts, quiz history order, system back, keyboard insets, Settings fixes, device language on first launch).
-  - Phase 1 part 2: localization sweep for icon labels, History and Speech/Translate (46 new keys in all 17 languages).
-  - Phase 1 part 3: localization of the social area messages (Friends, requests, block, Chat, My profile, Shared inbox, Shared material) and `ErrorMessages.kt` (73 new keys in all 17 languages).
-  - Phase 1 part 4: localization of the Settings, Shop, Profile, Login and Feedback messages, and a key-based `ErrorMessageMapper.mapKey` (58 new keys in all 17 languages).
-  - Phase 1 part 5: localization of Learning, learning sheets and quiz, Word bank, custom words, Favorites, the `EmptyStateView` titles, Help and Startup (48 new keys in all 17 languages).
-  - Phase 2a: the redesign mockup, approved.
-  - Phase 2b: the theme. Every colour role is built from the palette seed (MaterialKolor, ADR 0007), so all 11 palettes pass WCAG contrast in light and dark mode. New shape, size and motion tokens; Startup and Quiz results use theme colours.
-  - Phase 2c part 1: the component kit starts. One app-wide snackbar host (with an error style), a large collapsing title on the tab screens, `ChoiceCard` for quiz options (radio semantics, 48 dp) and `ErrorStateView` with Retry.
-  - Phase 2c part 2: section headers and list rows (`SectionHeader`, `ListRow`, `SettingsRow`) in Settings, Notification settings and Help; theme modes as radio cards.
-  - Phase 2d: the navigation shell. One splash (the OS splash, no extra 1.8 s wait), onboarding once per major version, fade-through and slide transitions, and a bottom bar where guest-locked tabs show a lock and offer sign-in.
-  - Phase 3: the Home dashboard (greeting or guest card, quick actions, 3 newest translations), translation tools (language bar with swap, typed input, result actions, recent list), "Translate after speaking", and the Favorites phrasebook with notes.
-  - Phase 4: the learning loop. Learning sheets as formatted Markdown with a sticky "Start quiz" bar; quiz answers that lock and show right or wrong; Learn hub cards with the reason Generate is off; spaced-repetition review flashcards (SM-2); a streak and daily goal with a Stats screen (Canvas charts); word bank search and filters.
-  - Phase 5: social. Chat with day headers, grouped bubbles and "Show original"; a redesigned friends list and shared inbox with previews; "Send to friend" from Translate and History.
-  - Phase 6 part 1: Settings regrouped into Account, Appearance, Learning, Notifications and About. Guests can change the app language, theme and text size (saved on the device). Logout moved from Home to Settings, and the daily goal moved from Stats to Settings. The text-size preview is no longer scaled twice.
-  - Phase 6 part 2: Login polish. Errors show under the field they are about and stay until you edit it; keyboard Next / Done; autofill for password managers; a loading button; a Google sign-in button with the "G" mark.
-  - Phase 6 part 3: Onboarding starts with a language picker (each language in its own words). The microphone, camera and notification permissions are each explained before Android asks, with an "Open settings" button when blocked. The Shop explains how to earn and spend coins.
-  - Phase 6 part 4: accessibility pass. Every icon button is at least 48 dp; tappable cards tell TalkBack what they do (button, checkbox or radio); a 200% font-size check for the first screens, where the Home shortcuts now stack instead of cutting words.
-- **Known-issue fixes (merged in #115):** Translate works without the mic permission (the mic button asks when tapped); the selected palette says "In use"; Translate, Learn hub, Settings and Review checked at 200% font and fixed; speech, translation and OCR errors are shown in the user's language (15 new keys in all 17 languages); Live Conversation stops on rate limits again.
-- **Maintenance:** Learning activity and generation use history beyond the display limit. The app also handles review cleanup, authentication loading, Translate preferences, recoverable errors and the dark splash. Firestore rules protect purchased settings.
-- **New app icon (merged in #117):** two speech bubbles ("A" and "文") on a navy background, redrawn to fit Android's safe zone. It adds a themed (monochrome) icon for Android 13+, a matching splash logo, and a proper white notification icon. All of them come from one script, `design/icon/generate_icon.py`; see [design/icon/README.md](design/icon/README.md).
-- **Performance pass (merged in #121):** a new translation shows without waiting for the translation cache to be saved to disk (that write now runs in the background). Opening Translate no longer reads encrypted storage on the main thread. History snapshots are turned into objects on a background thread, and the History screen no longer re-filters and re-sorts its list on every redraw. See [ARCHITECTURE_NOTES §45](docs/ARCHITECTURE_NOTES.md).
-- **Cost pass (merged in #125):** the paid AI and Azure calls were already capped by a monthly allowance under US$2. This pass closes the other ways cost could grow: the streak calendar no longer re-reads the whole history after every translation, a failing friends listener retries slowly (5 s doubling to 5 min) instead of every 5 seconds, and the public health check runs on at most one server instance. The health-check change needs a functions deploy. See [ARCHITECTURE_NOTES §46](docs/ARCHITECTURE_NOTES.md) and [DEMO_SPENDING.md](docs/DEMO_SPENDING.md).
-- **Open-issue fixes (merged in #127):** logging out while the translation or language-detection cache was still loading from disk could put the previous user's entries back (#122); both caches now keep a clear, and `LanguageDetectionCacheTest` covers them (#123). Doc fixes: #119, #120, #124.
-- **Learning screen fix (merged in #137):** on app open the Learning screen showed no languages (so no learning sheets) until you pulled to refresh, and that refresh showed an error. Learning and Word bank now follow the shared language counts and update when they arrive, and a refresh that replaces a running load no longer reports an error. See [ARCHITECTURE_NOTES §47](docs/ARCHITECTURE_NOTES.md).
+- **Done:** all of the FYP features listed below, and the whole redesign plan (Phases 0 to 6: theme, component kit, navigation, Home, learning loop, social, Settings, onboarding and accessibility). Each phase, and each pass after it (known-issue fixes #115, app icon #117, performance #121, cost #125, open-issue fixes #127, Learning screen fix #137), is described in the [roadmap](docs/ROADMAP.md) status table.
 - **Version 3.1.0** (versionCode 58): 3.0.0 plus the new app icon, the performance and cost passes, the open-issue fixes and the Learning screen fix above. It is a minor version, so onboarding does not show again for users on 3.0.0. A debug build was sent to testers through Firebase App Distribution on 2026-12-09, before the Learning screen fix was merged, so send a new tester build from `main` before the Play release.
 - **Version 3.0.0** (versionCode 57): the first version with the full redesign. It is a major version, so users who update from 2.x see onboarding once more (language picker and permission explanations).
 - **Backend deploy (done 2026-12-04):** the history indexes and the settings rules were deployed to `isa-fyp` with `firebase deploy --only firestore:indexes,firestore:rules`. Do not release the Android update until both history indexes show "Enabled" in the Firebase console (Firestore > Indexes). Deploy again only when `fyp-backend/firestore.rules` or `firestore.indexes.json` changes.
@@ -55,8 +29,8 @@ The FYP has been graded. The current work is **portfolio polish**: a full UI/UX 
   - Error details that come straight from a service with no matching key (for example the AI server's own message) are still shown in English.
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
   - Only 8 screens have a 200% font screenshot; the others need a check on a device.
-- **In progress:** nothing on `main`. Open work is in draft pull requests on GitHub.
-- **Next:** release 3.1.0 on Google Play once both history indexes show "Enabled" ([release checklist](docs/GOOGLE_PLAY_RELEASE_CHECKLIST.md)). After that, the "Later" items in the [roadmap](docs/ROADMAP.md) (they need a backend deploy or paid calls, so only with the owner's approval).
+- **In progress:** a cleanup pass in a draft pull request: tests that only checked copies of app logic, the unused OkHttp client, 16 unused UI text keys and four old docs are removed, and CI now runs the screenshot check. See the [roadmap](docs/ROADMAP.md) "Cleanup pass".
+- **Next:** release 3.1.0 on Google Play once both history indexes show "Enabled" ([release checklist](docs/GOOGLE_PLAY_RELEASE_CHECKLIST.md)). Two cleanup items need a local Android build: merging the "Profile" and "My profile" screens, and shrinking the old Detekt baseline. After that, the "Later" items in the [roadmap](docs/ROADMAP.md) (they need a backend deploy or paid calls, so only with the owner's approval).
 
 Dependency maintenance keeps the current Android Gradle plugin, SDK and Kotlin versions. The backend uses Firebase Admin 14 with its modular imports. Jest uses Node VM modules for the SDK’s ESM dependencies. See [AGENTS.md](AGENTS.md) for the Android upgrade boundary.
 
@@ -91,7 +65,7 @@ These images are the Roborazzi reference screenshots, rendered on the JVM from t
 ## 🛠️ CI & Quality Checks
 
 **GitHub Actions workflows:**
-1. **CI (`ci.yml`)**: Android unit tests, debug APK build, backend linting, backend build, Jest coverage (90/78/90/90 threshold), and Firestore emulator tests
+1. **CI (`ci.yml`)**: Android unit tests with the screenshot check (Roborazzi verify), Detekt, debug APK build, backend linting, backend build, Jest coverage (90/78/90/90 threshold), and Firestore emulator tests
 2. **CodeQL (`codeql.yml`)**: Defines scheduled, main-push and PR semantic analysis when the workflow is enabled
 
 **Status:**
@@ -240,7 +214,7 @@ Key directories:
 - `ui/` — Theme (colors, typography, dimensions)
 - `fyp-backend/functions/` — Firebase Cloud Functions (TypeScript): translation, speech token, AI generation, FCM, maintenance
 
-See [Important files](docs/treeOfImportantfiles.txt) for the project map.
+See the folder table in [AGENTS.md §3](AGENTS.md) for the project map. Debug builds include LeakCanary, which shows a notification with a leak trace when it finds a memory leak.
 
 --------------------------------------------------------------
 
@@ -312,7 +286,7 @@ CI if a production source file imports `onCall` / `onRequest` directly.
 **Agent Completion Policy (mandatory for repository-changing prompts):**
 - The single source is [AGENTS.md](AGENTS.md). `CLAUDE.md` and `.github/copilot-instructions.md` only point to it.
 - Before you finish, follow its end-of-task checklist:
-  - tree file;
+  - the AGENTS.md §3 folder table, if folders changed;
   - the docs-accuracy-audit skill;
   - UI text in all 17 languages;
   - the unit tests, debug build, Detekt and screenshot checks;

@@ -44,14 +44,25 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x ./gradlew
 
-      - name: Run unit tests
-        run: ./gradlew testDebugUnitTest
+      - name: Run unit tests and check screenshots
+        # roborazzi.test.verify makes the screenshot tests fail when a screen
+        # no longer matches its saved image in app/src/test/screenshots/.
+        run: ./gradlew testDebugUnitTest -Proborazzi.test.verify=true
+
+      - name: Upload screenshot differences
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshot-diffs
+          path: app/build/outputs/roborazzi/
+          if-no-files-found: ignore
 
       - name: Android coverage report (Kover, non-blocking)
         # Initial 35% line-coverage floor (see Kover config in app/build.gradle.kts).
         # Kept non-blocking until the floor is raised in a follow-up task.
         continue-on-error: true
-        run: ./gradlew :app:koverXmlReportDebug :app:koverHtmlReportDebug :app:koverVerifyDebug
+        # Same verify flag as the test step, so Gradle reuses those test results.
+        run: ./gradlew :app:koverXmlReportDebug :app:koverHtmlReportDebug :app:koverVerifyDebug -Proborazzi.test.verify=true
 
       - name: Upload Android coverage artifact
         if: always()

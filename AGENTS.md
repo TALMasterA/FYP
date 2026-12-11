@@ -54,7 +54,7 @@ The paths below are inside `app/src/main/java/com/translator/TalknLearn/`.
 | `domain/` | Use cases and pure business rules, unit-tested with no Android dependencies |
 | `data/` | Repositories, Cloud Function clients, caches and Firestore wrappers |
 | `core/` | Shared utilities. `core/ui/CommonUi.kt` holds `StandardScreenScaffold` (top bar, insets; large collapsing title on tab roots), `StandardScreenBody` and `ConfirmationDialog` |
-| `ui/theme/` | Theme (`FYPTheme`), palettes, the seed colour scheme (`SeedColorScheme.kt`, `ExtendedColors.kt`), `Shape.kt`, typography and `Dimens.kt` (spacing, corner, elevation, size and motion tokens) |
+| `ui/theme/` | Theme (`FYPTheme`), palettes, the seed colour scheme (`SeedColorScheme.kt`, `ExtendedColors.kt`), `Shape.kt`, typography and `Dimens.kt` (spacing, corner, size and motion tokens) |
 | `model/ui/strings/` | `UiTextKey` (in `UiTextCore.kt`), the English base texts and `translations/` (16 locale maps) |
 
 Other locations:
@@ -62,7 +62,6 @@ Other locations:
 - Unit tests mirror the main package under `app/src/test/java/...`.
 - Screenshot tests are under `app/src/test/java/.../screenshots/`, and their images go in `app/src/test/screenshots/`.
 - The app icon source (a Python generator, SVG previews and the 512 px store icon) is in `design/icon/`.
-- A map of the important files is in [`docs/treeOfImportantfiles.txt`](docs/treeOfImportantfiles.txt).
 
 ## 4. Code style
 
@@ -91,7 +90,7 @@ Other locations:
 - **Never push to `main` and never merge.** Only the user merges.
 - Work on a feature branch. Each piece of work gets one **draft** PR. For the redesign (`docs/ROADMAP.md`), that is one PR per phase: push each part of the phase as a new commit to the same PR, without waiting for a merge between parts.
 - Fill in the `.github/PULL_REQUEST_TEMPLATE.md` headings, including the test counts and, for UI changes, screenshots.
-- Update the docs (README, `docs/`, the tree file, this file) **in the same PR** as the code change.
+- Update the docs (README, `docs/`, this file) **in the same PR** as the code change.
 - Never commit secrets or gitignored config: `app/google-services.json`, `local.properties`, `firebase-sa.json`, `.env`.
 
 ## 6. Checks to run before you say "done"
@@ -115,13 +114,13 @@ cd fyp-backend/functions && npm ci && npm run lint && npm run build && npm run t
 
 ## 7. End-of-task checklist (mandatory for every change to the repo)
 
-1. **Tree file.** If you add, remove, rename or move files, update `docs/treeOfImportantfiles.txt`. If no update is needed, say that you checked.
+1. **Folder map.** If you add, remove or move a folder in the table in §3, update the table. There is no file-by-file map: it went out of date with every PR, and `git ls-files` gives the real list.
 2. **Docs audit.** Run the **docs-accuracy-audit** skill (`.github/skills/docs-accuracy-audit/SKILL.md`). At minimum check:
    - The test counts in `docs/TEST_COVERAGE.md` and `README.md` match the `testDebugUnitTest` XML output exactly.
    - The security constants (for example the minimum password length in `SecurityUtils.kt`) match all 17 UI string files.
    - The callable names in `docs/CLOUD_FUNCTIONS_API.md` match the exports in `fyp-backend/functions/src/index.ts`.
    - The symbols named in `docs/ARCHITECTURE_NOTES.md` still exist.
-   - Every file listed in the tree file exists, and no gitignored file appears in it.
+   - Every file path named in the docs exists.
    - Numbers written in code comments match the constants they describe.
 3. **UI text.** Every new or changed `UiTextKey` is in English **and** all 16 locale maps. Use the **ui-text-localization** skill and run `UiTextCompletenessTest`.
 4. **Quality gates.** Run the checks in §6 and report the results honestly. If something failed or you skipped it, say so.

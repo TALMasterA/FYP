@@ -188,7 +188,7 @@ Priority legend:
 1. Rotate any Azure Speech key before public release.
 2. Store server-side API keys only in Cloud Functions config or a managed secret store, not in the Android APK/AAB.
 3. Re-check [docs/SECRETS_ROTATION.md](SECRETS_ROTATION.md) for the final release procedure.
-4. Confirm ignored secret/config files are not listed in [treeOfImportantfiles.txt](treeOfImportantfiles.txt) and are not included in submission documents.
+4. Confirm ignored secret/config files are not included in submission documents.
 
 ### 2.5 Confirm Crashlytics, Analytics, and Performance privacy controls
 
@@ -415,5 +415,3 @@ Consider later, after the first stable release:
 - [CLOUD_FUNCTIONS_API.md](CLOUD_FUNCTIONS_API.md)
 - [PRIVACY_AND_COMPLIANCE.md](PRIVACY_AND_COMPLIANCE.md)
 - [SECRETS_ROTATION.md](SECRETS_ROTATION.md)
-- [KMP_MIGRATION_PLAN.md](KMP_MIGRATION_PLAN.md)
-- [treeOfImportantfiles.txt](treeOfImportantfiles.txt)

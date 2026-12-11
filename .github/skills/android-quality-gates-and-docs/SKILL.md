@@ -1,6 +1,6 @@
 ---
 name: android-quality-gates-and-docs
-description: 'Run Android quality gates, fix failing unit tests, and keep docs/README/tree files consistent in repository-changing tasks.'
+description: 'Run Android quality gates, fix failing unit tests, and keep docs and README consistent in repository-changing tasks.'
 argument-hint: 'Scope of change (for example: settings viewmodel tests, navigation refactor, backend contract change)'
 user-invocable: true
 ---
@@ -30,7 +30,7 @@ user-invocable: true
 6. Update docs in the same task:
 - `docs/TEST_COVERAGE.md` if test counts or suites changed
 - `README.md` if user-visible workflow or metrics changed
-- `docs/treeOfImportantfiles.txt` when files are added/removed/renamed
+- the AGENTS.md §3 folder table when folders are added/removed/moved
 
 ## Tooling Recommendations
 - Use `grep_search` to find stale fields/tests quickly.
@@ -42,4 +42,4 @@ user-invocable: true
 - Confirm failing test root cause.
 - Confirm added regression test(s).
 - Report both Android gate outcomes (`testDebugUnitTest`, `assembleDebug`).
-- Explicitly state whether tree file update was required.
+- Explicitly state whether the AGENTS.md §3 folder table needed an update.

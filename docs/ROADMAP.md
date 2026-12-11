@@ -30,6 +30,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | Open-issue fixes | Logout during the first cache load could restore the previous user's cache (#122); detection-cache tests (#123); doc fixes (#119, #120, #124) | Done (#127) |
 | Learning screen fix | Learning and Word bank showed no languages on app open, and refresh reported an error ([ARCHITECTURE_NOTES §47](ARCHITECTURE_NOTES.md)) | Done (#137) |
 | Release | Version 3.1.0 (versionCode 58); debug build sent to testers through Firebase App Distribution | Done (#138) |
+| Cleanup pass | Remove tests that only checked copies of app logic, unused code, the unused OkHttp client and Remote Config dependency, 16 unused UI text keys and four old docs; CI checks screenshots | In progress (draft PR) |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -549,6 +550,23 @@ An audit of what the running app can cost, apart from the provider calls (those 
 - The Dependabot PRs #130–#135 were closed on 2026-12-09, like #94–#100. Each needed compileSdk 37 and AGP 9.1, a newer Kotlin compiler (Kotlin 2.4+ metadata, KGP 2.5), or TypeScript 7, which the stack in AGENTS.md §2 does not allow.
 
 **Decision — a minor version.** Nothing in this release changes onboarding, and onboarding shows again only when the major number changes, so 3.0.0 users go straight to Home.
+
+## Cleanup pass
+
+A review found code and docs that cost upkeep but do nothing. This pass removes them. No screen or feature changes.
+
+- **Tests:** 457 tests were removed (plus 13 tests of the removed OkHttp interceptors). Each one checked a copy of the app's logic written inside the test (or a fake class, or a constant against itself), so it would still pass if the real code broke. Tests that call the real code stay.
+- **Unused code:** `TimedCache`, `CacheStats`, `DataConstants`, `GenerationConstants`, `AppElevation`, `QuizVersionDoc`, `AppScreen.VoiceSettings`, `FriendsViewModel.canSendRequestTo`, and `ChatViewModel.blockFriend` / `unblockFriend` (blocking is done in Friends and Blocked users).
+- **OCR script choice:** `OcrScript.forLanguage(code)` is now the one place that maps a language to an ML Kit recognizer; `MLKitOcrRepository` uses it.
+- **OkHttp and Remote Config:** the app makes its calls through Firebase callables and the Azure Speech SDK. The `OkHttpClient`, `RequestIdInterceptor` and `CacheInterceptor` were built but never sent a request, and `firebase-config` had no imports. The backend's request-ID checks are separate (callable data) and stay.
+- **UI text:** 16 keys that no screen used were removed from `UiTextKey`, the English list and all 16 language maps.
+- **Docs:** `KMP_MIGRATION_PLAN.md` (a plan for a branch that is not active), `LEAKCANARY_EXPLANATION.md` (now one line in the README), `MCP_SKILLS_PLAYBOOK.md` and `treeOfImportantfiles.txt` were removed. The README status is shorter and points here.
+- **CI:** the unit test step runs with `-Proborazzi.test.verify=true`, so a screen that no longer matches its saved image fails the build. Differences are uploaded as the `screenshot-diffs` artifact.
+- **Not done yet (needs a local Android build):** merging the "Profile" and "My profile" screens in Settings > Account, and fixing the oldest Detekt baseline entries.
+
+**Decision — no file-by-file map.** `treeOfImportantfiles.txt` (867 lines) had to change in almost every PR and still drifted. The folder table in AGENTS.md §3 covers the layout, and `git ls-files` gives the exact list.
+
+**Decision — a test must call the real code.** A test that re-implements the logic it claims to test only proves the copy works. Such tests were removed instead of rewritten; where a rule lost its only test, ARCHITECTURE_NOTES says so.
 
 ## Later (needs a backend deploy or paid calls)
 

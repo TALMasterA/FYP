@@ -53,7 +53,7 @@ graph LR
 **Invariant:** For any prompt that changes repository files, completion requires tree maintenance, docs audit/update, and Android verification.
 
 **Rule:** Follow the end-of-task checklist in `AGENTS.md` §7, the single rules file for agents, before finalizing:
-1. Update `docs/treeOfImportantfiles.txt` when files, structure or important entries change.
+1. Update the AGENTS.md §3 folder table when the folder structure changes.
 2. Update the affected files in `docs/` and `README.md`.
 3. Run `./gradlew :app:testDebugUnitTest`, `:app:assembleDebug`, `:app:detekt` and `:app:verifyRoborazziDebug`.
 4. Report the outcomes in the summary.
@@ -831,7 +831,7 @@ The following components cannot be unit tested due to Android framework dependen
 3. **FirestoreHistoryRepository.save() / saveBatch():** Defensive repository-level guard that logs a warning and silently drops records where `sourceLang == targetLang`.
 4. **rebuildLanguageCountsCache:** Uses `setOf(sourceLang, targetLang)` (not `listOf`) to prevent double-counting if a same-language record exists in Firestore from before this guard.
 
-**Guard:** `SpeechViewModelTest.translate with same from and to language does not save history`, `SpeechViewModelTest.translate auto-detect resolving to target language does not save history`, `FirestoreHistoryRepositoryLogicTest.rebuild counts does not double-count when sourceLang equals targetLang`.
+**Guard:** `SpeechViewModelTest.translate with same from and to language does not save history`, `SpeechViewModelTest.translate auto-detect resolving to target language does not save history`. Rule 4 has no unit test: the old one checked a copy of the counting code, not `FirestoreHistoryRepository` itself, and was removed in the cleanup pass.
 
 ---
 
