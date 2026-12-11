@@ -18,7 +18,6 @@ class SessionDataCleanerRegistrationTest {
         /** Constructor-injected cleanup targets for [SessionDataCleaner]. */
         val EXPECTED_CLEANUP_DEPS = setOf(
             "secureStorage",
-            "okHttpClient",
             "translationCache",
             "languageDetectionCache",
         )
@@ -42,6 +41,6 @@ class SessionDataCleanerRegistrationTest {
 
     @Test
     fun `expected dep count is stable`() {
-        assertEquals(4, EXPECTED_CLEANUP_DEPS.size)
+        assertEquals(3, EXPECTED_CLEANUP_DEPS.size)
     }
 }

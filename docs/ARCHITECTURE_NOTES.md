@@ -281,8 +281,6 @@ ThrottledLaunchedEffect(key = refreshTrigger, intervalMillis = 1000L) { refreshD
 
 **Audit logging PII:** `AuditLogger.logLoginFailed()` and `logPasswordResetRequested()` obfuscate email addresses before logging to Crashlytics (first 2 chars + domain only).
 
-**CacheInterceptor safety:** `CacheInterceptor` skips caching for requests carrying an `Authorization` header to avoid persisting sensitive authenticated responses.
-
 **Encoding order in `escapeForDisplay()`:** `&` → `&amp;` (FIRST), then `<`, `>`, `"`, `'`, `/`. Backward-compatible reader-side `decodeLegacyHtml()` reverses entities in the OPPOSITE order (`&amp;` LAST) to safely unwrap data that was double-encoded by the pre-§2.7 `sanitizeInput`. It is applied at `ChatViewModel.loadMessages` and `CustomWordsViewModel.loadCustomWords`.
 
 ---

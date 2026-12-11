@@ -3,7 +3,6 @@ package com.translator.TalknLearn.core
 import com.translator.TalknLearn.core.security.SecureStorage
 import com.translator.TalknLearn.data.cloud.LanguageDetectionCache
 import com.translator.TalknLearn.data.cloud.TranslationCache
-import okhttp3.OkHttpClient
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -14,7 +13,7 @@ import javax.inject.Singleton
  * and from the account-deletion path
  * ([com.translator.TalknLearn.screens.settings.ProfileViewModel.deleteAccount]) so that the
  * next user on a shared device cannot read prior cached translations, language
- * detections, OkHttp responses, or Azure Speech session tokens.
+ * detections, or Azure Speech session tokens.
  *
  * Targets that are *not* covered here because they are already cleaned elsewhere:
  *  - WordBank DataStore: [com.translator.TalknLearn.appstate.AppViewModel] invalidates it on
@@ -29,7 +28,6 @@ import javax.inject.Singleton
 @Singleton
 class SessionDataCleaner @Inject constructor(
     private val secureStorage: SecureStorage,
-    private val okHttpClient: OkHttpClient,
     private val translationCache: TranslationCache,
     private val languageDetectionCache: LanguageDetectionCache,
 ) {
@@ -41,9 +39,6 @@ class SessionDataCleaner @Inject constructor(
     suspend fun clearSessionData() {
         runCatching { secureStorage.clearSessionTokens() }
             .onFailure { android.util.Log.w(TAG, "clearSessionTokens failed", it) }
-
-        runCatching { okHttpClient.cache?.evictAll() }
-            .onFailure { android.util.Log.w(TAG, "okhttp evictAll failed", it) }
 
         runCatching { translationCache.clearAll() }
             .onFailure { android.util.Log.w(TAG, "translationCache.clearAll failed", it) }

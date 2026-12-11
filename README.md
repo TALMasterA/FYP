@@ -84,7 +84,7 @@ These images are the Roborazzi reference screenshots, rendered on the JVM from t
 
 **Frontend:** Android Studio, Kotlin, Compose
 **Backend:** Firebase Auth, Firestore and Cloud Functions, Azure Speech and Translator, and an OpenAI-compatible learning gateway
-**Key Libraries:** Hilt (DI), Coroutines & Flow, Serialization, OkHttp, DataStore, MaterialKolor (theme colours)
+**Key Libraries:** Hilt (DI), Coroutines & Flow, Serialization, DataStore, MaterialKolor (theme colours)
 
 --------------------------------------------------------------
 

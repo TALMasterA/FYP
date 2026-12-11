@@ -34,7 +34,6 @@
     <ID>ArgumentListWrapping:CustomWordsViewModelTest.kt$CustomWordsViewModelTest$( any(), any(), any(), any(), any(), any(), any(), any() )</ID>
     <ID>ArgumentListWrapping:CustomWordsViewModelTest.kt$CustomWordsViewModelTest$( eq(testUserId), any(), any(), any(), any(), eq("en-US"), eq("ja-JP") )</ID>
     <ID>ArgumentListWrapping:CustomWordsViewModelTest.kt$CustomWordsViewModelTest$("hello", "world", pronunciation = longPronunciation, sourceLang = "en-US", targetLang = "ja-JP")</ID>
-    <ID>ArgumentListWrapping:DaggerModule.kt$AppModule$(com.translator.TalknLearn.data.network.RequestIdInterceptor())</ID>
     <ID>ArgumentListWrapping:FYPApplication.kt$FYPApplication$("AppCheckSetup", "ACTION REQUIRED: confirm local.properties has appCheckDebugToken set " + "to a Firebase Console debug token for com.translator.TalknLearn. " + "If no local token is configured, search Logcat for the Firebase SDK " + "debug-secret message and add that generated UUID in App Check → " + "Apps → Manage debug tokens.")</ID>
     <ID>ArgumentListWrapping:FYPApplication.kt$FYPApplication$("AppCheckSetup", "✓ App Check token obtained. Translation/Speech should work.")</ID>
     <ID>ArgumentListWrapping:FavoriteRecordTest.kt$FavoriteRecordTest$(sourceText = "How are you?", targetText = "¿Cómo estás?", speaker = "B", sequence = 2)</ID>
@@ -880,7 +879,6 @@
     <ID>NoMultipleSpaces:WordBankModels.kt$WordBankItem$ </ID>
     <ID>NoTrailingSpaces:AcceptSharedItemUseCase.kt$AcceptSharedItemUseCase$ </ID>
     <ID>NoTrailingSpaces:AppNavigationRulesTest.kt$AppNavigationRulesTest$ </ID>
-    <ID>NoTrailingSpaces:CacheInterceptor.kt$CacheInterceptor$ </ID>
     <ID>NoTrailingSpaces:ChatRepository.kt$ChatRepository$ </ID>
     <ID>NoTrailingSpaces:DismissSharedItemUseCase.kt$DismissSharedItemUseCase$ </ID>
     <ID>NoTrailingSpaces:FYPApplication.kt$FYPApplication$ </ID>
@@ -925,7 +923,6 @@
     <ID>NoWildcardImports:BlockedUsersScreen.kt$import androidx.compose.foundation.layout.*</ID>
     <ID>NoWildcardImports:BlockedUsersScreen.kt$import androidx.compose.material3.*</ID>
     <ID>NoWildcardImports:BlockedUsersScreen.kt$import androidx.compose.runtime.*</ID>
-    <ID>NoWildcardImports:CacheInterceptorTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:CancelFriendRequestUseCaseTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:ChatMetadataTest.kt$import org.junit.Assert.*</ID>
     <ID>NoWildcardImports:ChatRepositoryLogicTest.kt$import org.junit.Assert.*</ID>
@@ -1324,7 +1321,6 @@
     <ID>WildcardImport:BlockedUsersScreen.kt$import androidx.compose.foundation.layout.*</ID>
     <ID>WildcardImport:BlockedUsersScreen.kt$import androidx.compose.material3.*</ID>
     <ID>WildcardImport:BlockedUsersScreen.kt$import androidx.compose.runtime.*</ID>
-    <ID>WildcardImport:CacheInterceptorTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:CancelFriendRequestUseCaseTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:ChatMetadataTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:ChatRepositoryLogicTest.kt$import org.junit.Assert.*</ID>
@@ -1584,7 +1580,6 @@
     <ID>Wrapping:NetworkRetry.kt$NetworkRetry$(</ID>
     <ID>Wrapping:PersistentRateLimiterTest.kt$PersistentRateLimiterTest$(</ID>
     <ID>Wrapping:QuizCoinEarningGuardTest.kt$QuizCoinEarningGuardTest$(</ID>
-    <ID>Wrapping:RequestIdInterceptorTest.kt$RequestIdInterceptorTest$;</ID>
     <ID>Wrapping:SettingsViewModelTest.kt$SettingsViewModelTest$invoke(UserId(testUserId), SettingsViewModel.PREF_NOTIFY_NEW_MESSAGES, true)</ID>
     <ID>Wrapping:SpeechViewModelTest.kt$SpeechViewModelTest$(</ID>
     <ID>Wrapping:StartContinuousConversationUseCaseTest.kt$StartContinuousConversationUseCaseTest$(</ID>

@@ -13,7 +13,6 @@
         tokens, FCM token cache, persistent rate-limit history.
       - *.preferences_pb: DataStore caches for translation, language
         detection, and word-bank metadata.
-      - http_cache directory: OkHttp disk cache.
 -->
 <full-backup-content>
     <exclude domain="sharedpref" path="secure_prefs.xml" />
@@ -21,5 +20,4 @@
     <exclude domain="file" path="datastore/language_detection_cache.preferences_pb" />
     <exclude domain="file" path="datastore/word_bank_cache.preferences_pb" />
     <exclude domain="file" path="datastore/seen_items.preferences_pb" />
-    <exclude domain="file" path="http_cache" />
 </full-backup-content>
