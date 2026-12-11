@@ -9,6 +9,7 @@ import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
 import com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.translator.TalknLearn.model.OcrResult
+import com.translator.TalknLearn.model.OcrScript
 import com.translator.TalknLearn.model.TextBlock
 import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.utils.ErrorMessageMapper
@@ -30,18 +31,13 @@ import kotlin.coroutines.resume
  * - Japanese (Kanji, Hiragana, Katakana)
  * - Korean (Hangul)
  *
- * The appropriate recognizer is automatically selected based on the language code.
+ * The recognizer is chosen from the language code with [OcrScript.forLanguage].
  * All models are bundled with the app for reliable offline operation.
  */
 @Singleton
 class MLKitOcrRepository @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
-    private companion object {
-        /** Length of language code prefix used for script detection */
-        const val LANGUAGE_PREFIX_LENGTH = 2
-    }
-
     private val latinRecognizer by lazy {
         TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
     }
@@ -70,11 +66,11 @@ class MLKitOcrRepository @Inject constructor(
         try {
             val image = InputImage.fromFilePath(context, uri)
 
-            val recognizer = when (languageCode?.lowercase()?.take(LANGUAGE_PREFIX_LENGTH)) {
-                "zh" -> chineseRecognizer
-                "ja" -> japaneseRecognizer
-                "ko" -> koreanRecognizer
-                else -> latinRecognizer
+            val recognizer = when (OcrScript.forLanguage(languageCode)) {
+                OcrScript.CHINESE -> chineseRecognizer
+                OcrScript.JAPANESE -> japaneseRecognizer
+                OcrScript.KOREAN -> koreanRecognizer
+                OcrScript.LATIN -> latinRecognizer
             }
 
             suspendCancellableCoroutine<OcrResult> { continuation ->

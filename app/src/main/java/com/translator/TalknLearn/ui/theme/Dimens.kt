@@ -36,18 +36,6 @@ object AppCorners {
     val extraLarge: Dp = 28.dp
 }
 
-/**
- * Consistent elevation values. Prefer tonal surfaces
- * (`surfaceContainer*` colours) over shadows; use these only when a
- * shadow is really needed.
- */
-object AppElevation {
-    val none: Dp = 0.dp
-    val small: Dp = 2.dp
-    val medium: Dp = 4.dp
-    val large: Dp = 8.dp
-}
-
 /** Fixed sizes shared by many components. */
 object AppSizes {
     /** Smallest tap area for anything interactive (Material and WCAG guidance). */

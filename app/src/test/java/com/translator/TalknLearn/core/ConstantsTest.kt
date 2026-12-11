@@ -53,28 +53,4 @@ class ConstantsTest {
     fun `AI generation timeout is positive`() {
         assertTrue(AiConfig.AI_GENERATION_TIMEOUT_MINUTES > 0)
     }
-
-    // ── DataConstants ───────────────────────────────────────────────
-
-    @Test
-    fun `default history limit is positive`() {
-        assertTrue(DataConstants.DEFAULT_HISTORY_LIMIT > 0)
-    }
-
-    @Test
-    fun `count refresh debounce is 5 seconds`() {
-        assertEquals(5000L, DataConstants.COUNT_REFRESH_DEBOUNCE_MS)
-    }
-
-    // ── GenerationConstants ─────────────────────────────────────────
-
-    @Test
-    fun `min records for regen is 20`() {
-        assertEquals(20, GenerationConstants.MIN_RECORDS_FOR_REGEN)
-    }
-
-    @Test
-    fun `min records for regen is positive`() {
-        assertTrue(GenerationConstants.MIN_RECORDS_FOR_REGEN > 0)
-    }
 }

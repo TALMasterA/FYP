@@ -366,12 +366,6 @@ class TranslationCache @Inject constructor(
     }
 }
 
-data class CacheStats(
-    val totalEntries: Int,
-    val validEntries: Int,
-    val expiredEntries: Int
-)
-
 /**
  * Result of batch cache lookup.
  * @param found Map of sourceText -> translatedText for cached entries

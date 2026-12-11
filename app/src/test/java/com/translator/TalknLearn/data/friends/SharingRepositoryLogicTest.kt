@@ -124,31 +124,10 @@ class SharingRepositoryLogicTest {
     }
 
     @Test
-    fun `word mapping truncates original to 200 chars`() {
-        val longWord = "a".repeat(300)
-        val truncated = longWord.trim().take(200)
-        assertEquals(200, truncated.length)
-    }
-
-    @Test
-    fun `word mapping truncates translated to 200 chars`() {
-        val longWord = "字".repeat(300)
-        val truncated = longWord.trim().take(200)
-        assertEquals(200, truncated.length)
-    }
-
-    @Test
     fun `word mapping truncates notes to 500 chars`() {
         val longNotes = "x".repeat(600)
         val truncated = longNotes.trim().take(500)
         assertEquals(500, truncated.length)
-    }
-
-    @Test
-    fun `word mapping trims whitespace before truncation`() {
-        val paddedWord = "  hello  "
-        val result = paddedWord.trim().take(200)
-        assertEquals("hello", result)
     }
 
     // ── Blank-check guard ─────────────────────────────────────────────
@@ -163,12 +142,6 @@ class SharingRepositoryLogicTest {
     fun `blank translated word triggers early return`() {
         val translatedWord = ""
         assertTrue("Should be blank", translatedWord.isBlank())
-    }
-
-    @Test
-    fun `non-blank words pass guard`() {
-        assertFalse("hello".isBlank())
-        assertFalse("こんにちは".isBlank())
     }
 
     @Test

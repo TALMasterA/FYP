@@ -3,7 +3,6 @@ package com.translator.TalknLearn.domain
 import com.translator.TalknLearn.data.azure.LanguageDisplayNames
 import com.translator.TalknLearn.domain.learning.CoinEligibility
 import com.translator.TalknLearn.domain.learning.GenerationEligibility
-import com.translator.TalknLearn.model.TranslationRecord
 import com.translator.TalknLearn.model.user.UserSettings
 import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.model.ui.CantoneseUiTexts
@@ -21,30 +20,6 @@ import org.junit.Assert.*
  */
 class CrossLayerIntegrationTest {
 
-    // --- Translation Record → Prompt Pipeline ---
-
-    @Test
-    fun `translation records format consistently for word bank and learning prompts`() {
-        val record = TranslationRecord(
-            sourceText = "hello",
-            targetText = "こんにちは",
-            sourceLang = "en-US",
-            targetLang = "ja-JP"
-        )
-        // Both WordBankGenerationRepository and LearningContentRepositoryImpl
-        // use the same formatting pattern
-        val formatted = "- [${record.sourceLang}→${record.targetLang}] ${record.sourceText} => ${record.targetText}"
-        assertEquals("- [en-US→ja-JP] hello => こんにちは", formatted)
-    }
-
-    @Test
-    fun `takeLast limits are consistent between prompt builders`() {
-        // WordBankGenerationRepository uses takeLast(30)
-        // LearningContentRepositoryImpl uses takeLast(20)
-        // Word bank should allow more context than learning sheets
-        assertTrue("Word bank limit should be >= learning limit", 30 >= 20)
-    }
-
     // --- Language Pipeline Integration ---
 
     @Test
@@ -57,18 +32,6 @@ class CrossLayerIntegrationTest {
         supportedCodes.forEach { code ->
             val name = LanguageDisplayNames.displayName(code)
             assertNotEquals("$code should have a display name", code, name)
-        }
-    }
-
-    @Test
-    fun `OCR recognizer selection covers all supported CJK languages`() {
-        // Verify the CJK languages use the right recognizer prefix
-        val cjkLanguages = mapOf(
-            "zh-HK" to "zh", "zh-TW" to "zh", "zh-CN" to "zh",
-            "ja-JP" to "ja", "ko-KR" to "ko"
-        )
-        cjkLanguages.forEach { (code, expectedPrefix) ->
-            assertEquals(expectedPrefix, code.lowercase().take(2))
         }
     }
 
@@ -86,18 +49,6 @@ class CrossLayerIntegrationTest {
 
         assertEquals(UserSettings.MAX_HISTORY_LIMIT, currentLimit)
         assertEquals(3000, totalCost) // 3 expansions × 1000 coins
-    }
-
-    @Test
-    fun `history limit clamping matches settings range`() {
-        // Repository clamps: newLimit.coerceIn(BASE_HISTORY_LIMIT, MAX_HISTORY_LIMIT)
-        val belowMin = 10.coerceIn(UserSettings.BASE_HISTORY_LIMIT, UserSettings.MAX_HISTORY_LIMIT)
-        val aboveMax = 100.coerceIn(UserSettings.BASE_HISTORY_LIMIT, UserSettings.MAX_HISTORY_LIMIT)
-        val inRange = 45.coerceIn(UserSettings.BASE_HISTORY_LIMIT, UserSettings.MAX_HISTORY_LIMIT)
-
-        assertEquals(30, belowMin)
-        assertEquals(60, aboveMax)
-        assertEquals(45, inRange)
     }
 
     // --- Cooldown System Integration ---
@@ -148,12 +99,6 @@ class CrossLayerIntegrationTest {
     fun `Cantonese and Traditional Chinese have same key coverage`() {
         assertEquals(CantoneseUiTexts.size, ZhTwUiTexts.size)
         assertEquals(CantoneseUiTexts.keys, ZhTwUiTexts.keys)
-    }
-
-    @Test
-    fun `all Lang keys have corresponding display names`() {
-        val langKeys = UiTextKey.entries.filter { it.name.startsWith("Lang") }
-        assertTrue("Should have language keys", langKeys.isNotEmpty())
     }
 
     // --- Coin Economy Integration ---

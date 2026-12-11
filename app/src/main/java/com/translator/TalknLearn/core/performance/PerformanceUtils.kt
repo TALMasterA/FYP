@@ -129,36 +129,3 @@ class OperationBatcher<T, R>(
     }
 
 }
-
-/**
- * Cache for expensive computations with time-based expiration.
- */
-class TimedCache<K, V>(private val ttlMillis: Long = 5 * 60 * 1000L) {
-    private data class CacheEntry<V>(val value: V, val timestamp: Long)
-
-    private val cache = mutableMapOf<K, CacheEntry<V>>()
-
-    fun get(key: K): V? {
-        val entry = cache[key] ?: return null
-        val age = System.currentTimeMillis() - entry.timestamp
-
-        return if (age < ttlMillis) {
-            entry.value
-        } else {
-            cache.remove(key)
-            null
-        }
-    }
-
-    fun put(key: K, value: V) {
-        cache[key] = CacheEntry(value, System.currentTimeMillis())
-    }
-
-    fun clear() {
-        cache.clear()
-    }
-
-    fun remove(key: K) {
-        cache.remove(key)
-    }
-}

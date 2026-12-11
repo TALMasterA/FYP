@@ -33,18 +33,3 @@ object AiConfig {
     const val AI_GENERATION_TIMEOUT_MINUTES = 5L
 }
 
-/**
- * Firestore and data constants
- */
-object DataConstants {
-    const val DEFAULT_HISTORY_LIMIT = 200L
-    const val COUNT_REFRESH_DEBOUNCE_MS = 5_000L
-}
-
-/**
- * Generation eligibility constants
- */
-object GenerationConstants {
-    const val MIN_RECORDS_FOR_REGEN = 20
-}
-

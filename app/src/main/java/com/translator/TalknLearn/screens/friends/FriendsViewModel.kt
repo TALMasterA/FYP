@@ -328,9 +328,6 @@ class FriendsViewModel @Inject constructor(
         return RequestStatus.NONE
     }
 
-    fun canSendRequestTo(userId: String): Boolean =
-        getRequestStatusFor(userId) == RequestStatus.NONE
-
     override fun onCleared() {
         super.onCleared()
         outgoingRequestsJob?.cancel()

@@ -20,25 +20,6 @@ import org.junit.Test
  */
 class DataLayerIntegrationTest {
 
-    // ── Chat + Friends consistency ─────────────────────────────────────
-
-    @Test
-    fun `chat message length limit matches FeatureFlags default`() {
-        // FirestoreChatRepository enforces 2000 char limit
-        // FeatureFlags default max_message_length is 2000
-        val chatRepoLimit = 2000
-        val featureFlagDefault = 2000
-        assertEquals(chatRepoLimit, featureFlagDefault)
-    }
-
-    @Test
-    fun `friend request expiry matches FeatureFlags default`() {
-        // FirestoreFriendsRepository uses 30 * 24 * 3600 seconds for expiry
-        val repoExpiryDays = 30
-        val featureFlagDefault = 30
-        assertEquals(repoExpiryDays, featureFlagDefault)
-    }
-
     // ── Sharing + CustomWords consistency ──────────────────────────────
 
     @Test
@@ -51,54 +32,11 @@ class DataLayerIntegrationTest {
         assertEquals(FirestoreCustomWordsRepository.MAX_EXAMPLE_LENGTH, sharingNotesLimit)
     }
 
-    @Test
-    fun `shared word field mapping matches custom word field names`() {
-        // SharingRepo maps:  sourceText→originalWord, targetText→translatedWord, notes→example
-        // These must match what FirestoreCustomWordsRepository reads
-        val sharingFieldMapping = mapOf(
-            "sourceText" to "originalWord",
-            "targetText" to "translatedWord",
-            "notes" to "example"
-        )
-        assertEquals("originalWord", sharingFieldMapping["sourceText"])
-        assertEquals("translatedWord", sharingFieldMapping["targetText"])
-        assertEquals("example", sharingFieldMapping["notes"])
-    }
-
-    // ── Quiz + Learning Sheets document ID format ─────────────────────
-
-    @Test
-    fun `quiz doc ID and learning sheet doc ID use same separator format`() {
-        // Both use "${primaryCode}__${targetCode}" format
-        val quizDocId = "en-US__ja-JP"
-        val learningSheetDocId = "en-US__ja-JP"
-        assertEquals(quizDocId, learningSheetDocId)
-    }
-
-    @Test
-    fun `document ID separator is double underscore`() {
-        val docId = "en-US__ja-JP"
-        assertTrue(docId.contains("__"))
-        val parts = docId.split("__")
-        assertEquals(2, parts.size)
-    }
-
     // ── SharedItem lifecycle states ───────────────────────────────────
 
     @Test
     fun `SharedItemStatus has exactly 3 states`() {
         assertEquals(3, SharedItemStatus.entries.size)
-    }
-
-    @Test
-    fun `SharedItemStatus transitions PENDING to ACCEPTED or DISMISSED`() {
-        val validTransitions = mapOf(
-            SharedItemStatus.PENDING to listOf(SharedItemStatus.ACCEPTED, SharedItemStatus.DISMISSED)
-        )
-        val fromPending = validTransitions[SharedItemStatus.PENDING]!!
-        assertEquals(2, fromPending.size)
-        assertTrue(fromPending.contains(SharedItemStatus.ACCEPTED))
-        assertTrue(fromPending.contains(SharedItemStatus.DISMISSED))
     }
 
     @Test
@@ -142,14 +80,6 @@ class DataLayerIntegrationTest {
         // Players can accumulate this through quizzes over time
     }
 
-    @Test
-    fun `coin deduction -1 sentinel is distinct from valid balance`() {
-        // deductCoins returns -1 for insufficient funds, valid balances are >= 0
-        val sentinel = -1
-        assertTrue(sentinel < 0)
-        // This means any non-negative result is a valid new balance
-    }
-
     // ── ChatMetadata consistency ──────────────────────────────────────
 
     @Test
@@ -181,18 +111,5 @@ class DataLayerIntegrationTest {
         val meta = SheetMetadata(exists = true, historyCountAtGenerate = 25)
         assertTrue(meta.exists)
         assertNotNull(meta.historyCountAtGenerate)
-    }
-
-    // ── Chunking consistency ──────────────────────────────────────────
-
-    @Test
-    fun `Firestore whereIn limit of 10 is used consistently`() {
-        // Both FirestoreLearningSheetsRepository and FirestoreQuizRepository
-        // chunk targets into groups of 10 for Firestore 'in' queries
-        val chunkSize = 10
-        val targets = (1..25).map { "lang-$it" }
-        val chunks = targets.chunked(chunkSize)
-        assertEquals(3, chunks.size)
-        assertTrue(chunks.all { it.size <= chunkSize })
     }
 }
