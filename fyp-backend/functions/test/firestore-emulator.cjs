@@ -31,6 +31,56 @@ after(async () => {
   await app?.delete();
 });
 
+test("friendship needs recipient acceptance, counters are scoped and receipts are recipient-only", async () => {
+  const a = environment.authenticatedContext("alice").firestore();
+  const b = environment.authenticatedContext("bob").firestore();
+  const stranger = environment.authenticatedContext("stranger").firestore();
+  const path = "friend_requests/req";
+  await a.doc(path).set({fromUserId: "alice", toUserId: "bob", status: "PENDING"});
+  const edge = {friendId: "alice", requestId: "req"};
+  await assertFails(a.doc("users/bob/friends/alice").set(edge));
+  await assertFails(b.doc("users/bob/friends/alice").set(edge));
+  const batch = b.batch();
+  batch.update(b.doc(path), {status: "ACCEPTED"});
+  batch.set(b.doc("users/bob/friends/alice"), edge);
+  batch.set(b.doc("users/alice/friends/bob"), {friendId: "bob", requestId: "req"});
+  await batch.commit();
+  const badge = {totalUnreadMessages: 1, unreadPerFriend: {alice: 1}};
+  await assertFails(stranger.doc("users/bob").set(badge));
+  await a.doc("users/bob").set(badge);
+  await assertFails(a.doc("users/bob").update({totalUnreadMessages: 9}));
+  const msg = "chats/alice_bob/messages/msg";
+  await a.doc(msg).set({senderId: "alice", content: "hello", isRead: false});
+  await assertFails(a.doc(msg).update({isRead: true}));
+  await assertFails(b.doc(msg).update({isRead: "yes"}));
+  await b.doc(msg).update({isRead: true});
+  const item = "users/bob/shared_inbox/sheet";
+  const share = a.batch();
+  share.set(a.doc(item), {fromUserId: "alice", toUserId: "bob", fromUsername: "Alice",
+    itemId: "sheet", status: "PENDING", type: "LEARNING_SHEET", createdAt: new Date(),
+    content: {materialId: "en", title: "Study", description: ""}});
+  share.set(a.doc(item + "/content/body"), {fromUserId: "alice", fullContent: "study"});
+  await share.commit();
+  await b.doc(item).update({status: "ACCEPTED"});
+  await assertFails(a.doc(item + "2/content/body").set({fromUserId: "alice", fullContent: "orphan"}));
+  await b.doc("users/bob/blocked_users/alice").set({});
+  await assertFails(a.doc("chats/alice_bob/messages/blocked").set({senderId: "alice", content: "hello"}));
+});
+
+test("private profiles and unknown collections stay protected", async () => {
+  const owner = environment.authenticatedContext("private").firestore();
+  const other = environment.authenticatedContext("viewer").firestore();
+  await assertFails(owner.doc("users/private/unknown/id").set({}));
+  for (const path of ["users/private/profile/public", "user_search/private"]) {
+    await owner.doc(path).set({username: "Alice", isDiscoverable: false});
+    await assertFails(other.doc(path).get());
+    await assertFails(owner.doc(path).update({username: "?", isDiscoverable: true}));
+    await owner.doc(path).update({username_lowercase: "alice", isDiscoverable: true});
+    await other.doc(path).get();
+  }
+  await other.collection("user_search").where("isDiscoverable", "==", true).get();
+});
+
 test("owner can create and read valid settings", async () => {
   const ref = environment.authenticatedContext("owner").firestore().doc(document);
   await ref.set({historyViewLimit: 30, fontSizeScale: 1.2});

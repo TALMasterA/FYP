@@ -229,6 +229,7 @@ class FirestoreFriendsRepository @Inject constructor(
                     mapOf(
                         "friendId" to currentUserId.value,
                         "friendUsername" to (request.toUsername.ifBlank { currentUserId.value }),
+                        "requestId" to requestId,
                         "addedAt" to now
                     )
                 )
@@ -242,6 +243,7 @@ class FirestoreFriendsRepository @Inject constructor(
                     mapOf(
                         "friendId" to request.fromUserId,
                         "friendUsername" to request.fromUsername,
+                        "requestId" to requestId,
                         "addedAt" to now
                     )
                 )
