@@ -6,7 +6,7 @@
  */
 import {HttpsError} from "firebase-functions/v2/https";
 import {getAuth} from "firebase-admin/auth";
-import {CollectionReference, FieldValue, Timestamp} from "firebase-admin/firestore";
+import {Query, FieldValue, Timestamp} from "firebase-admin/firestore";
 import {onAppCheckCall} from "./functionWrappers.js";
 import {getFirestore, requireAuth} from "./helpers.js";
 import {logger} from "./logger.js";
@@ -41,11 +41,11 @@ function accountDeletionEmailEnabled(): boolean {
   return process.env.ACCOUNT_DELETION_EMAIL_ENABLED === "true";
 }
 
-async function deleteCollection(ref: CollectionReference, childName?: string): Promise<number> {
+async function deleteCollection(ref: Query, childName?: string, friendOwner?: string): Promise<number> {
   let deleted = 0;
 
   while (true) {
-    const snap = await ref.limit(DELETE_BATCH_SIZE).get();
+    const snap = await ref.limit(friendOwner ? 200 : DELETE_BATCH_SIZE).get();
     if (snap.empty) break;
 
     if (childName) {
@@ -54,7 +54,13 @@ async function deleteCollection(ref: CollectionReference, childName?: string): P
       }
     }
     const batch = getFirestore().batch();
-    snap.docs.forEach((doc) => batch.delete(doc.ref));
+    for (const doc of snap.docs) {
+      if (friendOwner) {
+        const peer = getFirestore().collection("users").doc(doc.id);
+        batch.delete(peer.collection("friends").doc(friendOwner));
+      }
+      batch.delete(doc.ref);
+    }
     await batch.commit();
     deleted += snap.size;
   }
@@ -67,7 +73,11 @@ async function deleteUserSubcollections(uid: string): Promise<number> {
   let deleted = 0;
 
   for (const collectionName of USER_SUBCOLLECTIONS) {
-    deleted += await deleteCollection(userRef.collection(collectionName), collectionName === "shared_inbox" ? "content" : undefined);
+    deleted += await deleteCollection(
+      userRef.collection(collectionName),
+      collectionName === "shared_inbox" ? "content" : undefined,
+      collectionName === "friends" ? uid : undefined
+    );
   }
 
   return deleted;
@@ -85,16 +95,10 @@ async function deleteUsernameLookupDocs(uid: string): Promise<number> {
   const firestore = getFirestore();
   let deleted = 0;
 
-  const usernameSnap = await firestore
-    .collection("usernames")
-    .where("userId", "==", uid)
-    .limit(DELETE_BATCH_SIZE)
-    .get();
-
-  for (const doc of usernameSnap.docs) {
-    await doc.ref.delete();
-    deleted++;
+  for (const field of ["fromUserId", "toUserId"]) {
+    deleted += await deleteCollection(firestore.collection("friend_requests").where(field, "==", uid));
   }
+  deleted += await deleteCollection(firestore.collection("usernames").where("userId", "==", uid));
 
   await firestore.collection("user_search").doc(uid).delete();
   deleted++;
@@ -113,7 +117,8 @@ async function queueDeletionConfirmationEmail(email: string | undefined): Promis
     to: [email],
     message: {
       subject: "TalknLearn account deleted",
-      text: "Your TalknLearn account and app data have been deleted. If you did not request this, contact support immediately.",
+      text: "Your TalknLearn account has been deleted. Other users may retain shared messages and materials. " +
+        "If you did not request this, contact support immediately.",
     },
     createdAt: FieldValue.serverTimestamp(),
     ttlAt,
@@ -133,6 +138,12 @@ export const deleteAccountAndData = onAppCheckCall(
     const uid = request.auth?.uid;
     if (!uid) {
       throw new HttpsError("unauthenticated", "Login required.");
+    }
+
+    const signedIn = request.auth?.token?.auth_time;
+    const age = Math.floor(Date.now() / 1000) - signedIn;
+    if (!Number.isSafeInteger(signedIn) || age < -60 || age > 300) {
+      throw new HttpsError("failed-precondition", "Sign in again before deleting your account.");
     }
 
     let email: string | undefined;

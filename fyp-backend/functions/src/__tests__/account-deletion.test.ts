@@ -20,7 +20,7 @@ const mockMailAdd = jest.fn(async (payload: any) => {
 const mockUserDocDelete = jest.fn(async () => undefined);
 const mockProfileDocDelete = jest.fn(async () => undefined);
 const mockUserSearchDelete = jest.fn(async () => undefined);
-const mockUsernameDelete = jest.fn(async () => undefined);
+const usernameDoc = {path: "usernames/name"};
 const collectionNames: string[] = [];
 
 const emptySnapshot = {empty: true, size: 0, docs: []};
@@ -38,15 +38,7 @@ function collectionRef(name: string): any {
       if (name === "profile") return {delete: mockProfileDocDelete};
       return {delete: jest.fn()};
     }),
-    where: jest.fn(() => ({
-      limit: jest.fn(() => ({
-        get: jest.fn(async () => ({
-          empty: false,
-          size: 1,
-          docs: [{ref: {delete: mockUsernameDelete}}],
-        })),
-      })),
-    })),
+    where: jest.fn(() => collectionRef(name + "-query")),
     add: mockMailAdd,
   };
 }
@@ -109,6 +101,7 @@ describe("deleteAccountAndData", () => {
     jest.clearAllMocks();
     collectionNames.length = 0;
     collectionPages.clear();
+    collectionPages.set("usernames-query", [{empty: false, size: 1, docs: [{ref: usernameDoc}]}]);
     delete process.env.ACCOUNT_DELETION_EMAIL_ENABLED;
     mockGetUser.mockResolvedValue({email: "user@example.com"});
     mockDeleteUser.mockResolvedValue(undefined);
@@ -117,11 +110,10 @@ describe("deleteAccountAndData", () => {
     mockUserDocDelete.mockResolvedValue(undefined);
     mockProfileDocDelete.mockResolvedValue(undefined);
     mockUserSearchDelete.mockResolvedValue(undefined);
-    mockUsernameDelete.mockResolvedValue(undefined);
   });
 
   it("deletes every documented user subcollection before deleting Auth user", async () => {
-    const result = await (deleteAccountAndData as any)({auth: {uid: "user1"}, data: {}});
+    const result = await (deleteAccountAndData as any)({auth: {uid: "user1", token: {auth_time: Math.floor(Date.now() / 1000)}}, data: {}});
 
     expect(result).toEqual({success: true, confirmationEmailQueued: false});
     expect(collectionNames).toEqual(expect.arrayContaining([
@@ -145,16 +137,33 @@ describe("deleteAccountAndData", () => {
       "fcm_tokens",
     ]));
     expect(mockProfileDocDelete).toHaveBeenCalledTimes(3);
-    expect(mockUsernameDelete).toHaveBeenCalledTimes(1);
+    expect(mockBatchDelete).toHaveBeenCalledWith(usernameDoc);
     expect(mockUserSearchDelete).toHaveBeenCalledTimes(1);
     expect(mockUserDocDelete).toHaveBeenCalledTimes(1);
     expect(mockDeleteUser).toHaveBeenCalledWith("user1");
   });
 
+  it("cleans reciprocal friendships and requests before deleting the account", async () => {
+    collectionPages.set("friends", [{empty: false, size: 1, docs: [{id: "peer", ref: {path: "friend"}}]}]);
+    collectionPages.set("friend_requests-query", [{empty: false, size: 1, docs: [{ref: {path: "request"}}]}]);
+    await (deleteAccountAndData as any)({auth: {uid: "user1", token: {auth_time: Math.floor(Date.now() / 1000)}}});
+    expect(mockBatchDelete).toHaveBeenCalledWith({path: "request"});
+    expect(mockBatchDelete).toHaveBeenCalledWith({path: "friend"});
+    expect(mockBatchDelete).toHaveBeenCalledWith(expect.objectContaining({delete: expect.any(Function)}));
+  });
+
+  it("requires recent authentication before reading or deleting anything", async () => {
+    for (const token of [{}, {auth_time: 1}]) {
+      await expect((deleteAccountAndData as any)({auth: {uid: "user1", token}})).rejects.toThrow("Sign in again");
+    }
+    expect(mockGetUser).not.toHaveBeenCalled();
+    expect(mockDeleteUser).not.toHaveBeenCalled();
+  });
+
   it("queues confirmation email only when explicitly enabled", async () => {
     process.env.ACCOUNT_DELETION_EMAIL_ENABLED = "true";
 
-    const result = await (deleteAccountAndData as any)({auth: {uid: "user1"}, data: {}});
+    const result = await (deleteAccountAndData as any)({auth: {uid: "user1", token: {auth_time: Math.floor(Date.now() / 1000)}}, data: {}});
 
     expect(result).toEqual({success: true, confirmationEmailQueued: true});
     expect(mockMailAdd).toHaveBeenCalledWith(expect.objectContaining({
@@ -169,7 +178,7 @@ it("deletes nested shared content before deleting the inbox item and Auth user",
   collectionPages.set("shared_inbox", [{empty: false, size: 1, docs: [{ref: inboxItem}]}]);
   collectionPages.set("content", [{empty: false, size: 1, docs: [{ref: sharedContent}]}]);
   jest.clearAllMocks();
-  await (deleteAccountAndData as any)({auth: {uid: "user1"}, data: {}});
+  await (deleteAccountAndData as any)({auth: {uid: "user1", token: {auth_time: Math.floor(Date.now() / 1000)}}, data: {}});
   expect(mockBatchDelete.mock.calls).toEqual([[sharedContent], [inboxItem]]);
   expect(mockBatchCommit.mock.invocationCallOrder[1]).toBeLessThan(mockDeleteUser.mock.invocationCallOrder[0]);
 });

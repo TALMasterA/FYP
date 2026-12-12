@@ -100,7 +100,7 @@ service cloud.firestore {
           && isValidLang(request.resource.data.targetLanguageCode)
           && id == request.resource.data.primaryLanguageCode + '__' + request.resource.data.targetLanguageCode
           && request.resource.data.content is string
-          && request.resource.data.content.size() > 0
+          && request.resource.data.content.size() > 0 && request.resource.data.content.size() <= 200000
           && request.resource.data.historyCountAtGenerate is int
           && request.resource.data.historyCountAtGenerate >= 1
           && request.resource.data.historyCountAtGenerate <= 1000000
@@ -123,22 +123,25 @@ service cloud.firestore {
     // Coin-related subcollections (user_stats/coins, coin_awards, last_awarded_quiz)
     // are READ-ONLY for clients — only the admin SDK (Cloud Functions like
     // awardQuizCoins and spendCoins) can write to them.
-    // Note: awardQuizCoins enforces a server-side MAX_QUIZ_SCORE = 50 safety cap (quiz is fixed at 10 questions).
-    // ============================================
     match /users/{userId}/{subCol}/{docId} {
       allow read: if request.auth != null && request.auth.uid == userId;
       allow write: if request.auth != null && request.auth.uid == userId
-        && subCol != 'coin_awards'
-        && subCol != 'last_awarded_quiz'
-        && subCol != 'history'
-        && subCol != 'learning_sheets'
-        && subCol != 'quiz_versions'
-        && !(subCol == 'user_stats' && docId == 'coins')
-        && !(subCol == 'profile' && docId == 'settings');
+        && (subCol in ['word_banks', 'quiz_attempts', 'quiz_stats', 'generated_quizzes',
+                       'favorites', 'custom_words', 'sessions', 'favorite_sessions', 'fcm_tokens']
+            || (subCol == 'user_stats' && docId != 'coins')
+            || (subCol == 'profile' && docId == 'info'));
+    }
+
+    // Require both edges and check blocks in both directions.
+    function connected(a, b) {
+      return exists(/databases/$(database)/documents/users/$(a)/friends/$(b))
+        && exists(/databases/$(database)/documents/users/$(b)/friends/$(a))
+        && !exists(/databases/$(database)/documents/users/$(a)/blocked_users/$(b))
+        && !exists(/databases/$(database)/documents/users/$(b)/blocked_users/$(a));
     }
 
     // ============================================
-    // Block List: /users/{userId}/blocked_users/{blockedId}
+    // Block list: /users/{userId}/blocked_users/{blockedId}
     // Only the owner can read/write their block list.
     // Other users can read IF they are the blocked party (to check if they're blocked).
     // ============================================
@@ -169,7 +172,7 @@ service cloud.firestore {
       // This covers both .update() and .set() with merge
       allow write: if request.auth != null
         && request.auth.uid != userId
-        && onlyUpdatingUnreadCounters();
+        && onlyUpdatingUnreadCounters(userId);
     }
 
     // Owner writes may touch many user fields.
@@ -194,44 +197,26 @@ service cloud.firestore {
     }
 
     // Helper function to check if only unread counter fields are being modified
-    function onlyUpdatingUnreadCounters() {
-      // The app uses update() with DOT-NOTATION (e.g., "unreadPerFriend.{friendId}")
-      // to avoid overwriting sibling entries in nested maps.
-      // Falls back to set() with merge for document creation.
-      //
-      // When the document doesn't exist yet (resource == null):
-      // - For new documents, check that we're only creating the allowed fields
-      //
-      // When the document exists (resource != null):
-      // - Check that only the allowed fields are being modified
-      //
-      // Note: When using dot notation like "unreadPerFriend.{friendId}", Firestore treats
-      // the entire map field 'unreadPerFriend' as changed, not individual subfields.
-      //
-      // Type validation: totalUnreadMessages must be a non-negative integer to prevent
-      // a malicious sender from corrupting the counter with strings or negative values.
-
-      // Validate unreadPerFriend is a map (if present) and limit size to prevent abuse.
-      // Note: Firestore rules cannot iterate map entries to validate each value type,
-      // but we enforce that it's a map and limit key count to reasonable friend limit.
-      return resource == null
-        ? request.resource.data.keys().hasOnly(['totalUnreadMessages', 'unreadPerFriend'])
-          && request.resource.data.totalUnreadMessages is int
-          && request.resource.data.totalUnreadMessages >= 0
-          && (!('unreadPerFriend' in request.resource.data) || request.resource.data.unreadPerFriend is map)
-          && (!('unreadPerFriend' in request.resource.data) || request.resource.data.unreadPerFriend.keys().size() <= 500)
-        : request.resource.data.diff(resource.data).affectedKeys().hasOnly(['totalUnreadMessages', 'unreadPerFriend'])
-          && request.resource.data.totalUnreadMessages is int
-          && request.resource.data.totalUnreadMessages >= 0
-          && (!('unreadPerFriend' in request.resource.data) || request.resource.data.unreadPerFriend is map)
-          && (!('unreadPerFriend' in request.resource.data) || request.resource.data.unreadPerFriend.keys().size() <= 500);
+    // Existing clients increment the recipient badge after sending a message.
+    function onlyUpdatingUnreadCounters(userId) {
+      let sender = request.auth.uid;
+      let before = resource == null ? {} : resource.data;
+      let after = request.resource.data;
+      let previous = before.get('unreadPerFriend', {});
+      let counts = after.unreadPerFriend;
+      return connected(sender, userId)
+        && after.diff(before).affectedKeys().hasOnly(['totalUnreadMessages','unreadPerFriend'])
+        && unreadCountersAreValidIfPresent()
+        && counts.diff(previous).affectedKeys().hasOnly([sender])
+        && counts[sender] is int && counts[sender] == previous.get(sender, 0) + 1
+        && after.totalUnreadMessages == before.get('totalUnreadMessages', 0) + 1;
     }
 
     // ============================================
     // Friends Feature - Shared Inbox
-    // Allow authenticated users to CREATE (send) shared items into another user's inbox.
+    // Unblocked mutual friends can share items.
     // The sender's fromUserId must match their auth UID.
-    // The recipient (owner) can read, update (accept/dismiss) via the owner rule above.
+    // The recipient (owner) can read, update (accept/dismiss) under the rules below.
     // ============================================
     match /users/{userId}/shared_inbox/{itemId} {
       function canShareToInboxRecipient(senderId, recipientId) {
@@ -241,44 +226,48 @@ service cloud.firestore {
           && !exists(/databases/$(database)/documents/users/$(recipientId)/blocked_users/$(senderId));
       }
 
-      // Any authenticated user can send (create) a shared item to another user's inbox.
       // fromUserId in the document must match the authenticated sender.
       // toUserId must match the inbox owner path to prevent recipient mismatch.
-      allow create: if request.auth != null
-        && request.resource.data.fromUserId == request.auth.uid
-        && request.resource.data.toUserId == userId
-        && canShareToInboxRecipient(request.auth.uid, userId)
-        && request.resource.data.fromUserId is string
-        && request.resource.data.toUserId is string
-        && (!('createdAt' in request.resource.data)
-            || request.resource.data.createdAt is timestamp);
+      function bounded(value, limit) {
+        return value is string && value.size() <= limit;
+      }
+      function validShare(item, c) {
+        return item.keys().hasOnly(['itemId','fromUserId','toUserId','fromUsername','status','createdAt','type','content'])
+          && item.itemId == itemId && item.status == 'PENDING' && item.createdAt is timestamp
+          && bounded(item.fromUsername, 128) && c is map && (
+            (item.type == 'WORD' && c.keys().hasOnly(['sourceText','targetText','sourceLang','targetLang','notes'])
+              && bounded(c.sourceText, 5000) && bounded(c.targetText, 5000)
+              && bounded(c.sourceLang, 32) && bounded(c.targetLang, 32) && bounded(c.get('notes',''), 5000))
+            || (item.type == 'LEARNING_SHEET' && c.keys().hasOnly(['materialId','title','description','generatedModel'])
+              && bounded(c.materialId, 256) && bounded(c.title, 512)
+              && bounded(c.description, 5000) && bounded(c.get('generatedModel',''), 128)));
+      }
+      allow create: if request.auth != null && request.resource.data.fromUserId == request.auth.uid
+        && request.resource.data.toUserId == userId && canShareToInboxRecipient(request.auth.uid, userId)
+        && validShare(request.resource.data, request.resource.data.content);
+      allow update: if request.auth != null && request.auth.uid == userId
+        && resource.data.status == 'PENDING' && request.resource.data.status in ['ACCEPTED','DISMISSED']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
 
-      // Allow creating the content subcollection (e.g. for learning sheets).
-      // The parent shared_inbox doc and content doc are written together in a batch,
-      // so we cannot use get() to check the parent. Instead we validate that the
-      // fromUserId field written into the content doc matches the authenticated sender.
-      // This prevents any authenticated user from injecting content into another
-      // user's inbox.
-      match /content/{docId} {
-        // Owner (recipient) can read the full content of shared items in their inbox.
+      match /content/body {
         allow read: if request.auth != null && request.auth.uid == userId;
-        allow create: if request.auth != null
-          && request.resource.data.fromUserId == request.auth.uid
+        allow create: if request.auth != null && request.resource.data.fromUserId == request.auth.uid
+          && request.resource.data.keys().hasOnly(['fromUserId','fullContent'])
+          && bounded(request.resource.data.fullContent, 200000)
           && canShareToInboxRecipient(request.auth.uid, userId)
-          && request.resource.data.fromUserId is string
-          && (!('contentType' in request.resource.data)
-              || request.resource.data.contentType is string)
-          && (!('createdAt' in request.resource.data)
-              || request.resource.data.createdAt is timestamp);
+          && !exists(/databases/$(database)/documents/users/$(userId)/shared_inbox/$(itemId))
+          && getAfter(/databases/$(database)/documents/users/$(userId)/shared_inbox/$(itemId)).data.fromUserId == request.auth.uid
+          && getAfter(/databases/$(database)/documents/users/$(userId)/shared_inbox/$(itemId)).data.type == 'LEARNING_SHEET';
       }
     }
 
     // ============================================
     // Friends Feature - Public Profiles
-    // Allow authenticated users to read public profiles of any user
+    // Hidden profiles are restricted to the owner and unblocked mutual friends.
     // ============================================
     match /users/{userId}/profile/public {
-      allow read: if request.auth != null;
+      allow get: if request.auth != null && (resource.data.get('isDiscoverable', false) == true
+        || connected(request.auth.uid, userId));
       allow write: if request.auth != null
         && request.auth.uid == userId
         && isValidPublicProfile();
@@ -288,7 +277,7 @@ service cloud.firestore {
       // - If discoverable=true, username must be 3-20 chars [a-zA-Z0-9_]
       function isValidPublicProfile() {
         let usernamePresent = "username" in request.resource.data;
-        let usernameValid = usernamePresent
+        let usernameValid = usernamePresent && request.resource.data.username != ""
           ? (request.resource.data.username is string
              && request.resource.data.username.size() >= 3
              && request.resource.data.username.size() <= 20
@@ -309,7 +298,10 @@ service cloud.firestore {
                && request.resource.data.username.matches("^[A-Za-z0-9_]+$"))
             : true;
 
-        return usernameValid && discoverableValid && discoverableRequiresUsername;
+        return usernameValid && discoverableValid && discoverableRequiresUsername
+          && request.resource.data.get('uid', userId) == userId
+          && request.resource.data.keys().hasOnly(['uid','username','primaryLanguage','learningLanguages',
+              'isDiscoverable','createdAt','lastActiveAt','username_lowercase']);
       }
     }
 
@@ -319,23 +311,29 @@ service cloud.firestore {
     // Also allow batch writes when accepting friend requests (both users get updated)
     // ============================================
     match /users/{userId}/friends/{friendId} {
-      // Users can read their own friends
-      allow read: if request.auth != null && request.auth.uid == userId;
-
-      // Users can write to their own friends list
-      allow write: if request.auth != null && request.auth.uid == userId;
-
-      // Special case: Allow CREATING in friend's list when accepting friend request.
-      // Friend counterpart can create and delete (for reciprocal unfriend cleanup),
-      // but cannot update arbitrary fields in the other user's document.
-      allow create: if request.auth != null && request.auth.uid == friendId;
-
-      // Allow reciprocal DELETE by the friend counterpart so client batch-unfriend
-      // can atomically remove both mirror docs:
-      // - users/{current}/friends/{friend}
-      // - users/{friend}/friends/{current}
-      // Update remains owner-only via the write rule above.
-      allow delete: if request.auth != null && request.auth.uid == friendId;
+      function accepting(id) {
+        let path = /databases/$(database)/documents/friend_requests/$(id);
+        let before = get(path).data;
+        let sender = before.fromUserId;
+        let recipient = before.toUserId;
+        return before.status == 'PENDING' && getAfter(path).data.status == 'ACCEPTED'
+          && request.auth.uid == recipient && sender != recipient
+          && before.get('expiresAt', request.time + duration.value(1, 's')) > request.time
+          && ((userId == sender && friendId == recipient) || (userId == recipient && friendId == sender))
+          && !exists(/databases/$(database)/documents/users/$(sender)/blocked_users/$(recipient))
+          && !exists(/databases/$(database)/documents/users/$(recipient)/blocked_users/$(sender));
+      }
+      allow create: if request.auth != null
+        && request.resource.data.friendId == friendId
+        && request.resource.data.requestId is string
+        && request.resource.data.requestId.matches('^[a-zA-Z0-9_-]{1,128}$')
+        && accepting(request.resource.data.requestId)
+        && getAfter(/databases/$(database)/documents/users/$(friendId)/friends/$(userId)).data.requestId
+          == request.resource.data.requestId;
+      allow update: if request.auth != null && request.auth.uid in [userId, friendId]
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['friendUsername'])
+        && request.resource.data.friendUsername is string && request.resource.data.friendUsername.size() <= 128;
+      allow delete: if request.auth != null && request.auth.uid in [userId, friendId];
     }
 
     // ============================================
@@ -369,7 +367,7 @@ service cloud.firestore {
     // Friends Feature - User Search Index
     // ============================================
     match /user_search/{userId} {
-      allow read: if request.auth != null;
+      allow read: if request.auth != null && (request.auth.uid == userId || resource.data.isDiscoverable == true);
       allow write: if request.auth != null
         && request.auth.uid == userId
         && isValidUserSearchDoc();
@@ -484,13 +482,14 @@ service cloud.firestore {
             || (request.resource.data.senderUsername is string
                 && request.resource.data.senderUsername.size() <= 20))
         && (!('isRead' in request.resource.data)
-            || request.resource.data.isRead is bool)
+            || request.resource.data.isRead == false)
         && (!('createdAt' in request.resource.data)
             || request.resource.data.createdAt is timestamp);
 
       // Update only allowed for marking as read
       allow update: if request.auth != null 
         && isParticipantFromChatId()
+        && resource.data.senderId != request.auth.uid && request.resource.data.isRead == true
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead']);
 
       // Allow participants to delete messages (cleanup when unfriending)
