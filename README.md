@@ -136,6 +136,8 @@ Some of the key suites: `UiTextAlignmentTest` (the enum and the English list sta
 
 ## Current status
 
+Private users can read their own profiles and send friend requests (fix merged in #148). Quiz rewards check that the submitted score matches the saved selections and limit payouts per version. The app receives the answer key for local grading and can write those selections. A modified client can still earn coins by copying the key.
+
 The FYP has been graded. The current work is portfolio polish: the redesign plus client-only learning features, meaning no new paid AI or Azure calls. The plan and the status of each phase are in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 - **Done:** all of the FYP features, and the whole redesign plan (Phases 0 to 6: theme, component kit, navigation, Home, learning loop, social, Settings, onboarding and accessibility). Each phase, and each pass after it (known-issue fixes #115, app icon #117, performance #121, cost #125, open-issue fixes #127, Learning screen fix #137), is in the [roadmap](docs/ROADMAP.md) status table.
