@@ -28,6 +28,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -62,6 +63,24 @@ internal fun ReviewFlashcard(
     modifier: Modifier = Modifier,
 ) {
     val item = state.current ?: return
+    // A new card (or the same word again after Again) gets a fresh animation
+    // state that starts face down. Without this the turn back from the old
+    // card's back side ran with the new card's text, so its answer showed
+    // for a moment before the question.
+    key(state.shownCount) {
+        FlashcardFace(state = state, item = item, t = t, onFlip = onFlip, onSpeak = onSpeak, modifier = modifier)
+    }
+}
+
+@Composable
+private fun FlashcardFace(
+    state: ReviewUiState,
+    item: ReviewItem,
+    t: (UiTextKey) -> String,
+    onFlip: () -> Unit,
+    onSpeak: () -> Unit,
+    modifier: Modifier,
+) {
     val rotation by animateFloatAsState(
         targetValue = if (state.isFlipped) HALF_TURN else 0f,
         animationSpec = tween(FLIP_MS),

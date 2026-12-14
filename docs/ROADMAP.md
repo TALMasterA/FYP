@@ -284,7 +284,7 @@ One PR for the phase; each part is a commit.
 **Part 3 — spaced-repetition review:**
 - **"Review words"** on each Learn hub card opens `review/{primary}/{target}` (`screens/review/`).
 - **The deck** is the pair's word bank plus the custom words for that pair, in either direction (`buildReviewDeck`). The front is always the target-language word; duplicates (same front) are shown once.
-- **The card flips** with a 3D turn (tap the card or "Show answer"). The back shows the pronunciation, the meaning and the example. The speaker button reads the front with the user's chosen voice (`SpeakTextUseCase`).
+- **The card flips** with a 3D turn (tap the card or "Show answer"). The back shows the pronunciation, the meaning and the example. The speaker button reads the front with the user's chosen voice (`SpeakTextUseCase`). Each new card starts face down with no turn back, so its answer never shows for a moment (each shown card, also the same word after Again, gets a new `shownCount` in `ReviewUiState`, and `ReviewFlashcard` keys its turn on it).
 - **Again / Hard / Good / Easy** each show the days until the card comes back. Again puts the card back at the end of the session. The summary shows how often each grade was used.
 - **Empty states:** no words (with "Open word bank"), all caught up (with the days until the next card), and a load error with Retry.
 - **Scheduler:** `domain/learning/ReviewScheduler.kt`, a pure SM-2 function, plus `pickSession` (due cards first, most overdue first, then up to 10 new; 20 cards at most).

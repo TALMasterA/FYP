@@ -50,6 +50,12 @@ data class ReviewUiState(
     /** True when [current] has never been reviewed. */
     val isNew: Boolean = false,
     val isFlipped: Boolean = false,
+    /**
+     * Goes up by one each time a card is shown, also when Again brings the
+     * same word back. The flashcard starts a fresh, face-down turn when it
+     * changes, so the next card never shows its answer while turning back.
+     */
+    val shownCount: Int = 0,
     /** Days until due again for each grade button, for [current]. */
     val nextIntervals: Map<ReviewGrade, Int> = emptyMap(),
     /** Cards finished in this session (graded anything but Again). */
@@ -251,6 +257,7 @@ class ReviewViewModel @Inject constructor(
                 current = item,
                 isNew = card == null,
                 isFlipped = false,
+                shownCount = it.shownCount + 1,
                 nextIntervals = ReviewGrade.entries.associateWith { g -> ReviewScheduler.previewInterval(card, g) },
             )
         }
