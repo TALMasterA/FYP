@@ -575,6 +575,7 @@ A review found code and docs that cost upkeep but do nothing. This pass removes 
 ## Release 3.1.1
 
 - `versionName` 3.1.0 → **3.1.1**, `versionCode` 58 → **59**. It ships the cleanup pass (#139) and the app change from #145: accepting a friend request now writes the request ID that the stricter Firestore rules check.
+- A debug build (`3.1.1-dev`) went out through Firebase App Distribution on 2026-12-14. It is the universal APK from a manual CI run on the release branch, signed again with the local debug key, because each CI run signs with a new throwaway key and testers could not update over the previous build.
 
 **Decision — a patch version.** There is no new feature or screen since 3.1.0, only fixes and removed code.
 
