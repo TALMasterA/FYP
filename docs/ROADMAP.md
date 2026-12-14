@@ -31,6 +31,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | Learning screen fix | Learning and Word bank showed no languages on app open, and refresh reported an error ([ARCHITECTURE_NOTES §47](ARCHITECTURE_NOTES.md)) | Done (#137) |
 | Release | Version 3.1.0 (versionCode 58); debug build sent to testers through Firebase App Distribution | Done (#138) |
 | Cleanup pass | Remove tests that only checked copies of app logic, unused code, the unused OkHttp client and Remote Config dependency, 16 unused UI text keys and four old docs; CI checks screenshots; README reorganised for visitors | Done (#139) |
+| Release | Version 3.1.1 (versionCode 59) | Done (#149) |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -570,6 +571,12 @@ A review found code and docs that cost upkeep but do nothing. This pass removes 
 **Decision — no file-by-file map.** `treeOfImportantfiles.txt` (867 lines) had to change in almost every PR and still drifted. The folder table in AGENTS.md §3 covers the layout, and `git ls-files` gives the exact list.
 
 **Decision — a test must call the real code.** A test that re-implements the logic it claims to test only proves the copy works. Such tests were removed instead of rewritten; where a rule lost its only test, ARCHITECTURE_NOTES says so.
+
+## Release 3.1.1
+
+- `versionName` 3.1.0 → **3.1.1**, `versionCode` 58 → **59**. It ships the cleanup pass (#139) and the app change from #145: accepting a friend request now writes the request ID that the stricter Firestore rules check.
+
+**Decision — a patch version.** There is no new feature or screen since 3.1.0, only fixes and removed code.
 
 ## Later (needs a backend deploy or paid calls)
 
