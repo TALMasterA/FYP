@@ -28,8 +28,14 @@ jest.mock("node-fetch", () => ({
 // Mock rate limiting
 const mockEnforceRateLimit = jest.fn();
 const mockValidateGenAiConfig = jest.fn();
+const mockUpdateKey = jest.fn();
+const mockRef = {collection: () => mockRef, doc: jest.fn((): any => mockRef)};
 
 jest.mock("../helpers.js", () => ({
+  getFirestore: () => ({
+    ...mockRef,
+    runTransaction: (fn: any) => fn({get: async () => ({data: () => ({historyCount: 30})}), update: mockUpdateKey}),
+  }),
   requireAuth: jest.fn((auth: any) => {
     if (!auth) throw new MockHttpsError("unauthenticated", "Login required.");
     return auth;
@@ -88,6 +94,15 @@ describe("generateLearningContent", () => {
       apiVersion: "2023-05-15",
       apiKey: "test-api-key",
     });
+  });
+
+  it("records the provider answer key against the Android quiz version", async () => {
+    const prompt = "You are generating ONLY a quiz.\n\nTesting language: zh-HK\nExplain / question language: en\nContext:";
+    const content = JSON.stringify({questions: Array(10).fill({question: "Q", options: ["A", "B", "C", "D"], correctIndex: 2})});
+    mockFetch.mockResolvedValueOnce({ok: true, text: async () => JSON.stringify({choices: [{message: {content}}]})});
+    await (generateLearningContent as any)({auth: {uid: "u1"}, data: {...validData, prompt}});
+    expect(mockRef.doc).toHaveBeenCalledWith("en__zh-HK");
+    expect(mockUpdateKey).toHaveBeenCalledWith(mockRef, {answerVersion: 30, answerKey: Array(10).fill(2)});
   });
 
   it("rejects unauthenticated requests", async () => {

@@ -11,6 +11,8 @@ It started as a final year project at Hong Kong Baptist University and has been 
 
 **AI agents and contributors:** read [AGENTS.md](AGENTS.md) first. It holds the rules, the checks to run and the invariants.
 
+**Backend compatibility.** Use the Android build that includes the friend request ID when accepting a request. Older builds cannot accept requests under the new rules. Quiz rewards require a matching server answer key and a saved attempt. Previously cached quizzes without a key remain playable but do not earn coins.
+
 ## Screenshots
 
 These are the screenshot-test reference images, rendered on the JVM from the real Compose code. They update in the same PR as any UI change, and CI fails if a screen stops matching them.
@@ -126,7 +128,7 @@ cd fyp-backend/functions && npm ci && npm run lint && npm run build && npm run t
 ```
 
 - **Android:** 221 test suites, 2,334 unit tests (from the latest `testDebugUnitTest` report, including 68 Roborazzi screenshot tests that CI checks against the saved images). Kover line coverage was 82.93% when last measured on 2026-11-28 (35% CI floor, non-blocking).
-- **Backend:** 18 Jest suites, 214 tests plus 6 Firestore emulator cases.
+- **Backend:** 18 Jest suites, 218 tests plus 8 Firestore emulator cases.
 - **CI (`ci.yml`)** runs the Android tests with the screenshot check, Detekt, the debug APK build, and the backend lint, build, Jest coverage (90/78/90/90 threshold) and Firestore emulator tests. Pull requests build with the mock Firebase config. **CodeQL (`codeql.yml`)** runs semantic analysis when enabled.
 - Screenshot tests use Roborazzi with Robolectric, so no emulator is needed ([ADR 0006](docs/adr/0006-roborazzi-screenshot-tests.md)). The tests are in `app/src/test/java/com/translator/TalknLearn/screenshots/` and the images in `app/src/test/screenshots/`.
 
@@ -202,7 +204,7 @@ Dependency maintenance keeps the current Android Gradle plugin, SDK and Kotlin v
 - Firestore security rules protect all user data; coins, palettes and limits are decided on the server.
 - API keys stay in Cloud Functions and are never in the app; App Check guards every callable.
 - Audio is used only for recognition and is not stored.
-- Signing out and deleting the account clear the on-device caches; account deletion also removes the user's data on the server.
+- Signing out and deleting the account clear the on-device caches; account deletion requires sign-in within five minutes and removes private records, friend requests and reciprocal friendships. Messages and materials already shared with other users can remain.
 - Profile visibility (public or private) and blocking, enforced in Firestore rules.
 - FCM tokens are pruned after 60 days, and release builds are obfuscated with ProGuard.
 - More in [PRIVACY_AND_COMPLIANCE.md](docs/PRIVACY_AND_COMPLIANCE.md).

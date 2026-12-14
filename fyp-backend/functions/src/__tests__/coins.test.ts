@@ -85,10 +85,10 @@ describe("awardQuizCoins", () => {
     ).rejects.toThrow("totalScore must be a non-negative number");
   });
 
-  it("rejects totalScore exceeding MAX_QUIZ_SCORE (50)", async () => {
+  it("rejects totalScore exceeding MAX_QUIZ_SCORE (10)", async () => {
     await expect(
-      awardHandler({auth: {uid: "u1"}, data: {...validData, totalScore: 51}})
-    ).rejects.toThrow("totalScore exceeds maximum of 50");
+      awardHandler({auth: {uid: "u1"}, data: {...validData, totalScore: 11}})
+    ).rejects.toThrow("totalScore exceeds maximum of 10");
   });
 
   it("rejects non-positive generatedHistoryCountAtGenerate", async () => {
@@ -105,9 +105,10 @@ describe("awardQuizCoins", () => {
 
   it("accepts valid two-letter language codes", async () => {
     mockTxGet
-      .mockResolvedValueOnce({exists: true, data: () => ({historyCount: 30})})
+      .mockResolvedValueOnce({exists: true, data: () => ({historyCount: 30, answerVersion: 30, answerKey: Array(10).fill(1)})})
       .mockResolvedValueOnce({exists: false})
       .mockResolvedValueOnce({exists: false})
+      .mockResolvedValueOnce({data: () => ({...attemptDoc.data(), primaryLanguageCode: "ja", targetLanguageCode: "en"})})
       .mockResolvedValueOnce({exists: true, data: () => ({coinTotal: 10, coinByLang: {}})});
 
     const result = await awardHandler({
@@ -120,9 +121,10 @@ describe("awardQuizCoins", () => {
 
   it("accepts valid region language codes", async () => {
     mockTxGet
-      .mockResolvedValueOnce({exists: true, data: () => ({historyCount: 30})})
+      .mockResolvedValueOnce({exists: true, data: () => ({historyCount: 30, answerVersion: 30, answerKey: Array(10).fill(1)})})
       .mockResolvedValueOnce({exists: false})
       .mockResolvedValueOnce({exists: false})
+      .mockResolvedValueOnce({data: () => ({...attemptDoc.data(), primaryLanguageCode: "en-US"})})
       .mockResolvedValueOnce({exists: true, data: () => ({coinTotal: 10, coinByLang: {}})});
 
     const result = await awardHandler({
@@ -168,7 +170,7 @@ describe("awardQuizCoins", () => {
 
   it("returns already_awarded when coin_awards doc exists", async () => {
     mockTxGet
-      .mockResolvedValueOnce({exists: true, data: () => ({historyCount: 30})}) // quiz_versions
+      .mockResolvedValueOnce({exists: true, data: () => ({historyCount: 30, answerVersion: 30, answerKey: Array(10).fill(1)})})
       .mockResolvedValueOnce({exists: true}); // coin_awards doc exists
     const result = await awardHandler({auth: {uid: "u1"}, data: validData});
     expect(result).toEqual({awarded: false, reason: "already_awarded"});
@@ -197,18 +199,36 @@ describe("awardQuizCoins", () => {
 
   it("returns insufficient_records when not enough new records since last award", async () => {
     mockTxGet
-      .mockResolvedValueOnce({exists: true, data: () => ({historyCount: 30})}) // quiz version
+      .mockResolvedValueOnce({exists: true, data: () => ({historyCount: 30, answerVersion: 30, answerKey: Array(10).fill(1)})})
       .mockResolvedValueOnce({exists: false}) // coin_awards
       .mockResolvedValueOnce({exists: true, data: () => ({count: 25})}); // last_awarded (25 + 10 = 35 > 30)
     const result = await awardHandler({auth: {uid: "u1"}, data: validData});
     expect(result).toEqual({awarded: false, reason: "insufficient_records", needed: 5});
   });
 
+  const attemptDoc = {data: () => ({
+    ...validData,
+    answersJson: JSON.stringify(Array.from({length: 8}, (_, i) => ({
+      questionId: "q_" + (i + 1), selectedOptionIndex: 1,
+    }))),
+  })};
+
+  it("rejects inflated scores even with a valid quiz version", async () => {
+    mockTxGet.mockResolvedValueOnce({exists: true, data: () => ({
+      historyCount: 30, answerVersion: 30, answerKey: Array(10).fill(1),
+    })}).mockResolvedValueOnce({exists: false}).mockResolvedValueOnce({exists: false})
+      .mockResolvedValueOnce(attemptDoc);
+    const result = await awardHandler({auth: {uid: "u1"}, data: {...validData, totalScore: 9}});
+    expect(result).toEqual({awarded: false, reason: "unverified_score"});
+    expect(mockTxSet).not.toHaveBeenCalled();
+  });
+
   it("awards coins when all checks pass (first quiz)", async () => {
     mockTxGet
-      .mockResolvedValueOnce({exists: true, data: () => ({historyCount: 30})}) // quiz version
+      .mockResolvedValueOnce({exists: true, data: () => ({historyCount: 30, answerVersion: 30, answerKey: Array(10).fill(1)})})
       .mockResolvedValueOnce({exists: false}) // coin_awards
       .mockResolvedValueOnce({exists: false}) // last_awarded (first quiz)
+      .mockResolvedValueOnce(attemptDoc)
       .mockResolvedValueOnce({exists: true, data: () => ({coinTotal: 10, coinByLang: {}})}); // coin stats
     const result = await awardHandler({auth: {uid: "u1"}, data: validData});
     expect(result).toEqual({awarded: true, coinsAwarded: 8, newTotal: 18});
@@ -217,9 +237,10 @@ describe("awardQuizCoins", () => {
 
   it("awards coins with existing last_awarded when increment is sufficient", async () => {
     mockTxGet
-      .mockResolvedValueOnce({exists: true, data: () => ({historyCount: 30})}) // quiz version
+      .mockResolvedValueOnce({exists: true, data: () => ({historyCount: 30, answerVersion: 30, answerKey: Array(10).fill(1)})})
       .mockResolvedValueOnce({exists: false}) // coin_awards
       .mockResolvedValueOnce({exists: true, data: () => ({count: 20})}) // last_awarded (20 + 10 = 30 <= 30, OK)
+      .mockResolvedValueOnce(attemptDoc)
       .mockResolvedValueOnce({exists: false}); // coin stats (new user)
     const result = await awardHandler({auth: {uid: "u1"}, data: validData});
     expect(result).toEqual({awarded: true, coinsAwarded: 8, newTotal: 8});

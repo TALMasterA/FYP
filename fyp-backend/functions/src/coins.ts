@@ -16,7 +16,28 @@ import {onAppCheckCall} from "./functionWrappers.js";
 // ============ Quiz Coin Award (Server-Side Anti-Cheat) ============
 
 const MIN_INCREMENT_FOR_COINS = 10;
-const MAX_QUIZ_SCORE = 50; // Safety cap - quiz is fixed at 10 questions (1 coin each), so normal max is 10
+const MAX_QUIZ_SCORE = 10;
+
+// Ignore client isCorrect flags. Only unique answers to server-issued questions count.
+function gradeAnswers(raw: unknown, key: unknown): number {
+  if (typeof raw !== "string" || raw.length > 16384 || !Array.isArray(key) ||
+    key.length !== MAX_QUIZ_SCORE || !key.every((n) => Number.isInteger(n) && n >= 0 && n <= 3)) return 0;
+  try {
+    const answers = JSON.parse(raw);
+    if (!Array.isArray(answers) || answers.length > key.length) return 0;
+    const seen = new Set<string>();
+    let correct = 0;
+    for (const answer of answers) {
+      const id = answer?.questionId;
+      if (typeof id !== "string" || !/^q_([1-9]|10)$/.test(id) || seen.has(id)) return 0;
+      seen.add(id);
+      if (answer.selectedOptionIndex === key[Number(id.slice(2)) - 1]) correct++;
+    }
+    return correct;
+  } catch {
+    return 0;
+  }
+}
 
 interface QuizAttemptData {
   attemptId: string;
@@ -52,10 +73,10 @@ export const awardQuizCoins = onAppCheckCall(
     const generatedCount = data?.generatedHistoryCountAtGenerate;
     const score = data?.totalScore;
 
-    if (typeof generatedCount !== "number" || generatedCount <= 0) {
+    if (!Number.isSafeInteger(generatedCount) || generatedCount <= 0) {
       throw new HttpsError("invalid-argument", "generatedHistoryCountAtGenerate must be a positive number");
     }
-    if (typeof score !== "number" || score < 0) {
+    if (!Number.isSafeInteger(score) || score < 0) {
       throw new HttpsError("invalid-argument", "totalScore must be a non-negative number");
     }
     if (score > MAX_QUIZ_SCORE) {
@@ -77,6 +98,10 @@ export const awardQuizCoins = onAppCheckCall(
     // No coins for zero score
     if (score === 0) {
       return {awarded: false, reason: "zero_score"};
+    }
+
+    if (!/^[A-Za-z0-9_-]{1,128}$/.test(attemptId)) {
+      throw new HttpsError("invalid-argument", "Invalid attempt ID");
     }
 
     // Document references
@@ -133,6 +158,18 @@ export const awardQuizCoins = onAppCheckCall(
             needed: minRequired - currentQuizVersion,
           };
         }
+      }
+
+      const version = quizVersionDoc.data();
+      if (version?.answerVersion !== currentQuizVersion) {
+        return {awarded: false, reason: "missing_answer_key"};
+      }
+      const attemptRef = getFirestore().collection("users").doc(uid).collection("quiz_attempts").doc(attemptId);
+      const attempt = (await tx.get(attemptRef)).data();
+      if (attempt?.primaryLanguageCode !== primaryCode || attempt?.targetLanguageCode !== targetCode ||
+          attempt?.generatedHistoryCountAtGenerate !== currentQuizVersion ||
+          gradeAnswers(attempt?.answersJson, version?.answerKey) !== score) {
+        return {awarded: false, reason: "unverified_score"};
       }
 
       // All checks passed - award coins

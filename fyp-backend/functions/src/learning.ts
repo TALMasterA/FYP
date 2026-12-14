@@ -126,6 +126,33 @@ export const syncQuizVersionFromLearningSheet = onDocumentWritten(
   }
 );
 
+// Match the existing Android QuizGenerationRepositoryImpl prompt and QuizParser.
+async function recordQuizKey(uid: string, prompt: string, content: string): Promise<void> {
+  const pair = /^You are generating ONLY a quiz\.\s+Testing language: (\S+)\s+Explain \/ question language: (\S+)/.exec(prompt.trim());
+  if (!pair || !LANG_CODE_RE.test(pair[1]) || !LANG_CODE_RE.test(pair[2])) return;
+  let questions;
+  try {
+    const parsed = JSON.parse(content.trim().replace(/^```(?:json)?/i, "").replace(/```$/, ""));
+    questions = Array.isArray(parsed) ? parsed : parsed?.questions;
+  } catch {
+    return;
+  }
+  if (!Array.isArray(questions) || questions.length !== 10 ||
+    !questions.every((q) => typeof q?.question === "string" && q.question.trim() &&
+      Array.isArray(q.options) && q.options.length === 4 &&
+      q.options.every((o: unknown) => typeof o === "string" && o.trim()) &&
+      Number.isInteger(q.correctIndex) && q.correctIndex >= 0 && q.correctIndex <= 3)) return;
+
+  const db = getFirestore();
+  const ref = db.collection("users").doc(uid).collection("quiz_versions").doc(`${pair[2]}__${pair[1]}`);
+  await db.runTransaction(async (tx) => {
+    const version = (await tx.get(ref)).data()?.historyCount;
+    if (Number.isSafeInteger(version) && version > 0) {
+      tx.update(ref, {answerVersion: version, answerKey: questions.map((q) => q.correctIndex)});
+    }
+  });
+}
+
 export const generateLearningContent = onAppCheckCall(
   {
     secrets: [GENAI_BASE_URL, GENAI_API_VERSION, GENAI_API_KEY],
@@ -311,6 +338,7 @@ export const generateLearningContent = onAppCheckCall(
         );
       }
 
+      await recordQuizKey(uid, prompt, content);
       const model = typeof json?.model === "string" ? json.model.trim() : "";
       return model && model.length <= 128 ? {content, model} : {content};
     } catch (e: any) {
