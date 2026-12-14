@@ -36,7 +36,12 @@ test("friendship needs recipient acceptance, counters are scoped and receipts ar
   const b = environment.authenticatedContext("bob").firestore();
   const stranger = environment.authenticatedContext("stranger").firestore();
   const path = "friend_requests/req";
-  await a.doc(path).set({fromUserId: "alice", toUserId: "bob", status: "PENDING"});
+  const profile = a.doc("users/alice/profile/public");
+  await profile.set({username: "Alice", isDiscoverable: false});
+  const sender = (await profile.get()).data();
+  assert.equal(sender.username, "Alice");
+  await assertFails(b.doc("users/alice/profile/public").get());
+  await a.doc(path).set({fromUsername: sender.username, fromUserId: "alice", toUserId: "bob", status: "PENDING"});
   const edge = {friendId: "alice", requestId: "req"};
   await assertFails(a.doc("users/bob/friends/alice").set(edge));
   await assertFails(b.doc("users/bob/friends/alice").set(edge));

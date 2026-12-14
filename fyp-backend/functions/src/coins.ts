@@ -50,8 +50,9 @@ interface QuizAttemptData {
 /**
  * Award coins for a quiz attempt with server-side verification.
  *
- * Anti-Cheat Rules (all verified server-side):
- * 1. 1 coin per correct answer on first attempt only
+ * Checks enforce score consistency and payout limits. The app receives correctIndex,
+ * so matching client-written answers cannot prove independent quiz completion.
+ * 1. 1 coin per correct answer on the first rewarded submission
  * 2. Quiz version must match current server-owned quiz version (read from Firestore)
  * 3. Quiz count must be at least 10 HIGHER than previous awarded quiz count
  * 4. First quiz for a language pair is always eligible

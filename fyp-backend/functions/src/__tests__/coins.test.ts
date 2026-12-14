@@ -213,6 +213,21 @@ describe("awardQuizCoins", () => {
     }))),
   })};
 
+  it("accepts copied correct answers because the client receives the key", async () => {
+    const answerKey = Array.from({length: 10}, (_, i) => i % 4);
+    const answersJson = JSON.stringify(answerKey.map((selectedOptionIndex, i) => ({
+      questionId: "q_" + (i + 1), selectedOptionIndex,
+    })));
+    mockTxGet
+      .mockResolvedValueOnce({exists: true, data: () => ({historyCount: 30, answerVersion: 30, answerKey})})
+      .mockResolvedValueOnce({exists: false})
+      .mockResolvedValueOnce({exists: false})
+      .mockResolvedValueOnce({data: () => ({...validData, answersJson, totalScore: 10})})
+      .mockResolvedValueOnce({exists: false});
+    const result = await awardHandler({auth: {uid: "u1"}, data: {...validData, totalScore: 10}});
+    expect(result).toEqual({awarded: true, coinsAwarded: 10, newTotal: 10});
+  });
+
   it("rejects inflated scores even with a valid quiz version", async () => {
     mockTxGet.mockResolvedValueOnce({exists: true, data: () => ({
       historyCount: 30, answerVersion: 30, answerKey: Array(10).fill(1),
