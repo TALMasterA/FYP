@@ -136,7 +136,7 @@ Some of the key suites: `UiTextAlignmentTest` (the enum and the English list sta
 
 ## Current status
 
-Private users can read their own profiles and send friend requests. Quiz rewards check that the submitted score matches the saved selections and limit payouts per version. The app receives the answer key for local grading and can write those selections. A modified client can still earn coins by copying the key.
+Private users can read their own profiles and send friend requests (fix merged in #148). Quiz rewards check that the submitted score matches the saved selections and limit payouts per version. The app receives the answer key for local grading and can write those selections. A modified client can still earn coins by copying the key.
 
 The FYP has been graded. The current work is portfolio polish: the redesign plus client-only learning features, meaning no new paid AI or Azure calls. The plan and the status of each phase are in [docs/ROADMAP.md](docs/ROADMAP.md).
 
