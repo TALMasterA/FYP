@@ -31,6 +31,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | Learning screen fix | Learning and Word bank showed no languages on app open, and refresh reported an error ([ARCHITECTURE_NOTES §47](ARCHITECTURE_NOTES.md)) | Done (#137) |
 | Release | Version 3.1.0 (versionCode 58); debug build sent to testers through Firebase App Distribution | Done (#138) |
 | Cleanup pass | Remove tests that only checked copies of app logic, unused code, the unused OkHttp client and Remote Config dependency, 16 unused UI text keys and four old docs; CI checks screenshots; README reorganised for visitors | Done (#139) |
+| Review card fix | After a grade, the next flashcard showed its answer for a moment while turning back to the question | Done (#150) |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -284,7 +285,7 @@ One PR for the phase; each part is a commit.
 **Part 3 — spaced-repetition review:**
 - **"Review words"** on each Learn hub card opens `review/{primary}/{target}` (`screens/review/`).
 - **The deck** is the pair's word bank plus the custom words for that pair, in either direction (`buildReviewDeck`). The front is always the target-language word; duplicates (same front) are shown once.
-- **The card flips** with a 3D turn (tap the card or "Show answer"). The back shows the pronunciation, the meaning and the example. The speaker button reads the front with the user's chosen voice (`SpeakTextUseCase`).
+- **The card flips** with a 3D turn (tap the card or "Show answer"). The back shows the pronunciation, the meaning and the example. The speaker button reads the front with the user's chosen voice (`SpeakTextUseCase`). Each new card starts face down with no turn back, so its answer never shows for a moment (each shown card, also the same word after Again, gets a new `shownCount` in `ReviewUiState`, and `ReviewFlashcard` keys its turn on it).
 - **Again / Hard / Good / Easy** each show the days until the card comes back. Again puts the card back at the end of the session. The summary shows how often each grade was used.
 - **Empty states:** no words (with "Open word bank"), all caught up (with the days until the next card), and a load error with Retry.
 - **Scheduler:** `domain/learning/ReviewScheduler.kt`, a pure SM-2 function, plus `pickSession` (due cards first, most overdue first, then up to 10 new; 20 cards at most).

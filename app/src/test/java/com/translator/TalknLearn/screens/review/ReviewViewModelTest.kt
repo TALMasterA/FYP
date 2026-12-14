@@ -182,6 +182,20 @@ class ReviewViewModelTest {
     }
 
     @Test
+    fun `each shown card gets a new shownCount, also the same word after Again`() = runTest(dispatcher) {
+        givenWords("1")
+        val vm = viewModel(FakeReviewRepository())
+        advanceUntilIdle()
+        val first = vm.uiState.value.shownCount
+        vm.flip()
+        vm.grade(ReviewGrade.Again)
+        val s = vm.uiState.value
+        assertEquals("w_1", s.current?.key)
+        assertFalse(s.isFlipped)
+        assertEquals("the flashcard must start a fresh face-down turn", first + 1, s.shownCount)
+    }
+
+    @Test
     fun `nothing due shows caught up with the days until the next card`() = runTest(dispatcher) {
         givenWords("1")
         val later = ReviewCard(intervalDays = 3, repetitions = 1, dueEpochDay = today + 3)
