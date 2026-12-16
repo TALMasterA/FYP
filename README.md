@@ -4,7 +4,7 @@ TalknLearn is an Android app that translates speech, typed text and photos, and 
 
 It started as a final year project at Hong Kong Baptist University and has been graded. It is now a portfolio project: a full UI/UX redesign and client-only learning features were added after grading.
 
-[Project poster](https://fyp.comp.hkbu.edu.hk/poster/2025/poster.php?id=935) · Android 8.0 (API 26) and later · version 3.1.0
+[Project poster](https://fyp.comp.hkbu.edu.hk/poster/2025/poster.php?id=935) · Android 8.0 (API 26) and later · version 3.1.1
 
 ![CI](https://github.com/TALMasterA/FYP/actions/workflows/ci.yml/badge.svg)
 ![CodeQL](https://github.com/TALMasterA/FYP/actions/workflows/codeql.yml/badge.svg)
@@ -141,7 +141,8 @@ Private users can read their own profiles and send friend requests (fix merged i
 The FYP has been graded. The current work is portfolio polish: the redesign plus client-only learning features, meaning no new paid AI or Azure calls. The plan and the status of each phase are in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 - **Done:** all of the FYP features, and the whole redesign plan (Phases 0 to 6: theme, component kit, navigation, Home, learning loop, social, Settings, onboarding and accessibility). Each phase, and each pass after it (known-issue fixes #115, app icon #117, performance #121, cost #125, open-issue fixes #127, Learning screen fix #137), is in the [roadmap](docs/ROADMAP.md) status table.
-- **Version 3.1.0** (versionCode 58): 3.0.0 plus the new app icon, the performance and cost passes, the open-issue fixes and the Learning screen fix. It is a minor version, so onboarding does not show again for users on 3.0.0. A debug build went out through Firebase App Distribution on 2026-12-09, before the Learning screen fix, so send a new build from `main` before the Play release.
+- **Version 3.1.1** (versionCode 59, merged in #149): 3.1.0 plus the cleanup pass (#139) and the app side of the stricter friend-request rules (#145). A debug build (`3.1.1-dev`) went out through Firebase App Distribution on 2026-12-14. That build came before the review card fix (#150) and the dependency updates (#159 to #164), so send a new build from `main` before the Play release.
+- **Version 3.1.0** (versionCode 58): 3.0.0 plus the new app icon, the performance and cost passes, the open-issue fixes and the Learning screen fix. It is a minor version, so onboarding does not show again for users on 3.0.0. A debug build went out through Firebase App Distribution on 2026-12-09, before the Learning screen fix.
 - **Version 3.0.0** (versionCode 57): the first version with the full redesign. Users who update from 2.x see onboarding once more.
 - **Backend deploy (done 2026-12-04):** the history indexes and the settings rules were deployed to `isa-fyp` with `firebase deploy --only firestore:indexes,firestore:rules`. Do not release the Android update until both history indexes show "Enabled" in the Firebase console (Firestore > Indexes). Deploy again only when `fyp-backend/firestore.rules` or `firestore.indexes.json` changes.
 - **Known problems** (each one is tracked in the roadmap):
@@ -156,7 +157,7 @@ The FYP has been graded. The current work is portfolio polish: the redesign plus
 - **mockito-core 5.23.0 (merged in #166).** The version catalog now pins the mockito-core that mockito-kotlin 6.4.0 uses (issue #165).
 - **Saving GitHub Actions minutes (16 Dec 2026).** The account is close to its monthly Actions minutes, so agents follow the rules in [AGENTS.md §5](AGENTS.md): one PR per round, test locally before pushing, `[skip ci]` on docs-only commits.
 - **In progress:** nothing on `main`. Open work is in draft pull requests on GitHub.
-- **Next:** release 3.1.0 on Google Play once both history indexes show "Enabled" ([release checklist](docs/GOOGLE_PLAY_RELEASE_CHECKLIST.md)). Two cleanup items need a local Android build: merging the "Profile" and "My profile" screens, and shrinking the old Detekt baseline. After that, the "Later" items in the [roadmap](docs/ROADMAP.md) (they need a backend deploy or paid calls, so only with the owner's approval).
+- **Next:** release 3.1.1 on Google Play once both history indexes show "Enabled" ([release checklist](docs/GOOGLE_PLAY_RELEASE_CHECKLIST.md)). Two cleanup items need a local Android build: merging the "Profile" and "My profile" screens, and shrinking the old Detekt baseline. After that, the "Later" items in the [roadmap](docs/ROADMAP.md) (they need a backend deploy or paid calls, so only with the owner's approval).
 
 Dependency maintenance keeps the current Android Gradle plugin, SDK and Kotlin versions. The backend uses Firebase Admin 14 with its modular imports, and Jest uses Node VM modules for the SDK's ESM dependencies. See [AGENTS.md](AGENTS.md) for the Android upgrade boundary.
 
