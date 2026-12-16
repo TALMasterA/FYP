@@ -21,6 +21,36 @@ updates:
     labels:
       - "dependencies"
       - "android"
+    # Versions the pinned stack cannot build (AGENTS.md §2: Kotlin 2.0,
+    # AGP 8.13, compileSdk 36, Compose BOM 2024.09.00). Each one failed CI in
+    # Dependabot PRs #94-#100, #130-#135 or #153-#157. Kotlin 2.0 reads
+    # Kotlin metadata up to 2.1, so libraries built with Kotlin 2.2+ fail.
+    # Remove a rule only together with the ADR that moves the stack.
+    ignore:
+      # Pinned in AGENTS.md §2.
+      - dependency-name: "androidx.compose:compose-bom"
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: [">=2.1.0"]
+      - dependency-name: "com.google.devtools.ksp"
+        versions: [">=2.1.0"]
+      # Need compileSdk 37 and AGP 9.1.
+      - dependency-name: "androidx.navigation:*"
+        versions: [">=2.10.0"]
+      - dependency-name: "androidx.lifecycle:*"
+        versions: [">=2.11.0"]
+      - dependency-name: "androidx.hilt:*"
+        versions: [">=1.4.0"]
+      - dependency-name: "androidx.core:*"
+        versions: [">=1.19.0"]
+      # Built with Kotlin 2.2 or newer (metadata the Kotlin 2.0 compiler cannot read).
+      - dependency-name: "com.google.dagger:*"
+        versions: [">=2.58"]
+      - dependency-name: "org.jetbrains.kotlinx:kotlinx-coroutines*"
+        versions: [">=1.11.0"]
+      - dependency-name: "org.jetbrains.kotlinx:kotlinx-serialization*"
+        versions: [">=1.9.0"]
+      - dependency-name: "com.google.firebase:firebase-bom"
+        versions: [">=35.0.0"]
     groups:
       androidx:
         patterns:
@@ -55,6 +85,15 @@ updates:
     labels:
       - "dependencies"
       - "backend"
+    # AGENTS.md §2 keeps TypeScript 5 and the current ESLint 8 config.
+    # TypeScript 7 / ESLint 10 broke peer ranges in #152 (issue #158):
+    # @typescript-eslint needs TypeScript <6.1, ts-jest <7, and
+    # eslint-plugin-import supports ESLint up to 9.
+    ignore:
+      - dependency-name: "typescript"
+        versions: [">=6.0.0"]
+      - dependency-name: "eslint"
+        versions: [">=9.0.0"]
     groups:
       firebase-functions:
         patterns:
