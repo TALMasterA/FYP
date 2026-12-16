@@ -153,6 +153,8 @@ The FYP has been graded. The current work is portfolio polish: the redesign plus
 - **Review card fix (merged in #150).** After a grade, the next flashcard no longer shows its answer for a moment while it turns back to the question.
 - **Dependabot triage (merged in #159).** The safe part of the December Dependabot PRs is in (@typescript-eslint 8.75), #152–#157 are closed, and `.github/dependabot.yml` now ignores the versions the pinned stack cannot build, so they stop coming back.
 - **Hilt 2.57.2 (merged in #164).** The Hilt Gradle plugin now comes from the version catalog, so it always matches the Hilt library.
+- **mockito-core 5.23.0 (merged in #166).** The version catalog now pins the mockito-core that mockito-kotlin 6.4.0 uses (issue #165).
+- **Saving GitHub Actions minutes (16 Dec 2026).** The account is close to its monthly Actions minutes, so agents follow the rules in [AGENTS.md §5](AGENTS.md): one PR per round, test locally before pushing, `[skip ci]` on docs-only commits.
 - **In progress:** nothing on `main`. Open work is in draft pull requests on GitHub.
 - **Next:** release 3.1.0 on Google Play once both history indexes show "Enabled" ([release checklist](docs/GOOGLE_PLAY_RELEASE_CHECKLIST.md)). Two cleanup items need a local Android build: merging the "Profile" and "My profile" screens, and shrinking the old Detekt baseline. After that, the "Later" items in the [roadmap](docs/ROADMAP.md) (they need a backend deploy or paid calls, so only with the owner's approval).
 
