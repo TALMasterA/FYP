@@ -25,7 +25,7 @@ navigationCompose = "2.8.3"
 lifecycleVersion = "2.8.6"
 firebaseBom = "34.7.0"
 coroutinesPlayServices = "1.8.1"
-hiltVersion = "2.52"
+hiltVersion = "2.57.2"
 hiltNavigationCompose = "1.2.0"
 datastorePreferences = "1.1.1"
 preference = "1.2.1"
@@ -112,6 +112,8 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+# The Hilt Gradle plugin must match the Hilt library version, so both use hiltVersion.
+hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hiltVersion" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 android-test = { id = "com.android.test", version.ref = "agp" }

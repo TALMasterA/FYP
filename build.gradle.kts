@@ -9,7 +9,7 @@ plugins {
     alias(libs.plugins.roborazzi) apply false
 
     id("com.google.gms.google-services") version "4.4.4" apply false
-    id("com.google.dagger.hilt.android") version "2.52" apply false //keep the version
+    alias(libs.plugins.hilt.android) apply false
 
     id("com.google.firebase.crashlytics") version "3.0.6" apply false
     id("com.google.firebase.firebase-perf") version "2.0.2" apply false
