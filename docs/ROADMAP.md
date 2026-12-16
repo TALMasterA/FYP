@@ -32,7 +32,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | Release | Version 3.1.0 (versionCode 58); debug build sent to testers through Firebase App Distribution | Done (#138) |
 | Cleanup pass | Remove tests that only checked copies of app logic, unused code, the unused OkHttp client and Remote Config dependency, 16 unused UI text keys and four old docs; CI checks screenshots; README reorganised for visitors | Done (#139) |
 | Review card fix | After a grade, the next flashcard showed its answer for a moment while turning back to the question | Done (#150) |
-| Dependabot triage | Safe parts of #152 and #153 taken (@typescript-eslint 8.75, DataStore 1.3.0, CameraX 1.7.0); `dependabot.yml` ignores the versions the pinned stack cannot build; #152–#157 closed (issue #158) | Done (#159) |
+| Dependabot triage | Safe part of #152 taken (@typescript-eslint 8.75); `dependabot.yml` ignores the versions the pinned stack cannot build; #152–#157 closed (issue #158) | Done (#159) |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -553,8 +553,8 @@ An audit of what the running app can cost, apart from the provider calls (those 
 
 ## Dependabot triage (December 2026)
 
-- Dependabot PRs #152–#157 closed for the same reasons as #94–#100 and #130–#135. #152 wanted TypeScript 7 and ESLint 10 (issue #158: @typescript-eslint needs TypeScript below 6.1, ts-jest below 7, eslint-plugin-import ESLint up to 9). #153 (Navigation 2.10, Lifecycle 2.11), #154 (Compose BOM 2026.12.00) and #155 (hilt-navigation-compose 1.4) need compileSdk 37 and AGP 9.1. #155 (Dagger 2.61), #156 (Firebase BOM 35) and #157 (Kotlin 2.5, coroutines 1.11, serialization 1.13) are built with Kotlin 2.2 or newer, and Kotlin 2.0 reads metadata only up to 2.1.
-- Taken in #159: `@typescript-eslint/*` 8.75, DataStore 1.3.0 and CameraX 1.7.0. #151 (firebase-admin 14.6.0) passed CI and stays as its own PR.
+- Dependabot PRs #152–#157 closed for the same reasons as #94–#100 and #130–#135. #152 wanted TypeScript 7 and ESLint 10 (issue #158: @typescript-eslint needs TypeScript below 6.1, ts-jest below 7, eslint-plugin-import ESLint up to 9). #153 (Navigation 2.10, Lifecycle 2.11), #154 (Compose BOM 2026.12.00) and #155 (hilt-navigation-compose 1.4) need compileSdk 37 and AGP 9.1. #153 (DataStore 1.3.0, CameraX 1.7.0, tried in #159 and its CI failed), #155 (Dagger 2.61), #156 (Firebase BOM 35) and #157 (Kotlin 2.5, coroutines 1.11, serialization 1.13) are built with Kotlin 2.2 or newer, and Kotlin 2.0 reads metadata only up to 2.1.
+- Taken in #159: `@typescript-eslint/*` 8.75. #151 (firebase-admin 14.6.0) passed CI and stays as its own PR.
 
 **Decision — ignore rules in `.github/dependabot.yml`, not closing by hand each week.** This was the third round of the same PRs. Each rule names the first version that breaks the pinned stack, so Dependabot still offers the newest version that works. Remove a rule only together with the ADR that moves the stack.
 
