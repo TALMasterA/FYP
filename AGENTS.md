@@ -38,8 +38,10 @@ portfolio polish: a UI/UX redesign plus client-only learning features. Phase 6 m
 
 Versions live in `gradle/libs.versions.toml`. Do not bump the Compose BOM,
 Kotlin or AGP unless the user asks for it. Check both the required compile SDK
-and Kotlin metadata when reviewing an Android update. Dependabot PRs #94, #95, #97, #99 and #100
-include releases that require Android API 37, AGP 9.1, or a newer Kotlin compiler.
+and Kotlin metadata when reviewing an Android update. Dependabot PRs #94, #95, #97, #99, #100,
+#130–#135 and #152–#157 include releases that require Android API 37, AGP 9.1, or a newer Kotlin compiler.
+Kotlin 2.0 reads library metadata only up to 2.1. `.github/dependabot.yml` ignores those versions;
+change its `ignore` rules only together with the ADR that moves the stack.
 The backend keeps the current ESLint configuration and TypeScript 5. Use Firebase Admin's modular imports. Jest runs with Node VM modules to load the SDK’s ESM dependencies. The npm overrides keep the test-tool and Firestore client dependencies on patched gRPC, glob and minimatch releases.
 
 ## 3. Folder layout
