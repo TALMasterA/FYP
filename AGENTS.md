@@ -102,7 +102,7 @@ The owner's rule (16 Dec 2026). The owner's account is close to its monthly Acti
 - Batch the work: one pull request per round, not many small ones.
 - Run the tests and the build locally first, then push once, not after every small fix.
 - Open pull requests as drafts while you work, and mark them ready only when they are done.
-- Put `[skip ci]` in the message of a commit that only changes docs (README, AGENTS.md, docs/).
+- Put `[skip ci]` in the message of a commit that only changes docs (README, AGENTS.md, docs/), and only when the whole pull request is docs-only. GitHub skips every workflow when the newest commit's message has it anywhere, the body included, so on a pull request with code the checks do not run. A squash merge also copies every commit's message into the merge commit, so the run on `main` (the deploy) is skipped too: when you squash a pull request that has code, write the merge commit's message yourself, without the marker.
 - Merge a batch, then deploy once.
 - Take Dependabot changes in grouped, monthly batches, not one pull request per package.
 - Do not re-run a failed or flaky job blindly: find the cause and fix the flaky test.
