@@ -31,6 +31,9 @@ the FYP was graded. Keep the status table up to date in every PR.
 | Learning screen fix | Learning and Word bank showed no languages on app open, and refresh reported an error ([ARCHITECTURE_NOTES §47](ARCHITECTURE_NOTES.md)) | Done (#137) |
 | Release | Version 3.1.0 (versionCode 58); debug build sent to testers through Firebase App Distribution | Done (#138) |
 | Cleanup pass | Remove tests that only checked copies of app logic, unused code, the unused OkHttp client and Remote Config dependency, 16 unused UI text keys and four old docs; CI checks screenshots; README reorganised for visitors | Done (#139) |
+| Review card fix | After a grade, the next flashcard showed its answer for a moment while turning back to the question | Done (#150) |
+| Dependabot triage | Safe part of #152 taken (@typescript-eslint 8.75); `dependabot.yml` ignores the versions the pinned stack cannot build; #152–#157 closed (issue #158) | Done (#159) |
+| Hilt 2.57.2 | Hilt Gradle plugin taken from the version catalog so it matches the library (replaces Dependabot #160) | Done (#164) |
 | Release | Version 3.1.1 (versionCode 59) | Done (#149) |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
@@ -285,7 +288,7 @@ One PR for the phase; each part is a commit.
 **Part 3 — spaced-repetition review:**
 - **"Review words"** on each Learn hub card opens `review/{primary}/{target}` (`screens/review/`).
 - **The deck** is the pair's word bank plus the custom words for that pair, in either direction (`buildReviewDeck`). The front is always the target-language word; duplicates (same front) are shown once.
-- **The card flips** with a 3D turn (tap the card or "Show answer"). The back shows the pronunciation, the meaning and the example. The speaker button reads the front with the user's chosen voice (`SpeakTextUseCase`).
+- **The card flips** with a 3D turn (tap the card or "Show answer"). The back shows the pronunciation, the meaning and the example. The speaker button reads the front with the user's chosen voice (`SpeakTextUseCase`). Each new card starts face down with no turn back, so its answer never shows for a moment (each shown card, also the same word after Again, gets a new `shownCount` in `ReviewUiState`, and `ReviewFlashcard` keys its turn on it).
 - **Again / Hard / Good / Easy** each show the days until the card comes back. Again puts the card back at the end of the session. The summary shows how often each grade was used.
 - **Empty states:** no words (with "Open word bank"), all caught up (with the days until the next card), and a load error with Retry.
 - **Scheduler:** `domain/learning/ReviewScheduler.kt`, a pure SM-2 function, plus `pickSession` (due cards first, most overdue first, then up to 10 new; 20 cards at most).
@@ -551,6 +554,14 @@ An audit of what the running app can cost, apart from the provider calls (those 
 - The Dependabot PRs #130–#135 were closed on 2026-12-09, like #94–#100. Each needed compileSdk 37 and AGP 9.1, a newer Kotlin compiler (Kotlin 2.4+ metadata, KGP 2.5), or TypeScript 7, which the stack in AGENTS.md §2 does not allow.
 
 **Decision — a minor version.** Nothing in this release changes onboarding, and onboarding shows again only when the major number changes, so 3.0.0 users go straight to Home.
+
+## Dependabot triage (December 2026)
+
+- Dependabot PRs #152–#157 closed for the same reasons as #94–#100 and #130–#135. #152 wanted TypeScript 7 and ESLint 10 (issue #158: @typescript-eslint needs TypeScript below 6.1, ts-jest below 7, eslint-plugin-import ESLint up to 9). #153 (Navigation 2.10, Lifecycle 2.11), #154 (Compose BOM 2026.12.00) and #155 (hilt-navigation-compose 1.4) need compileSdk 37 and AGP 9.1. #153 (DataStore 1.3.0, CameraX 1.7.0, tried in #159 and its CI failed), #155 (Dagger 2.61), #156 (Firebase BOM 35) and #157 (Kotlin 2.5, coroutines 1.11, serialization 1.13) are built with Kotlin 2.2 or newer, and Kotlin 2.0 reads metadata only up to 2.1.
+- Taken in #159: `@typescript-eslint/*` 8.75. #151 (firebase-admin 14.6.0) passed CI and was merged on its own.
+- After #159 merged, Dependabot offered the newest versions the ignore rules allow. Hilt 2.57.2 (#160) failed because the Hilt Gradle plugin was hard-coded at 2.52 in the root build file; #164 takes the plugin from the version catalog (`hiltVersion`) so the plugin and the library always match, and replaces #160.
+
+**Decision — ignore rules in `.github/dependabot.yml`, not closing by hand each week.** This was the third round of the same PRs. Each rule names the first version that breaks the pinned stack, so Dependabot still offers the newest version that works. Remove a rule only together with the ADR that moves the stack.
 
 ## Cleanup pass
 

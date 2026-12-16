@@ -127,7 +127,7 @@ Backend callables are created through `functionWrappers.ts`, so App Check stays 
 cd fyp-backend/functions && npm ci && npm run lint && npm run build && npm run test:coverage -- --runInBand
 ```
 
-- **Android:** 221 test suites, 2,334 unit tests (from the latest `testDebugUnitTest` report, including 68 Roborazzi screenshot tests that CI checks against the saved images). Kover line coverage was 82.93% when last measured on 2026-11-28 (35% CI floor, non-blocking).
+- **Android:** 221 test suites, 2,335 unit tests (from the latest `testDebugUnitTest` report, including 68 Roborazzi screenshot tests that CI checks against the saved images). Kover line coverage was 82.93% when last measured on 2026-11-28 (35% CI floor, non-blocking).
 - **Backend:** 18 Jest suites, 218 tests plus 8 Firestore emulator cases.
 - **CI (`ci.yml`)** runs the Android tests with the screenshot check, Detekt, the debug APK build, and the backend lint, build, Jest coverage (90/78/90/90 threshold) and Firestore emulator tests. Pull requests build with the mock Firebase config. **CodeQL (`codeql.yml`)** runs semantic analysis when enabled.
 - Screenshot tests use Roborazzi with Robolectric, so no emulator is needed ([ADR 0006](docs/adr/0006-roborazzi-screenshot-tests.md)). The tests are in `app/src/test/java/com/translator/TalknLearn/screenshots/` and the images in `app/src/test/screenshots/`.
@@ -141,7 +141,7 @@ Private users can read their own profiles and send friend requests (fix merged i
 The FYP has been graded. The current work is portfolio polish: the redesign plus client-only learning features, meaning no new paid AI or Azure calls. The plan and the status of each phase are in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 - **Done:** all of the FYP features, and the whole redesign plan (Phases 0 to 6: theme, component kit, navigation, Home, learning loop, social, Settings, onboarding and accessibility). Each phase, and each pass after it (known-issue fixes #115, app icon #117, performance #121, cost #125, open-issue fixes #127, Learning screen fix #137), is in the [roadmap](docs/ROADMAP.md) status table.
-- **Version 3.1.1** (versionCode 59, merged in #149): 3.1.0 plus the cleanup pass (#139) and the app side of the stricter friend-request rules (#145). A debug build (`3.1.1-dev`) went out through Firebase App Distribution on 2026-12-14.
+- **Version 3.1.1** (versionCode 59, merged in #149): 3.1.0 plus the cleanup pass (#139) and the app side of the stricter friend-request rules (#145). A debug build (`3.1.1-dev`) went out through Firebase App Distribution on 2026-12-14. That build came before the review card fix (#150) and the dependency updates (#159 to #164), so send a new build from `main` before the Play release.
 - **Version 3.1.0** (versionCode 58): 3.0.0 plus the new app icon, the performance and cost passes, the open-issue fixes and the Learning screen fix. It is a minor version, so onboarding does not show again for users on 3.0.0. A debug build went out through Firebase App Distribution on 2026-12-09, before the Learning screen fix.
 - **Version 3.0.0** (versionCode 57): the first version with the full redesign. Users who update from 2.x see onboarding once more.
 - **Backend deploy (done 2026-12-04):** the history indexes and the settings rules were deployed to `isa-fyp` with `firebase deploy --only firestore:indexes,firestore:rules`. Do not release the Android update until both history indexes show "Enabled" in the Firebase console (Firestore > Indexes). Deploy again only when `fyp-backend/firestore.rules` or `firestore.indexes.json` changes.
@@ -151,6 +151,9 @@ The FYP has been graded. The current work is portfolio polish: the redesign plus
   - Only 8 screens have a 200% font screenshot; the others need a check on a device.
 - **Cleanup pass (merged in #139):** tests that only checked copies of app logic, the unused OkHttp client, 16 unused UI text keys and four old docs are removed, CI now runs the screenshot check, and this README is reorganised for visitors. See the [roadmap](docs/ROADMAP.md) "Cleanup pass".
 - **Cleanup follow-up (merged in #143).** The rate limiter's persisted scope names have a regression test. The privacy and screenshot testing docs reflect the current cleanup targets and CI settings.
+- **Review card fix (merged in #150).** After a grade, the next flashcard no longer shows its answer for a moment while it turns back to the question.
+- **Dependabot triage (merged in #159).** The safe part of the December Dependabot PRs is in (@typescript-eslint 8.75), #152–#157 are closed, and `.github/dependabot.yml` now ignores the versions the pinned stack cannot build, so they stop coming back.
+- **Hilt 2.57.2 (merged in #164).** The Hilt Gradle plugin now comes from the version catalog, so it always matches the Hilt library.
 - **In progress:** nothing on `main`. Open work is in draft pull requests on GitHub.
 - **Next:** release 3.1.1 on Google Play once both history indexes show "Enabled" ([release checklist](docs/GOOGLE_PLAY_RELEASE_CHECKLIST.md)). Two cleanup items need a local Android build: merging the "Profile" and "My profile" screens, and shrinking the old Detekt baseline. After that, the "Later" items in the [roadmap](docs/ROADMAP.md) (they need a backend deploy or paid calls, so only with the owner's approval).
 
