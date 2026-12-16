@@ -95,6 +95,19 @@ Other locations:
 - Update the docs (README, `docs/`, this file) **in the same PR** as the code change.
 - Never commit secrets or gitignored config: `app/google-services.json`, `local.properties`, `firebase-sa.json`, `.env`.
 
+### Saving GitHub Actions minutes
+
+The owner's rule (16 Dec 2026). The owner's account is close to its monthly Actions minutes, and every push, pull request and merge starts a run, so every agent follows these:
+
+- Batch the work: one pull request per round, not many small ones.
+- Run the tests and the build locally first, then push once, not after every small fix.
+- Open pull requests as drafts while you work, and mark them ready only when they are done.
+- Put `[skip ci]` in the message of a commit that only changes docs (README, AGENTS.md, docs/).
+- Merge a batch, then deploy once.
+- Take Dependabot changes in grouped, monthly batches, not one pull request per package.
+- Do not re-run a failed or flaky job blindly: find the cause and fix the flaky test.
+- Android emulator tests are the most expensive job: run them only before a release or by hand.
+
 ## 6. Checks to run before you say "done"
 
 ```bash
