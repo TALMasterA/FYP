@@ -36,6 +36,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | Hilt 2.57.2 | Hilt Gradle plugin taken from the version catalog so it matches the library (replaces Dependabot #160) | Done (#164) |
 | Release | Version 3.1.1 (versionCode 59) | Done (#149) |
 | Offline and photo translation plan | Plan for offline text translation (on-device ML Kit, downloadable packs) and Lens-style photo translation ([plan](OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md)); owner agreed all ten decisions | Done (#168) |
+| Offline translation (Round 1) | Typed text translated on the phone (ML Kit) when offline or when Azure cannot be reached; Settings > Offline languages to download and delete packs, Wi-Fi only by default; OpenCC for Hong Kong and Taiwan characters; speech buttons off offline; results marked in history ([ADR 0009](adr/0009-on-device-translation-offline-fallback.md)) | Done (#169) |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -591,9 +592,14 @@ A review found code and docs that cost upkeep but do nothing. This pass removes 
 
 **Decision — a patch version.** There is no new feature or screen since 3.1.0, only fixes and removed code.
 
-## Offline and photo translation (planned)
+## Offline and photo translation
 
 Ideas from the FYP observer. The full plan, the build order (Round 1 offline text translation, Round 2 photo overlay, then release 3.2.0) and the decisions the owner agreed on 2026-12-19 are in [OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md](OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md). Both features are client-only and add no new paid calls: offline translation runs on the phone, and the photo overlay reuses the existing `translateTexts` callable online.
+
+- **Round 1, offline text translation (merged in #169).** `HybridTranslationRepository` uses Azure online and the phone offline or when Azure cannot be reached ([ARCHITECTURE_NOTES §48](ARCHITECTURE_NOTES.md), [ADR 0009](adr/0009-on-device-translation-offline-fallback.md)). The phone checks of plan §5 part 1 (Chinese output script, pack size, English pack, OpenCC on API 26) are still to do on the owner's phone.
+- **Decision — no Cancel while a pack downloads.** ML Kit has no way to cancel a download, so the row shows a spinner (and "Waiting for Wi-Fi" when the Wi-Fi-only switch holds it). The user can delete the pack after it finishes.
+- **Decision — no separate use cases for the Offline languages screen.** `OfflineLanguagesViewModel` calls `LanguagePackRepository` and `TranslatePreferencesStore` directly, like `TranslateToolsViewModel` does with its store; a use case would only pass the calls on.
+- **Round 2, photo overlay:** not started. It starts after Round 1 is tried on the phone (plan §5).
 
 ## Later (needs a backend deploy or paid calls)
 

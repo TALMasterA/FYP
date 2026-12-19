@@ -1129,4 +1129,36 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ErrTtsNoText to "Walang tekstong babasahin.",
 
     // Extended Error Messages
+
+
+    // Offline translation (ADR 0009)
+    UiTextKey.OfflineLanguagesTitle to "Mga offline na wika",
+    UiTextKey.OfflineLanguagesRowDesc to "Isalin ang tinipang teksto nang walang internet",
+    UiTextKey.OfflineLanguagesIntro to "Mag-download ng wika para maisalin ang tinipang teksto nang walang internet. Kailangan pa " +
+        "rin ng internet ang boses at pagbasa nang malakas.",
+    UiTextKey.OfflineLangChinese to "Chinese (Cantonese, Traditional, Simplified)",
+    UiTextKey.OfflineLangEnglishNote to "Kailangan ng lahat ng offline na wika",
+    UiTextKey.OfflinePackSize to "Mga {size} MB",
+    UiTextKey.OfflinePackDownload to "I-download",
+    UiTextKey.OfflinePackDownloading to "Nagda-download…",
+    UiTextKey.OfflinePackWaitingWifi to "Naghihintay ng Wi-Fi",
+    UiTextKey.OfflinePackDownloaded to "Na-download",
+    UiTextKey.OfflinePackFailed to "Hindi na-download",
+    UiTextKey.OfflinePackDeleteTitle to "Burahin ang {language}?",
+    UiTextKey.OfflinePackDeleteMessage to "Puwede mo itong i-download ulit mamaya.",
+    UiTextKey.OfflinePackDeleteFailed to "Hindi mabura ang wika. Pakisubukan ulit.",
+    UiTextKey.OfflineWifiOnly to "Mag-download gamit lang ang Wi-Fi",
+    UiTextKey.OfflineCantoneseNote to "Kapag walang internet, ang Cantonese ay nagiging karaniwang nakasulat na Chinese sa mga " +
+        "titik ng Hong Kong, hindi nakasulat na Cantonese.",
+    UiTextKey.OfflineByGoogle to "Offline na pagsasalin ng Google",
+    UiTextKey.OfflineNeedsInternet to "Kailangan ng internet",
+    UiTextKey.OfflinePackMissing to "Para maisalin ang pares na ito nang walang internet, i-download ang mga wika nito sa Mga " +
+        "offline na wika.",
+    UiTextKey.OfflineNeedSourceLanguage to "Kapag walang internet, pakipili ang wikang pinagmulan.",
+    UiTextKey.OfflineLanguageNotAvailable to "Kapag walang internet, English, Chinese at Japanese lang ang maisasalin.",
+    UiTextKey.OfflineTranslationFailed to "Hindi gumana ang offline na pagsasalin. Pakisubukan ulit.",
+    UiTextKey.HelpOfflineBody to "Maisasalin ang tinipang teksto nang walang internet kapag na-download mo ang mga wika " +
+        "nito sa Settings > Mga offline na wika. Hindi gaanong tumpak ang mga offline na resulta, " +
+        "at ang Cantonese ay nagiging karaniwang nakasulat na Chinese. Kailangan pa rin ng " +
+        "internet ang boses at pagbasa nang malakas. Offline na pagsasalin ng Google.",
 )

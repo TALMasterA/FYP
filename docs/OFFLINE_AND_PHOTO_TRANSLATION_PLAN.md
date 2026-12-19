@@ -1,9 +1,10 @@
 # Plan: offline text translation and Lens-style photo translation
 
-Status: **plan agreed, nothing built yet.** Written 2026-12-19 after a talk with
-the owner about two ideas from the FYP observer. On 2026-12-19 the owner agreed
-with every recommended answer in §7, so those answers are now decisions.
-Next is Round 1 (§5).
+Status: **Round 1 (offline text translation) built (merged in #169); Round 2
+(photo overlay) not started.** Written 2026-12-19 after a talk with the owner
+about two ideas from the FYP observer. On 2026-12-19 the owner agreed with
+every recommended answer in §7, so those answers are now decisions. The Round 1
+phone checks (§5, part 1) are still to do; see "Round 1 as built" below.
 
 1. Translation that works without internet.
 2. Photo translation like Google Lens, where the translation is drawn on top of
@@ -414,6 +415,53 @@ before pushing):
 | Later | Ideas, each with its own plan | Live camera translation; save or share the translated photo; more offline languages; offline for guests. |
 
 Each round is tried on the owner's phone before the next one starts.
+
+### Round 1 as built (#169)
+
+Built as planned in §2, with these changes and open points:
+
+- **Part 1 (phone check) is not done yet.** The code works whichever way the
+  answers fall: Chinese input is always given to the model in Simplified
+  (`hk2s`, `tw2sp`, `t2s`) and the output is always converted to the target
+  script (`s2hk`, `s2twp`, `t2s`), which leaves text already in that script
+  unchanged. English is downloaded with the first language if ML Kit does not
+  list it, and it is never offered for deletion. The screen shows "About 30 MB"
+  until the real size is measured.
+- **No Cancel** while a pack downloads: ML Kit has no cancel call. A Wi-Fi-only
+  download off Wi-Fi shows "Waiting for Wi-Fi".
+- **Between Chinese variants** (for example zh-CN → zh-HK) offline, only the
+  script is converted, and no pack is needed.
+- **Offline auto-detect** maps Han text with Traditional characters to zh-HK
+  and other Han text to zh-CN.
+- **Live conversation** (the "Switch to conversation" button) is also off
+  offline, with "Needs internet", because it is speech.
+- **Help:** the Help screen has an "Offline languages" section with the
+  attribution line. The Play Store description line is for the owner to add
+  at the 3.2.0 release.
+- **Not done in Round 1:** the history list does not show the `engine` mark
+  yet (the field is saved); batch translation (chat) stays online only.
+
+Phone checks for the owner (Round 1):
+
+1. Settings > Offline languages: download Japanese on Wi-Fi; English comes
+   with it. Note the real size (Android Settings > Apps > TalknLearn >
+   Storage, before and after).
+2. Turn the Wi-Fi-only switch on, use mobile data, download Chinese: the row
+   should say "Waiting for Wi-Fi". Turn the switch off and try again.
+3. Airplane mode, Translate: English → Japanese, Japanese → English,
+   English → Cantonese, Cantonese → English, Japanese → Traditional Chinese.
+   Check that the result says "Offline translation by Google", that Cantonese
+   output is in Hong Kong characters, and that the mic, Speak and conversation
+   buttons say "Needs internet".
+4. Airplane mode with a missing pack (delete Japanese): the card with the
+   "Offline languages" button should appear.
+5. Airplane mode, "Detect language": Japanese, Chinese and English text.
+6. Translate a few sentences offline, then go online: they should appear in
+   history once synced.
+7. A Wi-Fi with no internet (or a login page): Translate should still work on
+   the phone.
+8. Time the first offline Chinese translation after the app starts (OpenCC
+   loads its dictionary then).
 
 ## 6. Testing
 

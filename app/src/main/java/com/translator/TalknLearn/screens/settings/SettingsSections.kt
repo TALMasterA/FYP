@@ -18,6 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.BugReport
+import androidx.compose.material.icons.outlined.CloudDownload
 import androidx.compose.material.icons.outlined.Feedback
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.ManageAccounts
@@ -76,6 +77,7 @@ data class SettingsActions(
     val onOpenShop: () -> Unit = {},
     val onOpenResetPassword: () -> Unit = {},
     val onOpenNotifications: () -> Unit = {},
+    val onOpenOfflineLanguages: () -> Unit = {},
     val onOpenFeedback: () -> Unit = {},
     val onLogout: () -> Unit = {},
 )
@@ -160,6 +162,7 @@ internal fun SettingsContent(
                 changes = changes,
                 t = t,
                 nameFor = nameFor,
+                onOpenOfflineLanguages = actions.onOpenOfflineLanguages,
             )
             SettingsSection(title = t(UiTextKey.FriendsNotifSettingsTitle)) {
                 ListGroup {
@@ -403,6 +406,7 @@ private fun LearningSection(
     changes: SettingsChanges,
     t: (UiTextKey) -> String,
     nameFor: (String) -> String,
+    onOpenOfflineLanguages: () -> Unit,
 ) {
     SettingsSection(title = t(UiTextKey.SettingsLearningTitle)) {
         SubSection(t(UiTextKey.SettingsPrimaryLanguageTitle), t(UiTextKey.SettingsPrimaryLanguageDesc)) {
@@ -424,6 +428,14 @@ private fun LearningSection(
                 onVoiceSelected = changes.onVoice,
                 languageNameFor = nameFor,
                 t = t,
+            )
+        }
+        ListGroup {
+            ListRow(
+                headline = t(UiTextKey.OfflineLanguagesTitle),
+                supporting = t(UiTextKey.OfflineLanguagesRowDesc),
+                leadingIcon = Icons.Outlined.CloudDownload,
+                onClick = onOpenOfflineLanguages,
             )
         }
     }

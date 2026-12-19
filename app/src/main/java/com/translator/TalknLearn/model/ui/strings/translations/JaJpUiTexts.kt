@@ -1115,4 +1115,31 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ErrTtsNoText to "読み上げるテキストがありません。",
 
     // Extended Error Messages
+
+
+    // Offline translation (ADR 0009)
+    UiTextKey.OfflineLanguagesTitle to "オフライン言語",
+    UiTextKey.OfflineLanguagesRowDesc to "インターネットなしで入力した文字を翻訳",
+    UiTextKey.OfflineLanguagesIntro to "言語をダウンロードすると、インターネットなしで入力した文字を翻訳できます。音声入力と読み上げにはインターネットが必要です。",
+    UiTextKey.OfflineLangChinese to "中国語（広東語・繁体字・簡体字）",
+    UiTextKey.OfflineLangEnglishNote to "すべてのオフライン言語に必要",
+    UiTextKey.OfflinePackSize to "約 {size} MB",
+    UiTextKey.OfflinePackDownload to "ダウンロード",
+    UiTextKey.OfflinePackDownloading to "ダウンロード中…",
+    UiTextKey.OfflinePackWaitingWifi to "Wi-Fi を待っています",
+    UiTextKey.OfflinePackDownloaded to "ダウンロード済み",
+    UiTextKey.OfflinePackFailed to "ダウンロードに失敗しました",
+    UiTextKey.OfflinePackDeleteTitle to "{language}を削除しますか？",
+    UiTextKey.OfflinePackDeleteMessage to "後でもう一度ダウンロードできます。",
+    UiTextKey.OfflinePackDeleteFailed to "言語を削除できませんでした。もう一度お試しください。",
+    UiTextKey.OfflineWifiOnly to "Wi-Fi 接続時のみダウンロード",
+    UiTextKey.OfflineCantoneseNote to "オフラインでは、広東語は香港の字体による標準的な書き言葉の中国語になり、広東語の書き言葉にはなりません。",
+    UiTextKey.OfflineByGoogle to "オフライン翻訳: Google 提供",
+    UiTextKey.OfflineNeedsInternet to "インターネットが必要",
+    UiTextKey.OfflinePackMissing to "この言語の組み合わせをオフラインで翻訳するには、「オフライン言語」で必要な言語をダウンロードしてください。",
+    UiTextKey.OfflineNeedSourceLanguage to "オフラインでは、翻訳元の言語を選んでください。",
+    UiTextKey.OfflineLanguageNotAvailable to "オフラインで翻訳できるのは英語、中国語、日本語のみです。",
+    UiTextKey.OfflineTranslationFailed to "オフライン翻訳に失敗しました。もう一度お試しください。",
+    UiTextKey.HelpOfflineBody to "「設定 > オフライン言語」で言語をダウンロードすると、入力した文字をインターネットなしで翻訳できます。オフラインの結果は精度が低く、広東語は標準的な書き言葉の中国語になります。" +
+        "音声入力と読み上げにはインターネットが必要です。オフライン翻訳: Google 提供。",
 )

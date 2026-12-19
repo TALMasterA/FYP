@@ -1124,4 +1124,35 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ErrTtsNoText to "Tiada teks untuk dibacakan.",
 
     // Extended Error Messages
+
+
+    // Offline translation (ADR 0009)
+    UiTextKey.OfflineLanguagesTitle to "Bahasa luar talian",
+    UiTextKey.OfflineLanguagesRowDesc to "Terjemah teks yang ditaip tanpa internet",
+    UiTextKey.OfflineLanguagesIntro to "Muat turun bahasa untuk menterjemah teks yang ditaip tanpa internet. Suara dan bacaan " +
+        "kuat masih memerlukan internet.",
+    UiTextKey.OfflineLangChinese to "Cina (Kantonis, Tradisional, Ringkas)",
+    UiTextKey.OfflineLangEnglishNote to "Diperlukan untuk semua bahasa luar talian",
+    UiTextKey.OfflinePackSize to "Kira-kira {size} MB",
+    UiTextKey.OfflinePackDownload to "Muat turun",
+    UiTextKey.OfflinePackDownloading to "Sedang dimuat turun…",
+    UiTextKey.OfflinePackWaitingWifi to "Menunggu Wi-Fi",
+    UiTextKey.OfflinePackDownloaded to "Sudah dimuat turun",
+    UiTextKey.OfflinePackFailed to "Muat turun gagal",
+    UiTextKey.OfflinePackDeleteTitle to "Padam {language}?",
+    UiTextKey.OfflinePackDeleteMessage to "Anda boleh memuat turunnya semula kemudian.",
+    UiTextKey.OfflinePackDeleteFailed to "Tidak dapat memadam bahasa. Sila cuba lagi.",
+    UiTextKey.OfflineWifiOnly to "Muat turun melalui Wi-Fi sahaja",
+    UiTextKey.OfflineCantoneseNote to "Tanpa internet, bahasa Kantonis menghasilkan bahasa Cina tulisan standard dalam aksara " +
+        "Hong Kong, bukan bahasa Kantonis tulisan.",
+    UiTextKey.OfflineByGoogle to "Terjemahan luar talian oleh Google",
+    UiTextKey.OfflineNeedsInternet to "Perlukan internet",
+    UiTextKey.OfflinePackMissing to "Untuk menterjemah pasangan ini tanpa internet, muat turun bahasanya dalam Bahasa luar talian.",
+    UiTextKey.OfflineNeedSourceLanguage to "Tanpa internet, sila pilih bahasa sumber.",
+    UiTextKey.OfflineLanguageNotAvailable to "Tanpa internet, hanya bahasa Inggeris, Cina dan Jepun boleh diterjemah.",
+    UiTextKey.OfflineTranslationFailed to "Terjemahan luar talian gagal. Sila cuba lagi.",
+    UiTextKey.HelpOfflineBody to "Teks yang ditaip boleh diterjemah tanpa internet selepas anda memuat turun bahasanya " +
+        "dalam Tetapan > Bahasa luar talian. Hasil luar talian kurang tepat, dan bahasa Kantonis " +
+        "menghasilkan bahasa Cina tulisan standard. Suara dan bacaan kuat masih memerlukan " +
+        "internet. Terjemahan luar talian oleh Google.",
 )

@@ -26,6 +26,7 @@ sealed class AppScreen(val route: String) {
     object BlockedUsers : AppScreen("blocked_users")
     object Onboarding : AppScreen("onboarding")
     object NotificationSettings : AppScreen("notification_settings")
+    object OfflineLanguages : AppScreen("offline_languages")
     object Stats : AppScreen("stats")
 
     object SharedMaterialDetail : AppScreen("shared_material_detail/{itemId}") {

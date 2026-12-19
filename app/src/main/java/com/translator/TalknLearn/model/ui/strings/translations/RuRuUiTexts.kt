@@ -1121,4 +1121,35 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ErrTtsNoText to "Нет текста для озвучивания.",
 
     // Extended Error Messages
+
+
+    // Offline translation (ADR 0009)
+    UiTextKey.OfflineLanguagesTitle to "Офлайн-языки",
+    UiTextKey.OfflineLanguagesRowDesc to "Перевод введённого текста без интернета",
+    UiTextKey.OfflineLanguagesIntro to "Скачайте язык, чтобы переводить введённый текст без интернета. Для голоса и озвучивания " +
+        "по-прежнему нужен интернет.",
+    UiTextKey.OfflineLangChinese to "Китайский (кантонский, традиционный, упрощённый)",
+    UiTextKey.OfflineLangEnglishNote to "Нужен для всех офлайн-языков",
+    UiTextKey.OfflinePackSize to "Около {size} МБ",
+    UiTextKey.OfflinePackDownload to "Скачать",
+    UiTextKey.OfflinePackDownloading to "Скачивание…",
+    UiTextKey.OfflinePackWaitingWifi to "Ожидание Wi-Fi",
+    UiTextKey.OfflinePackDownloaded to "Скачан",
+    UiTextKey.OfflinePackFailed to "Не удалось скачать",
+    UiTextKey.OfflinePackDeleteTitle to "Удалить язык «{language}»?",
+    UiTextKey.OfflinePackDeleteMessage to "Позже его можно скачать снова.",
+    UiTextKey.OfflinePackDeleteFailed to "Не удалось удалить язык. Попробуйте ещё раз.",
+    UiTextKey.OfflineWifiOnly to "Скачивать только по Wi-Fi",
+    UiTextKey.OfflineCantoneseNote to "Без интернета кантонский даёт стандартный письменный китайский с гонконгскими " +
+        "иероглифами, а не письменный кантонский.",
+    UiTextKey.OfflineByGoogle to "Офлайн-перевод от Google",
+    UiTextKey.OfflineNeedsInternet to "Нужен интернет",
+    UiTextKey.OfflinePackMissing to "Чтобы переводить эту пару без интернета, скачайте её языки в разделе «Офлайн-языки».",
+    UiTextKey.OfflineNeedSourceLanguage to "Без интернета выберите исходный язык.",
+    UiTextKey.OfflineLanguageNotAvailable to "Без интернета можно переводить только с английского, китайского и японского и на них.",
+    UiTextKey.OfflineTranslationFailed to "Офлайн-перевод не удался. Попробуйте ещё раз.",
+    UiTextKey.HelpOfflineBody to "Введённый текст можно переводить без интернета после того, как вы скачаете его языки в " +
+        "разделе «Настройки > Офлайн-языки». Офлайн-перевод менее точный, а кантонский даёт " +
+        "стандартный письменный китайский. Для голоса и озвучивания по-прежнему нужен интернет. " +
+        "Офлайн-перевод от Google.",
 )

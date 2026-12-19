@@ -886,4 +886,54 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "No text to speak.",
 
     // --- Extended Error Messages (localized) ---
+
+    // --- Offline translation (Round 1, ADR 0009) ---
+    // OfflineLanguagesTitle
+    "Offline languages",
+    // OfflineLanguagesRowDesc
+    "Translate typed text without internet",
+    // OfflineLanguagesIntro
+    "Download a language to translate typed text without internet. Speech and listening still need internet.",
+    // OfflineLangChinese
+    "Chinese (Cantonese, Traditional, Simplified)",
+    // OfflineLangEnglishNote
+    "Needed for every offline language",
+    // OfflinePackSize
+    "About {size} MB",
+    // OfflinePackDownload
+    "Download",
+    // OfflinePackDownloading
+    "Downloading…",
+    // OfflinePackWaitingWifi
+    "Waiting for Wi-Fi",
+    // OfflinePackDownloaded
+    "Downloaded",
+    // OfflinePackFailed
+    "Download failed",
+    // OfflinePackDeleteTitle
+    "Delete {language}?",
+    // OfflinePackDeleteMessage
+    "You can download it again later.",
+    // OfflinePackDeleteFailed
+    "Could not delete the language. Please try again.",
+    // OfflineWifiOnly
+    "Download over Wi-Fi only",
+    // OfflineCantoneseNote
+    "Without internet, Cantonese gives standard written Chinese in Hong Kong characters, not written Cantonese.",
+    // OfflineByGoogle
+    "Offline translation by Google",
+    // OfflineNeedsInternet
+    "Needs internet",
+    // OfflinePackMissing
+    "To translate this pair without internet, download its languages in Offline languages.",
+    // OfflineNeedSourceLanguage
+    "Without internet, please choose the From language.",
+    // OfflineLanguageNotAvailable
+    "Without internet, only English, Chinese and Japanese can be translated.",
+    // OfflineTranslationFailed
+    "Offline translation failed. Please try again.",
+    // HelpOfflineBody
+    "Typed text can be translated without internet once you download its languages in Settings " +
+        "> Offline languages. Offline results are less accurate, and Cantonese gives standard " +
+        "written Chinese. Speech and listening still need internet. Offline translation by Google.",
 )

@@ -1124,4 +1124,35 @@ val PtBrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ErrTtsNoText to "Não há texto para ler.",
 
     // Extended Error Messages
+
+
+    // Offline translation (ADR 0009)
+    UiTextKey.OfflineLanguagesTitle to "Idiomas offline",
+    UiTextKey.OfflineLanguagesRowDesc to "Traduza texto digitado sem internet",
+    UiTextKey.OfflineLanguagesIntro to "Baixe um idioma para traduzir texto digitado sem internet. Voz e leitura em voz alta " +
+        "ainda precisam de internet.",
+    UiTextKey.OfflineLangChinese to "Chinês (cantonês, tradicional, simplificado)",
+    UiTextKey.OfflineLangEnglishNote to "Necessário para todos os idiomas offline",
+    UiTextKey.OfflinePackSize to "Cerca de {size} MB",
+    UiTextKey.OfflinePackDownload to "Baixar",
+    UiTextKey.OfflinePackDownloading to "Baixando…",
+    UiTextKey.OfflinePackWaitingWifi to "Aguardando Wi-Fi",
+    UiTextKey.OfflinePackDownloaded to "Baixado",
+    UiTextKey.OfflinePackFailed to "Falha no download",
+    UiTextKey.OfflinePackDeleteTitle to "Excluir {language}?",
+    UiTextKey.OfflinePackDeleteMessage to "Você pode baixá-lo de novo depois.",
+    UiTextKey.OfflinePackDeleteFailed to "Não foi possível excluir o idioma. Tente novamente.",
+    UiTextKey.OfflineWifiOnly to "Baixar somente por Wi-Fi",
+    UiTextKey.OfflineCantoneseNote to "Sem internet, o cantonês gera chinês escrito padrão com caracteres de Hong Kong, e não " +
+        "cantonês escrito.",
+    UiTextKey.OfflineByGoogle to "Tradução offline do Google",
+    UiTextKey.OfflineNeedsInternet to "Precisa de internet",
+    UiTextKey.OfflinePackMissing to "Para traduzir este par sem internet, baixe os idiomas dele em Idiomas offline.",
+    UiTextKey.OfflineNeedSourceLanguage to "Sem internet, escolha o idioma de origem.",
+    UiTextKey.OfflineLanguageNotAvailable to "Sem internet, só é possível traduzir inglês, chinês e japonês.",
+    UiTextKey.OfflineTranslationFailed to "A tradução offline falhou. Tente novamente.",
+    UiTextKey.HelpOfflineBody to "O texto digitado pode ser traduzido sem internet depois que você baixa os idiomas em " +
+        "Configurações > Idiomas offline. Os resultados offline são menos precisos, e o cantonês " +
+        "gera chinês escrito padrão. Voz e leitura em voz alta ainda precisam de internet. " +
+        "Tradução offline do Google.",
 )
