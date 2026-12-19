@@ -27,7 +27,7 @@ fun interface SavedTranslationLookup {
  *
  * For one text:
  * 1. Online: Azure, as before. Its own cache is checked first. If Azure
- *    cannot be reached or is busy ([SpeechResult.Error.isNetworkFailure]), the
+ *    cannot be reached or is busy ([SpeechResult.Error.networkFailure]), the
  *    phone translates instead, when the packs are there. Other Azure errors
  *    (invalid input, not signed in, unsupported language) are shown as they are.
  * 2. Offline: an Azure result saved earlier is used first (best quality), then
@@ -50,7 +50,7 @@ class HybridTranslationRepository(
     override suspend fun translate(text: String, fromLanguage: String, toLanguage: String): SpeechResult {
         if (network.isOnline.value) {
             val online = cloud.translate(text, fromLanguage, toLanguage)
-            if (online is SpeechResult.Error && online.isNetworkFailure) {
+            if (online is SpeechResult.Error && online.networkFailure) {
                 val onPhone = translateOnPhone(text, fromLanguage, toLanguage)
                 // Only a phone translation replaces Azure's error; if the phone
                 // cannot do it either, Azure's own error explains more.
@@ -140,7 +140,7 @@ class HybridTranslationRepository(
             } else {
                 output
             }
-            SpeechResult.Success(text = translated, detectedLanguage = detected, isOnDevice = true)
+            SpeechResult.Success(text = translated, detectedLanguage = detected, onDevice = true)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

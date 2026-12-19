@@ -337,7 +337,7 @@ class SpeechViewModel @Inject constructor(
 
                         speechState = speechState.copy(
                             translatedText = tr.text,
-                            isOnDeviceResult = tr.isOnDevice,
+                            isOnDeviceResult = tr.onDevice,
                             // Keep auto-detect status visible briefly, then clear it.
                             statusMessage = if (isAutoDetect) speechState.statusMessage else null,
                         )
@@ -358,7 +358,7 @@ class SpeechViewModel @Inject constructor(
                                 sourceLang = actualFromLanguage,
                                 targetLang = toLanguage,
                                 sessionId = "",
-                                engine = if (tr.isOnDevice) TranslationRecord.ENGINE_ON_DEVICE else null,
+                                engine = if (tr.onDevice) TranslationRecord.ENGINE_ON_DEVICE else null,
                             )
                         }
                     }

@@ -38,21 +38,21 @@ class FirebaseTranslationNetworkFailureTest {
         val error = RuntimeException("Translation request failed.", IOException("Unable to resolve host"))
         val result = repository(error).translate(TEXT, FROM, TO)
 
-        assertTrue((result as SpeechResult.Error).isNetworkFailure)
+        assertTrue((result as SpeechResult.Error).networkFailure)
     }
 
     @Test
     fun `a timeout message is a network failure`() = runTest {
         val result = repository(RuntimeException("Request timeout")).translate(TEXT, FROM, TO)
 
-        assertTrue((result as SpeechResult.Error).isNetworkFailure)
+        assertTrue((result as SpeechResult.Error).networkFailure)
     }
 
     @Test
     fun `a rate limit is a busy failure`() = runTest {
         val result = repository(RuntimeException("resource-exhausted: rate limit")).translate(TEXT, FROM, TO)
 
-        assertTrue((result as SpeechResult.Error).isNetworkFailure)
+        assertTrue((result as SpeechResult.Error).networkFailure)
     }
 
     @Test
@@ -60,7 +60,7 @@ class FirebaseTranslationNetworkFailureTest {
         val result = repository(RuntimeException("invalid-argument: text too long")).translate(TEXT, FROM, TO)
 
         result as SpeechResult.Error
-        assertFalse(result.isNetworkFailure)
+        assertFalse(result.networkFailure)
         assertTrue(result.key == UiTextKey.ErrTranslationInvalidInput)
     }
 

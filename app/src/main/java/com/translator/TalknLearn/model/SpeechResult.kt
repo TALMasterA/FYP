@@ -10,19 +10,19 @@ sealed class SpeechResult {
         val detectedLanguage: String? = null,
         val detectedScore: Double? = null,
         /** True when the phone translated this without internet (ML Kit), not Azure. */
-        val isOnDevice: Boolean = false,
+        val onDevice: Boolean = false,
     ) : SpeechResult()
 
     /**
      * [message] is English, for logs and checks. [key] is the same message in
      * the UI text tables; it is null for raw detail from a service.
-     * [isNetworkFailure] is true when the service could not be reached or was
+     * [networkFailure] is true when the service could not be reached or was
      * busy, so a translation may be done on the phone instead.
      */
     data class Error(
         val message: String,
         val key: UiTextKey? = null,
-        val isNetworkFailure: Boolean = false,
+        val networkFailure: Boolean = false,
     ) : SpeechResult() {
         constructor(key: UiTextKey) : this(BaseUiTexts[key.ordinal], key)
 

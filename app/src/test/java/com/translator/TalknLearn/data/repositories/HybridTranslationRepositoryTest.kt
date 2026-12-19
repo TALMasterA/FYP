@@ -74,7 +74,7 @@ class HybridTranslationRepositoryTest {
         )
     }
 
-    private val networkError = SpeechResult.Error(UiTextKey.ErrNetworkFailed).copy(isNetworkFailure = true)
+    private val networkError = SpeechResult.Error(UiTextKey.ErrNetworkFailed).copy(networkFailure = true)
 
     // --- Online ---
 
@@ -93,7 +93,7 @@ class HybridTranslationRepositoryTest {
 
         assertTrue(result is SpeechResult.Success)
         result as SpeechResult.Success
-        assertTrue(result.isOnDevice)
+        assertTrue(result.onDevice)
         assertEquals("[en>ja] Hello", result.text)
     }
 
@@ -122,7 +122,7 @@ class HybridTranslationRepositoryTest {
 
         assertEquals(0, cloud.calls)
         assertEquals("[en>ja] Hello", (result as SpeechResult.Success).text)
-        assertTrue(result.isOnDevice)
+        assertTrue(result.onDevice)
     }
 
     @Test

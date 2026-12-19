@@ -137,7 +137,7 @@ class FirebaseTranslationRepository @Inject constructor(
             )
         } catch (e: Exception) {
             val key = ErrorMessageMapper.translationErrorKey(e.message.orEmpty())
-            SpeechResult.Error(key).copy(isNetworkFailure = isNetworkOrBusyFailure(e, key))
+            SpeechResult.Error(key).copy(networkFailure = isNetworkOrBusyFailure(e, key))
         }
     }
 

@@ -35,7 +35,7 @@ new paid calls.
 - **Where it plugs in:** `HybridTranslationRepository` is the bound
   `TranslationRepository`. It wraps the old `FirebaseTranslationRepository`:
   online it calls Azure and falls back to the phone only when Azure cannot be
-  reached or is busy (`SpeechResult.Error.isNetworkFailure`); offline it uses a
+  reached or is busy (`SpeechResult.Error.networkFailure`); offline it uses a
   saved Azure result first, then the phone, and never calls Azure. Phone
   results are not cached. Batch translation stays online only.
 - **Online check:** one `ConnectivityMonitor` (`NET_CAPABILITY_VALIDATED`,
