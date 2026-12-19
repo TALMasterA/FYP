@@ -1,7 +1,9 @@
 # Plan: offline text translation and Lens-style photo translation
 
-Status: **plan only, nothing built yet.** Written 2026-12-19 after a talk with
-the owner about two ideas from the FYP observer:
+Status: **plan agreed, nothing built yet.** Written 2026-12-19 after a talk with
+the owner about two ideas from the FYP observer. On 2026-12-19 the owner agreed
+with every recommended answer in §7, so those answers are now decisions.
+Next is Round 1 (§5).
 
 1. Translation that works without internet.
 2. Photo translation like Google Lens, where the translation is drawn on top of
@@ -444,36 +446,37 @@ Each round is tried on the owner's phone before the next one starts.
 - App size per ABI, memory on a large photo, and first-use speed of the
   OpenCC dictionary.
 
-## 7. Open questions for the owner
+## 7. Decisions (were open questions)
 
-Each question has my recommended answer. If you agree with all of them, say so
-and Round 1 can start.
+The owner agreed with every recommended answer below on 2026-12-19. Later work
+follows them; change one only with the owner's say-so, and write the change
+here.
 
 1. **One "Chinese" pack for Cantonese, Traditional and Simplified, with
    Cantonese giving standard written Chinese in Hong Kong characters offline?**
-   Recommended: yes. ML Kit has no Cantonese, and this is the honest best
+   Agreed: yes. ML Kit has no Cantonese, and this is the honest best
    option.
-2. **When online and a pack is downloaded, which engine?** Recommended: Azure,
+2. **When online and a pack is downloaded, which engine?** Agreed: Azure,
    because it is better and gives real written Cantonese. The phone engine is
    only for offline and for network or busy errors.
-3. **Download over Wi-Fi only by default?** Recommended: yes, with a switch to
+3. **Download over Wi-Fi only by default?** Agreed: yes, with a switch to
    allow mobile data.
-4. **Offline translation for guests (not signed in)?** Recommended: not in
+4. **Offline translation for guests (not signed in)?** Agreed: not in
    Round 1. Keep the current "sign in to translate" rule so history and the
    learning features keep working the same way; look again later.
 5. **Save offline translations to history (with `engine: "on_device"`)?**
-   Recommended: yes. No rules change is needed.
+   Agreed: yes. No rules change is needed.
 6. **Photo translation online: one `translateTexts` call per photo, using the
-   existing allowance?** Recommended: yes. It is not a new paid call type, but
+   existing allowance?** Agreed: yes. It is not a new paid call type, but
    it uses more characters than one typed sentence.
 7. **Photo translation and history:** save automatically, or only when the
-   user taps "Save to history" on a block? Recommended: only on tap. A whole
+   user taps "Save to history" on a block? Agreed: only on tap. A whole
    menu as one history record makes poor learning material.
 8. **The camera button on Translate:** open the new Photo translation screen
-   (with "Use all text in Translate" for the old way)? Recommended: yes.
+   (with "Use all text in Translate" for the old way)? Agreed: yes.
 9. **Live camera translation:** later, after still photos are tried on a
-   phone? Recommended: yes, later, on-device only.
-10. **Version:** ship both rounds together as 3.2.0? Recommended: yes, one
+   phone? Agreed: yes, later, on-device only.
+10. **Version:** ship both rounds together as 3.2.0? Agreed: yes, one
     release after Round 2, so testers get both at once.
 
 ## Sources

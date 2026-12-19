@@ -35,7 +35,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | Dependabot triage | Safe part of #152 taken (@typescript-eslint 8.75); `dependabot.yml` ignores the versions the pinned stack cannot build; #152–#157 closed (issue #158) | Done (#159) |
 | Hilt 2.57.2 | Hilt Gradle plugin taken from the version catalog so it matches the library (replaces Dependabot #160) | Done (#164) |
 | Release | Version 3.1.1 (versionCode 59) | Done (#149) |
-| Offline and photo translation plan | Plan for offline text translation (on-device ML Kit, downloadable packs) and Lens-style photo translation ([plan](OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md)); building waits for the owner's answers | Done (#168) |
+| Offline and photo translation plan | Plan for offline text translation (on-device ML Kit, downloadable packs) and Lens-style photo translation ([plan](OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md)); owner agreed all ten decisions | Done (#168) |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -593,7 +593,7 @@ A review found code and docs that cost upkeep but do nothing. This pass removes 
 
 ## Offline and photo translation (planned)
 
-Ideas from the FYP observer. The full plan, the build order (Round 1 offline text translation, Round 2 photo overlay, then release 3.2.0) and the open questions are in [OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md](OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md). Both features are client-only and add no new paid calls: offline translation runs on the phone, and the photo overlay reuses the existing `translateTexts` callable online.
+Ideas from the FYP observer. The full plan, the build order (Round 1 offline text translation, Round 2 photo overlay, then release 3.2.0) and the decisions the owner agreed on 2026-12-19 are in [OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md](OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md). Both features are client-only and add no new paid calls: offline translation runs on the phone, and the photo overlay reuses the existing `translateTexts` callable online.
 
 ## Later (needs a backend deploy or paid calls)
 
