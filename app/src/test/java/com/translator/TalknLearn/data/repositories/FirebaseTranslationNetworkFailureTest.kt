@@ -14,7 +14,6 @@ import org.mockito.kotlin.anyOrNull
 import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.doThrow
 import org.mockito.kotlin.mock
-import org.mockito.kotlin.onBlocking
 import java.io.IOException
 
 /**
@@ -23,10 +22,11 @@ import java.io.IOException
  */
 class FirebaseTranslationNetworkFailureTest {
 
+    // Mockito rejects checked exceptions for Kotlin functions, so the failures are RuntimeExceptions.
     private val translationCache: TranslationCache =
         mock { onBlocking { getCached(any(), any(), any()) } doReturn null }
 
-    private fun repository(error: Exception): FirebaseTranslationRepository {
+    private fun repository(error: RuntimeException): FirebaseTranslationRepository {
         val client: CloudTranslatorClient = mock {
             onBlocking { translateText(any(), anyOrNull(), any()) } doThrow error
         }
@@ -35,32 +35,38 @@ class FirebaseTranslationNetworkFailureTest {
 
     @Test
     fun `an IO error under the wrapper is a network failure`() = runTest {
-        val result = repository(Exception("Translation request failed.", IOException("Unable to resolve host")))
-            .translate("Hello", "en-US", "ja-JP")
+        val error = RuntimeException("Translation request failed.", IOException("Unable to resolve host"))
+        val result = repository(error).translate(TEXT, FROM, TO)
 
         assertTrue((result as SpeechResult.Error).isNetworkFailure)
     }
 
     @Test
     fun `a timeout message is a network failure`() = runTest {
-        val result = repository(Exception("Request timeout")).translate("Hello", "en-US", "ja-JP")
+        val result = repository(RuntimeException("Request timeout")).translate(TEXT, FROM, TO)
 
         assertTrue((result as SpeechResult.Error).isNetworkFailure)
     }
 
     @Test
     fun `a rate limit is a busy failure`() = runTest {
-        val result = repository(Exception("resource-exhausted: rate limit")).translate("Hello", "en-US", "ja-JP")
+        val result = repository(RuntimeException("resource-exhausted: rate limit")).translate(TEXT, FROM, TO)
 
         assertTrue((result as SpeechResult.Error).isNetworkFailure)
     }
 
     @Test
     fun `invalid input is not a network failure`() = runTest {
-        val result = repository(Exception("invalid-argument: text too long")).translate("Hello", "en-US", "ja-JP")
+        val result = repository(RuntimeException("invalid-argument: text too long")).translate(TEXT, FROM, TO)
 
         result as SpeechResult.Error
         assertFalse(result.isNetworkFailure)
         assertTrue(result.key == UiTextKey.ErrTranslationInvalidInput)
+    }
+
+    private companion object {
+        const val TEXT = "Hello"
+        const val FROM = "en-US"
+        const val TO = "ja-JP"
     }
 }
