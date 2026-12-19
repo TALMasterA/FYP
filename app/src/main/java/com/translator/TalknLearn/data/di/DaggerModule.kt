@@ -10,6 +10,8 @@ import android.content.Context
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.functions.FirebaseFunctions
+import com.translator.TalknLearn.core.connectivity.ConnectivityMonitor
+import com.translator.TalknLearn.core.connectivity.NetworkStatus
 import com.translator.TalknLearn.core.security.SecureStorage
 import com.translator.TalknLearn.data.clients.CloudSpeechTokenClient
 import com.translator.TalknLearn.data.clients.CloudTranslatorClient
@@ -25,9 +27,16 @@ import com.translator.TalknLearn.data.learning.FirestoreLearningSheetsRepository
 import com.translator.TalknLearn.data.learning.FirestoreQuizRepository
 import com.translator.TalknLearn.data.learning.LearningContentRepositoryImpl
 import com.translator.TalknLearn.data.learning.QuizGenerationRepositoryImpl
+import com.translator.TalknLearn.data.offline.ChineseScriptConverter
+import com.translator.TalknLearn.data.offline.LanguagePackRepository
+import com.translator.TalknLearn.data.offline.MlKitOnDeviceTranslator
+import com.translator.TalknLearn.data.offline.MlKitTranslateModelManager
+import com.translator.TalknLearn.data.offline.OnDeviceTranslator
+import com.translator.TalknLearn.data.offline.TranslateModelManager
 import com.translator.TalknLearn.data.progress.FirestoreLearningProgressRepository
 import com.translator.TalknLearn.data.repositories.AzureSpeechRepository
 import com.translator.TalknLearn.data.repositories.FirebaseTranslationRepository
+import com.translator.TalknLearn.data.repositories.HybridTranslationRepository
 import com.translator.TalknLearn.data.repositories.SpeechRepository
 import com.translator.TalknLearn.data.repositories.TranslationRepository
 import com.translator.TalknLearn.data.review.FirestoreReviewRepository
@@ -144,13 +153,37 @@ object AppModule {
     fun provideWordBankCacheDataStore(@ApplicationContext context: Context): com.translator.TalknLearn.data.wordbank.WordBankCacheDataStore =
         com.translator.TalknLearn.data.wordbank.WordBankCacheDataStore(context)
 
+    /**
+     * Azure when online, the phone (ML Kit) when offline or when Azure cannot
+     * be reached (ADR 0009, docs/OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md §2.5).
+     */
     @Provides @Singleton
     fun provideTranslationRepository(
         client: CloudTranslatorClient,
         cache: TranslationCache,
-        detectionCache: LanguageDetectionCache
+        detectionCache: LanguageDetectionCache,
+        network: NetworkStatus,
+        languagePacks: LanguagePackRepository,
+        onDeviceTranslator: OnDeviceTranslator,
+        chineseConverter: ChineseScriptConverter,
     ): TranslationRepository =
-        FirebaseTranslationRepository(client, cache, detectionCache)
+        HybridTranslationRepository(
+            cloud = FirebaseTranslationRepository(client, cache, detectionCache),
+            savedTranslations = { text, from, to -> cache.getCached(text, from, to) },
+            network = network,
+            languagePacks = languagePacks,
+            onDeviceTranslator = onDeviceTranslator,
+            chineseConverter = chineseConverter,
+        )
+
+    @Provides @Singleton
+    fun provideNetworkStatus(monitor: ConnectivityMonitor): NetworkStatus = monitor
+
+    @Provides @Singleton
+    fun provideTranslateModelManager(): TranslateModelManager = MlKitTranslateModelManager()
+
+    @Provides @Singleton
+    fun provideOnDeviceTranslator(): OnDeviceTranslator = MlKitOnDeviceTranslator()
 
     @Provides
     @Singleton

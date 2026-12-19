@@ -1115,4 +1115,30 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ErrTtsNoText to "沒有可朗讀的文字。",
 
     // Extended Error Messages
+
+
+    // Offline translation (ADR 0009)
+    UiTextKey.OfflineLanguagesTitle to "離線語言",
+    UiTextKey.OfflineLanguagesRowDesc to "沒有網路也能翻譯輸入的文字",
+    UiTextKey.OfflineLanguagesIntro to "下載語言後，沒有網路也能翻譯輸入的文字。語音與朗讀仍需要網路。",
+    UiTextKey.OfflineLangChinese to "中文（粵語、繁體、簡體）",
+    UiTextKey.OfflineLangEnglishNote to "所有離線語言都需要",
+    UiTextKey.OfflinePackSize to "約 {size} MB",
+    UiTextKey.OfflinePackDownload to "下載",
+    UiTextKey.OfflinePackDownloading to "下載中…",
+    UiTextKey.OfflinePackWaitingWifi to "等待 Wi-Fi",
+    UiTextKey.OfflinePackDownloaded to "已下載",
+    UiTextKey.OfflinePackFailed to "下載失敗",
+    UiTextKey.OfflinePackDeleteTitle to "刪除{language}？",
+    UiTextKey.OfflinePackDeleteMessage to "之後可以再次下載。",
+    UiTextKey.OfflinePackDeleteFailed to "無法刪除語言，請再試一次。",
+    UiTextKey.OfflineWifiOnly to "僅透過 Wi-Fi 下載",
+    UiTextKey.OfflineCantoneseNote to "沒有網路時，粵語會輸出香港用字的標準書面中文，而不是粵語書面語。",
+    UiTextKey.OfflineByGoogle to "離線翻譯由 Google 提供",
+    UiTextKey.OfflineNeedsInternet to "需要網路",
+    UiTextKey.OfflinePackMissing to "若要在沒有網路時翻譯這組語言，請在「離線語言」下載所需語言。",
+    UiTextKey.OfflineNeedSourceLanguage to "沒有網路時，請選擇來源語言。",
+    UiTextKey.OfflineLanguageNotAvailable to "沒有網路時，只能翻譯英文、中文和日文。",
+    UiTextKey.OfflineTranslationFailed to "離線翻譯失敗，請再試一次。",
+    UiTextKey.HelpOfflineBody to "在「設定 > 離線語言」下載語言後，沒有網路也能翻譯輸入的文字。離線結果較不準確，粵語會輸出標準書面中文。語音與朗讀仍需要網路。離線翻譯由 Google 提供。",
 )

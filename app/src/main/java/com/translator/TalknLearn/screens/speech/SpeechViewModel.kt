@@ -82,6 +82,8 @@ class SpeechViewModel @Inject constructor(
     val statusMessage: StatusText? get() = speechState.statusMessage
     val isTtsRunning: Boolean get() = speechState.isTtsRunning
     val recognizePhase: RecognizePhase get() = speechState.recognizePhase
+    val isOnDeviceResult: Boolean get() = speechState.isOnDeviceResult
+    val needsOfflinePacks: Boolean get() = speechState.needsOfflinePacks
 
     private val ttsController = TtsController(
         scope = viewModelScope,
@@ -128,6 +130,7 @@ class SpeechViewModel @Inject constructor(
 
     private fun isLoggedIn(): Boolean = _authState.value is AuthState.LoggedIn
 
+    @Suppress("LongParameterList") // one parameter per history field
     private suspend fun saveHistory(
         mode: String,
         sourceText: String,
@@ -138,6 +141,7 @@ class SpeechViewModel @Inject constructor(
         speaker: String? = null,
         direction: String? = null,
         sequence: Long? = null,
+        engine: String? = null,
     ) {
         val state = _authState.value
         if (state !is AuthState.LoggedIn) return
@@ -154,6 +158,7 @@ class SpeechViewModel @Inject constructor(
             speaker = speaker,
             direction = direction,
             sequence = sequence,
+            engine = engine,
         )
 
         if (mode == "continuous") {
@@ -290,7 +295,10 @@ class SpeechViewModel @Inject constructor(
             // Pass empty string for auto-detect so Azure detects during translation
             val requestFromLanguage = if (isAutoDetect) "" else fromLanguage
 
-            speechState = speechState.copy(statusMessage = StatusText(UiTextKey.ContinuousTranslatingText))
+            speechState = speechState.copy(
+                statusMessage = StatusText(UiTextKey.ContinuousTranslatingText),
+                needsOfflinePacks = false,
+            )
 
             // Item 50: bracket the full translate flow with a custom Performance
             // trace the first time the user successfully triggers a translation
@@ -329,6 +337,7 @@ class SpeechViewModel @Inject constructor(
 
                         speechState = speechState.copy(
                             translatedText = tr.text,
+                            isOnDeviceResult = tr.isOnDevice,
                             // Keep auto-detect status visible briefly, then clear it.
                             statusMessage = if (isAutoDetect) speechState.statusMessage else null,
                         )
@@ -349,13 +358,18 @@ class SpeechViewModel @Inject constructor(
                                 sourceLang = actualFromLanguage,
                                 targetLang = toLanguage,
                                 sessionId = "",
+                                engine = if (tr.isOnDevice) TranslationRecord.ENGINE_ON_DEVICE else null,
                             )
                         }
                     }
 
                     is SpeechResult.Error -> {
+                        // A missing offline pack gets its own card with a button
+                        // to Offline languages, so it is not repeated as a status line.
+                        val needsPacks = tr.key == UiTextKey.OfflinePackMissing
                         speechState = speechState.copy(
-                            statusMessage = tr.status(UiTextKey.SpeechStatusTranslationError),
+                            statusMessage = if (needsPacks) null else tr.status(UiTextKey.SpeechStatusTranslationError),
+                            needsOfflinePacks = needsPacks,
                         )
                     }
                 }
@@ -484,6 +498,8 @@ class SpeechViewModel @Inject constructor(
             recognizedText = sourceText,
             translatedText = translatedText,
             statusMessage = null,
+            isOnDeviceResult = false,
+            needsOfflinePacks = false,
         )
     }
 
@@ -492,7 +508,8 @@ class SpeechViewModel @Inject constructor(
         val translated = speechState.translatedText
         speechState = speechState.copy(
             recognizedText = translated,
-            translatedText = recognized
+            translatedText = recognized,
+            isOnDeviceResult = false,
         )
     }
 
@@ -500,7 +517,9 @@ class SpeechViewModel @Inject constructor(
         detectedStatusClearJob?.cancel()
         speechState = speechState.copy(
             translatedText = "",
-            statusMessage = StatusText(UiTextKey.SpeechStatusRefreshed)
+            statusMessage = StatusText(UiTextKey.SpeechStatusRefreshed),
+            isOnDeviceResult = false,
+            needsOfflinePacks = false,
         )
     }
 

@@ -23,8 +23,9 @@ private val Context.translatePreferencesDataStore: DataStore<Preferences> by pre
 data class TranslateLanguages(val source: String, val target: String)
 
 /**
- * Remembers the Translate screen's choices on this device: the language pair
- * and the "Translate after speaking" switch.
+ * Remembers the Translate screen's choices on this device: the language pair,
+ * the "Translate after speaking" switch and the Offline languages screen's
+ * "Download over Wi-Fi only" switch.
  *
  * These are local conveniences, not account data, so they live in DataStore
  * and not in Firestore (ADR 0003 allows non-authoritative state here).
@@ -36,6 +37,7 @@ class TranslatePreferencesStore @Inject constructor(
     private val keySource = stringPreferencesKey("source")
     private val keyTarget = stringPreferencesKey("target")
     private val keyAutoTranslate = booleanPreferencesKey("auto_translate")
+    private val keyOfflineWifiOnly = booleanPreferencesKey("offline_wifi_only")
 
     private suspend fun read(): Preferences = context.translatePreferencesDataStore.data
         .catch { error -> if (error is IOException) emit(emptyPreferences()) else throw error }
@@ -61,5 +63,12 @@ class TranslatePreferencesStore @Inject constructor(
 
     suspend fun saveAutoTranslate(enabled: Boolean) {
         context.translatePreferencesDataStore.edit { it[keyAutoTranslate] = enabled }
+    }
+
+    /** "Download over Wi-Fi only" on the Offline languages screen; on until the user turns it off. */
+    suspend fun loadOfflineWifiOnly(): Boolean = read()[keyOfflineWifiOnly] ?: true
+
+    suspend fun saveOfflineWifiOnly(enabled: Boolean) {
+        context.translatePreferencesDataStore.edit { it[keyOfflineWifiOnly] = enabled }
     }
 }

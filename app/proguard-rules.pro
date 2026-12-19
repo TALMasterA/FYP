@@ -86,3 +86,7 @@
     public static *** v(...);
     public static *** i(...);
 }
+# OpenccJava (ADR 0009) loads its dictionaries from the jar's own resources
+# (dicts/*.json, dicts/*.txt). Keep its classes so R8 does not move them away
+# from those resources or remove code that is only reached by config name.
+-keep class openccjava.** { *; }

@@ -11,6 +11,7 @@ import com.translator.TalknLearn.screens.favorites.FavoritesScreen
 import com.translator.TalknLearn.screens.feedback.FeedbackScreen
 import com.translator.TalknLearn.screens.login.AuthViewModel
 import com.translator.TalknLearn.screens.settings.NotificationSettingsScreen
+import com.translator.TalknLearn.screens.settings.OfflineLanguagesScreen
 import com.translator.TalknLearn.screens.settings.ProfileScreen
 import com.translator.TalknLearn.screens.settings.SettingsActions
 import com.translator.TalknLearn.screens.settings.SettingsScreen
@@ -19,7 +20,7 @@ import com.translator.TalknLearn.screens.settings.ShopScreen
 
 /**
  * Navigation sub-graph: Settings hub, profile, shop, voice, notifications,
- * favorites, and feedback.
+ * offline languages, favorites, and feedback.
  */
 internal fun NavGraphBuilder.settingsProfileGraph(
     navController: NavController,
@@ -45,6 +46,7 @@ internal fun NavGraphBuilder.settingsProfileGraph(
                 onOpenShop = { open(AppScreen.Shop.route) },
                 onOpenResetPassword = { open(AppScreen.ResetPassword.route) },
                 onOpenNotifications = { open(AppScreen.NotificationSettings.route) },
+                onOpenOfflineLanguages = { open(AppScreen.OfflineLanguages.route) },
                 onOpenFeedback = { open(AppScreen.Feedback.route) },
                 onLogout = authViewModel::logout,
             ),
@@ -103,6 +105,25 @@ internal fun NavGraphBuilder.settingsProfileGraph(
             appLanguageState = appLanguageState,
             onBack = { navController.popBackStack() },
             viewModel = settingsViewModel
+        )
+    }
+
+    offlineLanguagesRoute(navController, navigateToLogin, appLanguageState)
+}
+
+/** Settings → Offline languages. Offline translation needs a signed-in user too (plan §7, decision 4). */
+private fun NavGraphBuilder.offlineLanguagesRoute(
+    navController: NavController,
+    navigateToLogin: () -> Unit,
+    appLanguageState: AppLanguageState,
+) {
+    composableRequireLogin(
+        route = AppScreen.OfflineLanguages.route,
+        onNeedLogin = navigateToLogin
+    ) {
+        OfflineLanguagesScreen(
+            appLanguageState = appLanguageState,
+            onBack = { navController.popBackStack() }
         )
     }
 }

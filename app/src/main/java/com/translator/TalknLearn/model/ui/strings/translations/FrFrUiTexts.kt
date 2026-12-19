@@ -1132,4 +1132,35 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ErrTtsNoText to "Aucun texte à lire.",
 
     // Extended Error Messages
+
+
+    // Offline translation (ADR 0009)
+    UiTextKey.OfflineLanguagesTitle to "Langues hors ligne",
+    UiTextKey.OfflineLanguagesRowDesc to "Traduire le texte saisi sans internet",
+    UiTextKey.OfflineLanguagesIntro to "Téléchargez une langue pour traduire le texte saisi sans internet. La voix et la lecture " +
+        "audio nécessitent toujours internet.",
+    UiTextKey.OfflineLangChinese to "Chinois (cantonais, traditionnel, simplifié)",
+    UiTextKey.OfflineLangEnglishNote to "Nécessaire pour toutes les langues hors ligne",
+    UiTextKey.OfflinePackSize to "Environ {size} Mo",
+    UiTextKey.OfflinePackDownload to "Télécharger",
+    UiTextKey.OfflinePackDownloading to "Téléchargement…",
+    UiTextKey.OfflinePackWaitingWifi to "En attente du Wi-Fi",
+    UiTextKey.OfflinePackDownloaded to "Téléchargée",
+    UiTextKey.OfflinePackFailed to "Échec du téléchargement",
+    UiTextKey.OfflinePackDeleteTitle to "Supprimer {language} ?",
+    UiTextKey.OfflinePackDeleteMessage to "Vous pourrez la télécharger à nouveau plus tard.",
+    UiTextKey.OfflinePackDeleteFailed to "Impossible de supprimer la langue. Veuillez réessayer.",
+    UiTextKey.OfflineWifiOnly to "Télécharger uniquement en Wi-Fi",
+    UiTextKey.OfflineCantoneseNote to "Sans internet, le cantonais donne du chinois écrit standard en caractères de Hong Kong, " +
+        "et non du cantonais écrit.",
+    UiTextKey.OfflineByGoogle to "Traduction hors ligne par Google",
+    UiTextKey.OfflineNeedsInternet to "Nécessite internet",
+    UiTextKey.OfflinePackMissing to "Pour traduire cette paire sans internet, téléchargez ses langues dans Langues hors ligne.",
+    UiTextKey.OfflineNeedSourceLanguage to "Sans internet, veuillez choisir la langue source.",
+    UiTextKey.OfflineLanguageNotAvailable to "Sans internet, seuls l'anglais, le chinois et le japonais peuvent être traduits.",
+    UiTextKey.OfflineTranslationFailed to "La traduction hors ligne a échoué. Veuillez réessayer.",
+    UiTextKey.HelpOfflineBody to "Le texte saisi peut être traduit sans internet une fois ses langues téléchargées dans " +
+        "Paramètres > Langues hors ligne. Les résultats hors ligne sont moins précis, et le " +
+        "cantonais donne du chinois écrit standard. La voix et la lecture audio nécessitent " +
+        "toujours internet. Traduction hors ligne par Google.",
 )

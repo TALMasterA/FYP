@@ -31,6 +31,7 @@ portfolio polish: a UI/UX redesign plus client-only learning features. Phase 6 m
 | Data | Firestore only (no Room). DataStore is only for non-authoritative local state ([ADR 0003](docs/adr/0003-firestore-only-data-layer.md)) |
 | Backend | Firebase Auth, Firestore, Cloud Functions v2 behind App Check, FCM |
 | Speech and translation | Azure Speech SDK and Azure Translator, through tokens issued by callables |
+| Offline translation | Google ML Kit on-device Translation when offline or when Azure cannot be reached, and OpenccJava for Chinese scripts ([ADR 0009](docs/adr/0009-on-device-translation-offline-fallback.md)) |
 | AI generation | Server-side only; the key never reaches the app ([ADR 0004](docs/adr/0004-azure-openai-for-generation.md)) |
 | UI strings | Hardcoded Kotlin maps for 17 languages, not `strings.xml` ([ADR 0005](docs/adr/0005-hardcoded-ui-translations.md)) |
 | Tests | JUnit 4, mockito-kotlin, kotlinx-coroutines-test, hand-written fakes, and Roborazzi screenshots ([ADR 0006](docs/adr/0006-roborazzi-screenshot-tests.md)) |
@@ -180,6 +181,10 @@ These rules are explained in full in [`docs/ARCHITECTURE_NOTES.md`](docs/ARCHITE
 - **Streak (§43):** translations are counted from history, never written to `learning_progress`; days are local epoch days.
 - **DataStore (§44):** only local, non-authoritative state (UI language, a guest's theme and text size, Translate choices, caches). Never coins, palettes or limits.
 
+**Offline translation (§48)**
+- `HybridTranslationRepository` is the bound `TranslationRepository`. Online it uses Azure and falls back to the phone only on network or busy errors; offline it never calls Azure. Never write phone (ML Kit) results to `TranslationCache`.
+- Language pack state is per phone and read from ML Kit; do not store it in Firestore or DataStore. English is never offered for deletion (every pair needs it).
+
 **Performance (§45)**
 - Do not make a caller wait for a disk write: `TranslationCache` and `LanguageDetectionCache` update memory and write to disk in the background; `clearAll()` must stay serialised with that write (logout privacy).
 - Keep Keystore reads (`SecureStorage`), JSON of large blobs and `toObjects()` on big snapshots off the main thread.
@@ -214,6 +219,7 @@ a new ADR that supersedes the old one; do not edit an accepted ADR.
 | 0006 | Roborazzi JVM screenshot tests, plus private `@Preview`s |
 | 0007 | Theme colours built from each palette seed with MaterialKolor; extra brand and success roles |
 | 0008 | Spaced-repetition review state is client-only: SM-2 on the device, one `user_stats/reviews_{pair}` doc per pair |
+| 0009 | Offline translation on the phone with ML Kit (Azure stays first when online); OpenccJava converts Chinese scripts |
 
 Smaller decisions and the phase plan are in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 

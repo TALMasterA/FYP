@@ -1122,4 +1122,35 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ErrTtsNoText to "Tidak ada teks untuk dibacakan.",
 
     // Extended Error Messages
+
+
+    // Offline translation (ADR 0009)
+    UiTextKey.OfflineLanguagesTitle to "Bahasa offline",
+    UiTextKey.OfflineLanguagesRowDesc to "Terjemahkan teks ketikan tanpa internet",
+    UiTextKey.OfflineLanguagesIntro to "Unduh bahasa untuk menerjemahkan teks ketikan tanpa internet. Suara dan pembacaan tetap " +
+        "memerlukan internet.",
+    UiTextKey.OfflineLangChinese to "Mandarin (Kanton, Tradisional, Sederhana)",
+    UiTextKey.OfflineLangEnglishNote to "Diperlukan untuk semua bahasa offline",
+    UiTextKey.OfflinePackSize to "Sekitar {size} MB",
+    UiTextKey.OfflinePackDownload to "Unduh",
+    UiTextKey.OfflinePackDownloading to "Mengunduh…",
+    UiTextKey.OfflinePackWaitingWifi to "Menunggu Wi-Fi",
+    UiTextKey.OfflinePackDownloaded to "Sudah diunduh",
+    UiTextKey.OfflinePackFailed to "Unduhan gagal",
+    UiTextKey.OfflinePackDeleteTitle to "Hapus {language}?",
+    UiTextKey.OfflinePackDeleteMessage to "Anda bisa mengunduhnya lagi nanti.",
+    UiTextKey.OfflinePackDeleteFailed to "Tidak dapat menghapus bahasa. Silakan coba lagi.",
+    UiTextKey.OfflineWifiOnly to "Unduh hanya lewat Wi-Fi",
+    UiTextKey.OfflineCantoneseNote to "Tanpa internet, bahasa Kanton menghasilkan bahasa Mandarin tulis standar dengan aksara " +
+        "Hong Kong, bukan bahasa Kanton tulis.",
+    UiTextKey.OfflineByGoogle to "Terjemahan offline oleh Google",
+    UiTextKey.OfflineNeedsInternet to "Perlu internet",
+    UiTextKey.OfflinePackMissing to "Untuk menerjemahkan pasangan ini tanpa internet, unduh bahasanya di Bahasa offline.",
+    UiTextKey.OfflineNeedSourceLanguage to "Tanpa internet, silakan pilih bahasa asal.",
+    UiTextKey.OfflineLanguageNotAvailable to "Tanpa internet, hanya bahasa Inggris, Mandarin, dan Jepang yang bisa diterjemahkan.",
+    UiTextKey.OfflineTranslationFailed to "Terjemahan offline gagal. Silakan coba lagi.",
+    UiTextKey.HelpOfflineBody to "Teks ketikan dapat diterjemahkan tanpa internet setelah Anda mengunduh bahasanya di " +
+        "Pengaturan > Bahasa offline. Hasil offline kurang akurat, dan bahasa Kanton menghasilkan " +
+        "bahasa Mandarin tulis standar. Suara dan pembacaan tetap memerlukan internet. Terjemahan " +
+        "offline oleh Google.",
 )

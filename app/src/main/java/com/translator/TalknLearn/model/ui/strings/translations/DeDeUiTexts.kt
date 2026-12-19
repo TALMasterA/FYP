@@ -1137,4 +1137,36 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ErrTtsNoText to "Kein Text zum Vorlesen.",
 
     // Extended Error Messages
+
+
+    // Offline translation (ADR 0009)
+    UiTextKey.OfflineLanguagesTitle to "Offline-Sprachen",
+    UiTextKey.OfflineLanguagesRowDesc to "Eingegebenen Text ohne Internet übersetzen",
+    UiTextKey.OfflineLanguagesIntro to "Lade eine Sprache herunter, um eingegebenen Text ohne Internet zu übersetzen. " +
+        "Spracheingabe und Vorlesen brauchen weiterhin Internet.",
+    UiTextKey.OfflineLangChinese to "Chinesisch (Kantonesisch, traditionell, vereinfacht)",
+    UiTextKey.OfflineLangEnglishNote to "Für alle Offline-Sprachen nötig",
+    UiTextKey.OfflinePackSize to "Etwa {size} MB",
+    UiTextKey.OfflinePackDownload to "Herunterladen",
+    UiTextKey.OfflinePackDownloading to "Wird heruntergeladen…",
+    UiTextKey.OfflinePackWaitingWifi to "Warte auf WLAN",
+    UiTextKey.OfflinePackDownloaded to "Heruntergeladen",
+    UiTextKey.OfflinePackFailed to "Download fehlgeschlagen",
+    UiTextKey.OfflinePackDeleteTitle to "{language} löschen?",
+    UiTextKey.OfflinePackDeleteMessage to "Du kannst sie später erneut herunterladen.",
+    UiTextKey.OfflinePackDeleteFailed to "Die Sprache konnte nicht gelöscht werden. Bitte versuche es erneut.",
+    UiTextKey.OfflineWifiOnly to "Nur über WLAN herunterladen",
+    UiTextKey.OfflineCantoneseNote to "Ohne Internet ergibt Kantonesisch geschriebenes Standardchinesisch in Hongkonger " +
+        "Schriftzeichen, kein geschriebenes Kantonesisch.",
+    UiTextKey.OfflineByGoogle to "Offline-Übersetzung von Google",
+    UiTextKey.OfflineNeedsInternet to "Braucht Internet",
+    UiTextKey.OfflinePackMissing to "Um dieses Sprachpaar ohne Internet zu übersetzen, lade seine Sprachen unter " +
+        "Offline-Sprachen herunter.",
+    UiTextKey.OfflineNeedSourceLanguage to "Ohne Internet wähle bitte die Ausgangssprache.",
+    UiTextKey.OfflineLanguageNotAvailable to "Ohne Internet können nur Englisch, Chinesisch und Japanisch übersetzt werden.",
+    UiTextKey.OfflineTranslationFailed to "Offline-Übersetzung fehlgeschlagen. Bitte versuche es erneut.",
+    UiTextKey.HelpOfflineBody to "Eingegebener Text kann ohne Internet übersetzt werden, sobald du seine Sprachen unter " +
+        "Einstellungen > Offline-Sprachen heruntergeladen hast. Offline-Ergebnisse sind ungenauer, " +
+        "und Kantonesisch ergibt geschriebenes Standardchinesisch. Spracheingabe und Vorlesen " +
+        "brauchen weiterhin Internet. Offline-Übersetzung von Google.",
 )
