@@ -181,14 +181,7 @@ class LanguagePackRepository internal constructor(
         val includesPivot = OfflineLanguage.ENGLISH in packs
         val job = scope.launch {
             for (index in packs.indices) {
-                val pack = packs[index]
-                if (!pack.isPivot && !includesPivot && !ensurePivotReady()) {
-                    failPacks(listOf(pack))
-                    continue
-                }
-                val ok = downloadOne(pack, requiresWifi)
-                finishPack(pack, if (ok) PackStatus.Downloaded else PackStatus.Failed)
-                if (!ok && pack.isPivot) {
+                if (!downloadInBatch(packs[index], includesPivot, requiresWifi)) {
                     // The language cannot be used without English, so stop here.
                     val remaining = packs.subList(index + 1, packs.size)
                         .filter { _packs.value[it] == PackStatus.Downloading }
@@ -205,6 +198,21 @@ class LanguagePackRepository internal constructor(
                 }
             }
         }
+    }
+
+    /**
+     * Downloads one pack of a batch. A language waits for an English download
+     * that another batch is running. Returns false only when English itself
+     * failed, so the rest of the batch cannot be used.
+     */
+    private suspend fun downloadInBatch(pack: OfflineLanguage, batchHasPivot: Boolean, requiresWifi: Boolean): Boolean {
+        if (!pack.isPivot && !batchHasPivot && !ensurePivotReady()) {
+            failPacks(listOf(pack))
+            return true
+        }
+        val ok = downloadOne(pack, requiresWifi)
+        finishPack(pack, if (ok) PackStatus.Downloaded else PackStatus.Failed)
+        return ok || !pack.isPivot
     }
 
     private suspend fun ensurePivotReady(): Boolean {

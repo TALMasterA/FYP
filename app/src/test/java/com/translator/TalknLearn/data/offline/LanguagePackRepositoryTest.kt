@@ -100,8 +100,9 @@ class LanguagePackRepositoryTest {
         assertTrue(manager.downloadCalls.isEmpty())
         assertEquals(PackStatus.Downloading, repo.packs.value[OfflineLanguage.ENGLISH])
         assertEquals(PackStatus.Downloading, repo.packs.value[OfflineLanguage.CHINESE])
-        assertEquals(PendingPackDownload(requiresWifi = true, inFlight = false), repo.pendingDownloads.value[OfflineLanguage.ENGLISH])
-        assertEquals(PendingPackDownload(requiresWifi = true, inFlight = false), repo.pendingDownloads.value[OfflineLanguage.CHINESE])
+        val waiting = PendingPackDownload(requiresWifi = true, inFlight = false)
+        assertEquals(waiting, repo.pendingDownloads.value[OfflineLanguage.ENGLISH])
+        assertEquals(waiting, repo.pendingDownloads.value[OfflineLanguage.CHINESE])
 
         network.isOnWifi.value = true
 
