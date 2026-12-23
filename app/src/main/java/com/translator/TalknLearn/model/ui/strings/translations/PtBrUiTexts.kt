@@ -1155,4 +1155,5 @@ val PtBrUiTexts: Map<UiTextKey, String> = mapOf(
         "Configurações > Idiomas offline. Os resultados offline são menos precisos, e o cantonês " +
         "gera chinês escrito padrão. Voz e leitura em voz alta ainda precisam de internet. " +
         "Tradução offline do Google.",
+    UiTextKey.OfflineWifiOnlyActiveNote to "Os downloads já iniciados mantêm sua configuração; as alterações valem para novos downloads.",
 )

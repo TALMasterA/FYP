@@ -1,7 +1,9 @@
 package com.translator.TalknLearn.data.offline
 
+import com.translator.TalknLearn.core.connectivity.NetworkStatus
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -16,8 +18,15 @@ class LanguagePackRepositoryTest {
     private val dispatcher = UnconfinedTestDispatcher()
     private val translator = FakeOnDeviceTranslator()
 
-    private fun repository(manager: FakeTranslateModelManager) =
-        LanguagePackRepository(manager, translator, TestScope(dispatcher))
+    private class FakeNetwork(onWifi: Boolean) : NetworkStatus {
+        override val isOnline = MutableStateFlow(true)
+        override val isOnWifi = MutableStateFlow(onWifi)
+    }
+
+    private fun repository(
+        manager: FakeTranslateModelManager,
+        network: NetworkStatus = FakeNetwork(onWifi = true),
+    ) = LanguagePackRepository(manager, translator, TestScope(dispatcher), network)
 
     @Test
     fun `refresh reads the packs from ML Kit`() = runTest(dispatcher) {
@@ -77,6 +86,48 @@ class LanguagePackRepositoryTest {
         assertEquals(1, manager.downloadCalls.size)
 
         manager.holdDownloads?.complete(Unit)
+        assertEquals(PackStatus.Downloaded, repo.packs.value[OfflineLanguage.JAPANESE])
+    }
+
+    @Test
+    fun `off Wi-Fi with wifiOnly queues packs in pivot order until Wi-Fi connects`() = runTest(dispatcher) {
+        val manager = FakeTranslateModelManager()
+        val network = FakeNetwork(onWifi = false)
+        val repo = repository(manager, network)
+
+        repo.download(OfflineLanguage.CHINESE, wifiOnly = true)
+
+        assertTrue(manager.downloadCalls.isEmpty())
+        assertEquals(PackStatus.Downloading, repo.packs.value[OfflineLanguage.ENGLISH])
+        assertEquals(PackStatus.Downloading, repo.packs.value[OfflineLanguage.CHINESE])
+        assertEquals(PendingPackDownload(requiresWifi = true, inFlight = false), repo.pendingDownloads.value[OfflineLanguage.ENGLISH])
+        assertEquals(PendingPackDownload(requiresWifi = true, inFlight = false), repo.pendingDownloads.value[OfflineLanguage.CHINESE])
+
+        network.isOnWifi.value = true
+
+        assertEquals(
+            listOf(OfflineLanguage.ENGLISH to true, OfflineLanguage.CHINESE to true),
+            manager.downloadCalls,
+        )
+        assertEquals(PackStatus.Downloaded, repo.packs.value[OfflineLanguage.ENGLISH])
+        assertEquals(PackStatus.Downloaded, repo.packs.value[OfflineLanguage.CHINESE])
+    }
+
+    @Test
+    fun `disabling wifiOnly drains queued packs once and later Wi-Fi does not repeat them`() = runTest(dispatcher) {
+        val manager = FakeTranslateModelManager(setOf(OfflineLanguage.ENGLISH))
+        val network = FakeNetwork(onWifi = false)
+        val repo = repository(manager, network)
+        repo.refresh()
+
+        repo.download(OfflineLanguage.JAPANESE, wifiOnly = true)
+        assertTrue(manager.downloadCalls.isEmpty())
+
+        repo.setWifiOnly(false)
+        assertEquals(listOf(OfflineLanguage.JAPANESE to false), manager.downloadCalls)
+
+        network.isOnWifi.value = true
+        assertEquals(1, manager.downloadCalls.size)
         assertEquals(PackStatus.Downloaded, repo.packs.value[OfflineLanguage.JAPANESE])
     }
 

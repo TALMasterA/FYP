@@ -1152,4 +1152,5 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpOfflineBody to "Văn bản đã nhập có thể được dịch khi không có mạng sau khi bạn tải ngôn ngữ trong Cài đặt " +
         "> Ngôn ngữ ngoại tuyến. Kết quả ngoại tuyến kém chính xác hơn, và tiếng Quảng Đông cho ra " +
         "tiếng Trung viết chuẩn. Giọng nói và đọc to vẫn cần mạng. Bản dịch ngoại tuyến của Google.",
+    UiTextKey.OfflineWifiOnlyActiveNote to "Các bản tải xuống đã bắt đầu vẫn giữ cài đặt cũ; thay đổi áp dụng cho lần tải mới.",
 )

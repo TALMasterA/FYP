@@ -1063,6 +1063,7 @@ enum class UiTextKey {
     OfflineLanguageNotAvailable,
     OfflineTranslationFailed,
     HelpOfflineBody,
+    OfflineWifiOnlyActiveNote,
 }
 
 // Core Ui Texts list

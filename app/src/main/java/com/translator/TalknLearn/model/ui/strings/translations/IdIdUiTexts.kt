@@ -1153,4 +1153,5 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
         "Pengaturan > Bahasa offline. Hasil offline kurang akurat, dan bahasa Kanton menghasilkan " +
         "bahasa Mandarin tulis standar. Suara dan pembacaan tetap memerlukan internet. Terjemahan " +
         "offline oleh Google.",
+    UiTextKey.OfflineWifiOnlyActiveNote to "Unduhan yang sudah dimulai tetap memakai pengaturannya; perubahan berlaku untuk unduhan baru.",
 )

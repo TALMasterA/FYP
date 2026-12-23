@@ -1141,4 +1141,5 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.OfflineLanguageNotAvailable to "没有网络时，只能翻译英语、中文和日语。",
     UiTextKey.OfflineTranslationFailed to "离线翻译失败，请重试。",
     UiTextKey.HelpOfflineBody to "在“设置 > 离线语言”下载语言后，没有网络也能翻译输入的文字。离线结果准确度较低，粤语会输出标准书面中文。语音和朗读仍需要网络。离线翻译由 Google 提供。",
+    UiTextKey.OfflineWifiOnlyActiveNote to "已开始的下载会保持原有设置；更改仅适用于新的下载。",
 )

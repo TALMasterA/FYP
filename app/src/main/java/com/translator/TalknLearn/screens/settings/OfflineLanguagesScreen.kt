@@ -146,6 +146,7 @@ internal fun OfflineLanguagesContent(
         ListGroup {
             SettingsRow(
                 headline = t(UiTextKey.OfflineWifiOnly),
+                supporting = if (state.hasInFlightDownload) t(UiTextKey.OfflineWifiOnlyActiveNote) else null,
                 checked = state.wifiOnly,
                 onCheckedChange = actions.onWifiOnlyChange,
             )

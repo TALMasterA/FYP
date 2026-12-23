@@ -1161,4 +1161,6 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
         "nito sa Settings > Mga offline na wika. Hindi gaanong tumpak ang mga offline na resulta, " +
         "at ang Cantonese ay nagiging karaniwang nakasulat na Chinese. Kailangan pa rin ng " +
         "internet ang boses at pagbasa nang malakas. Offline na pagsasalin ng Google.",
+    UiTextKey.OfflineWifiOnlyActiveNote to
+        "Mananatili ang setting ng mga nasimulan nang download; para sa mga bagong download ang mga pagbabago.",
 )

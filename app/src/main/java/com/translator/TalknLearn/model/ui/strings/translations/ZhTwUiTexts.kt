@@ -1141,4 +1141,5 @@ val ZhTwUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.OfflineLanguageNotAvailable to "沒有網路時，只能翻譯英文、中文和日文。",
     UiTextKey.OfflineTranslationFailed to "離線翻譯失敗，請再試一次。",
     UiTextKey.HelpOfflineBody to "在「設定 > 離線語言」下載語言後，沒有網路也能翻譯輸入的文字。離線結果較不準確，粵語會輸出標準書面中文。語音與朗讀仍需要網路。離線翻譯由 Google 提供。",
+    UiTextKey.OfflineWifiOnlyActiveNote to "已開始的下載會保持原有設定；變更僅適用於新的下載。",
 )

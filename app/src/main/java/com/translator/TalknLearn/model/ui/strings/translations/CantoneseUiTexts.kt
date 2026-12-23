@@ -1141,4 +1141,5 @@ val CantoneseUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.OfflineLanguageNotAvailable to "冇網絡嘅時候，只可以翻譯英文、中文同日文。",
     UiTextKey.OfflineTranslationFailed to "離線翻譯失敗，請再試。",
     UiTextKey.HelpOfflineBody to "喺「設定 > 離線語言」下載語言之後，冇網絡都可以翻譯打出嚟嘅文字。離線結果冇咁準，廣東話會用標準書面中文。語音同朗讀仍然要上網。離線翻譯由 Google 提供。",
+    UiTextKey.OfflineWifiOnlyActiveNote to "已經開始嘅下載會保留原本設定；更改只適用於新嘅下載。",
 )

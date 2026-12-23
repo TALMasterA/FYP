@@ -1157,4 +1157,5 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
         "Idiomas sin conexión. Los resultados sin conexión son menos precisos y el cantonés da " +
         "chino escrito estándar. La voz y la lectura en voz alta siguen necesitando internet. " +
         "Traducción sin conexión de Google.",
+    UiTextKey.OfflineWifiOnlyActiveNote to "Las descargas ya iniciadas conservan su ajuste; los cambios se aplican a las nuevas descargas.",
 )

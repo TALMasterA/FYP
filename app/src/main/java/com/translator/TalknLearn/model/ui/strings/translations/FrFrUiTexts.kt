@@ -1163,4 +1163,7 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
         "Paramètres > Langues hors ligne. Les résultats hors ligne sont moins précis, et le " +
         "cantonais donne du chinois écrit standard. La voix et la lecture audio nécessitent " +
         "toujours internet. Traduction hors ligne par Google.",
+    UiTextKey.OfflineWifiOnlyActiveNote to
+        "Les téléchargements déjà lancés gardent leur réglage ; " +
+        "les changements s'appliquent aux nouveaux téléchargements.",
 )

@@ -24,6 +24,10 @@ data class OfflinePackRow(
     val status: PackStatus,
     /** False for English: every offline pair needs it (ML Kit translates through English). */
     val canDelete: Boolean,
+    /** Actual Wi-Fi rule of an active/queued download, or null when idle (uses [OfflineLanguagesUiState.wifiOnly]). */
+    val requiresWifi: Boolean? = null,
+    /** True once handed to ML Kit (cannot be reconfigured mid-transfer). */
+    val isInFlight: Boolean = false,
 )
 
 /** Everything the Offline languages screen shows. */
@@ -35,9 +39,13 @@ data class OfflineLanguagesUiState(
     val wifiOnly: Boolean = true,
     val isOnWifi: Boolean = true,
 ) {
-    /** True for a download that ML Kit holds until the phone is on Wi-Fi. */
+    /** True for a download that the app queue or ML Kit holds until the phone is on Wi-Fi. */
     fun isWaitingForWifi(row: OfflinePackRow): Boolean =
-        row.status == PackStatus.Downloading && wifiOnly && !isOnWifi
+        row.status == PackStatus.Downloading && (row.requiresWifi ?: wifiOnly) && !isOnWifi
+
+    /** True when at least one active ML Kit transfer has already locked in its Wi-Fi setting. */
+    val hasInFlightDownload: Boolean
+        get() = packs.any { it.status == PackStatus.Downloading && it.isInFlight }
 }
 
 /**
@@ -61,17 +69,21 @@ class OfflineLanguagesViewModel @Inject constructor(
 
     val uiState: StateFlow<OfflineLanguagesUiState> = combine(
         languagePacks.packs,
+        languagePacks.pendingDownloads,
         wifiOnly,
         network.isOnWifi,
         loaded,
-    ) { packs, wifiOnlySetting, onWifi, isLoaded ->
+    ) { packs, pending, wifiOnlySetting, onWifi, isLoaded ->
         OfflineLanguagesUiState(
             isLoading = !isLoaded,
             packs = OfflineLanguage.entries.map { language ->
+                val active = pending[language]
                 OfflinePackRow(
                     language = language,
                     status = packs[language] ?: PackStatus.NotDownloaded,
                     canDelete = !language.isPivot,
+                    requiresWifi = active?.requiresWifi,
+                    isInFlight = active?.inFlight == true,
                 )
             },
             wifiOnly = wifiOnlySetting,
@@ -81,7 +93,9 @@ class OfflineLanguagesViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            wifiOnly.value = preferences.loadOfflineWifiOnly()
+            val savedWifiOnly = preferences.loadOfflineWifiOnly()
+            wifiOnly.value = savedWifiOnly
+            languagePacks.setWifiOnly(savedWifiOnly)
             languagePacks.refresh()
             loaded.value = true
         }
@@ -99,6 +113,7 @@ class OfflineLanguagesViewModel @Inject constructor(
 
     fun setWifiOnly(enabled: Boolean) {
         wifiOnly.value = enabled
+        languagePacks.setWifiOnly(enabled)
         viewModelScope.launch { preferences.saveOfflineWifiOnly(enabled) }
     }
 

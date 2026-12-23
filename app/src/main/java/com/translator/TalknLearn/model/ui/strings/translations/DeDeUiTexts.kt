@@ -1169,4 +1169,5 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
         "Einstellungen > Offline-Sprachen heruntergeladen hast. Offline-Ergebnisse sind ungenauer, " +
         "und Kantonesisch ergibt geschriebenes Standardchinesisch. Spracheingabe und Vorlesen " +
         "brauchen weiterhin Internet. Offline-Übersetzung von Google.",
+    UiTextKey.OfflineWifiOnlyActiveNote to "Bereits gestartete Downloads behalten ihre Einstellung; Änderungen gelten für neue Downloads.",
 )

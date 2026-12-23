@@ -1142,4 +1142,5 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.OfflineTranslationFailed to "오프라인 번역에 실패했습니다. 다시 시도해 주세요.",
     UiTextKey.HelpOfflineBody to "'설정 > 오프라인 언어'에서 언어를 다운로드하면 입력한 텍스트를 인터넷 없이 번역할 수 있습니다. 오프라인 결과는 정확도가 낮고, 광둥어는 표준 중국어 문어로 " +
         "번역됩니다. 음성 입력과 읽어 주기는 여전히 인터넷이 필요합니다. Google 오프라인 번역.",
+    UiTextKey.OfflineWifiOnlyActiveNote to "이미 시작된 다운로드는 기존 설정을 유지하며, 변경 사항은 새 다운로드부터 적용됩니다.",
 )

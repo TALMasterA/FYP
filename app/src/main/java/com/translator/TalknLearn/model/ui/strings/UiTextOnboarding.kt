@@ -936,4 +936,6 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
     "Typed text can be translated without internet once you download its languages in Settings " +
         "> Offline languages. Offline results are less accurate, and Cantonese gives standard " +
         "written Chinese. Speech and listening still need internet. Offline translation by Google.",
+    // OfflineWifiOnlyActiveNote
+    "Downloads already started keep their setting; changes apply to new downloads.",
 )

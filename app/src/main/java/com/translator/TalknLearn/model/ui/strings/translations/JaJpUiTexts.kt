@@ -1142,4 +1142,5 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.OfflineTranslationFailed to "オフライン翻訳に失敗しました。もう一度お試しください。",
     UiTextKey.HelpOfflineBody to "「設定 > オフライン言語」で言語をダウンロードすると、入力した文字をインターネットなしで翻訳できます。オフラインの結果は精度が低く、広東語は標準的な書き言葉の中国語になります。" +
         "音声入力と読み上げにはインターネットが必要です。オフライン翻訳: Google 提供。",
+    UiTextKey.OfflineWifiOnlyActiveNote to "開始済みのダウンロードは元の設定のままで、変更は新しいダウンロードに適用されます。",
 )

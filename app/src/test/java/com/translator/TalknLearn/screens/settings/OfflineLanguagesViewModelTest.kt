@@ -53,7 +53,7 @@ class OfflineLanguagesViewModelTest {
     fun tearDown() = Dispatchers.resetMain()
 
     private fun viewModel(): OfflineLanguagesViewModel {
-        val packs = LanguagePackRepository(manager, FakeOnDeviceTranslator(), TestScope(dispatcher))
+        val packs = LanguagePackRepository(manager, FakeOnDeviceTranslator(), TestScope(dispatcher), network)
         return OfflineLanguagesViewModel(packs, preferences, network)
     }
 
@@ -99,6 +99,72 @@ class OfflineLanguagesViewModelTest {
         val state = vm.uiState.value
 
         assertTrue(state.isWaitingForWifi(state.row(OfflineLanguage.JAPANESE)))
+        assertTrue(manager.downloadCalls.isEmpty())
+        job.cancel()
+    }
+
+    @Test
+    fun `disabling Wi-Fi only releases a queued download once and updates the status`() = runTest(dispatcher) {
+        manager.holdDownloads = CompletableDeferred()
+        onWifi.value = false
+        val vm = viewModel()
+        val job = vm.collect()
+        vm.download(OfflineLanguage.CHINESE)
+
+        assertTrue(vm.uiState.value.isWaitingForWifi(vm.uiState.value.row(OfflineLanguage.CHINESE)))
+        assertTrue(manager.downloadCalls.isEmpty())
+
+        vm.setWifiOnly(false)
+        assertEquals(listOf(OfflineLanguage.CHINESE to false), manager.downloadCalls)
+        assertFalse(vm.uiState.value.isWaitingForWifi(vm.uiState.value.row(OfflineLanguage.CHINESE)))
+        assertTrue(vm.uiState.value.hasInFlightDownload)
+
+        vm.setWifiOnly(true)
+        vm.setWifiOnly(false)
+        assertEquals(1, manager.downloadCalls.size)
+
+        manager.holdDownloads?.complete(Unit)
+        assertEquals(PackStatus.Downloaded, vm.uiState.value.row(OfflineLanguage.CHINESE).status)
+        job.cancel()
+    }
+
+    @Test
+    fun `enabling Wi-Fi only does not claim an active unrestricted download has paused`() = runTest(dispatcher) {
+        manager.holdDownloads = CompletableDeferred()
+        onWifi.value = false
+        val vm = viewModel()
+        val job = vm.collect()
+        vm.setWifiOnly(false)
+        vm.download(OfflineLanguage.JAPANESE)
+
+        assertFalse(vm.uiState.value.isWaitingForWifi(vm.uiState.value.row(OfflineLanguage.JAPANESE)))
+        assertTrue(vm.uiState.value.hasInFlightDownload)
+
+        vm.setWifiOnly(true)
+        assertFalse(vm.uiState.value.isWaitingForWifi(vm.uiState.value.row(OfflineLanguage.JAPANESE)))
+        assertTrue(vm.uiState.value.hasInFlightDownload)
+
+        manager.holdDownloads?.complete(Unit)
+        job.cancel()
+    }
+
+    @Test
+    fun `an active Wi-Fi download that loses Wi-Fi keeps waiting when the switch turns off`() = runTest(dispatcher) {
+        manager.holdDownloads = CompletableDeferred()
+        onWifi.value = true
+        val vm = viewModel()
+        val job = vm.collect()
+        vm.download(OfflineLanguage.JAPANESE)
+        assertEquals(listOf(OfflineLanguage.JAPANESE to true), manager.downloadCalls)
+
+        onWifi.value = false
+        assertTrue(vm.uiState.value.isWaitingForWifi(vm.uiState.value.row(OfflineLanguage.JAPANESE)))
+
+        vm.setWifiOnly(false)
+        assertTrue(vm.uiState.value.isWaitingForWifi(vm.uiState.value.row(OfflineLanguage.JAPANESE)))
+        assertTrue(vm.uiState.value.hasInFlightDownload)
+
+        manager.holdDownloads?.complete(Unit)
         job.cancel()
     }
 
