@@ -1155,6 +1155,6 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
         "dalam Tetapan > Bahasa luar talian. Hasil luar talian kurang tepat, dan bahasa Kantonis " +
         "menghasilkan bahasa Cina tulisan standard. Suara dan bacaan kuat masih memerlukan " +
         "internet. Terjemahan luar talian oleh Google.",
-    UiTextKey.OfflineWifiOnlyActiveNote to
-        "Muat turun yang telah bermula mengekalkan tetapannya; perubahan terpakai untuk muat turun baharu.",
+    UiTextKey.OfflineWifiOnlyActiveNote to "Muat turun yang telah bermula mengekalkan tetapannya; " +
+        "perubahan terpakai untuk muat turun baharu.",
 )

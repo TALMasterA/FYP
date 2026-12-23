@@ -180,12 +180,28 @@ class LanguagePackRepository internal constructor(
     private fun launchBatch(packs: List<OfflineLanguage>, requiresWifi: Boolean) {
         val includesPivot = OfflineLanguage.ENGLISH in packs
         val job = scope.launch {
-            for (index in packs.indices) {
-                val pack = packs[index]
-                if (!pack.isPivot && !includesPivot && !ensurePivotReady()) {
-                    failPacks(listOf(pack))
-                    continue
+            runBatch(packs, includesPivot = includesPivot, requiresWifi = requiresWifi)
+        }
+        if (includesPivot && job.isActive) {
+            synchronized(queueLock) { pivotJob = job }
+            job.invokeOnCompletion {
+                synchronized(queueLock) {
+                    if (pivotJob === job) pivotJob = null
                 }
+            }
+        }
+    }
+
+    private suspend fun runBatch(
+        packs: List<OfflineLanguage>,
+        includesPivot: Boolean,
+        requiresWifi: Boolean,
+    ) {
+        for (index in packs.indices) {
+            val pack = packs[index]
+            if (!pack.isPivot && !includesPivot && !ensurePivotReady()) {
+                failPacks(listOf(pack))
+            } else {
                 val ok = downloadOne(pack, requiresWifi)
                 finishPack(pack, if (ok) PackStatus.Downloaded else PackStatus.Failed)
                 if (!ok && pack.isPivot) {
@@ -194,14 +210,6 @@ class LanguagePackRepository internal constructor(
                         .filter { _packs.value[it] == PackStatus.Downloading }
                     failPacks(remaining)
                     break
-                }
-            }
-        }
-        if (includesPivot && job.isActive) {
-            synchronized(queueLock) { pivotJob = job }
-            job.invokeOnCompletion {
-                synchronized(queueLock) {
-                    if (pivotJob === job) pivotJob = null
                 }
             }
         }

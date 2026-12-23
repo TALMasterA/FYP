@@ -1155,6 +1155,6 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
         "Impostazioni > Lingue offline. I risultati offline sono meno precisi e il cantonese " +
         "produce cinese scritto standard. Voce e lettura ad alta voce richiedono ancora internet. " +
         "Traduzione offline di Google.",
-    UiTextKey.OfflineWifiOnlyActiveNote to
-        "I download già avviati mantengono la loro impostazione; le modifiche valgono per i nuovi download.",
+    UiTextKey.OfflineWifiOnlyActiveNote to "I download già avviati mantengono la loro impostazione; " +
+        "le modifiche valgono per i nuovi download.",
 )
