@@ -55,7 +55,9 @@ class SettingsScreenshotTest {
     @Test
     fun settingsGuestLight() = capture("settings_guest_light", darkTheme = false) { Settings(guest) }
 
+    /** At 200% font the page is longer than the class default, so this screen is taller to show all of it. */
     @Test
+    @Config(qualifiers = "w411dp-h3000dp-xxhdpi")
     fun settingsLargeFont() = capture("font200_settings", darkTheme = false) { LargeFont { Settings(signedIn) } }
 
     @Composable

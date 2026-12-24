@@ -59,6 +59,9 @@ internal fun NavGraphBuilder.mainFeatureGraph(
             onBack = { navController.popBackStack() },
             onOpenConversation = {
                 navController.navigate(AppScreen.Continuous.route) { launchSingleTop = true }
+            },
+            onOpenOfflineLanguages = {
+                navController.navigate(AppScreen.OfflineLanguages.route) { launchSingleTop = true }
             }
         )
     }

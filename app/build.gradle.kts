@@ -213,6 +213,9 @@ dependencies {
     implementation(libs.mlkit.text.recognition.chinese)
     implementation(libs.mlkit.text.recognition.japanese)
     implementation(libs.mlkit.text.recognition.korean)
+    // On-device translation when offline, and Chinese script conversion (ADR 0009)
+    implementation(libs.mlkit.translate)
+    implementation(libs.opencc.java)
 
     // CameraX for image capture
     implementation(libs.androidx.camera.camera2)

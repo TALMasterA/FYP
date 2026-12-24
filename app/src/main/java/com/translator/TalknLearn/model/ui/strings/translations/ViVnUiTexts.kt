@@ -1122,4 +1122,35 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ErrTtsNoText to "Không có văn bản để đọc.",
 
     // Extended Error Messages
+
+
+    // Offline translation (ADR 0009)
+    UiTextKey.OfflineLanguagesTitle to "Ngôn ngữ ngoại tuyến",
+    UiTextKey.OfflineLanguagesRowDesc to "Dịch văn bản đã nhập khi không có mạng",
+    UiTextKey.OfflineLanguagesIntro to "Tải một ngôn ngữ xuống để dịch văn bản đã nhập khi không có mạng. Giọng nói và đọc to vẫn " +
+        "cần mạng.",
+    UiTextKey.OfflineLangChinese to "Tiếng Trung (Quảng Đông, Phồn thể, Giản thể)",
+    UiTextKey.OfflineLangEnglishNote to "Cần cho mọi ngôn ngữ ngoại tuyến",
+    UiTextKey.OfflinePackSize to "Khoảng {size} MB",
+    UiTextKey.OfflinePackDownload to "Tải xuống",
+    UiTextKey.OfflinePackDownloading to "Đang tải xuống…",
+    UiTextKey.OfflinePackWaitingWifi to "Đang chờ Wi-Fi",
+    UiTextKey.OfflinePackDownloaded to "Đã tải xuống",
+    UiTextKey.OfflinePackFailed to "Tải xuống thất bại",
+    UiTextKey.OfflinePackDeleteTitle to "Xóa {language}?",
+    UiTextKey.OfflinePackDeleteMessage to "Bạn có thể tải xuống lại sau.",
+    UiTextKey.OfflinePackDeleteFailed to "Không xóa được ngôn ngữ. Vui lòng thử lại.",
+    UiTextKey.OfflineWifiOnly to "Chỉ tải xuống qua Wi-Fi",
+    UiTextKey.OfflineCantoneseNote to "Khi không có mạng, tiếng Quảng Đông sẽ cho ra tiếng Trung viết chuẩn bằng chữ Hồng Kông, " +
+        "không phải tiếng Quảng Đông viết.",
+    UiTextKey.OfflineByGoogle to "Bản dịch ngoại tuyến của Google",
+    UiTextKey.OfflineNeedsInternet to "Cần mạng",
+    UiTextKey.OfflinePackMissing to "Để dịch cặp ngôn ngữ này khi không có mạng, hãy tải các ngôn ngữ của nó trong Ngôn ngữ ngoại tuyến.",
+    UiTextKey.OfflineNeedSourceLanguage to "Khi không có mạng, vui lòng chọn ngôn ngữ nguồn.",
+    UiTextKey.OfflineLanguageNotAvailable to "Khi không có mạng, chỉ có thể dịch tiếng Anh, tiếng Trung và tiếng Nhật.",
+    UiTextKey.OfflineTranslationFailed to "Dịch ngoại tuyến thất bại. Vui lòng thử lại.",
+    UiTextKey.HelpOfflineBody to "Văn bản đã nhập có thể được dịch khi không có mạng sau khi bạn tải ngôn ngữ trong Cài đặt " +
+        "> Ngôn ngữ ngoại tuyến. Kết quả ngoại tuyến kém chính xác hơn, và tiếng Quảng Đông cho ra " +
+        "tiếng Trung viết chuẩn. Giọng nói và đọc to vẫn cần mạng. Bản dịch ngoại tuyến của Google.",
+    UiTextKey.OfflineWifiOnlyActiveNote to "Các bản tải xuống đã bắt đầu vẫn giữ cài đặt cũ; thay đổi áp dụng cho lần tải mới.",
 )

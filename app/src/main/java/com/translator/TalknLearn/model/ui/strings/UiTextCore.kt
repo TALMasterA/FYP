@@ -1038,6 +1038,32 @@ enum class UiTextKey {
     ErrTtsNoText,
 
     // --- Extended Error Messages (localized) ---
+
+    // --- Offline translation (Round 1, ADR 0009) ---
+    OfflineLanguagesTitle,
+    OfflineLanguagesRowDesc,
+    OfflineLanguagesIntro,
+    OfflineLangChinese,
+    OfflineLangEnglishNote,
+    OfflinePackSize,
+    OfflinePackDownload,
+    OfflinePackDownloading,
+    OfflinePackWaitingWifi,
+    OfflinePackDownloaded,
+    OfflinePackFailed,
+    OfflinePackDeleteTitle,
+    OfflinePackDeleteMessage,
+    OfflinePackDeleteFailed,
+    OfflineWifiOnly,
+    OfflineCantoneseNote,
+    OfflineByGoogle,
+    OfflineNeedsInternet,
+    OfflinePackMissing,
+    OfflineNeedSourceLanguage,
+    OfflineLanguageNotAvailable,
+    OfflineTranslationFailed,
+    HelpOfflineBody,
+    OfflineWifiOnlyActiveNote,
 }
 
 // Core Ui Texts list

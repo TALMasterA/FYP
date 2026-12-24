@@ -9,6 +9,10 @@ data class SpeechScreenState(
     val statusMessage: StatusText? = null,
     val isTtsRunning: Boolean = false,
     val recognizePhase: RecognizePhase = RecognizePhase.Idle,
+    /** True when [translatedText] was made on the phone without internet (ML Kit). */
+    val isOnDeviceResult: Boolean = false,
+    /** True after an offline translation failed because a language pack is missing. */
+    val needsOfflinePacks: Boolean = false,
 )
 
 enum class RecognizePhase {

@@ -18,6 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.LibraryAdd
 import androidx.compose.material.icons.filled.Share
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -134,7 +136,8 @@ fun AutoTranslateSwitch(
     }
 }
 
-/** The typed or recognised text, with Clear, Copy and Speak. */
+/** The typed or recognised text, with Clear, Copy and Speak. Speak is off while offline. */
+@Suppress("LongParameterList") // a stateless composable: every control is a parameter
 @Composable
 fun SourceTextEditor(
     value: String,
@@ -144,6 +147,7 @@ fun SourceTextEditor(
     onCopy: () -> Unit,
     onSpeak: () -> Unit,
     modifier: Modifier = Modifier,
+    isOnline: Boolean = true,
 ) {
     Column(modifier = modifier) {
         OutlinedTextField(
@@ -166,7 +170,12 @@ fun SourceTextEditor(
         if (value.isNotBlank()) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 ActionIcon(Icons.Filled.ContentCopy, t(UiTextKey.CopyButton), onClick = onCopy)
-                SpeakIcon(t(UiTextKey.SpeakScriptButton), isTtsRunning, onClick = onSpeak)
+                SpeakIcon(
+                    speakLabel(t(UiTextKey.SpeakScriptButton), isOnline, t),
+                    isTtsRunning,
+                    isOnline,
+                    onClick = onSpeak,
+                )
             }
         }
     }
@@ -188,6 +197,7 @@ data class TranslationResultActions(
  * still unknown or a save is running.
  */
 @OptIn(ExperimentalLayoutApi::class)
+@Suppress("LongParameterList") // a stateless composable: every control is a parameter
 @Composable
 fun TranslationResultCard(
     text: String,
@@ -196,6 +206,8 @@ fun TranslationResultCard(
     canSave: Boolean,
     actions: TranslationResultActions,
     modifier: Modifier = Modifier,
+    isOnline: Boolean = true,
+    isOnDevice: Boolean = false,
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -210,10 +222,20 @@ fun TranslationResultCard(
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
+            if (isOnDevice) {
+                // Google's attribution rules for ML Kit translation (plan §2.8).
+                Spacer(modifier = Modifier.height(AppSpacing.extraSmall))
+                OfflineResultLabel(t(UiTextKey.OfflineByGoogle))
+            }
             Spacer(modifier = Modifier.height(AppSpacing.small))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ActionIcon(Icons.Filled.ContentCopy, t(UiTextKey.CopyTranslationButton), onClick = actions.onCopy)
-                SpeakIcon(t(UiTextKey.SpeakTranslationButton), isTtsRunning, onClick = actions.onSpeak)
+                SpeakIcon(
+                    speakLabel(t(UiTextKey.SpeakTranslationButton), isOnline, t),
+                    isTtsRunning,
+                    isOnline,
+                    onClick = actions.onSpeak,
+                )
                 ActionIcon(Icons.Filled.Share, t(UiTextKey.TranslateShare), onClick = actions.onShare)
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(AppSpacing.small)) {
@@ -269,9 +291,58 @@ private fun ActionIcon(icon: ImageVector, description: String, onClick: () -> Un
     }
 }
 
+/** "Speak … , Needs internet" while offline, so TalkBack says why the button is off. */
+private fun speakLabel(label: String, isOnline: Boolean, t: (UiTextKey) -> String): String =
+    if (isOnline) label else "$label, ${t(UiTextKey.OfflineNeedsInternet)}"
+
+/** "Offline translation by Google" under a result made on the phone. */
 @Composable
-private fun SpeakIcon(description: String, isTtsRunning: Boolean, onClick: () -> Unit) {
-    IconButton(onClick = onClick, enabled = !isTtsRunning) {
+private fun OfflineResultLabel(text: String) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AppSpacing.extraSmall),
+    ) {
+        Icon(
+            imageVector = Icons.Filled.CloudOff,
+            contentDescription = null,
+            modifier = Modifier.size(AppSizes.iconSmall),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+/** Shown after an offline translation needs a pack: what to do, and a button to the Offline languages screen. */
+@Composable
+fun OfflinePacksHint(t: (UiTextKey) -> String, onOpenOfflineLanguages: () -> Unit, modifier: Modifier = Modifier) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+    ) {
+        Column(
+            modifier = Modifier.padding(AppSpacing.large),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.small),
+        ) {
+            Text(
+                text = t(UiTextKey.OfflinePackMissing),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+            )
+            // Not a tonal button: that has the card's own colour, so it would look like plain text.
+            Button(onClick = onOpenOfflineLanguages) {
+                Text(t(UiTextKey.OfflineLanguagesTitle))
+            }
+        }
+    }
+}
+
+@Composable
+private fun SpeakIcon(description: String, isTtsRunning: Boolean, isOnline: Boolean, onClick: () -> Unit) {
+    IconButton(onClick = onClick, enabled = !isTtsRunning && isOnline) {
         if (isTtsRunning) {
             CircularProgressIndicator(modifier = Modifier.size(SpeakProgressSize), strokeWidth = 2.dp)
         } else {

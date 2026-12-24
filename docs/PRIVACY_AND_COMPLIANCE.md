@@ -18,6 +18,7 @@ windows, processors, lawful basis, and the right-to-erasure procedure.
 | Audio capture for speech-to-text | Microphone | Streamed to Azure Speech; not persisted by the app |
 | Image capture for OCR | Camera/Gallery | Processed on-device by ML Kit |
 | Translation requests | User input | Sent to Azure Translator; cached locally in `TranslationCache` DataStore |
+| Offline translation (ADR 0009) | User input | Translated on the phone by ML Kit when offline or when Azure cannot be reached; the text is not sent anywhere. Language packs are downloaded from Google and kept in the app's private storage until the user deletes them or uninstalls the app |
 | Learning prompts (sheets, quizzes, Word Bank) | Translation history and app-generated instructions | Sent via Functions to the configured learning gateway. Consult the provider for retention. |
 
 ## 2. Retention Windows
@@ -40,6 +41,7 @@ windows, processors, lawful basis, and the right-to-erasure procedure.
 | Microsoft Azure Translator | Text translation | configured Azure region |
 | Microsoft Azure Speech | Speech-to-text and text-to-speech | configured Azure region |
 | Configured OpenAI-compatible gateway | Learning sheet, quiz and Word Bank generation | Verified by the operator for the selected gateway |
+| Google ML Kit (on-device Translation) | Downloads the offline language packs; translation itself runs on the phone. Not checked yet: whether ML Kit sends usage or diagnostics data to Google. Check before updating the Play Data safety form for 3.2.0 | n/a (on device) |
 
 Cloud Functions broker text translation, learning generation and Speech token issuance. The Android Speech SDK streams audio to Azure and requests synthesis directly with a short-lived token. The provider ledger stores monthly totals and hashes of request identifiers. The ledger does not store prompts or provider responses. See [Cloud Functions API](CLOUD_FUNCTIONS_API.md).
 

@@ -1115,4 +1115,32 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ErrTtsNoText to "읽어 줄 텍스트가 없습니다.",
 
     // Extended Error Messages
+
+
+    // Offline translation (ADR 0009)
+    UiTextKey.OfflineLanguagesTitle to "오프라인 언어",
+    UiTextKey.OfflineLanguagesRowDesc to "인터넷 없이 입력한 텍스트 번역",
+    UiTextKey.OfflineLanguagesIntro to "언어를 다운로드하면 인터넷 없이 입력한 텍스트를 번역할 수 있습니다. 음성 입력과 읽어 주기는 여전히 인터넷이 필요합니다.",
+    UiTextKey.OfflineLangChinese to "중국어(광둥어, 번체, 간체)",
+    UiTextKey.OfflineLangEnglishNote to "모든 오프라인 언어에 필요",
+    UiTextKey.OfflinePackSize to "약 {size}MB",
+    UiTextKey.OfflinePackDownload to "다운로드",
+    UiTextKey.OfflinePackDownloading to "다운로드 중…",
+    UiTextKey.OfflinePackWaitingWifi to "Wi-Fi 대기 중",
+    UiTextKey.OfflinePackDownloaded to "다운로드됨",
+    UiTextKey.OfflinePackFailed to "다운로드 실패",
+    UiTextKey.OfflinePackDeleteTitle to "{language}을(를) 삭제할까요?",
+    UiTextKey.OfflinePackDeleteMessage to "나중에 다시 다운로드할 수 있습니다.",
+    UiTextKey.OfflinePackDeleteFailed to "언어를 삭제하지 못했습니다. 다시 시도해 주세요.",
+    UiTextKey.OfflineWifiOnly to "Wi-Fi에서만 다운로드",
+    UiTextKey.OfflineCantoneseNote to "오프라인에서는 광둥어가 광둥어 문어가 아닌 홍콩 글자체의 표준 중국어 문어로 번역됩니다.",
+    UiTextKey.OfflineByGoogle to "Google 오프라인 번역",
+    UiTextKey.OfflineNeedsInternet to "인터넷 필요",
+    UiTextKey.OfflinePackMissing to "이 언어 조합을 인터넷 없이 번역하려면 '오프라인 언어'에서 필요한 언어를 다운로드하세요.",
+    UiTextKey.OfflineNeedSourceLanguage to "오프라인에서는 원본 언어를 선택해 주세요.",
+    UiTextKey.OfflineLanguageNotAvailable to "오프라인에서는 영어, 중국어, 일본어만 번역할 수 있습니다.",
+    UiTextKey.OfflineTranslationFailed to "오프라인 번역에 실패했습니다. 다시 시도해 주세요.",
+    UiTextKey.HelpOfflineBody to "'설정 > 오프라인 언어'에서 언어를 다운로드하면 입력한 텍스트를 인터넷 없이 번역할 수 있습니다. 오프라인 결과는 정확도가 낮고, 광둥어는 표준 중국어 문어로 " +
+        "번역됩니다. 음성 입력과 읽어 주기는 여전히 인터넷이 필요합니다. Google 오프라인 번역.",
+    UiTextKey.OfflineWifiOnlyActiveNote to "이미 시작된 다운로드는 기존 설정을 유지하며, 변경 사항은 새 다운로드부터 적용됩니다.",
 )

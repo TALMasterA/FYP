@@ -91,6 +91,7 @@ Big decisions are ADRs in [docs/adr/](docs/adr/README.md). To change one, write 
 | [0006](docs/adr/0006-roborazzi-screenshot-tests.md) | Roborazzi JVM screenshot tests | Every UI change can be seen without an emulator |
 | [0007](docs/adr/0007-materialkolor-seed-color-scheme.md) | Colour roles built from each palette seed (MaterialKolor) | All 11 palettes pass WCAG contrast |
 | [0008](docs/adr/0008-client-only-review-state.md) | Review (SM-2) state on the client, in `user_stats` | No new paid calls and no backend deploy |
+| [0009](docs/adr/0009-on-device-translation-offline-fallback.md) | Offline translation on the phone (ML Kit), OpenccJava for Chinese scripts | Free, no usage limit, packs downloaded on demand; Azure stays the main engine |
 
 Smaller decisions are in the "Decisions" parts of [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -127,7 +128,7 @@ Backend callables are created through `functionWrappers.ts`, so App Check stays 
 cd fyp-backend/functions && npm ci && npm run lint && npm run build && npm run test:coverage -- --runInBand
 ```
 
-- **Android:** 221 test suites, 2,335 unit tests (from the latest `testDebugUnitTest` report, including 68 Roborazzi screenshot tests that CI checks against the saved images). Kover line coverage was 82.93% when last measured on 2026-11-28 (35% CI floor, non-blocking).
+- **Android:** 229 test suites, 2,397 unit tests, including 74 Roborazzi screenshot tests that CI checks against the saved images (see [TEST_COVERAGE.md](docs/TEST_COVERAGE.md)). Kover line coverage was 82.93% when last measured on 2026-11-28 (35% CI floor, non-blocking).
 - **Backend:** 18 Jest suites, 218 tests plus 8 Firestore emulator cases.
 - **CI (`ci.yml`)** runs the Android tests with the screenshot check, Detekt, the debug APK build, and the backend lint, build, Jest coverage (90/78/90/90 threshold) and Firestore emulator tests. Pull requests build with the mock Firebase config. **CodeQL (`codeql.yml`)** runs semantic analysis when enabled.
 - Screenshot tests use Roborazzi with Robolectric, so no emulator is needed ([ADR 0006](docs/adr/0006-roborazzi-screenshot-tests.md)). The tests are in `app/src/test/java/com/translator/TalknLearn/screenshots/` and the images in `app/src/test/screenshots/`.
@@ -148,7 +149,8 @@ The FYP has been graded. The current work is portfolio polish: the redesign plus
 - **Known problems** (each one is tracked in the roadmap):
   - Error details that come straight from a service with no matching key (for example the AI server's own message) are still shown in English.
   - The mic cannot be stopped mid-recognition; it stops by itself at the end of speech.
-  - Only 8 screens have a 200% font screenshot; the others need a check on a device.
+  - Only 9 screens have a 200% font screenshot; the others need a check on a device.
+  - Offline translation: ML Kit gives no download progress, size or cancel, and offline quality is lower than Azure (it translates through English).
 - **Cleanup pass (merged in #139):** tests that only checked copies of app logic, the unused OkHttp client, 16 unused UI text keys and four old docs are removed, CI now runs the screenshot check, and this README is reorganised for visitors. See the [roadmap](docs/ROADMAP.md) "Cleanup pass".
 - **Cleanup follow-up (merged in #143).** The rate limiter's persisted scope names have a regression test. The privacy and screenshot testing docs reflect the current cleanup targets and CI settings.
 - **Review card fix (merged in #150).** After a grade, the next flashcard no longer shows its answer for a moment while it turns back to the question.
@@ -157,8 +159,9 @@ The FYP has been graded. The current work is portfolio polish: the redesign plus
 - **mockito-core 5.23.0 (merged in #166).** The version catalog now pins the mockito-core that mockito-kotlin 6.4.0 uses (issue #165).
 - **Saving GitHub Actions minutes (16 Dec 2026).** The account is close to its monthly Actions minutes, so agents follow the rules in [AGENTS.md §5](AGENTS.md): one PR per round, test locally before pushing, `[skip ci]` on docs-only commits.
 - **Offline and photo translation plan (merged in #168).** The FYP observer suggested translation without internet and Google Lens-style photo translation. The plan is in [docs/OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md](docs/OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md): on-device ML Kit translation as the offline fallback (text only; English, Chinese and Japanese packs that users download or delete), OpenCC for Hong Kong and Taiwan characters, and a photo screen that draws each translation over its original text. Nothing is built yet. The owner agreed with all ten recommended answers in the plan's §7 on 2026-12-19.
+- **Offline text translation, Round 1 (merged in #169).** With no internet, typed text is translated on the phone by Google ML Kit, and Azure network errors fall back to it too ([ADR 0009](docs/adr/0009-on-device-translation-offline-fallback.md)). Settings > Offline languages downloads and deletes the English, Chinese and Japanese packs (Wi-Fi only by default). OpenCC gives Hong Kong and Taiwan characters; offline Cantonese is standard written Chinese. Speech, listening and live conversation say "Needs internet". Offline results show "Offline translation by Google" and are saved to history with `engine: "on_device"` (no rules change). The phone checks in the plan ("Round 1 as built") are still to do.
 - **In progress:** nothing on `main`. Open work is in draft pull requests on GitHub.
-- **Next:** Round 1 (offline text translation) and Round 2 (photo overlay) of the [offline and photo translation plan](docs/OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md#5-build-order-small-batched-prs), then 3.2.0. Also: release 3.1.1 on Google Play once both history indexes show "Enabled" ([release checklist](docs/GOOGLE_PLAY_RELEASE_CHECKLIST.md)). Two cleanup items need a local Android build: merging the "Profile" and "My profile" screens, and shrinking the old Detekt baseline. After that, the "Later" items in the [roadmap](docs/ROADMAP.md) (they need a backend deploy or paid calls, so only with the owner's approval).
+- **Next:** try Round 1 on a phone (the checks in the [plan](docs/OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md#round-1-as-built-169)), then Round 2 (photo overlay), then 3.2.0. Also: release 3.1.1 on Google Play once both history indexes show "Enabled" ([release checklist](docs/GOOGLE_PLAY_RELEASE_CHECKLIST.md)). Two cleanup items need a local Android build: merging the "Profile" and "My profile" screens, and shrinking the old Detekt baseline. After that, the "Later" items in the [roadmap](docs/ROADMAP.md) (they need a backend deploy or paid calls, so only with the owner's approval).
 
 Dependency maintenance keeps the current Android Gradle plugin, SDK and Kotlin versions. The backend uses Firebase Admin 14 with its modular imports, and Jest uses Node VM modules for the SDK's ESM dependencies. See [AGENTS.md](AGENTS.md) for the Android upgrade boundary.
 

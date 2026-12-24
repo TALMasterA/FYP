@@ -16,5 +16,11 @@ data class TranslationRecord(
     val sessionId: String = "",      // same for all items in one continuous session
     val speaker: String? = null,        // "A" or "B" for continuous
     val direction: String? = null,      // e.g. "A_to_B", "B_to_A"
-    val sequence: Long? = null          // index inside one session if needed
-)
+    val sequence: Long? = null,         // index inside one session if needed
+    val engine: String? = null,         // "on_device" for an offline (ML Kit) translation; null for Azure
+) {
+    companion object {
+        /** [engine] of a translation done on the phone without internet (ADR 0009). */
+        const val ENGINE_ON_DEVICE = "on_device"
+    }
+}

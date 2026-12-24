@@ -31,6 +31,10 @@ datastorePreferences = "1.1.1"
 preference = "1.2.1"
 kotlinxSerializationJson = "1.8.1"
 mlkitTextRecognition = "16.0.1"
+# On-device translation for offline use (ADR 0009). Java library, no Kotlin metadata.
+mlkitTranslate = "17.0.3"
+# Simplified <-> Traditional Chinese (OpenCC dictionaries), pure Java 8, no dependencies (ADR 0009).
+openccJava = "1.6.1"
 cameraX = "1.3.4"
 coreSplashscreen = "1.2.0"
 securityCrypto = "1.1.0"
@@ -92,6 +96,8 @@ mlkit-text-recognition = { group = "com.google.mlkit", name = "text-recognition"
 mlkit-text-recognition-chinese = { group = "com.google.mlkit", name = "text-recognition-chinese", version.ref = "mlkitTextRecognition" }
 mlkit-text-recognition-japanese = { group = "com.google.mlkit", name = "text-recognition-japanese", version.ref = "mlkitTextRecognition" }
 mlkit-text-recognition-korean = { group = "com.google.mlkit", name = "text-recognition-korean", version.ref = "mlkitTextRecognition" }
+mlkit-translate = { group = "com.google.mlkit", name = "translate", version.ref = "mlkitTranslate" }
+opencc-java = { group = "io.github.laisuk", name = "openccjava", version.ref = "openccJava" }
 androidx-camera-camera2 = { group = "androidx.camera", name = "camera-camera2", version.ref = "cameraX" }
 androidx-camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycle", version.ref = "cameraX" }
 androidx-camera-view = { group = "androidx.camera", name = "camera-view", version.ref = "cameraX" }

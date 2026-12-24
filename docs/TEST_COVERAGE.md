@@ -21,7 +21,9 @@ Measured on 2026-11-28 HKT. Baseline `13d37d3d4c84590fc56429782d159ec890f92df6`.
 | Backend lines | 94.85% | 95.61% |
 | Firestore emulator | No executed suite | 5 passed |
 
-**Current Android count (2026-12-14, Review card fix #150).** `testDebugUnitTest` has **221 suites and 2,335 tests** (CI green on the PR head; 2,335 `@Test` methods in 221 files). New: `ReviewViewModelTest` gains `each shown card gets a new shownCount, also the same word after Again`. No screenshot changed.
+**Current Android count (2026-12-24, offline translation Round 1 #169 + Wi-Fi queue fix #170).** `testDebugUnitTest` reports **229 suites and 2,397 tests** (2,335 + 62), with 0 failures, 0 errors and 0 skipped, run with `-Proborazzi.test.verify=true`. New: `HybridTranslationRepositoryTest` (19), `LanguagePackRepositoryTest` (12), `ChineseScriptConverterTest` (6, real OpenccJava dictionaries), `OfflineLanguageTest` (4), `OfflineScriptDetectorTest` (4), `FirebaseTranslationNetworkFailureTest` (4), `OfflineLanguagesViewModelTest` (7), and 6 new screenshots (`OfflineLanguagesScreenshotTest`: `offline_languages_light`, `offline_languages_states_dark`, `offline_languages_wifi_wait_light`, `font200_offline_languages`; `TranslateScreenshotTest`: `translate_offline_result_light`, `translate_offline_pack_dark`), so 74 screenshot tests. `settings_light`, `settings_dark` and `font200_settings` were re-recorded for the new Offline languages row.
+
+**Previous Android count (2026-12-14, Review card fix #150).** `testDebugUnitTest` has **221 suites and 2,335 tests** (CI green on the PR head; 2,335 `@Test` methods in 221 files). New: `ReviewViewModelTest` gains `each shown card gets a new shownCount, also the same word after Again`. No screenshot changed.
 
 **Previous Android count (2026-12-11, cleanup follow-up #143).** `testDebugUnitTest` reports **221 suites and 2,334 tests**, with 0 failures, 0 errors and 0 skipped. `PersistentRateLimiterTest` checks the four production scope names stored on devices. CI verifies the 68 screenshot tests with `-Proborazzi.test.verify=true`.
 

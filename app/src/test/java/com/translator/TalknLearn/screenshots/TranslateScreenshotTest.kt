@@ -59,6 +59,24 @@ class TranslateScreenshotTest {
     @Test
     fun translateRecentLight() = capture("translate_recent_light", darkTheme = false) { Body(withRecent) }
 
+    // Offline (Round 1 of offline translation): speech off with "Needs internet",
+    // a phone result with Google's label, and the missing-pack card.
+    private val offlineResult = withResult.copy(isOnline = false, isOnDeviceResult = true)
+
+    private val offlineNeedsPack = base.copy(
+        sourceText = "Where is the station?",
+        isOnline = false,
+        needsOfflinePacks = true,
+    )
+
+    @Test
+    fun translateOfflineResultLight() =
+        capture("translate_offline_result_light", darkTheme = false) { Body(offlineResult) }
+
+    @Test
+    fun translateOfflineNeedsPackDark() =
+        capture("translate_offline_pack_dark", darkTheme = true) { Body(offlineNeedsPack) }
+
     @Test
     fun translateResultLargeFont() = capture("font200_translate", darkTheme = false) { LargeFont { Body(withResult) } }
 

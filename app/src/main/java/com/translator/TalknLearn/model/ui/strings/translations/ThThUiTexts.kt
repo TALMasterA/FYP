@@ -1121,4 +1121,35 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ErrTtsNoText to "ไม่มีข้อความให้อ่าน",
 
     // Extended Error Messages
+
+
+    // Offline translation (ADR 0009)
+    UiTextKey.OfflineLanguagesTitle to "ภาษาออฟไลน์",
+    UiTextKey.OfflineLanguagesRowDesc to "แปลข้อความที่พิมพ์โดยไม่ใช้อินเทอร์เน็ต",
+    UiTextKey.OfflineLanguagesIntro to "ดาวน์โหลดภาษาเพื่อแปลข้อความที่พิมพ์โดยไม่ใช้อินเทอร์เน็ต " +
+        "เสียงพูดและการอ่านออกเสียงยังต้องใช้อินเทอร์เน็ต",
+    UiTextKey.OfflineLangChinese to "จีน (กวางตุ้ง ตัวเต็ม ตัวย่อ)",
+    UiTextKey.OfflineLangEnglishNote to "จำเป็นสำหรับทุกภาษาออฟไลน์",
+    UiTextKey.OfflinePackSize to "ประมาณ {size} MB",
+    UiTextKey.OfflinePackDownload to "ดาวน์โหลด",
+    UiTextKey.OfflinePackDownloading to "กำลังดาวน์โหลด…",
+    UiTextKey.OfflinePackWaitingWifi to "กำลังรอ Wi-Fi",
+    UiTextKey.OfflinePackDownloaded to "ดาวน์โหลดแล้ว",
+    UiTextKey.OfflinePackFailed to "ดาวน์โหลดไม่สำเร็จ",
+    UiTextKey.OfflinePackDeleteTitle to "ลบ{language}ไหม",
+    UiTextKey.OfflinePackDeleteMessage to "คุณดาวน์โหลดอีกครั้งได้ภายหลัง",
+    UiTextKey.OfflinePackDeleteFailed to "ลบภาษาไม่ได้ โปรดลองอีกครั้ง",
+    UiTextKey.OfflineWifiOnly to "ดาวน์โหลดผ่าน Wi-Fi เท่านั้น",
+    UiTextKey.OfflineCantoneseNote to "เมื่อไม่มีอินเทอร์เน็ต ภาษากวางตุ้งจะได้เป็นภาษาจีนเขียนมาตรฐานด้วยตัวอักษรแบบฮ่องกง " +
+        "ไม่ใช่ภาษากวางตุ้งแบบเขียน",
+    UiTextKey.OfflineByGoogle to "การแปลออฟไลน์โดย Google",
+    UiTextKey.OfflineNeedsInternet to "ต้องใช้อินเทอร์เน็ต",
+    UiTextKey.OfflinePackMissing to "หากต้องการแปลคู่ภาษานี้โดยไม่ใช้อินเทอร์เน็ต ให้ดาวน์โหลดภาษาในภาษาออฟไลน์",
+    UiTextKey.OfflineNeedSourceLanguage to "เมื่อไม่มีอินเทอร์เน็ต โปรดเลือกภาษาต้นทาง",
+    UiTextKey.OfflineLanguageNotAvailable to "เมื่อไม่มีอินเทอร์เน็ต แปลได้เฉพาะภาษาอังกฤษ จีน และญี่ปุ่น",
+    UiTextKey.OfflineTranslationFailed to "แปลออฟไลน์ไม่สำเร็จ โปรดลองอีกครั้ง",
+    UiTextKey.HelpOfflineBody to "ข้อความที่พิมพ์แปลได้โดยไม่ใช้อินเทอร์เน็ตเมื่อดาวน์โหลดภาษาใน การตั้งค่า > ภาษาออฟไลน์ " +
+        "ผลแปลออฟไลน์แม่นยำน้อยกว่า และภาษากวางตุ้งจะได้เป็นภาษาจีนเขียนมาตรฐาน " +
+        "เสียงพูดและการอ่านออกเสียงยังต้องใช้อินเทอร์เน็ต การแปลออฟไลน์โดย Google",
+    UiTextKey.OfflineWifiOnlyActiveNote to "การดาวน์โหลดที่เริ่มไปแล้วจะใช้การตั้งค่าเดิม การเปลี่ยนแปลงจะมีผลกับการดาวน์โหลดใหม่",
 )

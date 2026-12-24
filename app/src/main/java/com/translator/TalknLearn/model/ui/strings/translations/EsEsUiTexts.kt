@@ -1126,4 +1126,36 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ErrTtsNoText to "No hay texto para leer.",
 
     // Extended Error Messages
+
+
+    // Offline translation (ADR 0009)
+    UiTextKey.OfflineLanguagesTitle to "Idiomas sin conexión",
+    UiTextKey.OfflineLanguagesRowDesc to "Traduce texto escrito sin internet",
+    UiTextKey.OfflineLanguagesIntro to "Descarga un idioma para traducir texto escrito sin internet. La voz y la lectura en voz " +
+        "alta siguen necesitando internet.",
+    UiTextKey.OfflineLangChinese to "Chino (cantonés, tradicional, simplificado)",
+    UiTextKey.OfflineLangEnglishNote to "Necesario para todos los idiomas sin conexión",
+    UiTextKey.OfflinePackSize to "Unos {size} MB",
+    UiTextKey.OfflinePackDownload to "Descargar",
+    UiTextKey.OfflinePackDownloading to "Descargando…",
+    UiTextKey.OfflinePackWaitingWifi to "Esperando Wi-Fi",
+    UiTextKey.OfflinePackDownloaded to "Descargado",
+    UiTextKey.OfflinePackFailed to "Error en la descarga",
+    UiTextKey.OfflinePackDeleteTitle to "¿Eliminar {language}?",
+    UiTextKey.OfflinePackDeleteMessage to "Puedes volver a descargarlo más tarde.",
+    UiTextKey.OfflinePackDeleteFailed to "No se pudo eliminar el idioma. Inténtalo de nuevo.",
+    UiTextKey.OfflineWifiOnly to "Descargar solo con Wi-Fi",
+    UiTextKey.OfflineCantoneseNote to "Sin internet, el cantonés da chino escrito estándar con caracteres de Hong Kong, no " +
+        "cantonés escrito.",
+    UiTextKey.OfflineByGoogle to "Traducción sin conexión de Google",
+    UiTextKey.OfflineNeedsInternet to "Necesita internet",
+    UiTextKey.OfflinePackMissing to "Para traducir este par sin internet, descarga sus idiomas en Idiomas sin conexión.",
+    UiTextKey.OfflineNeedSourceLanguage to "Sin internet, elige el idioma de origen.",
+    UiTextKey.OfflineLanguageNotAvailable to "Sin internet, solo se pueden traducir inglés, chino y japonés.",
+    UiTextKey.OfflineTranslationFailed to "La traducción sin conexión falló. Inténtalo de nuevo.",
+    UiTextKey.HelpOfflineBody to "El texto escrito se puede traducir sin internet cuando descargas sus idiomas en Ajustes > " +
+        "Idiomas sin conexión. Los resultados sin conexión son menos precisos y el cantonés da " +
+        "chino escrito estándar. La voz y la lectura en voz alta siguen necesitando internet. " +
+        "Traducción sin conexión de Google.",
+    UiTextKey.OfflineWifiOnlyActiveNote to "Las descargas ya iniciadas conservan su ajuste; los cambios se aplican a las nuevas descargas.",
 )

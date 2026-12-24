@@ -1124,4 +1124,37 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.ErrTtsNoText to "Nessun testo da leggere.",
 
     // Extended Error Messages
+
+
+    // Offline translation (ADR 0009)
+    UiTextKey.OfflineLanguagesTitle to "Lingue offline",
+    UiTextKey.OfflineLanguagesRowDesc to "Traduci il testo digitato senza internet",
+    UiTextKey.OfflineLanguagesIntro to "Scarica una lingua per tradurre il testo digitato senza internet. Voce e lettura ad alta " +
+        "voce richiedono ancora internet.",
+    UiTextKey.OfflineLangChinese to "Cinese (cantonese, tradizionale, semplificato)",
+    UiTextKey.OfflineLangEnglishNote to "Necessaria per tutte le lingue offline",
+    UiTextKey.OfflinePackSize to "Circa {size} MB",
+    UiTextKey.OfflinePackDownload to "Scarica",
+    UiTextKey.OfflinePackDownloading to "Download in corso…",
+    UiTextKey.OfflinePackWaitingWifi to "In attesa del Wi-Fi",
+    UiTextKey.OfflinePackDownloaded to "Scaricata",
+    UiTextKey.OfflinePackFailed to "Download non riuscito",
+    UiTextKey.OfflinePackDeleteTitle to "Eliminare {language}?",
+    UiTextKey.OfflinePackDeleteMessage to "Potrai scaricarla di nuovo in seguito.",
+    UiTextKey.OfflinePackDeleteFailed to "Impossibile eliminare la lingua. Riprova.",
+    UiTextKey.OfflineWifiOnly to "Scarica solo con Wi-Fi",
+    UiTextKey.OfflineCantoneseNote to "Senza internet, il cantonese produce cinese scritto standard con i caratteri di Hong " +
+        "Kong, non cantonese scritto.",
+    UiTextKey.OfflineByGoogle to "Traduzione offline di Google",
+    UiTextKey.OfflineNeedsInternet to "Richiede internet",
+    UiTextKey.OfflinePackMissing to "Per tradurre questa coppia senza internet, scarica le sue lingue in Lingue offline.",
+    UiTextKey.OfflineNeedSourceLanguage to "Senza internet, scegli la lingua di partenza.",
+    UiTextKey.OfflineLanguageNotAvailable to "Senza internet si possono tradurre solo inglese, cinese e giapponese.",
+    UiTextKey.OfflineTranslationFailed to "Traduzione offline non riuscita. Riprova.",
+    UiTextKey.HelpOfflineBody to "Il testo digitato può essere tradotto senza internet dopo aver scaricato le sue lingue in " +
+        "Impostazioni > Lingue offline. I risultati offline sono meno precisi e il cantonese " +
+        "produce cinese scritto standard. Voce e lettura ad alta voce richiedono ancora internet. " +
+        "Traduzione offline di Google.",
+    UiTextKey.OfflineWifiOnlyActiveNote to "I download già avviati mantengono la loro impostazione; " +
+        "le modifiche valgono per i nuovi download.",
 )

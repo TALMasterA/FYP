@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.MicOff
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -48,6 +49,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.translator.TalknLearn.core.StandardScreenScaffold
 import com.translator.TalknLearn.core.UiConstants
+import com.translator.TalknLearn.core.rememberConnectivityState
 import com.translator.TalknLearn.core.rememberHapticFeedback
 import com.translator.TalknLearn.core.rememberMicrophonePermissionGate
 import com.translator.TalknLearn.core.rememberUiTextFunctions
@@ -72,6 +74,7 @@ fun SpeechRecognitionScreen(
     appLanguageState: AppLanguageState,
     onBack: () -> Unit,
     onOpenConversation: (() -> Unit)? = null,
+    onOpenOfflineLanguages: () -> Unit = {},
 ) {
     val viewModel: SpeechViewModel = hiltViewModel()
     val tools: TranslateToolsViewModel = hiltViewModel()
@@ -106,9 +109,7 @@ fun SpeechRecognitionScreen(
     if (capture.showCamera) return // the camera fills the screen
 
     var showInfoDialog by remember { mutableStateOf(false) }
-    if (showInfoDialog) {
-        SpeechInfoDialog(t = t, onDismiss = { showInfoDialog = false })
-    }
+    if (showInfoDialog) SpeechInfoDialog(t = t, onDismiss = { showInfoDialog = false })
 
     val bodyState = TranslateBodyState(
         sourceLanguage = languages.source,
@@ -123,6 +124,9 @@ fun SpeechRecognitionScreen(
         canSave = languages.knownSource != null && !isSaving,
         autoTranslate = autoTranslate,
         recent = recent,
+        isOnline = rememberConnectivityState().value,
+        isOnDeviceResult = viewModel.isOnDeviceResult,
+        needsOfflinePacks = viewModel.needsOfflinePacks,
     )
     val platform = TranslatePlatform(
         click = haptic::click,
@@ -132,7 +136,7 @@ fun SpeechRecognitionScreen(
     val baseActions =
         translateBodyActions(viewModel, tools, languages, supportedLanguages, capture, platform, sender::start)
     val onMic = rememberMicrophonePermissionGate(onGranted = baseActions.onMic)
-    val actions = baseActions.copy(onMic = onMic)
+    val actions = baseActions.copy(onMic = onMic, onOpenOfflineLanguages = onOpenOfflineLanguages)
 
     SpeechScreenScaffold(
         t = t,
@@ -143,6 +147,7 @@ fun SpeechRecognitionScreen(
         },
         onInfo = { showInfoDialog = true },
         onOpenConversation = onOpenConversation,
+        isOnline = bodyState.isOnline,
         statusLines = listOfNotNull(capture.errorMessage, viewModel.statusMessage?.resolve(t)) +
             viewModel.ttsStatus?.resolve(t).orEmpty(),
     ) {
@@ -159,6 +164,7 @@ fun SpeechRecognitionScreen(
 
 /** The Translate screen frame: top bar, body, conversation link and status lines. */
 @OptIn(ExperimentalMaterial3Api::class)
+@Suppress("LongParameterList") // a stateless frame: every slot and callback is a parameter
 @Composable
 private fun SpeechScreenScaffold(
     t: (UiTextKey) -> String,
@@ -166,6 +172,7 @@ private fun SpeechScreenScaffold(
     onRefresh: () -> Unit,
     onInfo: () -> Unit,
     onOpenConversation: (() -> Unit)?,
+    isOnline: Boolean,
     statusLines: List<String>,
     body: @Composable ColumnScope.() -> Unit,
 ) {
@@ -195,8 +202,15 @@ private fun SpeechScreenScaffold(
             body()
 
             if (onOpenConversation != null) {
-                OutlinedButton(onClick = onOpenConversation, modifier = Modifier.fillMaxWidth()) {
-                    Text(t(UiTextKey.SpeechSwitchToConversation))
+                // Live conversation is speech, so it needs internet (plan §2.1).
+                OutlinedButton(onClick = onOpenConversation, enabled = isOnline, modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        if (isOnline) {
+                            t(UiTextKey.SpeechSwitchToConversation)
+                        } else {
+                            "${t(UiTextKey.SpeechSwitchToConversation)} (${t(UiTextKey.OfflineNeedsInternet)})"
+                        }
+                    )
                 }
             }
 
@@ -219,6 +233,10 @@ data class TranslateBodyState(
     val canSave: Boolean = false,
     val autoTranslate: Boolean = true,
     val recent: List<TranslationRecord> = emptyList(),
+    /** False offline: speech and listening are off, typed text is translated on the phone. */
+    val isOnline: Boolean = true,
+    val isOnDeviceResult: Boolean = false,
+    val needsOfflinePacks: Boolean = false,
 )
 
 /** The Translate body's callbacks. */
@@ -235,6 +253,7 @@ data class TranslateBodyActions(
     val onTranslate: () -> Unit = {},
     val result: TranslationResultActions = TranslationResultActions(),
     val onOpenRecent: (TranslationRecord) -> Unit = {},
+    val onOpenOfflineLanguages: () -> Unit = {},
 )
 
 /**
@@ -274,6 +293,7 @@ internal fun TranslateBody(
 
         CaptureButtons(
             recognizePhase = state.recognizePhase,
+            isOnline = state.isOnline,
             t = t,
             onMic = actions.onMic,
             onCamera = actions.onCamera,
@@ -291,6 +311,7 @@ internal fun TranslateBody(
             isTtsRunning = state.isTtsRunning,
             onCopy = actions.onCopySource,
             onSpeak = actions.onSpeakSource,
+            isOnline = state.isOnline,
         )
 
         Button(
@@ -301,6 +322,10 @@ internal fun TranslateBody(
             Text(t(UiTextKey.TranslateButton))
         }
 
+        if (state.needsOfflinePacks) {
+            OfflinePacksHint(t = t, onOpenOfflineLanguages = actions.onOpenOfflineLanguages)
+        }
+
         if (state.translatedText.isNotBlank()) {
             TranslationResultCard(
                 text = state.translatedText,
@@ -309,6 +334,8 @@ internal fun TranslateBody(
                 canSave = state.canSave,
                 actions = actions.result,
                 modifier = Modifier.bringIntoViewRequester(bringIntoViewRequester),
+                isOnline = state.isOnline,
+                isOnDevice = state.isOnDeviceResult,
             )
         } else if (state.recent.isNotEmpty()) {
             RecentTranslationsSection(records = state.recent, t = t, onOpen = actions.onOpenRecent)
@@ -320,6 +347,7 @@ internal fun TranslateBody(
 @Composable
 private fun CaptureButtons(
     recognizePhase: RecognizePhase,
+    isOnline: Boolean,
     t: (UiTextKey) -> String,
     onMic: () -> Unit,
     onCamera: () -> Unit,
@@ -330,9 +358,10 @@ private fun CaptureButtons(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(AppSpacing.medium),
     ) {
+        // Speech needs internet (Azure); offline the button says so instead of failing later.
         Button(
             onClick = onMic,
-            enabled = !isRecognizing,
+            enabled = !isRecognizing && isOnline,
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(vertical = 14.dp),
             // Azure's one-shot recognition has no stop call, so the button is
@@ -348,12 +377,15 @@ private fun CaptureButtons(
             },
         ) {
             Icon(
-                imageVector = Icons.Filled.Mic,
+                imageVector = if (isOnline) Icons.Filled.Mic else Icons.Filled.MicOff,
                 contentDescription = if (isListening) null else t(UiTextKey.AzureRecognizeButton),
             )
             if (isListening) {
                 Spacer(modifier = Modifier.width(AppSpacing.small))
                 Text(text = t(UiTextKey.SpeechListeningLabel))
+            } else if (!isOnline) {
+                Spacer(modifier = Modifier.width(AppSpacing.small))
+                Text(text = t(UiTextKey.OfflineNeedsInternet))
             }
         }
 

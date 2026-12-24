@@ -10,6 +10,8 @@ import com.translator.TalknLearn.data.cloud.TranslationCache
 import com.translator.TalknLearn.model.SpeechResult
 import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.utils.ErrorMessageMapper
+import java.io.IOException
+import java.util.concurrent.TimeoutException
 import javax.inject.Inject
 
 /**
@@ -69,6 +71,22 @@ class FirebaseTranslationRepository @Inject constructor(
     }
 
     /**
+     * True when Azure could not be reached, timed out or was busy, so the
+     * phone may translate instead (plan §2.5). Invalid input, sign-in and
+     * unsupported-language errors are not: they are real errors to show.
+     */
+    internal fun isNetworkOrBusyFailure(error: Throwable, key: UiTextKey): Boolean {
+        if (key in NETWORK_OR_BUSY_KEYS) return true
+        return generateSequence(error) { it.cause }.take(MAX_CAUSE_DEPTH).any { cause ->
+            when (cause) {
+                is FirebaseFunctionsException -> cause.code in NETWORK_OR_BUSY_CODES
+                is IOException, is TimeoutException -> true
+                else -> false
+            }
+        }
+    }
+
+    /**
      * Translates text from one language to another.
      * Checks cache first to avoid unnecessary API calls.
      *
@@ -118,7 +136,8 @@ class FirebaseTranslationRepository @Inject constructor(
                 detectedScore = result.detectedScore
             )
         } catch (e: Exception) {
-            SpeechResult.Error(ErrorMessageMapper.translationErrorKey(e.message.orEmpty()))
+            val key = ErrorMessageMapper.translationErrorKey(e.message.orEmpty())
+            SpeechResult.Error(key).copy(networkFailure = isNetworkOrBusyFailure(e, key))
         }
     }
 
@@ -230,5 +249,21 @@ class FirebaseTranslationRepository @Inject constructor(
             }
             null
         }
+    }
+
+    private companion object {
+        const val MAX_CAUSE_DEPTH = 5
+
+        val NETWORK_OR_BUSY_KEYS = setOf(
+            UiTextKey.ErrNetworkFailed,
+            UiTextKey.ErrTranslationTimedOut,
+            UiTextKey.ErrServiceBusy,
+        )
+
+        val NETWORK_OR_BUSY_CODES = setOf(
+            FirebaseFunctionsException.Code.UNAVAILABLE,
+            FirebaseFunctionsException.Code.DEADLINE_EXCEEDED,
+            FirebaseFunctionsException.Code.RESOURCE_EXHAUSTED,
+        )
     }
 }

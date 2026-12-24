@@ -932,3 +932,17 @@ The following components cannot be unit tested due to Android framework dependen
 3. **Cancellation is not an error:** a new `refreshSheetMetaForClusters` cancels the running `sheetMetaJob`. Any `catch (e: Exception)` around a suspend call must first `catch (ce: CancellationException) { throw ce }`, or a replaced load reports "Load failed" and writes a partial result. `FirestoreHistoryRepository.getLanguageCounts` and its fallback `rebuildLanguageCountsCache` rethrow it too, so a cancel never publishes empty counts.
 
 **Guard:** `LearningViewModelTest` (`cards appear when another screen loads the shared counts later`, `manual refresh that replaces a running metadata load shows no error`), `WordBankViewModelTest` (`clusters appear when another screen loads the shared counts later`).
+
+## 48. Offline Translation — Azure First, Phone as Fallback
+
+**Invariant:** `HybridTranslationRepository` is the only `TranslationRepository` the app binds (`provideTranslationRepository` in `data/di/DaggerModule.kt`). Azure stays the main engine; the phone (ML Kit, ADR 0009) translates only when the phone is offline or Azure cannot be reached.
+
+1. **Online:** Azure, through the wrapped `FirebaseTranslationRepository` (its 30-day `TranslationCache` first). Only an error with `SpeechResult.Error.networkFailure` (no network, timeout, `UNAVAILABLE`, `DEADLINE_EXCEEDED`, `RESOURCE_EXHAUSTED`, an `IOException` in the cause chain) falls back to the phone. Invalid input, sign-in and unsupported-language errors are shown as they are, so real bugs stay visible.
+2. **Offline** (`ConnectivityMonitor.isOnline`, which needs `NET_CAPABILITY_VALIDATED`): a saved Azure result first, then the phone. Azure is not called, so there is no 90-second wait for its retries.
+3. **Never cache phone results** in `TranslationCache`: a weaker offline result would otherwise come back for 30 days, also online.
+4. **Packs are per phone.** `LanguagePackRepository` reads them from ML Kit; nothing about packs goes to Firestore or DataStore. English is needed for every pair (ML Kit pivots through it), so it is downloaded with the first language and never offered for deletion. Wi-Fi-only requests started off Wi-Fi wait in `LanguagePackRepository`'s app-managed queue until Wi-Fi connects or the switch turns off; in-flight ML Kit requests keep their start condition in `PendingPackDownload`.
+5. **Chinese:** one `zh` pack serves zh-HK, zh-TW and zh-CN. `ChineseScriptConverter` (OpenccJava) gives the model Simplified input and turns its output into the target script; between Chinese variants only the script changes, with no pack.
+6. **History:** an offline result is saved with `engine = "on_device"` (`TranslationRecord.ENGINE_ON_DEVICE`); the history rules allow extra fields, so no rules change. Translation still needs a signed-in user offline (plan §7, decision 4).
+7. **Attribution:** an offline result shows "Offline translation by Google" (Google's rules for ML Kit translation), and so do the Offline languages screen and the Help screen.
+
+**Guard:** `HybridTranslationRepositoryTest`, `LanguagePackRepositoryTest`, `ChineseScriptConverterTest`, `FirebaseTranslationNetworkFailureTest`, `OfflineLanguagesViewModelTest`.
