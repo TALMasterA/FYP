@@ -128,7 +128,7 @@ Backend callables are created through `functionWrappers.ts`, so App Check stays 
 cd fyp-backend/functions && npm ci && npm run lint && npm run build && npm run test:coverage -- --runInBand
 ```
 
-- **Android:** 229 test suites, 2,397 unit tests, including 74 Roborazzi screenshot tests that CI checks against the saved images (counted in the source for #169 and #170; confirm with the next `testDebugUnitTest` report, see [TEST_COVERAGE.md](docs/TEST_COVERAGE.md)). Kover line coverage was 82.93% when last measured on 2026-11-28 (35% CI floor, non-blocking).
+- **Android:** 229 test suites, 2,397 unit tests, including 74 Roborazzi screenshot tests that CI checks against the saved images (see [TEST_COVERAGE.md](docs/TEST_COVERAGE.md)). Kover line coverage was 82.93% when last measured on 2026-11-28 (35% CI floor, non-blocking).
 - **Backend:** 18 Jest suites, 218 tests plus 8 Firestore emulator cases.
 - **CI (`ci.yml`)** runs the Android tests with the screenshot check, Detekt, the debug APK build, and the backend lint, build, Jest coverage (90/78/90/90 threshold) and Firestore emulator tests. Pull requests build with the mock Firebase config. **CodeQL (`codeql.yml`)** runs semantic analysis when enabled.
 - Screenshot tests use Roborazzi with Robolectric, so no emulator is needed ([ADR 0006](docs/adr/0006-roborazzi-screenshot-tests.md)). The tests are in `app/src/test/java/com/translator/TalknLearn/screenshots/` and the images in `app/src/test/screenshots/`.

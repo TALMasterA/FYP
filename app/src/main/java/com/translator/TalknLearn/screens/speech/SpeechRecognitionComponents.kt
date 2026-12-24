@@ -26,10 +26,10 @@ import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -332,7 +332,8 @@ fun OfflinePacksHint(t: (UiTextKey) -> String, onOpenOfflineLanguages: () -> Uni
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
             )
-            FilledTonalButton(onClick = onOpenOfflineLanguages) {
+            // Not a tonal button: that has the card's own colour, so it would look like plain text.
+            Button(onClick = onOpenOfflineLanguages) {
                 Text(t(UiTextKey.OfflineLanguagesTitle))
             }
         }
