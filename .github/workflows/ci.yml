@@ -11,6 +11,8 @@ jobs:
   unit-tests:
     name: Android Unit Tests
     runs-on: ubuntu-latest
+    # Caps a stuck job so it cannot use up Actions minutes (a normal run takes about 5 minutes; a cold cache longer).
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
 
@@ -21,13 +23,19 @@ jobs:
           java-version: 17
 
       - name: Cache Gradle packages
+        # Only this job saves the Gradle cache: it resolves the full app and
+        # test classpath, so the saved cache is complete. The other jobs only
+        # restore it. Before, Detekt (which finishes first) saved a partial
+        # cache under the new key, and the debug APK build on main then hung in
+        # checkDebugAarMetadata and failed (run 51638343493, 2026-12-24).
+        # v3 drops the caches saved that way.
         uses: actions/cache@v6
         with:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-v2-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', '**/*.versions.toml') }}
-          restore-keys: gradle-v2-
+          key: gradle-v3-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', '**/*.versions.toml') }}
+          restore-keys: gradle-v3-
 
       - name: Create google-services.json from secret
         env:
@@ -77,6 +85,7 @@ jobs:
   code-quality:
     name: Code Quality (Detekt)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
 
@@ -86,14 +95,14 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Cache Gradle packages
-        uses: actions/cache@v6
+      - name: Restore Gradle packages (saved by the unit test job)
+        uses: actions/cache/restore@v6
         with:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-v2-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', '**/*.versions.toml') }}
-          restore-keys: gradle-v2-
+          key: gradle-v3-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', '**/*.versions.toml') }}
+          restore-keys: gradle-v3-
 
       - name: Create google-services.json from secret
         env:
@@ -132,6 +141,7 @@ jobs:
     name: Build Debug APK
     needs: [unit-tests]
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
 
@@ -141,14 +151,14 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Cache Gradle packages
-        uses: actions/cache@v6
+      - name: Restore Gradle packages (saved by the unit test job)
+        uses: actions/cache/restore@v6
         with:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-v2-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', '**/*.versions.toml') }}
-          restore-keys: gradle-v2-
+          key: gradle-v3-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', '**/*.versions.toml') }}
+          restore-keys: gradle-v3-
 
       - name: Create google-services.json from secret
         env:
@@ -166,7 +176,8 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug
+        # --stacktrace so a Gradle failure shows where it came from.
+        run: ./gradlew assembleDebug --stacktrace
 
       - name: Macrobenchmark module assemble (non-blocking)
         # Macrobenchmark tests need a real device/emulator (no KVM on

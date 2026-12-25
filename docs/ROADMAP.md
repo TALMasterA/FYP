@@ -593,6 +593,10 @@ A review found code and docs that cost upkeep but do nothing. This pass removes 
 
 **Decision — a patch version.** There is no new feature or screen since 3.1.0, only fixes and removed code.
 
+## CI cache fix (December 2026)
+
+- **Decision — only the unit test job saves the CI Gradle cache (2026-12-25).** After #169 merged, Detekt finished first and saved a partial cache under the new key; the APK build on `main` restored it, hung in `checkDebugAarMetadata` for 14 minutes and failed. Now Detekt and the APK build use `actions/cache/restore`, the key prefix is `gradle-v3` (old caches are ignored), every job has `timeout-minutes`, and `assembleDebug` runs with `--stacktrace` so the next failure shows its cause.
+
 ## Offline and photo translation
 
 Ideas from the FYP observer. The full plan, the build order (Round 1 offline text translation, Round 2 photo overlay, then release 3.2.0) and the decisions the owner agreed on 2026-12-19 are in [OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md](OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md). Both features are client-only and add no new paid calls: offline translation runs on the phone, and the photo overlay reuses the existing `translateTexts` callable online.
