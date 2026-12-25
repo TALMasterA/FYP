@@ -1154,4 +1154,29 @@ val IdIdUiTexts: Map<UiTextKey, String> = mapOf(
         "bahasa Mandarin tulis standar. Suara dan pembacaan tetap memerlukan internet. Terjemahan " +
         "offline oleh Google.",
     UiTextKey.OfflineWifiOnlyActiveNote to "Unduhan yang sudah dimulai tetap memakai pengaturannya; perubahan berlaku untuk unduhan baru.",
+
+    // Photo translation (Round 2)
+    UiTextKey.PhotoTranslateTitle to "Terjemahan foto",
+    UiTextKey.PhotoReading to "Membaca teks…",
+    UiTextKey.PhotoTranslating to "Menerjemahkan…",
+    UiTextKey.PhotoShowTranslated to "Terjemahan",
+    UiTextKey.PhotoShowOriginal to "Asli",
+    UiTextKey.PhotoTextList to "Daftar teks",
+    UiTextKey.PhotoShowPhoto to "Tampilkan foto",
+    UiTextKey.PhotoTapHint to "Ketuk blok untuk menyalin, mendengarkan, atau menyimpannya.",
+    UiTextKey.PhotoTranslationLabel to "Terjemahan",
+    UiTextKey.PhotoUseAllText to "Gunakan semua teks di Terjemahkan",
+    UiTextKey.PhotoUseInTranslate to "Gunakan di Terjemahkan",
+    UiTextKey.PhotoSaveToHistory to "Simpan ke riwayat",
+    UiTextKey.PhotoSavedToHistory to "Disimpan ke riwayat",
+    UiTextKey.PhotoSaveFailed to "Tidak dapat menyimpan. Coba lagi.",
+    UiTextKey.PhotoSaveNeedsLanguage to "Pilih bahasa asal untuk menyimpan.",
+    UiTextKey.PhotoTranslateFailed to "Tidak dapat menerjemahkan foto ini. Coba lagi.",
+    UiTextKey.HelpPhotoBody to
+        "Ambil atau pilih foto di Terjemahkan untuk melihat " +
+        "terjemahan langsung di foto. Beralih antara Terjemahan dan " +
+        "Asli, cubit untuk memperbesar, dan ketuk blok untuk " +
+        "menyalin, mendengarkan, menyimpan, atau menggunakannya. " +
+        "Daftar teks menampilkan setiap blok sebagai teks. Teks di " +
+        "latar melengkung atau ramai mungkin tidak tertutup rapi.",
 )

@@ -1170,4 +1170,30 @@ val DeDeUiTexts: Map<UiTextKey, String> = mapOf(
         "und Kantonesisch ergibt geschriebenes Standardchinesisch. Spracheingabe und Vorlesen " +
         "brauchen weiterhin Internet. Offline-Übersetzung von Google.",
     UiTextKey.OfflineWifiOnlyActiveNote to "Bereits gestartete Downloads behalten ihre Einstellung; Änderungen gelten für neue Downloads.",
+
+    // Photo translation (Round 2)
+    UiTextKey.PhotoTranslateTitle to "Fotoübersetzung",
+    UiTextKey.PhotoReading to "Text wird gelesen…",
+    UiTextKey.PhotoTranslating to "Wird übersetzt…",
+    UiTextKey.PhotoShowTranslated to "Übersetzt",
+    UiTextKey.PhotoShowOriginal to "Original",
+    UiTextKey.PhotoTextList to "Textliste",
+    UiTextKey.PhotoShowPhoto to "Foto zeigen",
+    UiTextKey.PhotoTapHint to "Tippe auf einen Block, um ihn zu kopieren, anzuhören oder zu speichern.",
+    UiTextKey.PhotoTranslationLabel to "Übersetzung",
+    UiTextKey.PhotoUseAllText to "Gesamten Text in Übersetzen verwenden",
+    UiTextKey.PhotoUseInTranslate to "In Übersetzen verwenden",
+    UiTextKey.PhotoSaveToHistory to "Im Verlauf speichern",
+    UiTextKey.PhotoSavedToHistory to "Im Verlauf gespeichert",
+    UiTextKey.PhotoSaveFailed to "Speichern nicht möglich. Bitte versuche es erneut.",
+    UiTextKey.PhotoSaveNeedsLanguage to "Wähle die Ausgangssprache, um dies zu speichern.",
+    UiTextKey.PhotoTranslateFailed to "Dieses Foto konnte nicht übersetzt werden. Bitte versuche es erneut.",
+    UiTextKey.HelpPhotoBody to
+        "Nimm auf „Übersetzen“ ein Foto auf oder wähle eines aus, um " +
+        "die Übersetzung direkt auf dem Foto zu sehen. Wechsle " +
+        "zwischen Übersetzt und Original, zoome mit zwei Fingern und " +
+        "tippe auf einen Block, um ihn zu kopieren, anzuhören, zu " +
+        "speichern oder zu verwenden. Die Textliste zeigt jeden " +
+        "Block als Text. Text auf gebogenen oder unruhigen " +
+        "Hintergründen wird eventuell nicht sauber verdeckt.",
 )

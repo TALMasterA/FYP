@@ -1165,4 +1165,29 @@ val FrFrUiTexts: Map<UiTextKey, String> = mapOf(
         "toujours internet. Traduction hors ligne par Google.",
     UiTextKey.OfflineWifiOnlyActiveNote to "Les téléchargements déjà lancés gardent leur réglage ; " +
         "les changements s'appliquent aux nouveaux téléchargements.",
+
+    // Photo translation (Round 2)
+    UiTextKey.PhotoTranslateTitle to "Traduction de photo",
+    UiTextKey.PhotoReading to "Lecture du texte…",
+    UiTextKey.PhotoTranslating to "Traduction…",
+    UiTextKey.PhotoShowTranslated to "Traduit",
+    UiTextKey.PhotoShowOriginal to "Original",
+    UiTextKey.PhotoTextList to "Liste du texte",
+    UiTextKey.PhotoShowPhoto to "Afficher la photo",
+    UiTextKey.PhotoTapHint to "Touchez un bloc pour le copier, l’écouter ou l’enregistrer.",
+    UiTextKey.PhotoTranslationLabel to "Traduction",
+    UiTextKey.PhotoUseAllText to "Utiliser tout le texte dans Traduire",
+    UiTextKey.PhotoUseInTranslate to "Utiliser dans Traduire",
+    UiTextKey.PhotoSaveToHistory to "Enregistrer dans l’historique",
+    UiTextKey.PhotoSavedToHistory to "Enregistré dans l’historique",
+    UiTextKey.PhotoSaveFailed to "Enregistrement impossible. Veuillez réessayer.",
+    UiTextKey.PhotoSaveNeedsLanguage to "Choisissez la langue source pour enregistrer.",
+    UiTextKey.PhotoTranslateFailed to "Impossible de traduire cette photo. Veuillez réessayer.",
+    UiTextKey.HelpPhotoBody to
+        "Prenez ou choisissez une photo dans Traduire pour voir la " +
+        "traduction directement sur la photo. Passez de Traduit à " +
+        "Original, pincez pour zoomer et touchez un bloc pour le " +
+        "copier, l’écouter, l’enregistrer ou l’utiliser. La liste du " +
+        "texte affiche chaque bloc sous forme de texte. Le texte sur " +
+        "un fond courbe ou chargé peut ne pas être bien recouvert.",
 )

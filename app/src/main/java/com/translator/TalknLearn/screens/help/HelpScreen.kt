@@ -64,6 +64,7 @@ fun HelpScreen(
             HelpSection(t(UiTextKey.HelpCurrentTitle), t(UiTextKey.HelpCurrentFeatures))
             HelpSection(t(UiTextKey.HelpNotesTitle), t(UiTextKey.HelpNotes))
             HelpSection(t(UiTextKey.OfflineLanguagesTitle), t(UiTextKey.HelpOfflineBody))
+            HelpSection(t(UiTextKey.PhotoTranslateTitle), t(UiTextKey.HelpPhotoBody))
             HelpSection(t(UiTextKey.HelpPrimaryLanguageTitle), t(UiTextKey.HelpPrimaryLanguageBody))
             HelpSection(t(UiTextKey.HelpFriendSystemTitle), t(UiTextKey.HelpFriendSystemBody))
             HelpSection(t(UiTextKey.HelpProfileVisibilityTitle), t(UiTextKey.HelpProfileVisibilityBody))

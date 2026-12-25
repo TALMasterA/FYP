@@ -57,6 +57,7 @@ import com.translator.TalknLearn.domain.learning.LearningSheetsRepository
 import com.translator.TalknLearn.domain.learning.QuizGenerationRepository
 import com.translator.TalknLearn.domain.learning.QuizRepository
 import com.translator.TalknLearn.domain.learning.ReviewRepository
+import com.translator.TalknLearn.domain.ocr.RecognizeTextFromImageUseCase
 import com.translator.TalknLearn.domain.settings.SetVoiceForLanguageUseCase
 import com.translator.TalknLearn.domain.speech.DetectLanguageUseCase
 import com.translator.TalknLearn.domain.speech.RecognizeFromMicUseCase
@@ -64,6 +65,11 @@ import com.translator.TalknLearn.domain.speech.RecognizeWithAutoDetectUseCase
 import com.translator.TalknLearn.domain.speech.SpeakTextUseCase
 import com.translator.TalknLearn.domain.speech.StartContinuousConversationUseCase
 import com.translator.TalknLearn.domain.speech.TranslateTextUseCase
+import com.translator.TalknLearn.screens.speech.photo.AndroidPhotoLoader
+import com.translator.TalknLearn.screens.speech.photo.OverlayRenderer
+import com.translator.TalknLearn.screens.speech.photo.PhotoLoader
+import com.translator.TalknLearn.screens.speech.photo.PhotoTextReader
+import com.translator.TalknLearn.screens.speech.photo.TranslationOverlayRenderer
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -184,6 +190,17 @@ object AppModule {
 
     @Provides @Singleton
     fun provideOnDeviceTranslator(): OnDeviceTranslator = MlKitOnDeviceTranslator()
+
+    // Photo translation (Round 2, plan §3): small interfaces so the pipeline is tested with fakes.
+    @Provides
+    fun providePhotoLoader(loader: AndroidPhotoLoader): PhotoLoader = loader
+
+    @Provides
+    fun providePhotoTextReader(ocr: RecognizeTextFromImageUseCase): PhotoTextReader =
+        PhotoTextReader { bitmap, languageCode -> ocr(bitmap, languageCode) }
+
+    @Provides
+    fun provideOverlayRenderer(renderer: TranslationOverlayRenderer): OverlayRenderer = renderer
 
     @Provides
     @Singleton

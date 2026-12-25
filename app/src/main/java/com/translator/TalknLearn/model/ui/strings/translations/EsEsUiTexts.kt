@@ -1158,4 +1158,29 @@ val EsEsUiTexts: Map<UiTextKey, String> = mapOf(
         "chino escrito estándar. La voz y la lectura en voz alta siguen necesitando internet. " +
         "Traducción sin conexión de Google.",
     UiTextKey.OfflineWifiOnlyActiveNote to "Las descargas ya iniciadas conservan su ajuste; los cambios se aplican a las nuevas descargas.",
+
+    // Photo translation (Round 2)
+    UiTextKey.PhotoTranslateTitle to "Traducción de fotos",
+    UiTextKey.PhotoReading to "Leyendo el texto…",
+    UiTextKey.PhotoTranslating to "Traduciendo…",
+    UiTextKey.PhotoShowTranslated to "Traducido",
+    UiTextKey.PhotoShowOriginal to "Original",
+    UiTextKey.PhotoTextList to "Lista de texto",
+    UiTextKey.PhotoShowPhoto to "Mostrar foto",
+    UiTextKey.PhotoTapHint to "Toca un bloque para copiarlo, escucharlo o guardarlo.",
+    UiTextKey.PhotoTranslationLabel to "Traducción",
+    UiTextKey.PhotoUseAllText to "Usar todo el texto en Traducir",
+    UiTextKey.PhotoUseInTranslate to "Usar en Traducir",
+    UiTextKey.PhotoSaveToHistory to "Guardar en el historial",
+    UiTextKey.PhotoSavedToHistory to "Guardado en el historial",
+    UiTextKey.PhotoSaveFailed to "No se pudo guardar. Inténtalo de nuevo.",
+    UiTextKey.PhotoSaveNeedsLanguage to "Elige el idioma de origen para guardarlo.",
+    UiTextKey.PhotoTranslateFailed to "No se pudo traducir esta foto. Inténtalo de nuevo.",
+    UiTextKey.HelpPhotoBody to
+        "Haz o elige una foto en Traducir para ver la traducción " +
+        "sobre la propia foto. Cambia entre Traducido y Original, " +
+        "pellizca para ampliar y toca un bloque para copiarlo, " +
+        "escucharlo, guardarlo o usarlo. La lista de texto muestra " +
+        "cada bloque como texto. El texto sobre fondos curvos o " +
+        "recargados puede no cubrirse bien.",
 )

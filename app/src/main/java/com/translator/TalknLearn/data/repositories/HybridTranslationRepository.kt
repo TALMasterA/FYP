@@ -9,6 +9,7 @@ import com.translator.TalknLearn.data.offline.LanguagePackRepository
 import com.translator.TalknLearn.data.offline.OfflineLanguage
 import com.translator.TalknLearn.data.offline.OfflineScriptDetector
 import com.translator.TalknLearn.data.offline.OnDeviceTranslator
+import com.translator.TalknLearn.model.LocalizedException
 import com.translator.TalknLearn.model.SpeechResult
 import com.translator.TalknLearn.model.ui.UiTextKey
 import kotlinx.coroutines.CancellationException
@@ -35,7 +36,10 @@ fun interface SavedTranslationLookup {
  *
  * Phone results are never written to the translation cache, so a weaker
  * offline result is not returned later when the phone is online.
- * Batch translation (chat messages) stays online only in Round 1.
+ * Batch translation (photo blocks, chat messages): online it is one Azure
+ * call, as before. Offline (Round 2) each text uses a saved Azure result or
+ * the phone, and the first keyed error (for example a missing pack) stops
+ * the batch as a [LocalizedException].
  */
 class HybridTranslationRepository(
     private val cloud: TranslationRepository,
@@ -82,7 +86,21 @@ class HybridTranslationRepository(
         texts: List<String>,
         fromLanguage: String,
         toLanguage: String,
-    ): Result<Map<String, String>> = cloud.translateBatch(texts, fromLanguage, toLanguage)
+    ): Result<Map<String, String>> {
+        if (network.isOnline.value) return cloud.translateBatch(texts, fromLanguage, toLanguage)
+        val result = LinkedHashMap<String, String>()
+        for (text in texts.map { it.trim() }.filter { it.isNotEmpty() }.distinct()) {
+            // One jump only (detekt LoopWithTooManyJumpStatements): the first keyed error stops the batch.
+            result[text] = findSaved(text, fromLanguage, toLanguage)
+                ?: when (val onPhone = translateOnPhone(text, fromLanguage, toLanguage)) {
+                    is SpeechResult.Success -> onPhone.text
+                    is SpeechResult.Error -> return Result.failure(
+                        LocalizedException(onPhone.key ?: UiTextKey.OfflineTranslationFailed),
+                    )
+                }
+        }
+        return Result.success(result)
+    }
 
     /** Online: Azure. Offline: a guess from the script, for the offline languages only. */
     override suspend fun detectLanguage(text: String): DetectedLanguage? {

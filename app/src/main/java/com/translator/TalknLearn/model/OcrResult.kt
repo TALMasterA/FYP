@@ -20,10 +20,31 @@ sealed class OcrResult {
 }
 
 /**
- * A block of recognized text with bounding box
+ * A block of recognized text with bounding box. [lines] keeps each line's
+ * position, so photo translation can draw over the text (Round 2).
  */
 data class TextBlock(
     val text: String,
     val boundingBox: Rect? = null,
-    val language: String? = null
+    val language: String? = null,
+    val lines: List<TextLine> = emptyList(),
+)
+
+/**
+ * One recognized line: its text, its box in image pixels and its tilt in
+ * degrees (clockwise, as ML Kit reports it). Plain numbers, not [Rect], so
+ * the photo layout maths can be unit-tested on the JVM.
+ */
+data class TextLine(
+    val text: String,
+    val box: TextBox,
+    val angle: Float = 0f,
+)
+
+/** A box in image pixels. */
+data class TextBox(
+    val left: Int,
+    val top: Int,
+    val right: Int,
+    val bottom: Int,
 )

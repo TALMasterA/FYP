@@ -1153,4 +1153,30 @@ val RuRuUiTexts: Map<UiTextKey, String> = mapOf(
         "стандартный письменный китайский. Для голоса и озвучивания по-прежнему нужен интернет. " +
         "Офлайн-перевод от Google.",
     UiTextKey.OfflineWifiOnlyActiveNote to "Уже начатые загрузки сохраняют выбранную настройку; изменения применяются к новым загрузкам.",
+
+    // Photo translation (Round 2)
+    UiTextKey.PhotoTranslateTitle to "Перевод фото",
+    UiTextKey.PhotoReading to "Чтение текста…",
+    UiTextKey.PhotoTranslating to "Перевод…",
+    UiTextKey.PhotoShowTranslated to "Перевод",
+    UiTextKey.PhotoShowOriginal to "Оригинал",
+    UiTextKey.PhotoTextList to "Список текста",
+    UiTextKey.PhotoShowPhoto to "Показать фото",
+    UiTextKey.PhotoTapHint to "Нажмите на блок, чтобы скопировать, прослушать или сохранить его.",
+    UiTextKey.PhotoTranslationLabel to "Перевод",
+    UiTextKey.PhotoUseAllText to "Использовать весь текст в Переводе",
+    UiTextKey.PhotoUseInTranslate to "Использовать в Переводе",
+    UiTextKey.PhotoSaveToHistory to "Сохранить в историю",
+    UiTextKey.PhotoSavedToHistory to "Сохранено в историю",
+    UiTextKey.PhotoSaveFailed to "Не удалось сохранить. Попробуйте ещё раз.",
+    UiTextKey.PhotoSaveNeedsLanguage to "Выберите исходный язык, чтобы сохранить.",
+    UiTextKey.PhotoTranslateFailed to "Не удалось перевести это фото. Попробуйте ещё раз.",
+    UiTextKey.HelpPhotoBody to
+        "Сделайте или выберите фото на экране «Перевод», чтобы " +
+        "увидеть перевод прямо на фото. Переключайтесь между " +
+        "переводом и оригиналом, увеличивайте двумя пальцами и " +
+        "нажимайте на блок, чтобы скопировать, прослушать, сохранить " +
+        "или использовать его. Список текста показывает каждый блок " +
+        "текстом. Текст на изогнутом или пёстром фоне может " +
+        "закрываться неаккуратно.",
 )

@@ -1163,4 +1163,30 @@ val FilPhUiTexts: Map<UiTextKey, String> = mapOf(
         "internet ang boses at pagbasa nang malakas. Offline na pagsasalin ng Google.",
     UiTextKey.OfflineWifiOnlyActiveNote to "Mananatili ang setting ng mga nasimulan nang download; " +
         "para sa mga bagong download ang mga pagbabago.",
+
+    // Photo translation (Round 2)
+    UiTextKey.PhotoTranslateTitle to "Pagsasalin ng larawan",
+    UiTextKey.PhotoReading to "Binabasa ang teksto…",
+    UiTextKey.PhotoTranslating to "Isinasalin…",
+    UiTextKey.PhotoShowTranslated to "Salin",
+    UiTextKey.PhotoShowOriginal to "Orihinal",
+    UiTextKey.PhotoTextList to "Listahan ng teksto",
+    UiTextKey.PhotoShowPhoto to "Ipakita ang larawan",
+    UiTextKey.PhotoTapHint to "I-tap ang isang block para kopyahin, pakinggan o i-save ito.",
+    UiTextKey.PhotoTranslationLabel to "Salin",
+    UiTextKey.PhotoUseAllText to "Gamitin ang lahat ng teksto sa Isalin",
+    UiTextKey.PhotoUseInTranslate to "Gamitin sa Isalin",
+    UiTextKey.PhotoSaveToHistory to "I-save sa history",
+    UiTextKey.PhotoSavedToHistory to "Na-save sa history",
+    UiTextKey.PhotoSaveFailed to "Hindi ma-save. Pakisubukan ulit.",
+    UiTextKey.PhotoSaveNeedsLanguage to "Piliin ang wikang pinagmulan para ma-save ito.",
+    UiTextKey.PhotoTranslateFailed to "Hindi maisalin ang larawang ito. Pakisubukan ulit.",
+    UiTextKey.HelpPhotoBody to
+        "Kumuha o pumili ng larawan sa Isalin para makita ang salin " +
+        "mismo sa larawan. Lumipat sa pagitan ng Salin at Orihinal, " +
+        "mag-pinch para mag-zoom, at i-tap ang isang block para " +
+        "kopyahin, pakinggan, i-save o gamitin ito. Ipinapakita ng " +
+        "Listahan ng teksto ang bawat block bilang teksto. Maaaring " +
+        "hindi maayos na matakpan ang tekstong nasa kurbado o " +
+        "magulong background.",
 )

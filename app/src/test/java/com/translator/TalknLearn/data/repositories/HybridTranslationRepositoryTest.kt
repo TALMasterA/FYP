@@ -7,6 +7,7 @@ import com.translator.TalknLearn.data.offline.FakeOnDeviceTranslator
 import com.translator.TalknLearn.data.offline.FakeTranslateModelManager
 import com.translator.TalknLearn.data.offline.LanguagePackRepository
 import com.translator.TalknLearn.data.offline.OfflineLanguage
+import com.translator.TalknLearn.model.LocalizedException
 import com.translator.TalknLearn.model.SpeechResult
 import com.translator.TalknLearn.model.ui.UiTextKey
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -16,7 +17,6 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -35,6 +35,7 @@ class HybridTranslationRepositoryTest {
     private class FakeCloud(var result: SpeechResult = SpeechResult.Success("azure")) : TranslationRepository {
         var calls = 0
         var detectCalls = 0
+        var batchCalls = 0
 
         override suspend fun translate(text: String, fromLanguage: String, toLanguage: String): SpeechResult {
             calls++
@@ -45,7 +46,10 @@ class HybridTranslationRepositoryTest {
             texts: List<String>,
             fromLanguage: String,
             toLanguage: String,
-        ): Result<Map<String, String>> = Result.success(texts.associateWith { "azure $it" })
+        ): Result<Map<String, String>> {
+            batchCalls++
+            return Result.success(texts.associateWith { "azure $it" })
+        }
 
         override suspend fun detectLanguage(text: String): DetectedLanguage? {
             detectCalls++
@@ -229,11 +233,39 @@ class HybridTranslationRepositoryTest {
         assertEquals("fr", repository(online = true).detectLanguage("Bonjour")?.language)
     }
 
-    @Test
-    fun `batch translation stays with Azure`() = runTest(dispatcher) {
-        val result = repository(online = false).translateBatch(listOf("a"), "en-US", "ja-JP")
+    // --- Batch (photo blocks, Round 2) ---
 
-        assertEquals(mapOf("a" to "azure a"), result.getOrNull())
-        assertFalse(translator.calls.isNotEmpty())
+    @Test
+    fun `online batch is one Azure call`() = runTest(dispatcher) {
+        val result = repository(online = true).translateBatch(listOf("Hello", "Exit"), "en-US", "ja-JP")
+
+        assertEquals(mapOf("Hello" to "azure Hello", "Exit" to "azure Exit"), result.getOrThrow())
+        assertEquals(1, cloud.batchCalls)
+        assertTrue(translator.calls.isEmpty())
+    }
+
+    @Test
+    fun `offline batch uses the phone and never Azure`() = runTest(dispatcher) {
+        val texts = listOf("Hello", " Exit ", "Hello", "")
+        val result = repository(online = false).translateBatch(texts, "en-US", "ja-JP")
+
+        assertEquals(mapOf("Hello" to "[en>ja] Hello", "Exit" to "[en>ja] Exit"), result.getOrThrow())
+        assertEquals(0, cloud.batchCalls)
+    }
+
+    @Test
+    fun `offline batch uses a saved Azure result first`() = runTest(dispatcher) {
+        saved[Triple("Hello", "en-US", "ja-JP")] = "こんにちは"
+        val result = repository(online = false).translateBatch(listOf("Hello", "Exit"), "en-US", "ja-JP")
+
+        assertEquals(mapOf("Hello" to "こんにちは", "Exit" to "[en>ja] Exit"), result.getOrThrow())
+    }
+
+    @Test
+    fun `offline batch with a missing pack fails with the pack message`() = runTest(dispatcher) {
+        val result = repository(online = false, packs = setOf(OfflineLanguage.ENGLISH))
+            .translateBatch(listOf("Hello"), "en-US", "ja-JP")
+
+        assertEquals(UiTextKey.OfflinePackMissing, (result.exceptionOrNull() as LocalizedException).key)
     }
 }

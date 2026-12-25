@@ -1142,4 +1142,23 @@ val ZhCnUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.OfflineTranslationFailed to "离线翻译失败，请重试。",
     UiTextKey.HelpOfflineBody to "在“设置 > 离线语言”下载语言后，没有网络也能翻译输入的文字。离线结果准确度较低，粤语会输出标准书面中文。语音和朗读仍需要网络。离线翻译由 Google 提供。",
     UiTextKey.OfflineWifiOnlyActiveNote to "已开始的下载会保持原有设置；更改仅适用于新的下载。",
+
+    // Photo translation (Round 2)
+    UiTextKey.PhotoTranslateTitle to "照片翻译",
+    UiTextKey.PhotoReading to "正在读取文字…",
+    UiTextKey.PhotoTranslating to "正在翻译…",
+    UiTextKey.PhotoShowTranslated to "译文",
+    UiTextKey.PhotoShowOriginal to "原文",
+    UiTextKey.PhotoTextList to "文字列表",
+    UiTextKey.PhotoShowPhoto to "显示照片",
+    UiTextKey.PhotoTapHint to "点一段文字即可复制、朗读或保存。",
+    UiTextKey.PhotoTranslationLabel to "翻译",
+    UiTextKey.PhotoUseAllText to "将全部文字用于翻译",
+    UiTextKey.PhotoUseInTranslate to "用于翻译",
+    UiTextKey.PhotoSaveToHistory to "保存到记录",
+    UiTextKey.PhotoSavedToHistory to "已保存到记录",
+    UiTextKey.PhotoSaveFailed to "无法保存，请重试。",
+    UiTextKey.PhotoSaveNeedsLanguage to "请先选择“从”语言才能保存。",
+    UiTextKey.PhotoTranslateFailed to "无法翻译这张照片，请重试。",
+    UiTextKey.HelpPhotoBody to "在翻译页拍照或选择照片，就能直接在照片上看到翻译。可切换译文和原文、双指缩放，点一段文字即可复制、朗读、保存或用于翻译。文字列表会以文字显示每一段。弯曲或背景复杂的文字可能无法整齐覆盖。",
 )

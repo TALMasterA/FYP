@@ -37,6 +37,7 @@ the FYP was graded. Keep the status table up to date in every PR.
 | Release | Version 3.1.1 (versionCode 59) | Done (#149) |
 | Offline and photo translation plan | Plan for offline text translation (on-device ML Kit, downloadable packs) and Lens-style photo translation ([plan](OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md)); owner agreed all ten decisions | Done (#168) |
 | Offline translation (Round 1) | Typed text translated on the phone (ML Kit) when offline or when Azure cannot be reached; Settings > Offline languages to download and delete packs, Wi-Fi only by default; OpenCC for Hong Kong and Taiwan characters; speech buttons off offline; results marked in history ([ADR 0009](adr/0009-on-device-translation-offline-fallback.md)) | Done (#169) |
+| Photo translation overlay (Round 2) | The camera button opens a Photo translation screen that draws each translation over its text (online and offline); Translated / Original, zoom, text list, a sheet per block; history only on tap ([ARCHITECTURE_NOTES §49](ARCHITECTURE_NOTES.md)) | In progress (draft PR) |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -599,7 +600,9 @@ Ideas from the FYP observer. The full plan, the build order (Round 1 offline tex
 - **Round 1, offline text translation (merged in #169).** `HybridTranslationRepository` uses Azure online and the phone offline or when Azure cannot be reached ([ARCHITECTURE_NOTES §48](ARCHITECTURE_NOTES.md), [ADR 0009](adr/0009-on-device-translation-offline-fallback.md)). The phone checks of plan §5 part 1 (Chinese output script, pack size, English pack, OpenCC on API 26) are still to do on the owner's phone.
 - **Decision — no Cancel while a pack downloads.** ML Kit has no way to cancel a download, so the row shows a spinner (and "Waiting for Wi-Fi" when the Wi-Fi-only switch holds it). The user can delete the pack after it finishes.
 - **Decision — no separate use cases for the Offline languages screen.** `OfflineLanguagesViewModel` calls `LanguagePackRepository` and `TranslatePreferencesStore` directly, like `TranslateToolsViewModel` does with its store; a use case would only pass the calls on.
-- **Round 2, photo overlay:** not started. It starts after Round 1 is tried on the phone (plan §5).
+- **Round 2, photo overlay (draft PR).** Built as in plan §3; what changed and the phone checks are in the plan's "Round 2 as built". The owner chose on 2026-12-25 to start it before trying Round 1 on the phone.
+- **Decision — the photo screen is shown in place of Translate, not as a new route.** "Use in Translate" and "Use all text in Translate" can then fill the Translate box directly, the same way the camera is shown today.
+- **Decision — offline batch translation.** `translateBatch` now works offline (phone), so a photo can be translated offline; chat "translate all" gets this too.
 
 ## Later (needs a backend deploy or paid calls)
 
