@@ -945,4 +945,18 @@ The following components cannot be unit tested due to Android framework dependen
 6. **History:** an offline result is saved with `engine = "on_device"` (`TranslationRecord.ENGINE_ON_DEVICE`); the history rules allow extra fields, so no rules change. Translation still needs a signed-in user offline (plan §7, decision 4).
 7. **Attribution:** an offline result shows "Offline translation by Google" (Google's rules for ML Kit translation), and so do the Offline languages screen and the Help screen.
 
+8. **Batch translation** (photo blocks, chat "translate all") is one Azure call online. Offline it uses saved Azure results, then the phone, and the first keyed error stops it as a `LocalizedException` (Round 2, §49).
+
 **Guard:** `HybridTranslationRepositoryTest`, `LanguagePackRepositoryTest`, `ChineseScriptConverterTest`, `FirebaseTranslationNetworkFailureTest`, `OfflineLanguagesViewModelTest`.
+
+## 49. Photo Translation — Draw Into the Bitmap, One Batch per Photo
+
+**Invariant:** the photo that is read (OCR) and the photo that is drawn on are the same upright `Bitmap` from `PhotoLoader`, so the text boxes line up. A photo costs one translation request.
+
+1. **Pipeline** (`PhotoTranslationPipeline`): `PhotoLoader` (EXIF rotation, long edge at most 2,560 px) → `PhotoTextReader` (ML Kit OCR on the bitmap, lines kept with their boxes and angles) → `PhotoBlocks.from` (one block = one translation unit; lines joined with a space, or with nothing for Chinese and Japanese) → `PhotoBlocks.translate` (one `translateBatch`, repeated text sent once) → `TranslationOverlayRenderer` (draws into a copy).
+2. **Drawing:** each block's box is filled with the median colour of a thin ring just outside it, and the translation is written in black or white, whichever has the higher WCAG contrast. The text starts at the original line height and shrinks to fit; at the smallest size the box grows down to the next block, then the text is cut with "…". All of this maths is in `OverlayLayout` (pure, JVM-tested).
+3. **Screen:** `PhotoTranslateScreen` is shown in place of Translate while `PhotoTranslateViewModel` has a photo (like the camera), so text can go back to the Translate box. Each block has an invisible tap target with the translation as its content description, for TalkBack; the text list is the plain-text view.
+4. **History** only on the user's "Save to history" (plan §7, decision 7), as a `discrete` record. A real source language code is needed by the rules, so "Detect language" detects the block's language first.
+5. **Guests** keep the old camera behaviour (text into the box), because translation needs sign-in.
+
+**Guard:** `OverlayLayoutTest`, `PhotoBlocksTest`, `PhotoTranslationPipelineTest`, `PhotoTranslateViewModelTest`, `PhotoTranslateScreenshotTest`, and the batch tests in `HybridTranslationRepositoryTest`.

@@ -62,6 +62,10 @@ import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.model.user.AuthState
 import com.translator.TalknLearn.screens.friends.SendToFriendHost
 import com.translator.TalknLearn.screens.friends.SendToFriendViewModel
+import com.translator.TalknLearn.screens.speech.photo.PhotoTranslateHost
+import com.translator.TalknLearn.screens.speech.photo.PhotoTranslateViewModel
+import com.translator.TalknLearn.screens.speech.photo.photoActions
+import com.translator.TalknLearn.screens.speech.photo.photoBlockActions
 import com.translator.TalknLearn.ui.components.AppSnackbarEffect
 import com.translator.TalknLearn.ui.theme.AppSpacing
 import kotlinx.coroutines.delay
@@ -105,8 +109,8 @@ fun SpeechRecognitionScreen(
     SendToFriendHost(viewModel = sender, t = t)
 
     val capture = remember { ImageCaptureState() }
-    ImageCaptureHost(state = capture, t = t) { uri -> viewModel.recognizeTextFromImage(uri, languages.source) }
-    if (capture.showCamera) return // the camera fills the screen
+    val image = ImageFlow(capture, authState is AuthState.LoggedIn, rememberConnectivityState().value, languages)
+    if (imageFlowShown(image, viewModel, t, onOpenOfflineLanguages)) return // the camera or the photo fills the screen
 
     var showInfoDialog by remember { mutableStateOf(false) }
     if (showInfoDialog) SpeechInfoDialog(t = t, onDismiss = { showInfoDialog = false })
@@ -124,7 +128,7 @@ fun SpeechRecognitionScreen(
         canSave = languages.knownSource != null && !isSaving,
         autoTranslate = autoTranslate,
         recent = recent,
-        isOnline = rememberConnectivityState().value,
+        isOnline = image.isOnline,
         isOnDeviceResult = viewModel.isOnDeviceResult,
         needsOfflinePacks = viewModel.needsOfflinePacks,
     )
@@ -427,4 +431,51 @@ private fun shareTranslation(context: Context, source: String, target: String) {
         putExtra(Intent.EXTRA_TEXT, translationShareText(source, target))
     }
     context.startActivity(Intent.createChooser(send, null))
+}
+
+/** What the image steps need to know about the Translate screen. */
+private class ImageFlow(
+    val capture: ImageCaptureState,
+    val isLoggedIn: Boolean,
+    val isOnline: Boolean,
+    val languages: TranslateLanguageSelection,
+)
+
+/**
+ * The camera and gallery steps, then the Photo translation screen (Round 2)
+ * for signed-in users; guests keep the old way, where the text goes to the
+ * box. Returns true while the camera or the photo fills the screen.
+ */
+@Composable
+private fun imageFlowShown(
+    flow: ImageFlow,
+    viewModel: SpeechViewModel,
+    t: (UiTextKey) -> String,
+    onOpenOfflineLanguages: () -> Unit,
+): Boolean {
+    val photo: PhotoTranslateViewModel = hiltViewModel()
+    ImageCaptureHost(state = flow.capture, t = t) { uri ->
+        if (flow.isLoggedIn) {
+            photo.start(uri, flow.languages.source, flow.languages.target)
+        } else {
+            viewModel.recognizeTextFromImage(uri, flow.languages.source)
+        }
+    }
+    if (flow.capture.showCamera) return true
+    val state by photo.state.collectAsStateWithLifecycle()
+    if (!state.isOpen) return false
+    val clipboardManager = LocalClipboardManager.current
+    PhotoTranslateHost(
+        state = state,
+        viewModel = photo,
+        t = t,
+        isOnline = flow.isOnline,
+        actions = photoActions(photo, onOpenOfflineLanguages) { text -> viewModel.updateSourceText(text) },
+        blockActions = photoBlockActions(
+            photo,
+            copy = { clipboardManager.setText(AnnotatedString(it)) },
+            listen = { viewModel.speakText(flow.languages.target, it.translated) },
+        ) { block -> viewModel.showTranslation(block.original, block.translated) },
+    )
+    return true
 }

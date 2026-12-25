@@ -1143,4 +1143,26 @@ val KoKrUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpOfflineBody to "'설정 > 오프라인 언어'에서 언어를 다운로드하면 입력한 텍스트를 인터넷 없이 번역할 수 있습니다. 오프라인 결과는 정확도가 낮고, 광둥어는 표준 중국어 문어로 " +
         "번역됩니다. 음성 입력과 읽어 주기는 여전히 인터넷이 필요합니다. Google 오프라인 번역.",
     UiTextKey.OfflineWifiOnlyActiveNote to "이미 시작된 다운로드는 기존 설정을 유지하며, 변경 사항은 새 다운로드부터 적용됩니다.",
+
+    // Photo translation (Round 2)
+    UiTextKey.PhotoTranslateTitle to "사진 번역",
+    UiTextKey.PhotoReading to "텍스트 읽는 중…",
+    UiTextKey.PhotoTranslating to "번역 중…",
+    UiTextKey.PhotoShowTranslated to "번역문",
+    UiTextKey.PhotoShowOriginal to "원문",
+    UiTextKey.PhotoTextList to "텍스트 목록",
+    UiTextKey.PhotoShowPhoto to "사진 보기",
+    UiTextKey.PhotoTapHint to "블록을 탭하면 복사, 듣기, 저장할 수 있어요.",
+    UiTextKey.PhotoTranslationLabel to "번역",
+    UiTextKey.PhotoUseAllText to "모든 텍스트를 번역에 사용",
+    UiTextKey.PhotoUseInTranslate to "번역에 사용",
+    UiTextKey.PhotoSaveToHistory to "기록에 저장",
+    UiTextKey.PhotoSavedToHistory to "기록에 저장됨",
+    UiTextKey.PhotoSaveFailed to "저장하지 못했어요. 다시 시도해 주세요.",
+    UiTextKey.PhotoSaveNeedsLanguage to "저장하려면 출발 언어를 선택해 주세요.",
+    UiTextKey.PhotoTranslateFailed to "이 사진을 번역하지 못했어요. 다시 시도해 주세요.",
+    UiTextKey.HelpPhotoBody to
+        "번역 화면에서 사진을 찍거나 고르면 사진 위에 번역이 바로 표시돼요. 번역문과 원문을 전환하고, 두 " +
+        "손가락으로 확대하고, 블록을 탭해 복사, 듣기, 저장하거나 번역에 사용할 수 있어요. 텍스트 목록은 모든 " +
+        "블록을 글자로 보여 줘요. 휘어진 글자나 배경이 복잡한 글자는 깔끔하게 가려지지 않을 수 있어요.",
 )

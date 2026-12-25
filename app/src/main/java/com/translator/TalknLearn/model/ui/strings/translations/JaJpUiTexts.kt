@@ -1143,4 +1143,26 @@ val JaJpUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.HelpOfflineBody to "「設定 > オフライン言語」で言語をダウンロードすると、入力した文字をインターネットなしで翻訳できます。オフラインの結果は精度が低く、広東語は標準的な書き言葉の中国語になります。" +
         "音声入力と読み上げにはインターネットが必要です。オフライン翻訳: Google 提供。",
     UiTextKey.OfflineWifiOnlyActiveNote to "開始済みのダウンロードは元の設定のままで、変更は新しいダウンロードに適用されます。",
+
+    // Photo translation (Round 2)
+    UiTextKey.PhotoTranslateTitle to "写真翻訳",
+    UiTextKey.PhotoReading to "文字を読み取り中…",
+    UiTextKey.PhotoTranslating to "翻訳中…",
+    UiTextKey.PhotoShowTranslated to "翻訳",
+    UiTextKey.PhotoShowOriginal to "原文",
+    UiTextKey.PhotoTextList to "テキスト一覧",
+    UiTextKey.PhotoShowPhoto to "写真を表示",
+    UiTextKey.PhotoTapHint to "ブロックをタップすると、コピー・読み上げ・保存ができます。",
+    UiTextKey.PhotoTranslationLabel to "翻訳",
+    UiTextKey.PhotoUseAllText to "すべてのテキストを翻訳で使う",
+    UiTextKey.PhotoUseInTranslate to "翻訳で使う",
+    UiTextKey.PhotoSaveToHistory to "履歴に保存",
+    UiTextKey.PhotoSavedToHistory to "履歴に保存しました",
+    UiTextKey.PhotoSaveFailed to "保存できませんでした。もう一度お試しください。",
+    UiTextKey.PhotoSaveNeedsLanguage to "保存するには翻訳元の言語を選んでください。",
+    UiTextKey.PhotoTranslateFailed to "この写真を翻訳できませんでした。もう一度お試しください。",
+    UiTextKey.HelpPhotoBody to
+        "翻訳画面で写真を撮るか選ぶと、写真の上に翻訳が表示されます。翻訳と原文を切り替えたり、ピンチで拡大したり、" +
+        "ブロックをタップしてコピー・読み上げ・保存・翻訳での利用ができます。テキスト一覧では各ブロックを文字で表示します。" +
+        "曲がった文字や背景が複雑な文字は、きれいに覆えないことがあります。",
 )

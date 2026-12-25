@@ -1156,4 +1156,29 @@ val PtBrUiTexts: Map<UiTextKey, String> = mapOf(
         "gera chinês escrito padrão. Voz e leitura em voz alta ainda precisam de internet. " +
         "Tradução offline do Google.",
     UiTextKey.OfflineWifiOnlyActiveNote to "Os downloads já iniciados mantêm sua configuração; as alterações valem para novos downloads.",
+
+    // Photo translation (Round 2)
+    UiTextKey.PhotoTranslateTitle to "Tradução de foto",
+    UiTextKey.PhotoReading to "Lendo o texto…",
+    UiTextKey.PhotoTranslating to "Traduzindo…",
+    UiTextKey.PhotoShowTranslated to "Traduzido",
+    UiTextKey.PhotoShowOriginal to "Original",
+    UiTextKey.PhotoTextList to "Lista de texto",
+    UiTextKey.PhotoShowPhoto to "Mostrar foto",
+    UiTextKey.PhotoTapHint to "Toque em um bloco para copiar, ouvir ou salvar.",
+    UiTextKey.PhotoTranslationLabel to "Tradução",
+    UiTextKey.PhotoUseAllText to "Usar todo o texto em Traduzir",
+    UiTextKey.PhotoUseInTranslate to "Usar em Traduzir",
+    UiTextKey.PhotoSaveToHistory to "Salvar no histórico",
+    UiTextKey.PhotoSavedToHistory to "Salvo no histórico",
+    UiTextKey.PhotoSaveFailed to "Não foi possível salvar. Tente novamente.",
+    UiTextKey.PhotoSaveNeedsLanguage to "Escolha o idioma de origem para salvar.",
+    UiTextKey.PhotoTranslateFailed to "Não foi possível traduzir esta foto. Tente novamente.",
+    UiTextKey.HelpPhotoBody to
+        "Tire ou escolha uma foto em Traduzir para ver a tradução na " +
+        "própria foto. Alterne entre Traduzido e Original, faça " +
+        "pinça para ampliar e toque em um bloco para copiar, ouvir, " +
+        "salvar ou usar. A lista de texto mostra cada bloco como " +
+        "texto. Textos em fundos curvos ou carregados podem não " +
+        "ficar bem cobertos.",
 )

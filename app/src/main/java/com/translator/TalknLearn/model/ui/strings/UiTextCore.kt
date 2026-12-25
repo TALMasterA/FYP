@@ -1064,6 +1064,25 @@ enum class UiTextKey {
     OfflineTranslationFailed,
     HelpOfflineBody,
     OfflineWifiOnlyActiveNote,
+
+    // --- Photo translation (Round 2) ---
+    PhotoTranslateTitle,
+    PhotoReading,
+    PhotoTranslating,
+    PhotoShowTranslated,
+    PhotoShowOriginal,
+    PhotoTextList,
+    PhotoShowPhoto,
+    PhotoTapHint,
+    PhotoTranslationLabel,
+    PhotoUseAllText,
+    PhotoUseInTranslate,
+    PhotoSaveToHistory,
+    PhotoSavedToHistory,
+    PhotoSaveFailed,
+    PhotoSaveNeedsLanguage,
+    PhotoTranslateFailed,
+    HelpPhotoBody,
 }
 
 // Core Ui Texts list

@@ -1157,4 +1157,29 @@ val MsMyUiTexts: Map<UiTextKey, String> = mapOf(
         "internet. Terjemahan luar talian oleh Google.",
     UiTextKey.OfflineWifiOnlyActiveNote to "Muat turun yang telah bermula mengekalkan tetapannya; " +
         "perubahan terpakai untuk muat turun baharu.",
+
+    // Photo translation (Round 2)
+    UiTextKey.PhotoTranslateTitle to "Terjemahan foto",
+    UiTextKey.PhotoReading to "Membaca teks…",
+    UiTextKey.PhotoTranslating to "Menterjemah…",
+    UiTextKey.PhotoShowTranslated to "Terjemahan",
+    UiTextKey.PhotoShowOriginal to "Asal",
+    UiTextKey.PhotoTextList to "Senarai teks",
+    UiTextKey.PhotoShowPhoto to "Tunjuk foto",
+    UiTextKey.PhotoTapHint to "Ketik blok untuk menyalin, mendengar atau menyimpannya.",
+    UiTextKey.PhotoTranslationLabel to "Terjemahan",
+    UiTextKey.PhotoUseAllText to "Guna semua teks dalam Terjemah",
+    UiTextKey.PhotoUseInTranslate to "Guna dalam Terjemah",
+    UiTextKey.PhotoSaveToHistory to "Simpan ke sejarah",
+    UiTextKey.PhotoSavedToHistory to "Disimpan ke sejarah",
+    UiTextKey.PhotoSaveFailed to "Tidak dapat menyimpan. Sila cuba lagi.",
+    UiTextKey.PhotoSaveNeedsLanguage to "Pilih bahasa asal untuk menyimpan.",
+    UiTextKey.PhotoTranslateFailed to "Tidak dapat menterjemah foto ini. Sila cuba lagi.",
+    UiTextKey.HelpPhotoBody to
+        "Ambil atau pilih foto dalam Terjemah untuk melihat " +
+        "terjemahan terus pada foto. Tukar antara Terjemahan dan " +
+        "Asal, cubit untuk zum, dan ketik blok untuk menyalin, " +
+        "mendengar, menyimpan atau menggunakannya. Senarai teks " +
+        "menunjukkan setiap blok sebagai teks. Teks pada latar " +
+        "melengkung atau sesak mungkin tidak ditutup dengan kemas.",
 )

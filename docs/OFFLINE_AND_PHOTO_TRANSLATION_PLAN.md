@@ -463,6 +463,61 @@ Phone checks for the owner (Round 1):
 8. Time the first offline Chinese translation after the app starts (OpenCC
    loads its dictionary then).
 
+### Round 2 as built (photo overlay)
+
+Built as planned in §3, with these changes and open points:
+
+- **Code:** `screens/speech/photo/`: `OverlayLayout` (pure maths: joining
+  lines, text colour, fitting, box growth and "…", photo scaling, EXIF
+  rotation), `PhotoBlocks` (OCR blocks to translation units, one batch call),
+  `PhotoLoader` (decode, EXIF, long edge at most 2,560 px),
+  `TranslationOverlayRenderer` (draws into a copy of the bitmap),
+  `PhotoTranslationPipeline` (read → translate → draw, testable with fakes),
+  `PhotoTranslateViewModel` and `PhotoTranslateScreen`.
+- **OCR:** `TextBlock` now keeps `lines` (`TextLine` with a plain `TextBox`
+  and `angle`), and `MLKitOcrRepository` reads a `Bitmap` too, so the boxes
+  match the bitmap that is drawn on. Corner points are not kept: the axis-aligned
+  line boxes are enough for the fill, and the text is tilted by the median line
+  angle (only up to 30°; steeper text is drawn flat).
+- **Batch translation offline:** `HybridTranslationRepository.translateBatch`
+  now works offline (saved Azure result first, then the phone; the first keyed
+  error, such as a missing pack, stops the batch as a `LocalizedException`).
+  Online it is still one Azure call. Chat "translate all" uses the same path,
+  so it also works offline now.
+- **Who sees it:** signed-in users. Guests keep the old behaviour (the text goes
+  into the box), because translation needs sign-in (§7, decision 4).
+- **Screen:** shown in place of Translate (like the camera), not as a new route,
+  so "Use in Translate" and "Use all text in Translate" can fill the Translate
+  box directly. Each block has an invisible tap target over the photo, which
+  also gives TalkBack the translation. The text list replaces the photo (top
+  bar button). The block sheet has Copy, Speak (online only), Save to history
+  and Use in Translate.
+- **History:** a block is saved only on "Save to history" (decision 7), as a
+  `discrete` record, with `engine: "on_device"` when offline. With "Detect
+  language" the block's language is detected first, because the history rules
+  need a real language code; if it cannot be found the user is asked to choose
+  the From language. No rules change.
+- **Not done:** bitmaps are not recycled by hand (they are dropped with the
+  state and freed by the garbage collector); vertical text is drawn flat
+  (§3.4); live camera stays for later (§3.5).
+
+Phone checks for the owner (Round 2):
+
+1. Signed in, Translate > camera: photograph an English notice with From
+   English, To Cantonese. The translation should cover each block of text, in
+   black or white, whichever reads better.
+2. Switch Translated / Original; pinch to zoom and pan.
+3. Tap a block: the sheet shows the original and translation; try Copy, Speak,
+   Save to history (then check History) and Use in Translate.
+4. Text list (top bar button), then back to the photo; the phone's Back button
+   should close the sheet, then the list, then the screen.
+5. A Hong Kong menu or street sign (Traditional), a Japanese label, a dark
+   background, a photo taken sideways, and a very large photo from the gallery.
+6. Airplane mode with the packs downloaded: the result says "Offline translation
+   by Google". Delete a pack: the screen shows the "Offline languages" button.
+7. "Detect language" as From, then Save to history on a block.
+8. Signed out: the camera still puts the text in the box, as before.
+
 ## 6. Testing
 
 **On the JVM (part of `testDebugUnitTest`):**

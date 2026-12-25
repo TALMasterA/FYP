@@ -938,4 +938,42 @@ val OnboardingExtrasScreenTexts: List<String> = listOf(
         "written Chinese. Speech and listening still need internet. Offline translation by Google.",
     // OfflineWifiOnlyActiveNote
     "Downloads already started keep their setting; changes apply to new downloads.",
+    // --- Photo translation (Round 2) ---
+    // PhotoTranslateTitle
+    "Photo translation",
+    // PhotoReading
+    "Reading the text…",
+    // PhotoTranslating
+    "Translating…",
+    // PhotoShowTranslated
+    "Translated",
+    // PhotoShowOriginal
+    "Original",
+    // PhotoTextList
+    "Text list",
+    // PhotoShowPhoto
+    "Show photo",
+    // PhotoTapHint
+    "Tap a block to copy, listen to or save it.",
+    // PhotoTranslationLabel
+    "Translation",
+    // PhotoUseAllText
+    "Use all text in Translate",
+    // PhotoUseInTranslate
+    "Use in Translate",
+    // PhotoSaveToHistory
+    "Save to history",
+    // PhotoSavedToHistory
+    "Saved to history",
+    // PhotoSaveFailed
+    "Could not save. Please try again.",
+    // PhotoSaveNeedsLanguage
+    "Choose the From language to save this.",
+    // PhotoTranslateFailed
+    "Could not translate this photo. Please try again.",
+    // HelpPhotoBody
+    "Take or choose a photo on Translate to see the translation on the photo itself. Switch " +
+        "between Translated and Original, pinch to zoom, and tap a block to copy, listen to, save " +
+        "or use it. Text list shows every block as text. Text on curved or busy backgrounds may not " +
+        "be covered neatly.",
 )

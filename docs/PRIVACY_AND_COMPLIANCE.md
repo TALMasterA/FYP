@@ -16,7 +16,7 @@ windows, processors, lawful basis, and the right-to-erasure procedure.
 | Coin/award ledger | App-driven | `users/{uid}/coin_awards`, `users/{uid}/last_awarded_quiz`, `users/{uid}/user_stats` |
 | FCM push tokens | Device | `users/{uid}/fcm_tokens` (server-side); `EncryptedSharedPreferences` (device cache) |
 | Audio capture for speech-to-text | Microphone | Streamed to Azure Speech; not persisted by the app |
-| Image capture for OCR | Camera/Gallery | Processed on-device by ML Kit |
+| Image capture for OCR | Camera/Gallery | Processed on-device by ML Kit. Photo translation (Round 2) keeps the photo in memory only; online, only the recognized text is sent to Azure (one `translateTexts` call per photo), and the photo itself never leaves the phone |
 | Translation requests | User input | Sent to Azure Translator; cached locally in `TranslationCache` DataStore |
 | Offline translation (ADR 0009) | User input | Translated on the phone by ML Kit when offline or when Azure cannot be reached; the text is not sent anywhere. Language packs are downloaded from Google and kept in the app's private storage until the user deletes them or uninstalls the app |
 | Learning prompts (sheets, quizzes, Word Bank) | Translation history and app-generated instructions | Sent via Functions to the configured learning gateway. Consult the provider for retention. |

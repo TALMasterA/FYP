@@ -1,5 +1,6 @@
 package com.translator.TalknLearn.domain.ocr
 
+import android.graphics.Bitmap
 import android.net.Uri
 import com.translator.TalknLearn.data.ocr.MLKitOcrRepository
 import com.translator.TalknLearn.model.OcrResult
@@ -19,5 +20,10 @@ class RecognizeTextFromImageUseCase @Inject constructor(
      */
     suspend operator fun invoke(imageUri: Uri, languageCode: String? = null): OcrResult {
         return ocrRepository.recognizeText(imageUri, languageCode)
+    }
+
+    /** Text in an upright [bitmap], with each line's position (photo translation). */
+    suspend operator fun invoke(bitmap: Bitmap, languageCode: String? = null): OcrResult {
+        return ocrRepository.recognizeText(bitmap, languageCode)
     }
 }

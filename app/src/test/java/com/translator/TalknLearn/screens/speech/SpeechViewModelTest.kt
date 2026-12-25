@@ -309,7 +309,7 @@ class SpeechViewModelTest {
     @Test
     fun `recognizeTextFromImage success sets recognizedText`() = runTest {
         val uri = mock<Uri>()
-        whenever(recognizeTextFromImageUseCase.invoke(any(), anyOrNull()))
+        whenever(recognizeTextFromImageUseCase.invoke(any<Uri>(), anyOrNull()))
             .thenReturn(OcrResult.Success("OCR text"))
 
         val vm = buildViewModel()
@@ -324,7 +324,7 @@ class SpeechViewModelTest {
     @Test
     fun `recognizeTextFromImage error sets statusMessage`() = runTest {
         val uri = mock<Uri>()
-        whenever(recognizeTextFromImageUseCase.invoke(any(), anyOrNull()))
+        whenever(recognizeTextFromImageUseCase.invoke(any<Uri>(), anyOrNull()))
             .thenReturn(OcrResult.Error("Image too blurry"))
 
         val vm = buildViewModel()

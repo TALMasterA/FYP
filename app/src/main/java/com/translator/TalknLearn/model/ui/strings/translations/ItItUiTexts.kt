@@ -1157,4 +1157,29 @@ val ItItUiTexts: Map<UiTextKey, String> = mapOf(
         "Traduzione offline di Google.",
     UiTextKey.OfflineWifiOnlyActiveNote to "I download già avviati mantengono la loro impostazione; " +
         "le modifiche valgono per i nuovi download.",
+
+    // Photo translation (Round 2)
+    UiTextKey.PhotoTranslateTitle to "Traduzione foto",
+    UiTextKey.PhotoReading to "Lettura del testo…",
+    UiTextKey.PhotoTranslating to "Traduzione in corso…",
+    UiTextKey.PhotoShowTranslated to "Tradotto",
+    UiTextKey.PhotoShowOriginal to "Originale",
+    UiTextKey.PhotoTextList to "Elenco testo",
+    UiTextKey.PhotoShowPhoto to "Mostra foto",
+    UiTextKey.PhotoTapHint to "Tocca un blocco per copiarlo, ascoltarlo o salvarlo.",
+    UiTextKey.PhotoTranslationLabel to "Traduzione",
+    UiTextKey.PhotoUseAllText to "Usa tutto il testo in Traduci",
+    UiTextKey.PhotoUseInTranslate to "Usa in Traduci",
+    UiTextKey.PhotoSaveToHistory to "Salva nella cronologia",
+    UiTextKey.PhotoSavedToHistory to "Salvato nella cronologia",
+    UiTextKey.PhotoSaveFailed to "Impossibile salvare. Riprova.",
+    UiTextKey.PhotoSaveNeedsLanguage to "Scegli la lingua di partenza per salvare.",
+    UiTextKey.PhotoTranslateFailed to "Impossibile tradurre questa foto. Riprova.",
+    UiTextKey.HelpPhotoBody to
+        "Scatta o scegli una foto in Traduci per vedere la " +
+        "traduzione direttamente sulla foto. Passa da Tradotto a " +
+        "Originale, pizzica per ingrandire e tocca un blocco per " +
+        "copiarlo, ascoltarlo, salvarlo o usarlo. L’elenco testo " +
+        "mostra ogni blocco come testo. Il testo su sfondi curvi o " +
+        "complessi potrebbe non essere coperto bene.",
 )

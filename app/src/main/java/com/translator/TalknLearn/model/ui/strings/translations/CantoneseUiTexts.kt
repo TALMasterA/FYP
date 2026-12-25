@@ -1142,4 +1142,23 @@ val CantoneseUiTexts: Map<UiTextKey, String> = mapOf(
     UiTextKey.OfflineTranslationFailed to "離線翻譯失敗，請再試。",
     UiTextKey.HelpOfflineBody to "喺「設定 > 離線語言」下載語言之後，冇網絡都可以翻譯打出嚟嘅文字。離線結果冇咁準，廣東話會用標準書面中文。語音同朗讀仍然要上網。離線翻譯由 Google 提供。",
     UiTextKey.OfflineWifiOnlyActiveNote to "已經開始嘅下載會保留原本設定；更改只適用於新嘅下載。",
+
+    // Photo translation (Round 2)
+    UiTextKey.PhotoTranslateTitle to "相片翻譯",
+    UiTextKey.PhotoReading to "讀緊文字…",
+    UiTextKey.PhotoTranslating to "翻譯緊…",
+    UiTextKey.PhotoShowTranslated to "譯文",
+    UiTextKey.PhotoShowOriginal to "原文",
+    UiTextKey.PhotoTextList to "文字列表",
+    UiTextKey.PhotoShowPhoto to "顯示相片",
+    UiTextKey.PhotoTapHint to "撳一段文字就可以複製、朗讀或者儲存。",
+    UiTextKey.PhotoTranslationLabel to "翻譯",
+    UiTextKey.PhotoUseAllText to "將全部文字用喺翻譯",
+    UiTextKey.PhotoUseInTranslate to "用喺翻譯",
+    UiTextKey.PhotoSaveToHistory to "儲存到記錄",
+    UiTextKey.PhotoSavedToHistory to "已儲存到記錄",
+    UiTextKey.PhotoSaveFailed to "儲存唔到，請再試。",
+    UiTextKey.PhotoSaveNeedsLanguage to "請揀「由」語言先可以儲存。",
+    UiTextKey.PhotoTranslateFailed to "翻譯唔到呢張相，請再試。",
+    UiTextKey.HelpPhotoBody to "喺翻譯頁影相或者揀相，就可以直接喺相上面睇到翻譯。可以切換譯文同原文、用兩隻手指放大，撳一段文字就可以複製、朗讀、儲存或者用喺翻譯。文字列表會用文字顯示每一段。彎曲或者背景太複雜嘅文字未必遮得好整齊。",
 )

@@ -1152,4 +1152,28 @@ val ThThUiTexts: Map<UiTextKey, String> = mapOf(
         "ผลแปลออฟไลน์แม่นยำน้อยกว่า และภาษากวางตุ้งจะได้เป็นภาษาจีนเขียนมาตรฐาน " +
         "เสียงพูดและการอ่านออกเสียงยังต้องใช้อินเทอร์เน็ต การแปลออฟไลน์โดย Google",
     UiTextKey.OfflineWifiOnlyActiveNote to "การดาวน์โหลดที่เริ่มไปแล้วจะใช้การตั้งค่าเดิม การเปลี่ยนแปลงจะมีผลกับการดาวน์โหลดใหม่",
+
+    // Photo translation (Round 2)
+    UiTextKey.PhotoTranslateTitle to "แปลรูปภาพ",
+    UiTextKey.PhotoReading to "กำลังอ่านข้อความ…",
+    UiTextKey.PhotoTranslating to "กำลังแปล…",
+    UiTextKey.PhotoShowTranslated to "คำแปล",
+    UiTextKey.PhotoShowOriginal to "ต้นฉบับ",
+    UiTextKey.PhotoTextList to "รายการข้อความ",
+    UiTextKey.PhotoShowPhoto to "แสดงรูปภาพ",
+    UiTextKey.PhotoTapHint to "แตะที่บล็อกเพื่อคัดลอก ฟัง หรือบันทึก",
+    UiTextKey.PhotoTranslationLabel to "คำแปล",
+    UiTextKey.PhotoUseAllText to "ใช้ข้อความทั้งหมดในหน้าแปล",
+    UiTextKey.PhotoUseInTranslate to "ใช้ในหน้าแปล",
+    UiTextKey.PhotoSaveToHistory to "บันทึกในประวัติ",
+    UiTextKey.PhotoSavedToHistory to "บันทึกในประวัติแล้ว",
+    UiTextKey.PhotoSaveFailed to "บันทึกไม่ได้ โปรดลองอีกครั้ง",
+    UiTextKey.PhotoSaveNeedsLanguage to "โปรดเลือกภาษาต้นทางเพื่อบันทึก",
+    UiTextKey.PhotoTranslateFailed to "แปลรูปภาพนี้ไม่ได้ โปรดลองอีกครั้ง",
+    UiTextKey.HelpPhotoBody to
+        "ถ่ายหรือเลือกรูปในหน้าแปลเพื่อดูคำแปลบนรูปโดยตรง " +
+        "สลับระหว่างคำแปลและต้นฉบับ ใช้สองนิ้วเพื่อซูม " +
+        "และแตะที่บล็อกเพื่อคัดลอก ฟัง บันทึก หรือนำไปใช้ " +
+        "รายการข้อความจะแสดงทุกบล็อกเป็นข้อความ " +
+        "ข้อความบนพื้นหลังโค้งหรือซับซ้อนอาจปิดได้ไม่เรียบร้อย",
 )

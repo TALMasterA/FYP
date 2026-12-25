@@ -1153,4 +1153,28 @@ val ViVnUiTexts: Map<UiTextKey, String> = mapOf(
         "> Ngôn ngữ ngoại tuyến. Kết quả ngoại tuyến kém chính xác hơn, và tiếng Quảng Đông cho ra " +
         "tiếng Trung viết chuẩn. Giọng nói và đọc to vẫn cần mạng. Bản dịch ngoại tuyến của Google.",
     UiTextKey.OfflineWifiOnlyActiveNote to "Các bản tải xuống đã bắt đầu vẫn giữ cài đặt cũ; thay đổi áp dụng cho lần tải mới.",
+
+    // Photo translation (Round 2)
+    UiTextKey.PhotoTranslateTitle to "Dịch ảnh",
+    UiTextKey.PhotoReading to "Đang đọc chữ…",
+    UiTextKey.PhotoTranslating to "Đang dịch…",
+    UiTextKey.PhotoShowTranslated to "Bản dịch",
+    UiTextKey.PhotoShowOriginal to "Bản gốc",
+    UiTextKey.PhotoTextList to "Danh sách văn bản",
+    UiTextKey.PhotoShowPhoto to "Hiện ảnh",
+    UiTextKey.PhotoTapHint to "Chạm vào một khối để sao chép, nghe hoặc lưu.",
+    UiTextKey.PhotoTranslationLabel to "Bản dịch",
+    UiTextKey.PhotoUseAllText to "Dùng toàn bộ văn bản trong Dịch",
+    UiTextKey.PhotoUseInTranslate to "Dùng trong Dịch",
+    UiTextKey.PhotoSaveToHistory to "Lưu vào lịch sử",
+    UiTextKey.PhotoSavedToHistory to "Đã lưu vào lịch sử",
+    UiTextKey.PhotoSaveFailed to "Không lưu được. Vui lòng thử lại.",
+    UiTextKey.PhotoSaveNeedsLanguage to "Hãy chọn ngôn ngữ nguồn để lưu.",
+    UiTextKey.PhotoTranslateFailed to "Không dịch được ảnh này. Vui lòng thử lại.",
+    UiTextKey.HelpPhotoBody to
+        "Chụp hoặc chọn ảnh trong Dịch để xem bản dịch ngay trên ảnh." +
+        " Chuyển giữa Bản dịch và Bản gốc, chụm hai ngón để phóng to " +
+        "và chạm vào một khối để sao chép, nghe, lưu hoặc sử dụng. " +
+        "Danh sách văn bản hiển thị mọi khối dưới dạng chữ. Chữ trên " +
+        "nền cong hoặc rối có thể không được che gọn.",
 )

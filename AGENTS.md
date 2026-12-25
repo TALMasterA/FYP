@@ -183,6 +183,9 @@ These rules are explained in full in [`docs/ARCHITECTURE_NOTES.md`](docs/ARCHITE
 
 **Offline translation (§48)**
 - `HybridTranslationRepository` is the bound `TranslationRepository`. Online it uses Azure and falls back to the phone only on network or busy errors; offline it never calls Azure. Never write phone (ML Kit) results to `TranslationCache`.
+
+**Photo translation (§49)**
+- OCR and drawing use the same upright bitmap from `PhotoLoader`. A photo is translated with one `translateBatch` call, never one call per block. A block goes to history only when the user taps "Save to history".
 - Language pack state is per phone and read from ML Kit; do not store it in Firestore or DataStore. English is never offered for deletion (every pair needs it).
 
 **Performance (§45)**
