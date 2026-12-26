@@ -286,6 +286,38 @@ class SpeechViewModelTest {
     }
 
     @Test
+    fun `auto-detect keeps an offline translation when the language cannot be guessed (issue 180)`() = runTest {
+        // Offline, a saved Azure result has no detected language, and the script
+        // guess does not know Korean, so detection returns null.
+        whenever(translateTextUseCase.invoke(any(), any(), any()))
+            .thenReturn(SpeechResult.Success(text = "Hello", onDevice = true))
+        whenever(detectLanguageUseCase.invoke(any())).thenReturn(null)
+
+        val vm = buildViewModel()
+        authStateFlow.value = AuthState.LoggedIn(testUser)
+        vm.updateSourceText("안녕하세요")
+        vm.translate("auto", "en")
+
+        assertEquals("Hello", vm.translatedText)
+        assertTrue(vm.isOnDeviceResult)
+        assertEquals(UiTextKey.SpeechStatusDetectFailed, vm.statusMessage?.key)
+        // No source language, so nothing goes to history.
+        verify(historyRepo, never()).save(any())
+    }
+
+    @Test
+    fun `showTranslation keeps the on-device label for a phone translation (issue 182)`() = runTest {
+        val vm = buildViewModel()
+
+        vm.showTranslation("EXIT", "出口", onDevice = true)
+        assertEquals("出口", vm.translatedText)
+        assertTrue(vm.isOnDeviceResult)
+
+        vm.showTranslation("EXIT", "出口")
+        assertFalse(vm.isOnDeviceResult)
+    }
+
+    @Test
     fun `speakOriginal in auto mode detects language and speaks using mapped code`() = runTest {
         whenever(detectLanguageUseCase.invoke(any())).thenReturn(
             DetectedLanguage(language = "es", score = 0.87, isTranslationSupported = true)

@@ -264,7 +264,11 @@ internal fun translateBodyActions(
         ),
         onOpenRecent = { record ->
             languages.openRecent(record, supported)
-            viewModel.showTranslation(record.sourceText, record.targetText)
+            viewModel.showTranslation(
+                record.sourceText,
+                record.targetText,
+                onDevice = record.engine == TranslationRecord.ENGINE_ON_DEVICE,
+            )
         },
     )
 }

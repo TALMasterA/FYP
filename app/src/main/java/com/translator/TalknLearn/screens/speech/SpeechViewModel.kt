@@ -326,7 +326,7 @@ class SpeechViewModel @Inject constructor(
                             )
 
                             if (resolvedDetection == null) {
-                                speechState = speechState.copy(statusMessage = StatusText(UiTextKey.SpeechStatusDetectFailed))
+                                speechState = speechState.withUndetectedTranslation(tr)
                                 return@launch
                             }
 
@@ -491,14 +491,16 @@ class SpeechViewModel @Inject constructor(
 
     /**
      * Shows a saved translation again (a tap on a recent item). No Azure call
-     * and no new history record: the pair is already in history.
+     * and no new history record: the pair is already in history. [onDevice] is
+     * true for an ML Kit translation, so the attribution label shows.
      */
-    fun showTranslation(sourceText: String, translatedText: String) {
+    fun showTranslation(sourceText: String, translatedText: String, onDevice: Boolean = false) {
         speechState = speechState.copy(
             recognizedText = sourceText,
             translatedText = translatedText,
             statusMessage = null,
-            isOnDeviceResult = false,
+            // Issue #182: an on-device result keeps its "Offline translation by Google" label.
+            isOnDeviceResult = onDevice,
             needsOfflinePacks = false,
         )
     }
@@ -619,3 +621,15 @@ class SpeechViewModel @Inject constructor(
 /** True for the "Detected: …" status labels, which clear on their own timer. */
 private fun StatusText.isDetectedStatus(): Boolean =
     key == UiTextKey.SpeechStatusDetected || key == UiTextKey.SpeechStatusDetectedConfidence
+
+/**
+ * Issue #180: the source language could not be detected (for example a saved
+ * translation offline, in a script the offline guess does not know). The
+ * translation is still shown; only the history save, which needs the source
+ * language, is skipped.
+ */
+private fun SpeechScreenState.withUndetectedTranslation(result: SpeechResult.Success) = copy(
+    translatedText = result.text,
+    isOnDeviceResult = result.onDevice,
+    statusMessage = StatusText(UiTextKey.SpeechStatusDetectFailed),
+)

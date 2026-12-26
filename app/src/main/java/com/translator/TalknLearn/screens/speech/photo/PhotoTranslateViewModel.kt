@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.util.UUID
 import javax.inject.Inject
@@ -83,9 +84,12 @@ class PhotoTranslateViewModel @Inject constructor(
         job?.cancel()
         _state.value = PhotoTranslateUiState(phase = PhotoPhase.Working(PhotoStep.Reading))
         job = viewModelScope.launch {
+            // Issue #181: cancel only takes effect at a suspension point, so a run that
+            // was closed or replaced checks before each write and drops its result.
             val outcome = pipeline.run(request.uri, request.from, request.to) { step ->
-                _state.update { it.copy(phase = PhotoPhase.Working(step)) }
+                if (isActive) _state.update { it.copy(phase = PhotoPhase.Working(step)) }
             }
+            if (!isActive) return@launch
             _state.update {
                 it.copy(
                     phase = when (outcome) {
