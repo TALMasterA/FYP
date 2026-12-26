@@ -62,6 +62,7 @@ import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.model.user.AuthState
 import com.translator.TalknLearn.screens.friends.SendToFriendHost
 import com.translator.TalknLearn.screens.friends.SendToFriendViewModel
+import com.translator.TalknLearn.screens.speech.photo.PhotoPhase
 import com.translator.TalknLearn.screens.speech.photo.PhotoTranslateHost
 import com.translator.TalknLearn.screens.speech.photo.PhotoTranslateViewModel
 import com.translator.TalknLearn.screens.speech.photo.photoActions
@@ -475,7 +476,10 @@ private fun imageFlowShown(
             photo,
             copy = { clipboardManager.setText(AnnotatedString(it)) },
             listen = { viewModel.speakText(flow.languages.target, it.translated) },
-        ) { block -> viewModel.showTranslation(block.original, block.translated) },
+        ) { block ->
+            val onDevice = (state.phase as? PhotoPhase.Ready)?.result?.onDevice == true
+            viewModel.showTranslation(block.original, block.translated, onDevice)
+        },
     )
     return true
 }

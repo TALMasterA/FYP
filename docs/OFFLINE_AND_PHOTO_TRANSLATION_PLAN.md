@@ -1,7 +1,8 @@
 # Plan: offline text translation and Lens-style photo translation
 
 Status: **Round 1 (offline text translation) merged in #169; Round 2 (photo
-overlay) merged in #177; Round 3 (release 3.2.0) in its release PR.** Written 2026-12-19 after a talk with the owner
+overlay) merged in #177; Round 3 (release 3.2.0) merged in #179, tester build sent
+2026-12-26.** Written 2026-12-19 after a talk with the owner
 about two ideas from the FYP observer. On 2026-12-19 the owner agreed with
 every recommended answer in §7, so those answers are now decisions. The phone
 checks for both rounds are still to do; see "Round 1 as built" and "Round 2 as

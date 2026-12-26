@@ -38,7 +38,8 @@ the FYP was graded. Keep the status table up to date in every PR.
 | Offline and photo translation plan | Plan for offline text translation (on-device ML Kit, downloadable packs) and Lens-style photo translation ([plan](OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md)); owner agreed all ten decisions | Done (#168) |
 | Offline translation (Round 1) | Typed text translated on the phone (ML Kit) when offline or when Azure cannot be reached; Settings > Offline languages to download and delete packs, Wi-Fi only by default; OpenCC for Hong Kong and Taiwan characters; speech buttons off offline; results marked in history ([ADR 0009](adr/0009-on-device-translation-offline-fallback.md)) | Done (#169) |
 | Photo translation overlay (Round 2) | The camera button opens a Photo translation screen that draws each translation over its text (online and offline); Translated / Original, zoom, text list, a sheet per block; history only on tap ([ARCHITECTURE_NOTES §49](ARCHITECTURE_NOTES.md)) | Done (#177) |
-| Release | Version 3.2.0 (versionCode 60): offline text translation and photo translation overlay | In progress (release PR) |
+| Release | Version 3.2.0 (versionCode 60): offline text translation and photo translation overlay; debug build sent through Firebase App Distribution on 2026-12-26 | Done (#179) |
+| Review fixes after 3.2.0 | Offline auto-detect keeps the translation (#180); a closed photo run cannot reopen the screen (#181); "Use in Translate" keeps the offline label (#182); stale release status (#183) | Done (#184) |
 
 Each phase is one draft PR. Its parts (2c part 2, 2d, …) are separate commits pushed to the same PR, without waiting for a merge between parts. The next phase starts after the phase PR is merged. (Decision, 2026-11-29, at the owner's request: less waiting between parts.)
 
@@ -612,7 +613,9 @@ Ideas from the FYP observer. The full plan, the build order (Round 1 offline tex
 ## Release 3.2.0
 
 - `versionName` 3.1.1 → **3.2.0**, `versionCode` 59 → **60**. It ships offline text translation (#169, with the Wi-Fi queue fix for issue #170), the photo translation overlay (#177) and the CI cache fix (#178).
-- Not phone-tested yet. Before the tester build, run the phone checks in the [plan](OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md) (Round 1 and Round 2 as built). Then send a debug build from `main` through Firebase App Distribution, signed again with the local debug key as for 3.1.1.
+- Merged in #179. A debug build (`3.2.0-dev`) was built on the owner's PC (local debug key, so it installs over 3.1.1) and sent through Firebase App Distribution on 2026-12-26. The phone checks in the [plan](OFFLINE_AND_PHOTO_TRANSLATION_PLAN.md) (Round 1 and Round 2 as built) are next.
+- Review fixes (#184, issues #180 to #183): with "Detect language" offline, a translation is shown even when the script guess cannot name the language (only the history save is skipped); a photo run that was closed or replaced drops its late progress and result; "Use in Translate" and a tap on a recent item keep the "Offline translation by Google" label for a phone translation.
+- **Lesson — a PC prompt must not overwrite the real `app/google-services.json`.** Screenshot prompts copy the CI mock only when no file exists (`cp -n`), or back up the real file and restore it. A tester-build prompt first checks that the file differs from `ci/google-services-mock.json`.
 - No backend deploy: neither round changes `firestore.rules` or the indexes. The history rules already allow the photo saves (language codes and text length are checked).
 
 **Decision — a minor version.** Two new features and a new screen, so 3.2.0, not a patch. The major number stays 3, so onboarding does not show again.

@@ -946,6 +946,7 @@ The following components cannot be unit tested due to Android framework dependen
 7. **Attribution:** an offline result shows "Offline translation by Google" (Google's rules for ML Kit translation), and so do the Offline languages screen and the Help screen.
 
 8. **Batch translation** (photo blocks, chat "translate all") is one Azure call online. Offline it uses saved Azure results, then the phone, and the first keyed error stops it as a `LocalizedException` (Round 2, §49).
+9. **Detect language offline** (#180): when the script guess cannot name the language, `SpeechViewModel` still shows the translation (a saved Azure result has no detected language) and skips only the history save, which needs a source language.
 
 **Guard:** `HybridTranslationRepositoryTest`, `LanguagePackRepositoryTest`, `ChineseScriptConverterTest`, `FirebaseTranslationNetworkFailureTest`, `OfflineLanguagesViewModelTest`.
 
@@ -958,5 +959,6 @@ The following components cannot be unit tested due to Android framework dependen
 3. **Screen:** `PhotoTranslateScreen` is shown in place of Translate while `PhotoTranslateViewModel` has a photo (like the camera), so text can go back to the Translate box. Each block has an invisible tap target with the translation as its content description, for TalkBack; the text list is the plain-text view.
 4. **History** only on the user's "Save to history" (plan §7, decision 7), as a `discrete` record. A real source language code is needed by the rules, so "Detect language" detects the block's language first.
 5. **Guests** keep the old camera behaviour (text into the box), because translation needs sign-in.
+6. **A closed or replaced run writes nothing** (#181): cancelling only takes effect at a suspension point, and the pipeline can return a failure without suspending again, so `PhotoTranslateViewModel` checks `isActive` before each progress write and before the final state. "Use in Translate" passes the result's `onDevice` on (#182).
 
 **Guard:** `OverlayLayoutTest`, `PhotoBlocksTest`, `PhotoTranslationPipelineTest`, `PhotoTranslateViewModelTest`, `PhotoTranslateScreenshotTest`, and the batch tests in `HybridTranslationRepositoryTest`.

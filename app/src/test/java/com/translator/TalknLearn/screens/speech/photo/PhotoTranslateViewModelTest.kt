@@ -17,9 +17,11 @@ import com.translator.TalknLearn.model.ui.UiTextKey
 import com.translator.TalknLearn.model.user.User
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
@@ -86,10 +88,13 @@ class PhotoTranslateViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun viewModel(ocr: OcrResult = exitSign): PhotoTranslateViewModel {
+    private fun viewModel(ocr: OcrResult = exitSign, whileReading: suspend () -> Unit = {}): PhotoTranslateViewModel {
         val pipeline = PhotoTranslationPipeline(
             loader = { photo },
-            reader = { _, _ -> ocr },
+            reader = { _, _ ->
+                whileReading()
+                ocr
+            },
             translation = translation,
             network = network,
             renderer = { _, _ -> drawn },
@@ -109,6 +114,24 @@ class PhotoTranslateViewModelTest {
         assertEquals(listOf("出口"), vm.ready().blocks.map { it.translated })
         vm.close()
         assertEquals(PhotoTranslateUiState(), vm.state.value)
+    }
+
+    @Test
+    fun `closing while the pipeline finishes keeps the screen closed (issue 181)`() = runTest(dispatcher) {
+        lateinit var vm: PhotoTranslateViewModel
+        // The reader waits once (like real OCR), the user closes the screen, then the
+        // pipeline returns a failure without suspending again, so the cancelled run
+        // reaches its final state write.
+        vm = viewModel(ocr = OcrResult.Error(UiTextKey.ErrOcrFailed)) {
+            delay(1)
+            vm.close()
+        }
+
+        vm.start(uri, "en-US", "zh-HK")
+        advanceUntilIdle()
+
+        assertEquals(PhotoTranslateUiState(), vm.state.value)
+        assertFalse(vm.state.value.isOpen)
     }
 
     @Test
