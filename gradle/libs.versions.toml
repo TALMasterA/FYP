@@ -46,7 +46,7 @@ androidxTestRunner = "1.6.2"
 roborazzi = "1.60.0"
 robolectric = "4.16"
 # 2.0.0 is the newest release built with Kotlin 2.0.x (the project uses 2.0.21). See ADR 0007.
-materialkolorUtils = "2.0.0"
+materialkolorUtils = "6.1.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
