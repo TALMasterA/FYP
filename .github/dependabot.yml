@@ -3,6 +3,9 @@
 # Group AndroidX / Compose / Hilt updates so dependency PRs are reviewable
 # instead of flooding the queue.
 #
+# Monthly and grouped (AGENTS.md §5, the owner's rule): every Dependabot pull
+# request runs the full CI, so small updates arrive together in one pull request.
+#
 # Versioning notes:
 # - Android Gradle dependencies are declared in `gradle/libs.versions.toml`.
 #   Dependabot's `gradle` ecosystem reads version-catalog entries.
@@ -15,8 +18,7 @@ updates:
   - package-ecosystem: "gradle"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
@@ -52,7 +54,9 @@ updates:
       - dependency-name: "androidx.core:*"
         versions: [">=1.19.0"]
       # Built with Kotlin 2.2 or newer (metadata the Kotlin 2.0 compiler cannot read).
-      - dependency-name: "com.google.dagger:*"
+      # No colon in the pattern, so it also covers the Hilt Gradle plugin
+      # (com.google.dagger.hilt.android), which came back as #195 (Hilt 2.61 needs AGP 9).
+      - dependency-name: "com.google.dagger*"
         versions: [">=2.58"]
       - dependency-name: "org.jetbrains.kotlinx:kotlinx-coroutines*"
         versions: [">=1.11.0"]
@@ -67,6 +71,9 @@ updates:
       # Roborazzi 1.61.0 and later are built with Kotlin 2.3 (#172, #187).
       - dependency-name: "io.github.takahirom.roborazzi*"
         versions: [">=1.61.0"]
+      # ADR 0007 pins 2.0.0 because every palette colour comes from it (#197). 6.1.0 also fails the build.
+      - dependency-name: "com.materialkolor:*"
+        versions: [">=2.0.1"]
       # 22.0.0 removes the GoogleSignIn classes the login and profile screens use (#173).
       # Remove this rule when the app moves to Credential Manager.
       - dependency-name: "com.google.android.gms:play-services-auth"
@@ -94,13 +101,19 @@ updates:
         patterns:
           - "org.jetbrains.kotlin*"
           - "com.google.devtools.ksp*"
+      # Everything no group above matches. Major updates still get their own pull request.
+      android-other:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
 
   # ---------- Cloud Functions (npm) ----------
   - package-ecosystem: "npm"
     directory: "/fyp-backend/functions"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
@@ -130,13 +143,18 @@ updates:
           - "jest"
           - "@types/jest"
           - "ts-jest"
+      backend-other:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
 
   # ---------- GitHub Actions ----------
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
     open-pull-requests-limit: 3
     labels:
       - "dependencies"
