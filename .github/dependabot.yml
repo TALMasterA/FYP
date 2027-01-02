@@ -23,7 +23,7 @@ updates:
       - "android"
     # Versions the pinned stack cannot build (AGENTS.md §2: Kotlin 2.0,
     # AGP 8.13, compileSdk 36, Compose BOM 2024.09.00). Each one failed CI in
-    # Dependabot PRs #94-#100, #130-#135 or #153-#157. Kotlin 2.0 reads
+    # Dependabot PRs #94-#100, #130-#135, #153-#157, #172-#175 or #187. Kotlin 2.0 reads
     # Kotlin metadata up to 2.1, so libraries built with Kotlin 2.2+ fail.
     # Remove a rule only together with the ADR that moves the stack.
     ignore:
@@ -33,6 +33,15 @@ updates:
         versions: [">=2.1.0"]
       - dependency-name: "com.google.devtools.ksp"
         versions: [">=2.1.0"]
+      # AGP 9 needs a stack ADR, and Gradle 9 fails with AGP 8.13 and Detekt 1.23 (#174, #175).
+      - dependency-name: "com.android.application"
+        versions: [">=9.0.0"]
+      - dependency-name: "com.android.test"
+        versions: [">=9.0.0"]
+      - dependency-name: "com.android.tools.build:gradle"
+        versions: [">=9.0.0"]
+      - dependency-name: "gradle-wrapper"
+        versions: [">=9.0.0"]
       # Need compileSdk 37 and AGP 9.1.
       - dependency-name: "androidx.navigation:*"
         versions: [">=2.10.0"]
@@ -55,6 +64,13 @@ updates:
         versions: [">=1.3.0"]
       - dependency-name: "androidx.camera:*"
         versions: [">=1.7.0"]
+      # Roborazzi 1.61.0 and later are built with Kotlin 2.3 (#172, #187).
+      - dependency-name: "io.github.takahirom.roborazzi*"
+        versions: [">=1.61.0"]
+      # 22.0.0 removes the GoogleSignIn classes the login and profile screens use (#173).
+      # Remove this rule when the app moves to Credential Manager.
+      - dependency-name: "com.google.android.gms:play-services-auth"
+        versions: [">=22.0.0"]
     groups:
       androidx:
         patterns:
