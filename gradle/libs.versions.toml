@@ -1,7 +1,7 @@
 [versions]
 agp = "8.13.2"
 gradle = "8.13.2"
-json = "20240303"
+json = "20261213"
 kotlin = "2.0.21"
 ksp = "2.0.21-1.0.28"
 kover = "0.9.11"
@@ -44,7 +44,7 @@ uiautomator = "2.4.1"
 androidxTestRunner = "1.6.2"
 # 1.60.0 is the newest release the Kotlin 2.0 compiler can read; 1.61.0 and later are built with Kotlin 2.3.
 roborazzi = "1.60.0"
-robolectric = "4.16"
+robolectric = "4.18.1"
 # 2.0.0 is the newest release built with Kotlin 2.0.x (the project uses 2.0.21). See ADR 0007.
 materialkolorUtils = "2.0.0"
 

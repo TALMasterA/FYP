@@ -4,7 +4,7 @@ TalknLearn is an Android translation and language-learning demo. The Android cli
 
 ## Build a clean checkout
 
-Use JDK 17, Android SDK Platform 36, Git and Node 24 with npm. The minimum device version is Android 8.0 (API 26). The checked-in Gradle wrapper selects Gradle 8.14. Configure Android Studio or set `ANDROID_HOME` to the SDK location.
+Use JDK 17, Android SDK Platform 36, Git and Node 24 with npm. The minimum device version is Android 8.0 (API 26). The checked-in Gradle wrapper selects Gradle 8.14.9. Configure Android Studio or set `ANDROID_HOME` to the SDK location.
 
 From the repository root on Windows PowerShell:
 
